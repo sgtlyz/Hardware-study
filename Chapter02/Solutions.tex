@@ -1,0 +1,108 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\oc}{V_{\rm oc}}
+\newcommand{\rs}{R_{\rm th}}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 02 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{5mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\begin{document}\color{ink}\raggedright
+\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\e}{\mathrm{e}}
+\head{WORKED SOLUTIONS \quad / \quad LAB}{What moved when we waited?}
+\sub{1 \quad The signs \hfill 6 points}
+The low start gives a rising curve below $1.650$ V. The high start gives a falling curve above it. Neither crosses the target in a one-pole model. Symmetry puts their midpoint at the reference for every $t$. Keep the hinge, supply, reference and both precharges fixed. Award 2 points per trajectory and 2 for identifying the invariant.
+
+\sub{2 \quad Fit the difference \hfill 10 points}
+Both midpoints are $1.650$ V. The half-differences are $D_1=0.750$ V and $D_2=0.375$ V. The gap halves every microsecond. Writing $t$ as a number in microseconds,
+\[
+ \widehat{\tau}=\frac{1\us}{\ln(0.750/0.375)}=1.44270\us,\qquad
+ \hat a=D_1\exp(1\us/\widehat{\tau})=1.500\ {\rm V}.
+\]
+That is exactly half the starting separation. The fitted curve gives $D(t)=1.5(1/2)^t$ V. Subtract and add it to the reference.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+Time & $D$ (V) & Predicted $L$ (V) & Predicted $H$ (V)\\\midrule
+$4\us$ & 0.093750 & 1.556250 & 1.743750\\
+$8\us$ & 0.005859 & 1.644141 & 1.655859\\\bottomrule
+\end{tabular}
+\end{center}
+Award 2 points for the midpoints and gaps, 3 for $\tau$, 2 for checking the start and 3 for the predictions.
+
+\sub{3 \quad A bound before the test \hfill 8 points}
+The worst errors in a sum or difference add. Dividing by two leaves $1$ mV for either $D$ or $M$. The ratio $r=D_2/D_1$ advances a model gap by one microsecond. Advancing from 2 to 4 gives $D_4=D_2r^2=D_2^3/D_1^2$. It increases with $D_2$ and decreases with $D_1$ for positive gaps.
+\[
+ \frac{0.374^3}{0.751^2}-0.001
+ \ \le D_{4,\rm read}\le\
+ \frac{0.376^3}{0.749^2}+0.001 .
+\]
+Rounded outward, this is $[0.091754,0.095755]$ V. The measured midpoint must lie in $[1.649,1.651]$ V. These are separate necessary checks. Passing both does not prove that every possible pair in the rectangle is attainable.
+
+Award 2 points for propagating pair errors, 2 for the ratio law, 2 for monotonicity and 2 for both final intervals. Forgetting the new readout error makes the test too strict.
+
+\newpage
+\head{WORKED SOLUTIONS \quad / \quad DECISION}{A passes at eight. B needs a different test.}
+\sub{4 \quad Test the prediction \hfill 16 points}
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Recorder & Time & $M$ (V) & $D$ (V) & Low error & High error\\\midrule
+A & $4\us$ & 1.650 & 0.094 & $-94$ mV & $+94$ mV\\
+A & $8\us$ & 1.650 & 0.006 & $-6$ mV & $+6$ mV\\
+B & $4\us$ & 1.670 & 0.094 & $-74$ mV & $+114$ mV\\
+B & $8\us$ & 1.670 & 0.006 & $+14$ mV & $+26$ mV\\\bottomrule
+\end{tabular}
+\end{center}
+
+\tagg{a \quad 5 points} Both $4\us$ half-gaps fall in the predicted interval. Only A passes the midpoint test. Subtracting the two histories cancels a common $20$ mV shift exactly. A plot of the gap alone would conceal the failure.
+
+\tagg{b \quad 6 points} For a measured absolute error $z$ in mV the true absolute error lies in $[\max(0,z-1),z+1]$. A passes at $8\us$ because $6+1<10$. It fails at $4\us$. Choose the longer acquisition for A. At $8\us$ even B's smaller error is at least $14-1=13$ mV. Neither tested setting works for B. No individual result is inconclusive here. We have not tested other angles or starting voltages.
+
+\tagg{c \quad 5 points} The input voltage could have shifted between the calibration run and the test, or B's readout could have picked up a common offset. Measure the settled input independently with a calibrated, sufficiently high-impedance meter during the test. A shift at the pin supports the first explanation. A steady $1.650$ V with a shifted recorder midpoint favors an internal error. Use a long acquisition and repeat the early times in random order to separate elapsed time from run order. Other discriminating tests earn credit.
+
+\sub{Optional extension}
+Repeated low starts reproduce $0.900$ V even after averaging. Continuous tracking gives $1.650-1.5(1/2)^{32}$ V, less than a nanovolt below the target. If starts were symmetrically distributed around the target, the signed errors could average toward zero. That assumption fails for a repeated low start.
+
+\sub{Problem 1 \quad Energy \hfill 12 points}
+$Q=CV=66$ pC. The supply does $VQ=108.9$ pJ of work. The field stores $CV^2/2=54.45$ pJ. With $i=(V/R)\exp[-t/(RC)]$,
+\[
+ \int_0^\infty i^2R\,dt = \frac{V^2}{R}\int_0^\infty \e^{-2t/(RC)}\,dt
+ =\frac{CV^2}{2}=54.45\ {\rm pJ}.
+\]
+Doubling $R$ halves initial current. Initial power halves, but the decay time doubles, preserving the integral. Award 4 points for charge and energy values, 5 for integration and 3 for the scaling argument.
+
+\newpage
+\head{WORKED SOLUTIONS \quad / \quad DESIGN}{How close can we cut it?}
+\sub{Problem 2 \quad A bound that uses the geometry \hfill 20 points}
+The farthest start is ground for $x\ge1/2$ and the supply for $x\le1/2$. At the midpoint either rail works. The largest step is therefore $3.30\max(x,1-x)$ V. The time constant and the largest step are both symmetric under $x\mapsto1-x$. On the right half, with $g(x)=1+100x(1-x)$,
+\[
+ T(x)=0.04g(x)\ln(8192x)\quad\text{in microseconds}.
+\]
+Here $1\kR$ times $40$ pF gives $0.04\us$, and $8192=2^{13}$. Differentiate with respect to position:
+\[
+ \frac{T'}{0.04}=g'\ln(8192x)+\frac{g}{x},\qquad
+ \frac{T''}{0.04}=-200\ln(8192x)+\frac{2g'}{x}-\frac{g}{x^2}.
+\]
+On $[1/2,1]$, $g>0$ and $g'\le0$, so $T''<0$. The first derivative is positive at $1/2$ and negative at 1. Its unique zero is between $0.52923$ and $0.52924$, where $T'/0.04$ is about $+0.00874$ and $-0.00916$ respectively.
+
+Use the larger $g$ at the left endpoint and larger log at the right endpoint for an upper bound. Together with the value at the left endpoint, this places the maximum between $8.6809$ and $8.6811\us$. Thus 33 ticks ($8.58\us$) fail and 34 ticks ($8.84\us$) suffice. The other peak is near $0.47077$. The 37-tick bound separately maximizes the step and the time constant, so it is safe but conservative under the model.
+
+Award 5 for the step and symmetry, 4 for $T$, 5 for uniqueness, 4 for a certified tick count and 2 for explaining 37.
+
+\sub{Problem 3 \quad The clock \hfill 16 points}
+A full-span step requires $1.60\ln(8192)=14.4175\us$. Round up to 58 ticks, or $14.50\us$. The scan takes $4(14.50+2)=66\us$. The deadline allows $14\us$ for acquisition per channel, exactly 56 ticks. Require $\tau_{\max}\le14/\ln(8192)=1.55367\us$ approximately. A lower track resistance helps but raises steady power. A buffer adds power and has its own settling limits. Award 4 points each for ticks, scan time, the bound and a justified tradeoff.
+
+\sub{Problem 4 \quad Ramp tracking \hfill 12 points}
+Subtract $u$ from $v$ to get $\tau\dot e+e=-\tau s$. With $e(0)=0$, $e=-\tau s(1-\e^{-t/\tau})$. The limiting error is $-5.50$ mV, or $-0.300^\circ$. At 3 ms it is $-0.300(1-\e^{-3})=-0.285^\circ$. The magnitude grows from zero, so extra tracking time cannot rescue the failing reading. This limit assumes a continuing ramp without clipping. Award 5 for the derivation, 4 for the two values and 3 for the decision.
+\end{document}
