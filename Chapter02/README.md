@@ -1,21 +1,40 @@
 # 02 · Calibration and Uncertainty
 
-The lab replaces the potentiometer with a pair of removable sensors. The installation changes just when the designer changes the mechanical stop. The two readings differ by four degrees. Friday's report needs to say what changed.
+The shop fitted a new stop. The arm now opens four degrees farther, according to a pair of sensors that the technician took off and put back on overnight. By Friday someone will have to decide what to write in the report.
 
-Open [Calibration.pdf](Calibration.pdf). Give yourself about three hours including review. The first four pages use algebra. Page 5 explains variance and includes a short integral. You can use its result directly.
+Start with **[the 38-slide lecture](CalibrationSlides.pdf)**. Keep [the seven-page case sheet](Calibration.pdf) beside it. The two use the same shop log. Slide numbers below refer to the lecture and page numbers refer to the case sheet.
 
-| Pages | Work to keep |
-|---|---|
-| 1–2 | Two accounts of the same readings, an inspection list and the mistake you most want to avoid |
-| 3–4 | The correction you derive, its remaining error and a prediction at an angle you kept out of the fit |
-| 5 | A comparison of independent and shared reference errors |
-| 6 | A choice of what to repeat and a design for the next trial |
-| 7 | An instruction for an assistant and a sentence you would sign |
+Allow about four to five hours over two sittings, including the exercises. You can work on paper. The main argument uses algebra. Slide 14 uses the product rule and slide 22 uses a short integral. On a first pass, you can take those two results as given.
 
-Download [Review.html](Review.html) and open it locally for page 2. Write your prediction before revealing the independent checks. Try both rules. Save the review before you close the tab. On paper, cover the last column in the first table in [Review.md](Review.md) and do the same comparison.
+## First sitting · Reconstruct the two days
 
-For page 4, [replay.py](replay.py) prints the competing predictions. From this directory run `python replay.py --angle 70` or choose a different reachable angle between 45° and 73°. No external packages are needed. The third point stays out of the fit.
+| Slides | Case sheet | Stop and try |
+|---|---|---|
+| 1–6 | p. 1 | Choose an instrument on slide 4. Name the quantity you care about before comparing errors. |
+| 7–11 | pp. 2–3 | Predict what the reference will show in each history. Derive the correction and try the six inspection decisions. |
+| 12–18 | p. 4 | Fit the line, then draw another response that passes the same two checks. Choose a third angle before slide 17. |
 
-Finish your own instructions before reading [Brief.md](Brief.md). Then compare your reasoning with [the worked review](Review.md). Its strongest test is a different physical account that reproduces all the readings. A threshold change cannot distinguish two identical records.
+Download [Review.html](Review.html) and open it locally. Write your prediction before revealing the independent checks. Save the review before closing the tab. On paper, cover the last column in the first table in [Review.md](Review.md).
+
+For the third angle, run `python replay.py --angle 70` in this chapter's directory. Try another value between 45° and 73°. [The program](replay.py) uses the Python standard library. All observations in the chapter are synthetic.
+
+## Second sitting · Decide how much you can claim
+
+| Slides | Case sheet | Stop and try |
+|---|---|---|
+| 19–27 | pp. 3, 5 | Treat one degree first as a bound, then as a standard uncertainty. Compute the effect of sharing a reference. |
+| 28–32 | p. 6 | Budget twelve readings. Compare uncertainty in the mean with prediction error on the next installation. |
+| 33–36 | pp. 6–7 | Test the stops in both orders, give an assistant a brief and decide which sentence you would sign. |
+| 37–38 | Fresh problem | Fit two unfamiliar scales. Make a decision about the independent check before reading the solution. |
+
+The letter **B** on slide 20 denotes the hard bound called *u* on page 3 of the case sheet. The lecture reserves *u* for standard uncertainty.
+
+Write your instructions before opening [the sample brief](Brief.md). Compare your report with [one worked review](Review.md). If the machinist only needs to check clearance, explain what you would give up by replacing the angle record with a gauge.
 
 [Readings](../Readings.md) · [Next chapter · Signals, Noise and Information](../Chapter03/README.md)
+
+## Source and photograph
+
+[Lecture source](CalibrationSlides.tex) · [Case sheet source](Calibration.tex). Compile each twice from this directory. Keep the Chapter00 directory alongside Chapter02 for the photograph.
+
+Slide 1 uses [SparkFun Electronics' ISM330DHCX breakout](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html) at presentation resolution under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). [Original course image](../Chapter00/imu.jpg) · [SparkFun's reuse statement](https://news.sparkfun.com/735). The board illustrates mounting. The shop data do not describe its performance.

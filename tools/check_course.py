@@ -177,7 +177,45 @@ def check_technique():
     require(trial(75)[1] == (73, 77), "Unchanged endpoint")
     require(all(math.isclose(value, target) for value, target in
                 zip(trial(70)[1], (70-5/6, 70+5/6))), "Held-out angle")
+    require(calibrate(74, 44) == calibrate(78, 48) == 75, "Private comparison")
+    require(math.isclose(trial(73)[1][1]-73, 224/150), "Reachable test angle")
     print("Chapter 02 calibration and independent angle OK.")
+
+
+def check_calibration_lecture():
+    """Check the lecture's numerical claims against the model and the original case."""
+    from statistics import mean, stdev
+    folder = ROOT / "Chapter02"
+    slides = (folder / "CalibrationSlides.tex").read_text(encoding="utf-8")
+    case = (folder / "Calibration.tex").read_text(encoding="utf-8")
+    require(slides.count(r"\slide{") + 1 == 38, "Lecture and study guide slide count")
+    # Compare the printed precision with the independently calculated values.
+    def printed(number, places):
+        value = f"{number:.{places}f}"
+        require(value + r"\degx" in slides, f"Missing calibrated value {value}")
+
+    for t in (.5, 1.5):
+        printed(.1*math.sqrt(1+(1-t)**2+t*t), 3)
+    printed(math.sqrt(2*.4**2), 3)
+    printed(math.sqrt(2*(.4**2+.6**2)), 3)
+    printed(28*8/150, 3)
+    for installations in (1, 3):
+        printed(math.sqrt(1.5**2/installations + .5**2/12), 2)
+    groups = [list(map(float, row.split("&")[1:5])) for row in case.splitlines()
+              if re.match(r"^[ABC] & \d+\.\d+ &", row)]
+    means = list(map(mean, groups))
+    require(means == [73.5, 75, 76.5], "Independent installation means")
+    printed(stdev(means) / math.sqrt(len(means)), 3)
+    printed(stdev(means) * math.sqrt(1+1/len(means)), 2)
+
+    # New bench on slides 37 and 38, with reference angles of 30 and 60 degrees.
+    def endpoint(low, high, y):
+        return 30 + (y-low)*30/(high-low)
+
+    require((endpoint(31, 64, 75), endpoint(29, 59, 73)) == (70, 74), "New bench")
+    predicted = 29 + (65-30)*(59-29)/30
+    require(math.isclose(65.2-predicted, 4*.3), "Independent check must fail")
+    print("Chapter 02 sensitivity, uncertainty, replication and transfer exercise OK.")
 
 
 def check_signals():
@@ -221,6 +259,7 @@ if __name__ == "__main__":
     check_measurement()
     check_judgment()
     check_technique()
+    check_calibration_lecture()
     check_signals()
     check_sampling()
     check_handoff()

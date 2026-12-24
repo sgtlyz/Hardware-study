@@ -1,0 +1,566 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 02 | Calibration and Uncertainty}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}02\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+\newcommand{\credit}[2]{\href{#1}{Photo by SparkFun Electronics, #2} (\href{https://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0}).}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.35cm,keepaspectratio]{#1}\par}
+\newcommand{\chaps}[1]{\par\vspace{1.8mm}{\small\color{gray}#1\par}}
+\newcommand{\vtitle}[1]{{\large\bfseries\color{blue}#1\par}\vspace{1.6mm}}
+\newcommand{\degx}{^{\circ}}
+\newcommand{\casepage}[1]{\hl{Case sheet, p.\,#1}\enspace}
+\newcommand{\src}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\newcommand{\nref}[2]{\src{https://physics.nist.gov/cuu/Uncertainty/#1.html}{NIST, #2}}
+\begin{document}
+
+% 01
+\begin{frame}[plain,c]\noindent
+{\small\color{gray}Hardware Systems \qquad / \qquad Chapter 2\par}
+\vspace{3mm}
+{\fontsize{23}{26}\selectfont\bfseries Calibration and Uncertainty\par}
+\vspace{2mm}
+\pair{{\fontsize{13}{17}\selectfont
+On Monday the hinge opened to $73\degx$ on the display. By Tuesday it read $77\degx$.\par}
+\sepv
+The technician had fitted a new stop and mounted the sensors again.
+\sepv
+The shop has time for one more check before Friday's report.}
+{\centering\includegraphics[height=4.45cm]{../Chapter00/imu.jpg}\par}
+\vspace{3.5mm}
+{\fontsize{8.5}{10}\selectfont\color{gray}The shop and readings are fictional. The photograph shows an example of a removable sensor board.\\
+\credit{https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html}{ISM330DHCX board}\par}
+\end{frame}
+
+\topic{The shop record}
+% 02
+\slide{Two changes overnight}{
+\pair{\fig{
+\draw[ink,line width=4pt](0,0)--(5.3,0);
+\draw[ink,line width=4pt](0,0)--(72:4.05);
+\draw[blue,->] (1.52,0) arc (0:72:1.52);
+\node[blue] at (34:1.93) {$q$};
+\draw[fill=paper,ink](0,0)circle(.16);
+\begin{scope}[rotate=72]
+\fill[blue] (2.15,-.26) rectangle (2.95,.26);
+\draw[red,line width=4pt] (3.30,.18)--(3.3,.57)--(3.78,.57);
+\end{scope}
+\fill[blue] (2.9,-.26) rectangle (3.7,.26);
+\draw[gray,thin] (72:2.55)--(2.9,2.65)node[right,blue]{sensor on arm};
+\draw[gray,thin] (3.3,0)--(3.3,.68)node[above,blue]{sensor on base};
+\draw[red,thin] (.59,3.52)--(2.9,3.72)node[right]{new stop};
+}}
+{The two sensors report the relative angle of the arms. The technician straps them on, zeros the display by eye and opens the arm until it hits the stop.
+\sepv
+Call the physical angle there $q$. Call the number on the screen $y$.
+\sepv
+The stop can change $q$. Rotating a board in its strap can change $y$ even at a fixed $q$.}}
+{The sketch shows the measurement geometry. We will model the combined readout, leaving the internal electronics aside.}
+
+% 03
+\slide{Three different orders for the same shop}{
+\rowx{The designer}{\emph{Tell me how much farther the arm opens.} Compare endpoints under the same load, measured from a common starting position.}
+\rowx{The machinist}{\emph{Tell me if it clears the tray.} A gauge at the tray tests the gap directly. An angle alone needs a model of the tray and the arm.}
+\rowx{The supervisor}{\emph{Tell me whether to order the new stop.} Even an accurate change in angle leaves the cause to be established.}
+Write the sentence you want to be able to sign on Friday. Keep it nearby.}
+{\casepage{1} For the worked example we choose the designer's quantity $\Delta q=q_{\rm Tue}-q_{\rm Mon}$. A positive value means the endpoint increased.}
+
+% 04
+\slide{A choice before the first calculation}{
+\pair{\fig{
+\foreach \v in {73,74,75,76,77}{\draw[faint]({\v-72},0)--({\v-72},3.3);
+\node[gray,below] at ({\v-72},0){$\v\degx$};}
+\foreach \i/\lab in {3/I,2/II,1/III}{
+\node[left] at (.7,\i){\lab};
+\fill[blue](5,{\i+.13})circle(.095);
+\draw[red,thick]({7-2*\i-.095},{\i-.13})--++(.19,0);
+\draw[red,thick]({7-2*\i},{\i-.225})--++(0,.19);}
+\draw[gray,dashed](3,.4)--(3,3.5);
+\node[gray] at (3,3.76){fixture};
+\node[blue,right] at (.4,-.85){$\bullet$ Instrument K};
+\node[red,right] at (3.24,-.85){$+$ Instrument C};}}
+{A separate fixture holds the arm at $75\degx$. The technician installs each instrument three times. Each mark is a two-second average.
+\sepv
+K reads $77\degx$ every time. C reads $73\degx$, $75\degx$ and $77\degx$.
+\sepv
+Choose one instrument for tomorrow's comparison. Write down what you expect to stay the same overnight.}}
+{\casepage{1} At the other four fixture angles the instruments show the same patterns of error. Try the choice before turning the page.}
+
+% 05
+\slide{An instrument can win the wrong contest}{
+K misses every angle by $2\degx$. For C, the mean absolute error is $(2+0+2)/3=1.33\degx$ to two decimal places.
+\sepv
+Write $e_d=y_d-q_d$ for the error on day $d$. The error we care about is
+\eqn{(y_{\rm Tue}-y_{\rm Mon})-(q_{\rm Tue}-q_{\rm Mon})=e_{\rm Tue}-e_{\rm Mon}.}
+K's observed offset would cancel if it persisted. Moving C from installation I to III would add $4\degx$ to the change, even with a locked arm.
+\sepv
+I would try K for this job. I'd check it again after the next installation.}
+{The old inspection plan scored individual angles. The designer will act on a difference. Three installations provide a lead, with little evidence about long-term stability.}
+
+% 06
+\slide{Two histories with identical displays}{
+Suppose each installation adds an offset $b$ throughout the swing. For now ignore small reading fluctuations. Both histories obey $y=q+b$.
+\sepv
+{\centering\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrr@{}}\toprule
+History & True endpoint $q$ & Offset $b$ & Display $y$\\\midrule
+A. More travel & $75\degx\to79\degx$ & $-2\degx\to-2\degx$ & $73\degx\to77\degx$\\
+B. Same travel & $75\degx\to75\degx$ & $-2\degx\to+2\degx$ & $73\degx\to77\degx$\\\bottomrule
+\end{tabular}\par}
+\sepv
+Add any small $c$ to Tuesday's $q$ and subtract it from Tuesday's $b$. The predicted display stays exactly the same. More digits on that display would leave both histories intact.}
+{\casepage{2} This is an identifiability problem. A quantity is identifiable within a model if matching the observations forces agreement on that quantity.}
+
+\topic{A fixed reference}
+% 07
+\slide{Give the technician a known angle}{
+\pair{\fig{
+\draw[ink,line width=3pt](0,0)--(5.1,0);
+\fill[blue!11] (1.18,.08)--(3.03,.08)--(3.03,2.97)--(1.18,1.12)--cycle;
+\draw[blue] (1.18,.08)--(3.03,.08)--(3.03,2.97)--(1.18,1.12)--cycle;
+\draw[gray,densely dashed] (0,0)--(74:4.36)node[above right]{endpoint};
+\draw[blue,line width=3pt](0,0)--(45:4.9);
+\draw[blue,->](1,0)arc(0:45:1);
+\node[blue] at (2.31,.65){$45\degx$};
+\node[right,blue] at (3.18,1.83){fixed block};
+\fill[paper,draw=ink](0,0)circle(.13);}}
+{Before unstrapping the sensors, rest the arm on a separate block. Keep this block when the moving stop changes.
+\sepv
+Under history A the block should read $43\degx$ on both days. Under B it should read $43\degx$ and then $47\degx$.
+\sepv
+We have found an observation on which the histories disagree.}}
+{For the next few slides treat the block angle as exact. To compare the original two installations we would need block readings from both days.}
+
+% 08
+\slide{What calibration adds to a zero setting}{
+\rowx{Adjustment}{The technician changes the display to read zero at a mark. That action alone gives no error estimate near the upper stop.}
+\rowx{Calibration}{Under specified conditions, compare readings with known references and account for uncertainty in both. Use the resulting relation to infer an angle and its uncertainty from the display.}
+\rowx{Verification}{Set a requirement, such as a maximum error near the stop. Use independent evidence to check whether the calibrated system meets it.}
+One person can do all three jobs. The shop should keep a record of each.}
+{\src{https://jcgm.bipm.org/vim/en/2.39.html}{JCGM, International Vocabulary of Metrology, 2.39} \quad Note 2 distinguishes these operations.}
+
+% 09
+\slide{Eliminating the offset}{
+Within one installation the endpoint reads $y$ and the fixed block reads $r$. Both contain the same $b$.
+\eqn{y=q+b,\qquad r=45\degx+b \quad\Longrightarrow\quad y-r=q-45\degx.}
+The block estimates the offset as $r-45\degx$. Subtract that estimate once per installation. A hat marks the angle we infer.
+\eqn{\hat q=y-r+45\degx,\qquad \Delta\hat q=\Delta y-\Delta r.}
+The two days may have completely different offsets. The cancellation only needs the offset to stay the same between the block and the endpoint on each day.}
+{\casepage{3} With a general reference angle $R$, replace $45\degx$ by $R$. A constant $R$ drops out of the change.}
+
+% 10
+\slide{A display that never moved}{
+\pair{{\centering\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lrr@{}}\toprule
+Run R3 & Mon & Tue\\\midrule
+Endpoint $y$ & $77\degx$ & $77\degx$\\
+Block $r$ & $47\degx$ & $43\degx$\\
+Offset estimate & $+2\degx$ & $-2\degx$\\\midrule
+Corrected $\hat q$ & $75\degx$ & $79\degx$\\\bottomrule
+\end{tabular}\par}}
+{The block reading fell by $4\degx$. If the mounting shifted every reading equally, the endpoint display should have fallen too.
+\sepv
+It stayed put. Under this model, an extra $4\degx$ of motion exactly compensated for the shift.}
+\sepv
+Try R1 in the replay. The endpoint climbs by $4\degx$ and the block climbs by $4\degx$. Predict the corrected change before revealing the audit.}
+{\casepage{2} Open Review.html or use the first table in Review.md. The six replay rows are separate trials.}
+
+% 11
+\slide{The portion of an error that survives}{
+A strap stretches at the top of the swing. Write its error as a function $e(q)$ of angle. The one-block procedure still subtracts the error seen at $45\degx$.
+\eqn{y=q+e(q),\quad r=45\degx+e(45\degx)}
+\eqn{\hat q-q=y-r+45\degx-q=e(q)-e(45\degx).}
+If $e(q)=b+k(q-45\degx)$, the offset $b$ disappears and the remaining error is $k(q-45\degx)$. At $75\degx$, a slope error of $0.10$ leaves a $3\degx$ mistake.}
+{The reference is most useful when the error it sees travels with the arm. The next model lets us estimate the slope too.}
+
+\topic{Two references and a test}
+% 12
+\slide{One point leaves the slope free}{
+\pair{\fig{
+\draw[->,gray](0,0)--(5.65,0)node[below]{$q$};
+\draw[->,gray](0,0)--(0,4.24)node[right]{$y$};
+\foreach \x/\y/\lab in {.75/.60/45,3.15/2.52/65,4.35/3.48/75}{
+\draw[faint,dashed](\x,0)node[below,gray]{$\lab$}--(\x,\y)--(0,\y)node[left,gray]{$\lab$};}
+\draw[blue] (.15,.12)--(4.94,3.952);
+\draw[red] (.15,.072)--(4.55,3.944);
+\fill[ink](.75,.60)circle(.08);
+\draw[gray,dotted] (4.35,3.48)--(4.35,3.768);
+\fill[red](4.35,3.768)circle(.065);
+\fill[blue](4.35,3.48)circle(.065);
+\node[red] at (1.67,3.36){$a=1.1$};
+\draw[thin,red,->](1.97,3.20)--(3.04,2.64);
+\node[blue] at (4.4,1.56){$a=1$};
+\draw[thin,blue,->](4.32,1.76)--(3.65,2.88);}}
+{Let $y=aq+b$. A reference at $45\degx$ reading exactly $45\degx$ tells us only that $b=45\degx(1-a)$.
+\sepv
+Every line of the form
+\eqn{y=45\degx+a(q-45\degx)}
+passes that test. At $75\degx$ the blue line reads $75\degx$ and the red one reads $78\degx$.}}
+{Both axes use degrees. The scale factor $a$ is dimensionless. One reference identifies the offset only after we fix the slope.}
+
+% 13
+\slide{Measure the stretch before undoing it}{
+Let the $45\degx$ and $65\degx$ blocks give readings $r_1$ and $r_2$. Subtraction removes $b$ from the two equations. Subtract once more at the unknown endpoint.
+\eqn{r_2-r_1=a(65\degx-45\degx),\qquad y-r_1=a(q-45\degx).}
+Divide the second span by the first. Multiply by the known span to get degrees back.
+\eqn{\hat q=45\degx+20\degx\,\frac{y-r_1}{r_2-r_1}.}
+For $r_1=45\degx$, $r_2=67\degx$ and $y=78\degx$, the indicated span is $22\degx$. The inferred endpoint is $45\degx+20\degx(33/22)=75\degx$.}
+{\casepage{4} The shop expects an increasing response. Stop if $r_2\le r_1$. Even a small positive denominator can amplify reading errors.}
+
+% 14
+\slide{How much does a shaky reference matter?}{
+Write $D=r_2-r_1$ and $t=(y-r_1)/D$. In the straight-line model $t$ is the fraction of the reference span we have travelled. Start with the identity
+\eqn{y=(1-t)r_1+t r_2.}
+For small changes, the product rule gives
+\eqn{dy=(1-t)\,dr_1+t\,dr_2+D\,dt.}
+Since $\hat q=45\degx+20\degx t$ and $\hat a=D/(20\degx)$, solving for $dt$ yields
+\eqn{d\hat q=\frac{dy-(1-t)\,dr_1-t\,dr_2}{\hat a}.}}
+{Optional derivation. The physical block angles are fixed here. The small changes refer to the three displayed readings. For finite perturbations this is a first-order approximation.}
+
+% 15
+\slide{Why the last ten degrees cost more}{
+\pair{\fig{
+\begin{scope}[x=.94cm,y=.95cm]
+\fill[blue!7](.65,0)rectangle(3.75,3.65);
+\draw[gray,->](0,0)--(5.99,0)node[below]{$q$};
+\draw[gray,->](0,0)--(0,4.0)node[right]{$u(\hat q)$ in degrees};
+\foreach \x/\q in {.65/45,2.2/55,3.75/65,5.3/75}{
+\draw[gray,densely dotted](\x,0)node[below]{$\q$}--(\x,3.35);}
+\foreach \y/\v in {1/.10,2/.15,3/.20}{\draw[faint](0,\y)node[left,gray]{\v}--(5.62,\y);}
+\draw[blue,thick,domain=0:1,samples=40] plot({.65+3.1*\x},{2*sqrt(1+(1-\x)^2+\x^2)-1});
+\draw[red,thick,domain=1:1.56,samples=30] plot({.65+3.1*\x},{2*sqrt(1+(1-\x)^2+\x^2)-1});
+\fill[blue](2.2,1.4495)circle(.08);\fill[red](5.3,2.7417)circle(.08);\end{scope}
+}}
+{Take $\hat a=1$. Suppose each reading has independent, zero-mean noise with standard deviation $s=0.10\degx$.
+\sepv
+Squaring the weights on slide 14 gives
+\eqn{u^2(\hat q)\simeq s^2[1+(1-t)^2+t^2].}
+At $55\degx$ the standard uncertainty is $0.122\degx$. At $75\degx$ it rises to $0.187\degx$.}
+\sepv
+At $75\degx$, $t=1.5$. A small shift in the second reference now has $1.5$ times the effect of the same shift in the endpoint reading.}
+{Assume exact block angles and a straight response. See slide 23 for the variance calculation.}
+
+% 16
+\slide{Two points determine a line. They cannot test it.}{
+\pair{\fig{
+\begin{scope}[x=.14cm,y=.78cm]
+\fill[blue!6](5,-2.25)rectangle(25,2.25);
+\draw[->,gray](0,0)--(38,0)node[right]{$q$};
+\draw[->,gray](0,-2.25)--(0,2.5)node[right]{display error in degrees};
+\foreach \x/\lab in {5/45,25/65,35/75}{
+\draw[gray,dotted](\x,-2.25)node[below]{$\lab\degx$}--(\x,2.25);}
+\foreach \v in {-2,0,2}{\node[left,gray]at(0,\v){$\v$};}
+\draw[red,thick,domain=2:35,samples=91]plot(\x,{(\x-5)*(\x-25)/150});
+\draw[blue,thick,domain=2:35,samples=91]plot(\x,{-(\x-5)*(\x-25)/150});
+\foreach \x in {5,25}{\fill[ink](\x,0)circle(2pt);}
+\fill[red](35,2)circle(2pt);\fill[blue](35,-2)circle(2pt);
+\node[red] at (17,1.77){Tuesday};
+\node[blue] at (17,-1.78){Monday};
+\end{scope}}}
+{Both blocks now read exactly right. The line through them predicts zero error everywhere. The curves agree with it at both blocks.
+\eqn{e_{\rm Tue}(q)=\frac{(q-45)(q-65)}{150}}
+\eqn{e_{\rm Mon}(q)=-e_{\rm Tue}(q)}
+At a fixed $75\degx$, the errors are $-2\degx$ and $+2\degx$. The display moves from $73\degx$ to $77\degx$ on a stationary hinge.}}
+{Enter the numerical value of $q$ in degrees. The output is in degrees. These hypothetical curves show what the two checks leave open.}
+
+% 17
+\slide{An extra observation has to earn its place}{
+Keep both accounts in play. A perfect sensor on a moving hinge also fits all six readings. Now hold the arm at a known $70\degx$, independently of the two blocks.
+\sepv
+{\centering\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrr@{}}\toprule
+Predicted display at the check & Monday & Tuesday\\\midrule
+Perfect sensor & $70.000\degx$ & $70.000\degx$\\
+Curved error & $69.167\degx$ & $70.833\degx$\\\bottomrule
+\end{tabular}\par}
+\sepv
+A Tuesday check alone separates the two predictions by $0.833\degx$. If each prediction allows a total discrepancy of $0.5\degx$, the accepted ranges overlap. A reading of $70.4\degx$ would fit both.}
+{\casepage{4} Choose a different angle from $45\degx$ to $73\degx$ before running replay.py. Keep that point out of the fit.}
+
+% 18
+\slide{Where to spend Tuesday's last check}{
+\pair{\fig{
+\begin{scope}[x=.94cm]\draw[->,gray](0,0)--(5.75,0)node[right]{$q$};
+\draw[->,gray](0,0)--(0,3.7)node[right]{separation in degrees};
+\foreach \x/\q in {0/45,1.9/55,3.8/65,5.32/73}{\node[below] at (\x,0){$\q\degx$};}
+\foreach \y/\v in {1/.5,2/1,3/1.5}{\draw[faint](0,\y)node[left,gray]{\v}--(5.48,\y);}
+\draw[red,densely dashed](0,2)--(5.48,2);
+\draw[blue,thick,domain=0:28,samples=113]plot({.19*\x},{abs(\x*(\x-20))/75});
+\fill[blue](5.32,2.9867)circle(.075);
+\fill[blue](1.9,1.3333)circle(.075);
+\node[red,above] at (2.3,2){twice the tolerance};\end{scope}}}
+{With the same tolerance at every angle, look for a large $|e_{\rm Tue}(q)|$. Inside the span, the largest gap is $0.667\degx$ at $55\degx$.
+\sepv
+Past $65\degx$ the gap grows. At $73\degx$ it reaches $28(8)/150=1.493\degx$. Two intervals of radius $0.5\degx$ are now disjoint.}
+\sepv
+The $73\degx$ test is attractive if we can set it reliably. A reference that flexes against the stop could erase the advantage.}
+{The choice is optimal for these two models over the stated reachable interval and a common error limit. Another curve could pass all three checks.}
+
+\topic{Uncertainty in a change}
+% 19
+\slide{A one-degree promise}{
+The technician says the corrected angle is within a degree. Before using that number, ask what calculation produced it.
+\sepv
+\rowx{A limit $B$}{Every allowed error has magnitude at most $B$. A limit is useful for a worst-case decision if it applies under the actual conditions.}
+\rowx{A standard uncertainty $u$}{A standard deviation represents the spread assigned to the result. Some plausible errors can exceed one standard deviation.}
+\rowx{An interval}{State how the interval was built and what coverage is intended. A pair of endpoints alone leaves that open.}}
+{\casepage{5} We use $B$ for the hard bound called $u$ on case sheet p.\,3. From here on $u$ denotes standard uncertainty.}
+
+% 20
+\slide{A bound on the change}{
+Write $\delta_d=\hat q_d-q_d$ for each day's remaining error. A bound $|\delta_d|\le B$ implies
+\eqn{|\Delta\hat q-\Delta q|=|\delta_{\rm Tue}-\delta_{\rm Mon}|\le 2B.}
+\fig{
+\foreach \x in {0,1,...,8}{\draw[faint](\x,-.3)--(\x,1.45);\node[below,gray]at(\x,-.34){$\x\degx$};}
+\foreach \y/\l/\r/\v/\clr in {1.12/2/6/1/blue,.25/0/8/2/red}{
+\node[left,\clr]at(-.3,\y){$B=\v\degx$};
+\draw[\clr,line width=1.5pt](\l,\y)--(\r,\y);
+\foreach \x in {\l,\r}{\draw[\clr](\x,{\y-.14})--(\x,{\y+.14});}
+\fill[\clr](4,\y)circle(.075);}
+\node[gray,right]at(8.25,.7){possible $\Delta q$};}
+For a corrected gain of $4\degx$, a $1\degx$ daily bound leaves at least $2\degx$ of gain. With a $2\degx$ bound the arm could have stayed put.}
+{Opposite errors on the two days attain the extremes if the model permits them. An average absolute error supplies no such bound.}
+
+% 21
+\slide{What a standard deviation leaves out}{
+Imagine repeating the whole procedure at a fixed known angle. Let $\delta$ be the error, and let $\mathbb E$ denote the average under that repetition model.
+\eqn{b=\mathbb E[\delta],\qquad d=\delta-b,\qquad s^2=\mathbb E[d^2].}
+Expanding $(b+d)^2$ and using $\mathbb E[d]=0$ gives
+\eqn{\mathbb E[\delta^2]=b^2+2b\,\mathbb E[d]+\mathbb E[d^2]=b^2+s^2.}
+An instrument that always reads two degrees high has zero scatter and a two-degree bias. Correct a known bias and carry the uncertainty of the correction forward.}
+{The root mean square error relative to a fixed truth includes bias. The standard deviation of repeats alone can miss it entirely.}
+
+% 22
+\slide{From a tolerance to a distribution}{
+\pair{\fig{
+\fill[blue!10](.56,0)rectangle(4.96,1.45);
+\draw[blue,thick](.56,0)--(.56,1.45)--(4.96,1.45)--(4.96,0);
+\draw[gray,->](0,0)--(5.64,0)node[right]{$z$};
+\draw[gray,->](0,0)--(0,3.52)node[right]{density};
+\draw[red,dashed,thick](.56,0)--(2.76,2.9)--(4.96,0);
+\foreach \x/\lab in {.56/-a,2.76/0,4.96/a}{\node[gray,below] at (\x,0){$\lab$};}
+\node[red,right]at(3.03,2.9){triangular};
+\node[blue]at(2.76,.61){uniform};}}
+{Suppose the only stated limit is $|z|\le a$. Giving every equal-length subinterval equal probability leads to a uniform model.
+\eqn{\mathbb E[z^2]=\int_{-a}^{a}\frac{z^2}{2a}\,dz=\frac{a^2}{3}.}
+The mean is zero, so for $a=1\degx$ the standard uncertainty is $1/\sqrt{3}\approx0.577\degx$.}
+\sepv
+A triangular density that peaks at zero puts less weight near the edges. It has the same limits and a smaller variance, $a^2/6$. The printed tolerance cannot choose between them.}
+{\nref{typeb}{Type B evaluation} \quad Use evidence about the process to justify the distribution.}
+
+% 23
+\slide{Why independent contributions add in squares}{
+Let $d_1,d_2$ be centered errors with variances $s_1^2,s_2^2$. For an output error $w_1d_1+w_2d_2$, expand the square before taking its expectation.
+\eqn{u^2=w_1^2s_1^2+w_2^2s_2^2+2w_1w_2\,\underbrace{\mathbb E[d_1d_2]}_{\text{covariance}}.}
+For independent errors $\mathbb E[d_1d_2]=\mathbb E[d_1]\mathbb E[d_2]=0$. Zero covariance alone also suffices to drop this term.
+\sepv
+The same expansion works for three readings. On slide 15 the weights were $1$, $-(1-t)$ and $-t$. Independence removed every cross term.}
+{\nref{combination}{Combining uncertainty components} \quad The variance formula is exact for a linear combination. The inverse calibration on slide 14 was linearized.}
+
+% 24
+\slide{The sign of a shared error}{
+For a difference the weights are $-1$ and $+1$. With correlation $\rho=\mathbb E[d_1d_2]/(s_1s_2)$ and positive $s_1,s_2$,
+\eqn{u_\Delta^2=s_1^2+s_2^2-2\rho s_1s_2.}
+\pair{\fig{
+\draw[gray,->](0,0)--(5.75,0)node[right]{$\rho$};
+\draw[gray,->](.38,0)--(.38,2.72)node[right]{$u_\Delta/s$};
+\draw[faint](.38,1.5556)--(2.88,1.5556)--(2.88,0);
+\draw[blue,thick,domain=0:2,samples=70]plot({5.38-1.25*\x*\x},{1.1*\x});
+\foreach \x/\y/\v in {.38/2.2/-1,2.88/1.5556/0,5.38/0/1}{
+\fill[blue](\x,\y)circle(.067);\node[below] at(\x,0){$\v$};}
+\node[left]at(.38,2.2){$2$};\node[left]at(.38,1.5556){$\sqrt{2}$};}}
+{For equal spreads $s$, perfectly shared errors cancel. Uncorrelated errors give $\sqrt{2}s$. Opposite errors give $2s$.
+\sepv
+The more closely the two errors move together, the more precisely we can estimate the change.}}
+{A precise change can coexist with very uncertain absolute angles. Ask which number the next decision uses.}
+
+% 25
+\slide{The same scale, two different calculations}{
+Each day's error contains a reference term $c_d$ with standard deviation $0.6\degx$ and an independent mounting term $m_d$ with standard deviation $0.4\degx$. The two mountings are independent.
+\sepv
+\rowx{A shared zero}{If $c_1=c_2$, the reference drops out of the difference. Only $m_2-m_1$ remains.\\[1mm]
+$u_\Delta=\sqrt{2(0.4)^2}=0.566\degx$.}
+\rowx{Fresh errors}{If the reference terms are independent, all four terms contribute.\\[1mm]
+$u_\Delta=\sqrt{2(0.6)^2+2(0.4)^2}=1.020\degx$.}
+A label on a scale tells us which instrument was used. To choose the first model we also need to know how stable its zero was.}
+{\casepage{5} In the first calculation the covariance is $0.36$ square degrees. Recover the same answer with slide 24.}
+
+% 26
+\slide{Even the same error can enter twice differently}{
+The shop borrows a scale with an uncertain zero $b$ and a fractional scale error $g$. Suppose both stay fixed for the entire comparison.
+\eqn{y_d=(1+g)q_d+b \quad\Longrightarrow\quad \Delta y=(1+g)\Delta q.}
+The common zero cancels. The common scale error multiplies the change. For a true $4\degx$ gain, $g=0.02$ adds $0.08\degx$ to the indicated gain.
+\sepv
+A shared error cancels only when its two contributions are equal. Here the gain error enters as $gq_1$ on Monday and $gq_2$ on Tuesday.}
+{Before assigning a correlation, write down how the same physical source enters each reading. The two coefficients often settle the issue.}
+
+% 27
+\slide{Writing an interval someone else can use}{
+\rowx{Type A}{Estimate a component from data, such as the variation across independent installations.}
+\rowx{Type B}{Use other evidence, such as a calibration certificate or a justified model of the tolerance.}
+\rowx{Coverage}{Multiply the combined standard uncertainty $u_c$ by $k$ to get $U$. With a near-normal output and reliable $u_c$, $k=2$ gives roughly 95\% coverage.}
+For $u_c=0.566\degx$ and $k=2$, the expanded uncertainty is $1.13\degx$. Report the assumptions. Three installations alone give little reason to trust a 95\% claim.}
+{\nref{typea}{Type A evaluation} \quad \nref{coverage}{Expanded uncertainty} \quad The letters describe how a component was evaluated.}
+
+\topic{Twelve readings}
+% 28
+\slide{The technician has twelve readings to spend}{
+\pair{\fig{
+\foreach \i/\l in {0/A,1/B,2/C}{
+\pgfmathsetmacro{\xv}{1.4+1.85*\i}
+\draw[faint](.14,{3.18-1.26*\i})node[left,ink]{\l}--(5.61,{3.18-1.26*\i});
+\foreach \k/\off in {0/-.12333,1/.12333,2/-.12333,3/.12333}{
+\fill[blue]({\xv+\off},{3.48-1.26*\i-.20*\k})circle(.061);}
+\draw[red,thick] (\xv,{2.76-1.26*\i})--(\xv,{3.60-1.26*\i});}
+\draw[gray,->](.12,0)--(5.95,0);
+\foreach \x/\ang in {1.4/73.5,3.25/75,5.1/76.5}{\node[gray,below]at(\x,0){$\ang\degx$};}
+\node[above,blue]at(1.6,3.82){$\bullet$ readings};
+\node[above,red]at(4.08,3.82){vertical bar = mean};}}
+{Hold the fixture at $75\degx$. Install the sensor three times. Read it four times on each installation.
+\sepv
+On A the four readings are $73.4$, $73.6$, $73.4$ and $73.6$ degrees. Their entire range is only $0.2\degx$.
+\sepv
+After refitting, the mean jumps by $1.5\degx$. Then it jumps again.}}
+{\casepage{6} Each row represents one installation. The small vertical offsets separate readings taken in sequence.}
+
+% 29
+\slide{Readings that share a mounting}{
+On a fixed fixture let $Y_{ji}$ be reading $i$ on installation $j$. A simple model gives each installation its own shift $B_j$ and each reading its own fluctuation $\epsilon_{ji}$.
+\eqn{Y_{ji}=\mu+B_j+\epsilon_{ji},\qquad
+m_j=\frac{1}{k}\sum_{i=1}^k Y_{ji}=\mu+B_j+\bar\epsilon_j.}
+Assume independent, centered shifts of variance $\tau^2$ and independent, centered reading errors of variance $\sigma^2$, independent of the shifts.
+\eqn{\operatorname{Var}(m_j)=\tau^2+\sigma^2/k.}
+The $k$ readings share one $B_j$. Averaging leaves its coefficient equal to one.}
+{Here $\mu$ is the long-run indicated mean, which may differ from the fixture angle. Readings in one group have covariance $\tau^2$ with one another.}
+
+% 30
+\slide{Spend a reading or refit the strap}{
+\pair{\fig{
+\begin{scope}[x=.94cm]\draw[gray,->](0,0)--(5.85,0)node[right]{$J$};
+\draw[gray,->](0,0)--(0,3.45)node[right]{SD of overall mean in degrees};
+\foreach \v/\lab in {1/.5,2/1,3/1.5}{
+\draw[faint](0,\v)node[left,gray]{\lab}--(5.48,\v);}
+\foreach \j in {1,2,3,4,6,12}{
+\pgfmathsetmacro{\p}{.43*\j}
+\pgfmathsetmacro{\v}{2*sqrt(2.25/\j+.25/12)}
+\draw[blue](\p,0)--(\p,\v);
+\fill[blue](\p,\v)circle(.068);
+\node[below,gray]at(\p,0){\j};}
+\node[red] at(3.28,2.58){$Jk=12$ readings};\end{scope}}}
+{Average $J$ independent installations with $k$ readings each. Divide the variance on slide 29 by $J$.
+\eqn{\operatorname{Var}(\bar m)=\frac{\tau^2}{J}+\frac{\sigma^2}{Jk}.}
+At fixed $Jk$ only the first term changes. With $\tau=1.5\degx$ and $\sigma=0.5\degx$, moving from one to three installations lowers the spread from $1.51\degx$ to $0.88\degx$.}}
+{Planning example with assumed spreads. The graph ignores refitting time. One reading per installation would leave no within-installation repeats to estimate $\sigma^2$.}
+
+% 31
+\slide{Estimating uncertainty from the shop log}{
+Back to the data. For four readings on each of three installations, the observed means are $73.5\degx$, $75.0\degx$ and $76.5\degx$. Their average is $\bar m=75\degx$.
+\eqn{s_m^2=\frac{\sum_{j=1}^{3}(m_j-\bar m)^2}{3-1}
+=\frac{(-1.5)^2+0^2+1.5^2}{2}=2.25\ {\rm deg}^2.}
+The deviations sum to zero, so knowing two determines the third. Dividing by $J-1$ corrects for estimating the mean from the same groups.
+\eqn{u(\bar m)\approx \frac{s_m}{\sqrt{3}}=\frac{1.5\degx}{\sqrt{3}}=0.866\degx.}
+This estimates the sampling uncertainty in the average of three installation means.}
+{\casepage{6} Treat the installations as independent draws from a stable population. A steady upward pattern is a reason to investigate drift before relying on that model.}
+
+% 32
+\slide{A fourth installation arrives}{
+A colleague writes $75\degx\pm0.866\degx$ as the range for the next installation. That proposal leaves out the next installation's own variation.
+\sepv
+Let $v$ be the variance of a single four-reading mean. Suppose the new mean $m_4$ is independent of the first three and drawn under the same conditions.
+\eqn{\operatorname{Var}(m_4-\bar m)=\operatorname{Var}(m_4)+\operatorname{Var}(\bar m)=v+v/3.}
+Using $s_m^2$ for $v$ gives an estimated prediction error scale of $1.5\sqrt{1+1/3}=1.73\degx$, twice the standard error on the previous slide.}
+{Neither number guarantees a range. With three installations, the spread itself is poorly known. Revisit the population if a new technician installs the strap.}
+
+\topic{Friday's report}
+% 33
+\slide{The order of the work can mimic a better stop}{
+The shop always tries the old stop first. Suppose a second swing adds $c$ degrees through strap creep. Let $\theta$ be the effect of switching to the new stop.
+\sepv
+{\centering\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccr@{}}\toprule
+Order & First & Second & New minus old\\\midrule
+Old then new & $q$ & $q+\theta+c$ & $\theta+c$\\
+New then old & $q'+\theta$ & $q'+c$ & $\theta-c$\\\bottomrule
+\end{tabular}\par}
+\sepv
+Within each mounting try both stops. Assign the two orders at random with equal counts across mountings. Averaging the two contrasts cancels a common $c$.
+\sepv
+Keep load and rest time fixed. Check the reference before and after each swap.}
+{\src{https://itl.nist.gov/div898/handbook/pri/section3/pri332.htm}{NIST, Randomized block designs} \quad A stop swap that shifts the strap differently for each stop can still fool this comparison.}
+
+% 34
+\slide{A threshold cannot recover a missing observation}{
+In the replay, R2 and R4 both give a corrected gain of $4\degx$. One arm went farther and one stayed put. Every cutoff on that gain treats them alike.
+\sepv
+\rowx{For inspection}{Flagging both may be reasonable. A false flag costs time. A miss can leave a promising change unexplored. Keep missing checks visible as open cases.}
+\rowx{For the report}{The designer wants to attribute the gain to a new stop. Ask for the paired comparison under both orders and an independent measurement near the endpoint.}
+If a rule sees identical inputs in two possible histories, it must return the same answer for both or resort to guessing.}
+{\casepage{2} R2 and R4 have different raw block readings. Slide 16 gives the stronger example where all readings can match, even with two blocks.}
+
+% 35
+\slide{Commission a calculation you can challenge}{
+\emph{I need a list of assemblies worth another inspection. Keep the raw angles and mounting IDs. Show how each correction was obtained. If a reference is missing, leave the case open. Tell me which result depends most on the mounting assumption.}
+\sepv
+\rowx{Keep private}{Try an endpoint pair of $74\degx$ and $78\degx$ with block readings of $44\degx$ and $48\degx$. Write your expected result. Then remove Tuesday's block reading and try again.}
+\rowx{Review}{Look for a record of both installations. Can you reproduce the decision? Could the machinist tell which check to repeat?}
+Keep the choice of what to put in the report for yourself.}
+{\casepage{7} Write your own brief before reading Brief.md. A hand calculation is enough to check this example.}
+
+% 36
+\slide{Friday, with one line left in the log}{
+\pair{\vtitle{What I would sign}
+The displayed endpoint rose by $4\degx$ between Monday and Tuesday. Both the stop and the sensor installation changed. I cannot tell how much of that increase came from the stop.
+\sepv
+For the private trial, both corrected endpoints are $75\degx$. With Tuesday's block missing I would ask for a repeat.}
+{\vtitle{What I would do next}
+If the shop needs clearance today, try a gauge at the tray under the working load. This is quicker than reconstructing a week of angles.
+\sepv
+A week later the arm snags halfway through a swing. The gauge still passes. I would bring back a motion log and record where the snag occurs.}}
+{Chapter 3 follows that log. The first disagreement will be over whether a brief reversal is a fault in the record or the very event the technician needs to see.}
+
+\topic{Independent practice}
+% 37
+\slide{A new bench, a different scale}{
+A second shop has $30\degx$ and $60\degx$ blocks. Monday’s readings at the two blocks and the stop are $31\degx$, $64\degx$, $75\degx$. Tuesday’s are $29\degx$, $59\degx$, $73\degx$.
+\sepv
+\rowx{First pass}{Find the raw change. Fit a line on each day, infer the two endpoints and mark any extrapolation.}
+\rowx{Challenge}{Predict Tuesday’s reading at $65\degx$. An independent test gives $65.2\degx$. Allow $0.3\degx$ for the total discrepancy. Would you sign the corrected change?}
+\rowx{Decision}{Choose one observation that would help separate a stop change from a mounting effect.}}
+{Write your prediction at $65\degx$ before looking at the next page. The example generalizes the two blocks in the shop case.}
+
+% 38
+\slide{Review of the new bench}{
+The display fell by $2\degx$. Inverting the two fitted lines gives
+\eqn{\hat q_{\rm Mon}=30+30\,\frac{75-31}{64-31}=70\degx,\qquad
+\hat q_{\rm Tue}=30+30\,\frac{73-29}{59-29}=74\degx.}
+Both estimates lie beyond the $60\degx$ block. The inferred gain is $4\degx$ under the model. Tuesday's line is $y=q-1\degx$, so the independent check predicts $64\degx$.
+\sepv
+The discrepancy is $1.2\degx$, four times the allowed value. I would withhold the gain claim. The failed check alone cannot say whether the model, mounting or reference was at fault.
+\sepv
+I would compare both stops on one undisturbed mounting with an independent scale near each endpoint, then repeat with the order reversed.}
+{All numerical inputs in the displayed calculation are in degrees. A new calibration fitted to the check would need another unused observation.}
+\end{document}
