@@ -1,7 +1,11 @@
 # Hardware Systems · Chapter 01
 ## Measuring a joint angle
 
-Lock the hinge at 90°. The meter reads 1.65 V. Plug in the recorder and it drops to 1.32 V. What changed at the wiper? Compare the opened sensor on slide 4 with the drawing on slide 5. On slide 17, trace the same signal to the board.
+The hinge turns the shaft of a rotary potentiometer. Inside, a small sliding contact called the *wiper* moves along a resistive strip. Its position sets the voltage that the recorder uses to calculate the angle.
+
+At 90°, a meter reads 1.65 V. Connecting the recorder brings that voltage down to 1.32 V even though the shaft stays still. This chapter shows how to calculate the change.
+
+Compare the opened sensor on slide 4 with the circuit drawing on slide 5. On slide 17, follow the wire from the wiper to the board.
 
 ### Study sequence
 
