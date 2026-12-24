@@ -114,4 +114,4 @@ I would sign “With the fixture held at 75°, the three installation means rang
 - **Architecture.** Trace one missing observation to the person responsible for acting on it. Identify what is lost at one interface.
 - **Making.** Supply a runnable result, a prediction recorded in advance, a trial the implementer never saw and a revision that another person can retest. Mark a paper-only design as awaiting implementation.
 
-A different design can meet all four criteria. A claim about the physical device still needs physical evidence.
+A different design can meet all five criteria. A claim about the physical device still needs physical evidence.

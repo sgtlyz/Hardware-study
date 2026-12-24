@@ -16,9 +16,14 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 
 ## 02 · Calibration and Uncertainty
 
-- [NIST, evaluating Type A components](https://physics.nist.gov/cuu/Uncertainty/typea.html) treats the standard uncertainty of a mean. Count how many independent installations are represented by the twelve readings on page 6.
-- [NIST, evaluating Type B components](https://physics.nist.gov/cuu/Uncertainty/typeb.html) motivates a distribution from prior information. Explain what extra belief you introduce when you divide a tolerance by √3. Type A and B name methods of evaluation. Either may contribute to the same result.
-- [NIST, combining uncertainty components](https://physics.nist.gov/cuu/Uncertainty/combination.html) includes covariance. Reproduce page 5 twice. First treat the reference error as a common additive term, then assume independent errors on the two days.
+[Lecture slides](Chapter02/CalibrationSlides.pdf) · [Case sheet](Chapter02/Calibration.pdf). Try the shop decision before reading its mathematical explanation.
+
+- **Slides 7–13.** [JCGM, International Vocabulary of Metrology, entry 2.39](https://jcgm.bipm.org/vim/en/2.39.html) distinguishes calibration from adjustment and verification. Describe the technician's zero setting, the relation inferred from the two blocks and the use of a separate test angle.
+- **Slides 14–18.** The [NIST/SEMATECH Engineering Statistics Handbook, §2.3.6.5](https://itl.nist.gov/div898/handbook/mpc/section3/mpc365.htm) recommends plotting the difference between the response and the reference when the units agree. Draw the errors from slide 16 on their own axes. Now add the two hypothetical readings at 70°.
+- **Slides 19–22.** [NIST, Type B evaluation](https://physics.nist.gov/cuu/Uncertainty/typeb.html) uses information beyond repeat trials. Justify the division by √3 on case sheet page 5, then give a different distribution that respects the same limits.
+- **Slides 23–26.** [MIT 18.05, Reading 7b, Covariance and Correlation](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class07-prep-b.pdf) and [NIST, combining uncertainty components](https://physics.nist.gov/cuu/Uncertainty/combination.html) give two views of the cross term. Reproduce the two calculations on page 5 of the case. Return to the sensitivity coefficients on slide 14 and let the first and second block readings share a common shift.
+- **Slides 27–32.** Read [NIST, Type A evaluation](https://physics.nist.gov/cuu/Uncertainty/typea.html) with the [two-level nested design](https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc432.htm). Replace days in that example with installations. Decide which average the twelve readings on page 6 estimate. Use [NIST, expanded uncertainty](https://physics.nist.gov/cuu/Uncertainty/coverage.html) to assess a proposed 95% claim.
+- **Slide 33.** In [NIST, randomized block designs](https://itl.nist.gov/div898/handbook/pri/section3/pri332.htm), a block groups similar trials. Here each installation is a statistical block. The metal angle block serves a different purpose. Explain what each one controls.
 
 ## 03 · Signals, Noise and Information
 
