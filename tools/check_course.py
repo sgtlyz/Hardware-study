@@ -305,6 +305,83 @@ def check_needs():
     print("Chapter 05 layout, score reversal, coverage, interruption and restart checks OK.")
 
 
+
+def check_structure():
+    import runpy
+    folder = ROOT / "Chapter06"
+    model = runpy.run_path(str(folder / "model.py"))
+    solve = model["solve"]
+    public = model["read"](folder / "public.csv")
+    challenge = model["read"](folder / "challenge.csv")
+    require(set(public) == {"level","incline","aligned","upright","slide","outward","end"},
+            "Chapter 06 public cases")
+    require(set(challenge) == {"empty","loaded","loose","between","inward"},
+            "Chapter 06 challenge cases")
+
+    def close(value, target, label, tol=1e-6):
+        require(value is not None and math.isclose(value, target, abs_tol=tol), label)
+
+    for name, expected in {
+        "level": dict(T=6, tau=.9, PG=4, PC=1, Q=0, U=.36),
+        "outward": dict(PC=4-.9/.31, Q=2, s=.010),
+        "incline": dict(Q=2, PG=2*math.sqrt(3), PC=2.560),
+        "slide": dict(s=-.01, Q=0, PC=2.529, N=0),
+        "aligned": dict(T=1, arm=0, PC=2.4, PG=2.4, Q=3.2, U=.01),
+        "upright": dict(PC=1.853, PG=0, Q=4),
+        "end": dict(PC=1.950, N=1, Q=0, s=-.015),
+        "empty": dict(PC=-1, reduction=3),
+        "loaded": dict(PC=3, reduction=3),
+        "loose": dict(T=0, tau=0, PC=2.4),
+        "between": dict(tau=.021, N=.064, s=-.015),
+        "inward": dict(Q=-.4, PC=2.523),
+    }.items():
+        r = (public if name in public else challenge)[name]
+        for key, value in expected.items():
+            close(r[key], value, name + " " + key, .00051)
+        require((r["PG"] is None) == (name in ("outward","inward")), name+" feasibility")
+        require((r["reduction"] is None) == (r["s"] != 0), name+" common radius")
+
+    # Independent energy derivative via the law of cosines, radians throughout.
+    def energy(a, length):
+        span = math.sqrt(.25**2 + .15**2 - 2*.25*.15*math.cos(a-math.atan2(4,3)))
+        return 25*max(span-length/1000, 0)**2
+
+    step = 1e-6
+    for i in range(1, 90):
+        a = math.radians(i)
+        for rest in (80, 120, 201):
+            derivative = (energy(a+step,rest)-energy(a-step,rest))/(2*step)
+            for w in (0., 2.75, 4., 8.25):
+                r = solve(i, w, "free", None, rest)
+                close(r["tau"], -derivative, "Torque sign")
+                close((r["PC"]-w*math.cos(a))*(.3+r["s"]), derivative, "Moment equilibrium")
+                close(r["N"]-200*r["s"], w*math.sin(a), "Radial equilibrium")
+                require(r["s"] >= -.015 and r["N"] >= 0, "Stop direction")
+                close(r["N"]*(r["s"]+.015), 0, "Contact complementarity")
+    # External forces on the frame at the vertical free-slider pose.
+    tip_hold = public["end"]["PC"]
+    spring_x = public["end"]["T"]*3/math.sqrt(10)
+    spring_y = spring_x/3
+    close(spring_x-tip_hold, 1.755, "Frame pin x", .00051)
+    close(spring_y-4, -2.765, "Frame pin y", .00051)
+    close(.200*spring_x - .150*spring_y, .285*tip_hold, "Moment at the frame")
+    first = math.degrees(math.asin(.75))
+    for delta, state in [(-.001,"free"),(0,"touching"),(.001,"lower stop")]:
+        require(solve(first+delta,4,"free",None)["state"] == state, "First contact")
+    for args in [(91,4), (0,-1), (0,math.nan), (0,3,"free",5),
+                 (0,3,"held",15), (0,3,"held",-15), (30,3,"held",0,-1)]:
+        try:
+            solve(*args)
+        except ValueError:
+            continue
+        raise ValueError("Accepted invalid fixture settings")
+    with (ROOT / "Chapter05" / "public.csv").open(encoding="utf-8") as f:
+        trial = [r for r in csv.DictReader(f) if r["trial"]=="D" and r["controller"]=="Yield"]
+    require([[r[k] for k in ("release_ms","off_ms","restart_ms","logged_to_ms")]
+             for r in trial] == [["600","660","","2000"]], "Command replay D")
+    print("Chapter 06 geometry, spring energy, stop contact, unseen cases and trial D OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -315,3 +392,4 @@ if __name__ == "__main__":
     check_sampling()
     check_handoff()
     check_needs()
+    check_structure()

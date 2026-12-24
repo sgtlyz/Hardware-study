@@ -35,6 +35,8 @@ python review.py --file my_trials.csv
 
 Read the [record definitions](Brief.md#the-record) before editing a row. Download the HTML file before opening it. All controls work offline.
 
+[Next chapter · Form, Function and Structure](../Chapter06/README.md)
+
 [Reading guide](../Readings.md) · [Studio I project](../Chapter04/Project.md) · [Course map](../README.md)
 
 ## Photographs and sources

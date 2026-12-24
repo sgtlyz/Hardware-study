@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 06 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{12mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\begin{document}\color{ink}\raggedright
+
+
+\pagestyle{empty}
+\head{1 of 4 \quad / \quad Before the calculation}{A turn around wet ink}
+Mara lets go of a switch during a reach. She wants to go around a patch of wet ink. At the print table the mug sits in a fixed ring. At the drawing desk she can move it. Take a pencil, a ruler and a calculator. All tests here are paper or computer experiments.
+
+\sub{1 \quad Write down a change of plan \hfill 6 points}
+On a plan view draw the page, handle, intended route and a correction. Put a dot where the switch is released. Write the direction that must still be available there. Give a different job for which you would welcome a rigid guide.
+\vspace{32mm}
+
+At the drawing desk the page ends at coordinate $p$. The coaster extends 30 mm toward it from the handle. Leave 20 mm clear. The handle must stay at or below 240 mm and may land 4 mm either side of a mark. Find all marks that work for $p=170$ mm and again for $p=185$ mm. Name a job that moving the cup could give somebody else.
+\blank
+\sub{2 \quad Change the view \hfill 6 points}
+Turn to a vertical bench model with pivot $O$. A link of length $L=300$ mm rotates through angle $\theta$ above horizontal. Arm G keeps this length. Arm C lets its tip slide by $s$ along the link, up to 15 mm either way. A centering spring of 200 N/m acts on the slider. A separate lifting spring runs from point $B$, 150 mm along the link, to frame anchor $A=(150,200)$ mm.
+
+Draw both arms at $30^\circ$. Use 1 cm for 50 mm. Mark any position 10 mm outward at the same angle. With a downward load of 4 N, predict the direction of the free slider's shift. Record one feature of your plan view that the bench model loses.
+\vspace{34mm}
+
+\tagg{Carry forward} Both arms receive the same command history. In D the switch opens at 600 ms and drive turns off at 660 ms. No restart is logged through 2,000 ms. The combined timing allowance is $\pm5$ ms. Underline what this can establish about an 80 ms command deadline. Circle any evidence of actual joint torque.
+\newpage
+\head{2 of 4 \quad / \quad Mechanics}{Two readings at the handle}
+Use metres and newtons in the calculation. Assume static balance, massless links, no friction and a disengaged drive. Positive $P$ acts counterclockwise at the tip and positive $Q$ points outward along the link. Both are forces the fixture applies. Angles in the table are in degrees. Use radians for derivatives.
+
+\sub{3 \quad Build a signed prediction \hfill 10 points}
+Draw the external forces on C. Then cut out the slider alone. On the first drawing identify two forces with no moment about $O$. Show why the centering spring appears on only one of the two drawings.
+\vspace{29mm}
+
+The lifting spring can only pull. With $b=0.150$ m, $\mathbf B=b(\cos\theta,\sin\theta)$ and $d=\|\mathbf A-\mathbf B\|$, its tension is $T=50\max(d-0.080,0)$. Use the force direction to derive $m=(B_x A_y-B_y A_x)/d$. Balance moments about $O$ to find $P_G$ and $P_C$. Hold C at $s=0$. G takes its own radial load.
+\blank
+
+\begin{center}\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Angle & $d$ (m)& $T$ (N)& $m$ (m)& $P_G$ (N)& $P_C$ (N)& $Q_C$ (N)\\\midrule
+$0^\circ$ & 0.200 & & & & & \\[3.5mm]
+$30^\circ$ & 0.12661 & & & & & \\[3.5mm]
+$\arctan(4/3)$ & 0.100 & & & & & \\[3.5mm]
+$90^\circ$ & 0.15811 & & & & & \\\bottomrule
+\end{tabular}\end{center}
+Check one torque sign independently by drawing the line of pull or by comparing spring energies immediately either side of a posture. Explain how a spring can load the frame while adding no lifting torque.
+
+\sub{4 \quad Give the slider a choice \hfill 6 points}
+Ask both arms for $s=+10$ mm at $0^\circ$. State which readings exist. Next let $Q=0$ and keep $\theta$ fixed. Find $s$ at $30^\circ$ and $90^\circ$ under 4 N. Derive the first contact angle and the stop reaction at $90^\circ$. Is a further inward shift possible there?
+\blank
+\tagg{Pause} Finish the prediction before opening Stand.html. Compare a held and a free test. Explain any change in $P_C$ even though the lifting spring has the same length.
+\newpage
+\head{3 of 4 \quad / \quad Independent review}{The part you keep for yourself}
+\sub{5 \quad Commission a comparison \hfill 6 points}
+Write five sentences for a builder. Specify what Mara wants to be able to do after release. Describe the two operating conditions. Name a result that must stay signed, a request that must be marked impossible and a choice you reserve for Mara.
+
+\blank\blank
+Give the builder only your instructions, Brief.md and public.csv. Ask for a repeatable calculation. If the builder already has the solution or the next page, choose a fresh case after receiving the implementation. On paper, review this proposed shortcut instead.
+
+\begin{quote}\itshape
+For both arms I used a radius of 300 mm. I subtracted the magnitude of the lifting moment divided by 0.300 from the tangential load. I clipped the slider position at 15 mm and set the contact force to zero.
+\end{quote}
+
+Pick one unfamiliar load or posture. Write a numerical prediction or a sign with a reason. Name the output that would make you reject the implementation. Keep this line even if your prediction turns out to be wrong.
+\blank
+\sub{6 \quad Write the decision before seeing the last cases \hfill 6 points}
+At the print table, choose a candidate to examine next. Name a physical measurement that could change your mind. Separate the switch deadline, continued command withdrawal and the freedom to revise the path. Say which of these has direct evidence in D.
+\blank
+
+For the drawing desk, decide whether to try a different layout first. State who would notice if the change made turning the page harder, and who has authority to reject it.
+\blank
+
+\tagg{Stop here} Keep page 4 out of the initial commission. You can finish without software. A calculator and the equations from page 2 are sufficient.
+\newpage
+\head{4 of 4 \quad / \quad Open after prediction}{Five trials for the reviewer}
+\tagg{Task 5 continued} Compare the candidate with your private case first. Then try these five. They are independent. Reset every setting between rows. Blank offsets mean $Q=0$ with the angle still held.
+
+\begin{center}\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Case & Angle & $W$ (N) & $s$ (mm) & $\ell_0$ (mm) & Inspect\\\midrule
+empty & $0^\circ$ & 2 & 0 & 80 & sign of $P_C$\\
+loaded & $0^\circ$ & 6 & 0 & 80 & change in $P_C$\\
+loose & $\arctan(4/3)$ & 4 & 0 & 120 & $T$ and $\tau_s$\\
+between & $50^\circ$ & 4 & & 80 & $N$ and $\tau_s$\\
+inward & $30^\circ$ & 4 & $-12$ & 80 & $Q$ and feasibility\\
+\bottomrule
+\end{tabular}\end{center}
+For the $50^\circ$ row you may use $d=0.10056$ m and $m=0.02036$ m. For contact with the inner stop use $Q+N-W\sin\theta-200s=0$ with $N\geq0$. In the interior $N=0$. Explain why a positive lifting torque can coexist with a blocked inward correction.
+\blank\blank
+
+\tagg{Task 6 continued} Amend your first recommendation. Quote one number and one limitation. Identify a task for which the rival mechanism deserves another look.
+\blank
+
+\sub{To the bracket designer}
+At $0^\circ$ and $90^\circ$, give the loads that G and C apply to the frame at $O$ and $A$. Use $W=4$ N and the original springs. Hold the radius at the level pose. At vertical leave the slider free. Give components in fixed axes, right and up positive. For C at vertical the spring pulls on $B$ with approximately $(3.705,1.235)$ N. Reverse forces when you cross a contact. Keep the slider stop load separate.
+\blank
+
+\tagg{Review} Use Review.md to check the 40 points. The figures describe a fictional rig. Leave any judgment about acceptable human effort open.
+\end{document}

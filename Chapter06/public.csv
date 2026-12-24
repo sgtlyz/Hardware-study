@@ -1,0 +1,8 @@
+case,angle_deg,weight_N,mode,offset_mm,rest_mm
+level,0,4,held,0,80
+outward,0,4,held,10,80
+incline,30,4,held,0,80
+slide,30,4,free,,80
+aligned,53.130102354156,4,held,0,80
+upright,90,4,held,0,80
+end,90,4,free,,80
