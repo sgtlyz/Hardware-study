@@ -1,0 +1,339 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 03 | Sampling, aliasing and noise}}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\volt}{\,\mathrm{V}}
+\newcommand{\res}{R_{\mathrm{th}}}
+\newcommand{\voc}{V_{\mathrm{oc}}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}3\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+\newcommand{\Fs}{f_{\mathrm{s}}}
+\newcommand{\Fc}{f_{\mathrm{c}}}
+\newcommand{\vtitle}[1]{{\large\bfseries\color{blue}#1\par}\vspace{1.5mm}}
+\newcommand{\stampcredit}{\href{https://commons.wikimedia.org/wiki/File:Bouncing_ball_strobe_edit.jpg}{MichaelMaggs, edited by Richard Bartz, Wikimedia Commons} (\href{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0})}
+\newcommand{\timeline}{
+\draw[->](0,0)--(12.62,0)node[right]{ms};
+\draw[->](0,0)--(0,3.66)node[above]{degrees};
+\foreach \x in {0,20,...,100}{\draw[faint](.12*\x,0)--(.12*\x,3.35);\node[below] at(.12*\x,0){\x};}
+\foreach \a/\y in {88/.42,90/1.82,92/3.22}{\draw[faint](0,\y)--(12,\y);\node[left] at(0,\y){\a};}}
+\newcommand{\wave}[2]{\draw[#2,line width=1pt] plot[domain=0:100,samples=211]({.12*\x},{1.82+1.4*cos(.36*#1*\x)});}
+\newcommand{\points}[3]{\foreach \i in {0,...,#2}{\fill[ink]({120*\i/#1},{1.82+1.4*cos(360/#1*#3*\i)})circle(.078);}}
+\newcommand{\fullgraph}[1]{\par{\centering\begin{tikzpicture}[>=stealth,every node/.style={font=\small}]\timeline#1\end{tikzpicture}\par}\vspace{1mm}}
+\begin{document}
+\begin{frame}[plain,c]\noindent
+{\small\color{gray}Hardware Systems\quad / \quad Chapter 3\par}
+\vspace{6mm}
+\begin{minipage}{.42\linewidth}\raggedright
+{\fontsize{23}{26}\selectfont\bfseries Sampling,\\aliasing and noise\par}
+\vspace{5mm}
+{\large Recording motion at regular intervals\par}
+\end{minipage}\hfill
+\begin{minipage}{.566\linewidth}\includegraphics[width=\linewidth]{strobe.jpg}\end{minipage}
+\vspace{5mm}\par{\scriptsize\color{gray}Bouncing ball at 25 Hz. Photo by \stampcredit.\par}
+\end{frame}
+
+\topic{Time and motion}
+\slide{One ball, a flash every 40 milliseconds}{
+\pair{\includegraphics[width=\linewidth]{strobe.jpg}}
+{Follow the ball from left to right. Near the top of each arc the images bunch together. Near the floor the gaps open up.
+\sepv
+The flash fired at a steady 25 Hz. Each gap covers the same amount of time, even when the ball travels a different distance.
+\eqn{T_{\rm s}=\frac{1}{\Fs}=\frac{1}{25}\ \mathrm{s}=40\ \mathrm{ms}}}
+}{Photo by \stampcredit. A flash records a position. The path between flashes is something we infer.}
+
+\slide{Two time scales in the recorder}{
+\par{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,every node/.style={font=\small}]
+\draw[->](0,0)--(12.8,0)node[right]{time};
+\foreach \i in {0,1,2}{
+\fill[blue!15](.28+4*\i,.10)rectangle(1.48+4*\i,.86);
+\draw[blue,line width=1.4pt](1.48+4*\i,0)--(1.48+4*\i,1.15);
+\fill[blue](1.48+4*\i,.86)circle(.077);
+\node[below]at(1.48+4*\i,0){\pgfmathparse{int(20*\i)}\pgfmathresult\ ms};}
+\draw[<->,red](1.48,1.38)--(5.48,1.38)node[midway,above]{$T_{\rm s}$};
+\draw[<->,blue](8.28,1.38)--(9.48,1.38)node[midway,above]{$T_{\rm acq}$};
+\end{tikzpicture}\par}
+\sepv
+\rowx{Acquisition}{For a few microseconds the converter tracks the sensor voltage. Chapter 2 showed how to make that interval long enough.}
+\rowx{Sampling}{At 50 readings per second on this channel, the recorder freezes one voltage every 20 ms. The hinge keeps moving between readings.}
+}{The drawing exaggerates the shaded acquisition windows. In this chapter, assume the voltage has settled by each blue mark.}
+
+\slide{The last six dots from Chapter 2}{
+\fullgraph{\points{50}{5}{8}}
+The hinge swings about $90^\circ$. Here the motion extends $2^\circ$ to either side. The black dots show the exact angles recorded every 20 ms.
+}{Sketch the path you expect between the dots. Keep your sketch for the next two slides.}
+
+\slide{An eight-hertz swing}{
+\fullgraph{\wave{8}{blue}\points{50}{5}{8}}
+The blue curve takes 125 ms to complete one cycle. We see four fifths of a cycle here.
+\eqn{\theta_8(t)=90^\circ+2^\circ\cos(2\pi\cdot 8t)}
+}{Time in the equation is in seconds. For example, at $t=0.020$ s the reading is $91.072^\circ$ to three decimal places.}
+
+\slide{A forty-two-hertz vibration fits too}{
+\fullgraph{\wave{8}{blue!58}\wave{42}{red}\points{50}{5}{42}}
+The red curve completes 4.2 cycles in the same 100 ms. It goes through every dot. Extend the recording for an hour at this rate and both curves will still agree at every sample.
+}{This is aliasing. Distinct continuous motions give the same sequence of readings. These ideal signals illustrate sampling on a simulated joint.}
+
+\topic{Aliasing}
+\slide{Counting turns between samples}{
+\pair{\fig{
+\draw[gray] (2.4,2.15)circle(1.84);
+\draw[faint](.22,2.15)--(4.67,2.15) (2.4,.06)--(2.4,4.26);
+\draw[gray,dashed](3.386,.596)--(3.386,3.704);
+\draw[blue,->,line width=1.45pt](4.24,2.15)arc(0:57.6:1.84);
+\draw[red,->,line width=1.45pt](4.24,2.15)arc(0:302.4:1.84);
+\draw[blue](2.4,2.15)--(3.386,3.704);\draw[red](2.4,2.15)--(3.386,.596);
+\fill[ink](3.386,2.15)circle(.07);
+\node[blue]at(4.09,4.06){$0.16$ turn};
+\node[red]at(1.05,.16){$0.84$ turn};
+\draw[->,ink](1.39,1.70)node[below]{\scriptsize same $x$}--(3.28,2.13);}}
+{Think of a rotating pointer. The horizontal coordinate of its tip is the cosine of its angle.
+\sepv
+In 20 ms the slow pointer advances $8/50=0.16$ turn. The fast one advances $42/50=0.84$ turn.
+\sepv
+One stops as far above the axis as the other stops below it. Their horizontal coordinates match.}}
+{This circle represents phase. The hinge itself swings back and forth. At the next sample the pointers have advanced another 0.16 and 0.84 turn.}
+
+\slide{The sample index is an integer}{
+At uniform times $t_n=n/\Fs$, write the fast frequency as $\Fs-f$. With zero starting phase,
+\eqn{\begin{aligned}
+\cos\!\left(2\pi(\Fs-f)\frac{n}{\Fs}\right)
+&=\cos\!\left(2\pi n-2\pi f\frac{n}{\Fs}\right)\\
+&=\cos\!\left(-2\pi f\frac{n}{\Fs}\right)\\
+&=\cos\!\left(2\pi f\frac{n}{\Fs}\right).
+\end{aligned}}
+Each extra whole turn disappears when we evaluate the cosine. The last equality uses its mirror symmetry.
+}{At $t=10$ ms, halfway between the first two samples, $n$ would be $1/2$. The whole-turn argument fails there. Calculate both angles in Problem 1.}
+
+\slide{Starting phase matters}{
+\pair{\vtitle{Adding full turns}
+Let $x(t)=A\cos(2\pi ft+\phi)$. At the same uniform sample times, the pair
+\eqn{(f',\phi')=(k\Fs+f,\ \phi)}
+gives the same samples for every integer $k$.}
+{\vtitle{Reflecting the frequency}
+A second family comes from the even symmetry of the cosine.
+\eqn{(f',\phi')=(k\Fs-f,\ -\phi)}
+The phase changes sign as well. Keep the phase fixed at $30^\circ$ on both curves and the match usually disappears.}}
+{Use nonnegative physical frequencies and treat phases modulo a full turn. At 50 Hz, an 8 Hz tone with phase $+30^\circ$ matches a 42 Hz tone with phase $-30^\circ$.}
+
+\slide{What the recorder can distinguish}{
+\pair{\fig{
+\draw[->](0,0)--(5.35,0)node[above]{Hz};
+\draw[->](0,0)--(0,3.88)node[above]{apparent Hz};
+\draw[faint](0,3.2)node[left,ink]{25}--(5,3.2);
+\draw[blue,line width=1.25pt](0,0)--(1.25,3.2)--(2.5,0)--(3.75,3.2)--(5,0);
+\foreach \x in {0,25,50,75,100}{\draw(.05*\x,0)--(.05*\x,-.08)node[below]{\x};}
+\draw[red,dashed](0,1.024)node[left]{8}--(4.6,1.024);
+\foreach \x in {8,42,58,92}{\fill[red](.05*\x,1.024)circle(.074);}
+}}
+{At 50 samples per second, four tones between 0 and 100 Hz land at the same apparent frequency. The red dots mark 8, 42, 58 and 92 Hz.
+\sepv
+For a real sinusoid, the apparent frequency is the distance to the nearest multiple of the sampling rate.
+\eqn{f_{\rm alias}=\min_{k\in\mathbb Z}|f-k\Fs|}}
+}{The plot reports frequency only. Reflected tones carry the phase change from the last slide. Frequencies above 100 Hz continue the same pattern.}
+
+\slide{A bandwidth assumption makes recovery possible}{
+\rowx{Bandwidth}{Suppose we know the continuous signal contains no frequencies above $B$ Hz. For the hinge, that promise must cover vibration as well as deliberate motion.}
+\rowx{Sampling theorem}{With ideal uniform samples and $\Fs>2B$, the full infinite sample sequence uniquely specifies a band-limited signal. Perfect reconstruction is an idealization.}
+\rowx{At 50 Hz}{If we can guarantee a band below 25 Hz, 42 Hz is excluded. With no such evidence the six readings alone cannot exclude it.}
+}{A finite record also has endpoints, noise and limited duration. Connecting the dots with straight lines is one display choice. The theorem uses a different interpolation rule.}
+
+\slide{Two samples per cycle can miss the whole motion}{
+\fullgraph{\draw[red,line width=1.2pt] plot[domain=0:100,samples=150]({.12*\x},{1.82+1.4*sin(9*\x)});\foreach \i in {0,...,5}{\fill[ink](2.4*\i,1.82)circle(.08);}}
+A 25 Hz sine wave sampled at 50 Hz can put every dot on the center line.
+\eqn{2^\circ\sin(2\pi\cdot25\,n/50)=2^\circ\sin(\pi n)=0}
+}{The phase here places the samples at zero crossings. Start a quarter cycle later and the samples alternate between the two extremes. This is why we leave room above $2B$.}
+
+\topic{Changing the clock}
+\slide{A second run at 60 samples per second}{
+\fullgraph{\wave{8}{blue}\wave{42}{red}\points{60}{6}{42}}
+The two candidates now disagree. At 50 ms, \hl{8 Hz} gives $88.382^\circ$ and \hot{42 Hz} gives $91.618^\circ$. The dots follow the faster motion.
+}{The 42 Hz tone now appears at $|42-60|=18$ Hz. This second rate separates the two candidates even though it still undersamples the faster one.}
+
+\slide{A useful test with a limited conclusion}{
+\pair{\vtitle{Same two candidates}
+Reset the experiment at the same peak. Keep the amplitude and mean fixed. Compare each prediction with the new record at its own sampling times.
+\sepv
+At 60 Hz, a measurement near $91.62^\circ$ at 50 ms favors the fast candidate over 8 Hz.}
+{\vtitle{Allow another candidate}
+Add 300 Hz to 42 Hz. The added cycles between samples are
+\eqn{300/50=6,\qquad 300/60=5.}
+So 342 Hz also fits the two ideal grids. We still need a physical bandwidth limit to claim a unique frequency.}}
+{Changing the clock only helps if the motion is reproducible or both recorders observe the same motion. In the lab we control the start phase.}
+
+\topic{Timing and noise}
+\slide{Keep the time column}{
+\pair{\vtitle{A nominal 50 Hz record}
+{\small\begin{tabular}{rrr}\toprule
+$n$ & Planned (ms)& Actual (ms)\\\midrule
+0&0&0.000\\
+1&20&19.747\\
+2&40&\hot{40.597}\\
+3&60&60.313\\
+4&80&79.573\\\bottomrule
+\end{tabular}}
+\sepv
+Sample 2 was taken nearly $0.6$ ms late.}
+{\vtitle{Two different predictions}
+The index tells us the scheduled time. The recorded timestamp gives us the time of acquisition in this experiment.
+\eqn{t_n=n/\Fs+\delta_n}
+If we replace every $t_n$ by $n/\Fs$, we discard the small variations that tell us where the samples actually fell.}}
+{These are the first five timestamps in Run C. A computer's packet arrival time can differ from the instant the sensor sampled. Check which one the logger records.}
+
+\slide{A late sample on a steep slope}{
+\pair{\fig{
+\draw[->](0,0)--(5.46,0)node[below]{$t$};
+\draw[->](0,0)--(0,4.05)node[above]{angle};
+\draw[blue,line width=1.4pt]plot[domain=0:5.05,samples=70]({\x},{2+1.55*cos(36*\x)});
+\draw[gray,dashed](1.95,0)--(1.95,2.525)--(0,2.525);
+\draw[red,dashed](2.94,0)--(2.94,1.577)--(0,1.577);
+\fill[blue](1.95,2.525)circle(.075);
+\fill[red](2.94,1.577)circle(.075);
+\draw[<->,red](3.74,1.577)--(3.74,2.525)node[midway,right]{$\Delta\theta$};
+\draw[<->,ink](1.95,.45)--(2.94,.45)node[midway,above]{$\delta$};
+}}
+{Take a sample a little later than planned. On a falling edge the angle will be smaller. To first order,
+\eqn{\Delta\theta\approx\dot\theta(t)\,\delta.}
+For a sinusoid with amplitude $A$ and frequency $f$, the largest speed is $2\pi fA$. This gives an exact bound,
+\eqn{|\Delta\theta|\le 2\pi fA|\delta|.}}
+}{For $A=2^\circ$ and $|\delta|\le0.6$ ms, the bound is about $0.0603^\circ$ at 8 Hz and $0.3167^\circ$ at 42 Hz. The bound follows from the mean value theorem.}
+
+\slide{Three ways for a record to mislead us}{
+\eqn{y_n=\theta(n/\Fs+\delta_n)+\eta_n}
+\sepv
+\rowx{Aliasing}{Two motions can agree on the entire uniform grid, even with perfect timing and zero noise. More samples on the same grid preserve the ambiguity.}
+\rowx{Timing jitter}{The sampling instant varies by $\delta_n$. Accurate timestamps let us evaluate a motion model at the instants we actually observed.}
+\rowx{Additive noise}{A disturbance $\eta_n$ changes the recorded value at that instant. Keep the same time column when comparing noisy measurements with a prediction.}
+}{A fixed time offset shifts the phase. Jitter varies from sample to sample. A noisy voltage and a timing error can look similar in a short record.}
+
+\slide{When averaging helps}{
+\pair{\vtitle{Repeat a fixed measurement}
+Suppose each of $M$ independent noise terms has zero mean and variance $\sigma^2$. The average has variance
+\eqn{\frac{1}{M^2}\sum_{i=1}^{M}\sigma^2=\frac{\sigma^2}{M}.}
+For 16 repetitions at the same angle, the noise standard deviation falls by a factor of four.}
+{\vtitle{Average a moving signal}
+Average two successive samples of a sinusoid. The cosine addition rule gives an amplitude factor
+\eqn{\left|\cos(\pi f/\Fs)\right|.}
+At 50 Hz this is about $0.876$ for both 8 and 42 Hz. The average attenuates both equally.}}
+{Repeating a trial at the same phase differs from averaging neighboring times. The two-point average also shifts the effective timestamp to the midpoint of the pair.}
+
+\topic{Before the converter}
+\slide{Filtering the voltage before sampling}{
+{\centering\begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
+\foreach \x/\lab/\col in {0/sensor/ink,3.49/analog filter/blue,7.00/sampler/red,10.5/software/ink}{
+\draw[\col,fill=\col!6](\x,0)rectangle(\x+2.6,1.1);
+\node[\col]at(\x+1.3,.55){\lab};}
+\foreach \x in {2.6,6.1,9.6}{\draw[->](\x,.55)--(\x+.87,.55);}
+\node[blue] at(3.04,-.54){continuous voltage};
+\node[red] at(10.06,-.54){sequence of numbers};
+\end{tikzpicture}\par}
+\vspace{3mm}
+The sensor sees a wanted 8 Hz motion and an unwanted 42 Hz vibration. When the converter samples at 50 Hz, both contribute to the same apparent frequency. A digital filter operating on that record cannot separate the two contributions.
+\sepv
+Before sampling, their frequencies are still distinct. A low-pass filter can reduce the faster vibration while preserving most of the slower motion.
+}{The filter has to act before the sampling step that causes the overlap. A faster initial converter can also give us time to filter digitally before keeping fewer samples.}
+
+\slide{The same RC circuit, driven by a sinusoid}{
+\pair{\fig{
+\draw (0,0)node[left]{0 V}--(4.15,0)--(4.15,1.47);
+\draw[blue,line width=1.5pt](3.48,1.47)--(4.82,1.47) (3.48,1.78)--(4.82,1.78);
+\draw (0,3.4)node[left]{$u(t)$}--(1.22,3.4) (1.22,3.19)rectangle(2.63,3.61) (2.63,3.4)--(4.15,3.4)--(4.15,1.78);
+\node[above] at(1.92,3.65){$R$};
+\node[blue] at(2.98,1.63){$C$};
+\fill[blue](4.15,3.4)circle(.08);\node[blue,above] at(4.15,3.48){$v(t)$};}}
+{The filter stays connected continuously. Its equation is familiar from Chapter 2.
+\eqn{RC\,\dot v+v=u(t)}
+Drive it with $u(t)=U\cos(\omega t)$, where $\omega=2\pi f$. After the initial transient fades, try
+\eqn{v(t)=a\cos(\omega t)+b\sin(\omega t).}}
+}{Here we idealize the sensor as a voltage source and the sampler as a high-impedance load. A real design must also check the loading and acquisition constraints from Chapters 1 and 2.}
+
+\slide{The gain at each frequency}{
+\pair{\vtitle{Match the coefficients}
+Substitute the trial solution. With $p=\omega RC$, the cosine and sine terms give
+\eqn{a+pb=U,\qquad b-pa=0.}
+Thus $a=U/(1+p^2)$ and $b=pa$. The output amplitude is $\sqrt{a^2+b^2}$.}
+{\vtitle{Divide by the input amplitude}
+Define the cutoff frequency $\Fc=1/(2\pi RC)$. The amplitude ratio is
+\eqn{G(f)=\frac{1}{\sqrt{1+(f/\Fc)^2}}.}
+At the cutoff the amplitude is about $70.7\%$ of the input. Far above it, doubling the frequency roughly halves the output.}}
+{This is the steady-state response. The sine term also introduces phase lag. The design exercise below specifies amplitude only.}
+
+\slide{One resistor and one capacitor fall short}{
+\pair{\vtitle{Keep the motion}
+Allow at most $5\%$ amplitude loss up to 8 Hz. Since $G$ decreases with $f$, check the upper edge.
+\eqn{G(8)\ge0.95}
+\eqn{\Fc\ge\frac{8}{\sqrt{0.95^{-2}-1}}}
+The cutoff must be at least \hl{24.34 Hz} to the precision shown.}
+{\vtitle{Reject the vibration}
+At 42 Hz and above, let through at most $10\%$ of the input amplitude.
+\eqn{G(42)\le0.10}
+\eqn{\Fc\le\frac{42}{\sqrt{0.10^{-2}-1}}}
+The cutoff must be at most \hot{4.22 Hz} to the precision shown.}}
+{No cutoff satisfies both inequalities. Changing the capacitor just moves the same curve. We need a steeper response or a different sampling plan.}
+
+\slide{A steeper response can meet both targets}{
+\pair{\fig{
+\draw[->](0,0)--(5.45,0)node[below]{Hz};
+\draw[->](0,0)--(0,4.18)node[above]{$G$};
+\fill[blue!13](0,3.61)rectangle(.8,3.8);
+\fill[red!14](4.2,0)rectangle(5.05,.38);
+\foreach \x in {8,42}{\draw[gray,dashed](.1*\x,0)node[below]{\x}--(.1*\x,3.85);}
+\foreach \y/\v in {.38/0.10,3.61/0.95}{\draw[gray,dotted](0,\y)node[left]{\v}--(5.05,\y);}
+\draw[red,line width=1.2pt]plot[domain=0:5,samples=91]({\x},{3.8/sqrt(1+(\x/2.6)^2)});
+\draw[blue,line width=1.3pt]plot[domain=0:5,samples=91]({\x},{3.8/sqrt(1+(\x/1.4)^6)});
+\node[red] at(3.62,3.13){one pole};\node[blue] at(3.12,1.24){three poles};
+}}
+{A third-order Butterworth filter has a steeper roll-off. With a 14 Hz cutoff its gain is
+\eqn{G_3(f)=\frac{1}{\sqrt{1+(f/14)^6}}.}
+It passes $98.3\%$ at 8 Hz and $3.70\%$ at 42 Hz. The red curve shows a single RC with a 26 Hz cutoff.}}
+{Here we use a standard response to check feasibility. Three identical RC sections do not give this shape. Component tolerances, phase lag and delay still matter in a controller.}
+
+\topic{Lab 3}
+\slide{A record can fit more than one explanation}{
+\rowx{Run A}{Start with one second of data on a 50 Hz grid. Compare the two candidate motions at each timestamp. Keep the original time column.}
+\rowx{Run B}{Before opening the second file, choose one time on a 60 Hz grid where the predictions differ enough to resolve. Check it, then use the whole record.}
+\rowx{Run C}{The final clock is slightly irregular. Compare predictions made at the scheduled times with predictions made at the measured times. Record how your conclusion changes.}
+}{The three files contain simulated data. Start with the lab sheet. The notebook opens the second record after you enter your prediction.}
+
+\slide{Read the residuals in degrees}{
+\pair{\vtitle{One row}
+For a candidate frequency $f$, subtract the prediction from the observed reading.
+\eqn{r_n=y_n-\theta_f(t_n)}
+Keep the sign. A run of positive errors may tell you something a single score hides.}
+{\vtitle{A whole run}
+Use the root mean square error to summarize a typical discrepancy.
+\eqn{E=\sqrt{\frac1N\sum_{n=0}^{N-1}r_n^2}}
+Also find $\max_n|r_n|$. One impossible row can rule out a model with a hard error bound.}}
+{The lab gives the amplitude, mean and start phase. If you had to estimate them, you would need to separate the data used to fit them from the data used to judge the fit.}
+
+\topic{From sampling to model testing}
+\slide{A record worth keeping}{
+\rowx{The clock}{Save the acquisition timestamp and the sample index. A missing row and a long interval can have different causes.}
+\rowx{The signal path}{Keep the channel order, acquisition time, analog filter and any digital rate changes with the data. They determine which motions the log could contain.}
+\rowx{The next trial}{In Chapter 4 you will fit a model on one run, choose between explanations and test the final prediction on a recording you have kept aside.}
+}{Further reading\quad \href{https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/}{\hl{MIT Signals and Systems, Lecture 16}}\quad /\quad \href{https://www.analog.com/en/resources/faqs/FAQ_antialiasing_filter.html}{\hl{Analog Devices on input filters}}}
+\end{document}

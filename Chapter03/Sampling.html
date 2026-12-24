@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling a moving joint · Hardware Systems</title>
+<style>
+:root{--ink:#102e3d;--sub:#41606b;--accent:#10675e;--edge:#cdd9d7;--blue:#86eadd;--red:#ffb674}
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:22px auto 50px;width:94%}header,nav,.row,.readout,.keys{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}header{border-bottom:1px solid #aebebd;padding-bottom:12px}header span,small{color:var(--sub);font-size:.77rem;font-weight:650;text-transform:uppercase;letter-spacing:.09em}h1{font:normal clamp(30px,4.4vw,51px)/1.1 Georgia,serif;letter-spacing:-.02em;margin:24px 0 12px}p{margin:6px 0 14px;max-width:80ch}
+button,input,select{font:inherit;color:inherit;accent-color:var(--accent)}button{cursor:pointer;border:1px solid #a9bfbd;padding:7px 13px;border-radius:6px;background:white}button:hover{border-color:var(--accent)}button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e79443;outline-offset:3px}nav,.keys{justify-content:flex-start;margin:16px 0;gap:7px}nav button{font-weight:550}
+.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(290px,1fr);gap:16px;align-items:stretch}.panel{background:white;border:1px solid var(--edge);border-radius:10px;padding:20px}.screen{background:#102d3d;color:#f7fafb;border-color:#102d3d;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.readout div{font-size:.87rem;line-height:1.6;color:#d0e2e5}.readout b{display:block;font:normal clamp(18px,2.4vw,31px)/1.45 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.readout b#slow{color:var(--blue)}.readout b#fast{color:var(--red)}.readout b#at{color:white}
+svg{display:block;width:100%;height:auto;overflow:visible;margin:6px 0}svg text{font:16px ui-monospace,Consolas,monospace;fill:#d1e3e6}.gridline{stroke:#365561;stroke-width:1}.keys{font-size:.83rem;color:#deedf0;margin:0;gap:8px 24px}.keys b{font-size:1.08em;margin-right:6px}.mint{color:var(--blue)}.orange{color:var(--red)}
+label,.controls .row{font-size:.94rem;font-weight:600}output{color:var(--accent);font-variant-numeric:tabular-nums}input[type=range]{width:100%;margin:10px 0 13px}.controls p{font-size:.92rem;color:var(--sub)}.controls input[type=checkbox]{width:17px;height:17px;margin:0 7px 0 0;vertical-align:-3px}.controls label.check{display:block;padding:6px 0;font-weight:500}.controls hr{border:none;border-top:1px solid var(--edge);margin:14px 0}.controls button{font-size:.89rem}.snap{display:flex;gap:6px;margin-bottom:17px}.snap button{padding:6px 8px;flex:1}.callout{padding:14px 20px;border-left:4px solid #bc592b;background:#fff;margin:16px 0}.callout p{margin:4px 0}.callout strong{font-weight:650}
+details{margin-top:14px}summary{font-weight:650;cursor:pointer}code{font-size:.94em}table{margin:14px 0;border-collapse:collapse;font-variant-numeric:tabular-nums;width:min(100%,680px)}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #c4d4d0}th:first-child,td:first-child{text-align:left}tr.pick{background:#dbeee7}footer{color:var(--sub);font-size:.87rem;margin-top:26px} [hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.controls,.panel{padding:15px}.readout b{font-size:24px}main{margin-top:14px}}@media(max-width:560px){.screen{padding:12px}.readout b{font-size:18px}.readout div{font-size:12px}.readout{gap:6px}nav button{font-size:14px;padding:6px 9px}svg text{font-size:21px}th,td{font-size:.8rem;padding:6px 3px}.keys{gap:6px 16px}header span{font-size:.69rem}}
+</style></head>
+<body><main>
+<header><b>Hardware Systems</b><span>Chapter 03 &nbsp; / &nbsp; Virtual lab</span></header>
+<h1>Sampling a moving joint</h1>
+<p id="intro"></p>
+<nav aria-label="Experiments"><button id="tab0">1 &nbsp;Six samples</button><button id="tab1">2 &nbsp;Change the clock</button><button id="tab2">3 &nbsp;Read the timestamps</button></nav>
+<div class="grid">
+<section class="panel screen" aria-label="Angle and time">
+<div class="readout">
+<div>Time at cursor<b id="at"></b></div><div>8 Hz model<b id="slow"></b></div><div>42 Hz model<b id="fast"></b></div></div>
+<svg id="plot" viewBox="0 0 740 317" role="img" aria-labelledby="alt"><title id="alt">Two continuous motions and the readings taken at each marked time.</title><g id="axes"></g><g id="waves"></g><g id="markers"></g></svg>
+<div class="keys"><span class="mint"><b>○</b>8 Hz</span><span class="orange"><b>◆</b>42 Hz</span><span id="measured" hidden>＋ Recorded angle</span><span>┊ Selected time</span></div>
+</section>
+<section class="panel controls" aria-label="Experiment controls">
+<div id="uniform">
+<div class="row"><label for="rate">Sampling rate</label><output id="rateText" for="rate"></output></div>
+<input type="range" min="25" max="140" value="50" id="rate">
+<div class="snap"><button id="f50">50 Hz</button><button id="f60">60 Hz</button><button id="f100">100 Hz</button></div>
+<div class="row"><label for="phase">Starting phase</label><output id="phaseText" for="phase"></output></div>
+<input type="range" min="-90" max="90" step="5" value="0" id="phase">
+<label class="check"><input id="flip" type="checkbox">Reverse the 42 Hz phase</label>
+</div>
+<div id="record" hidden>
+<small>First six rows · Run C</small>
+<p>The clock was set to 50 Hz. The white crosses are readings from a slightly uneven clock. The numbers in the file stay fixed as you change the time used by the models.</p>
+<label class="check"><input id="actual" type="checkbox">Use recorded acquisition times</label>
+</div>
+<label class="check"><input id="lines" type="checkbox">Show continuous motion</label>
+<hr>
+<div class="row"><label for="index">Selected sample</label><output id="idxText" for="index"></output></div>
+<input type="range" min="0" max="5" value="2" id="index">
+<div class="row"><button id="prev" aria-label="Previous sample">←</button><button id="reset">Reset experiment</button><button id="next" aria-label="Next sample">→</button></div>
+</section></div>
+<div class="callout" aria-live="polite"><small id="headline"></small><p id="result"></p><p id="try"></p></div>
+<details id="table"><summary>Read the numbers</summary>
+<table><thead><tr><th>n</th><th>Time (ms)</th><th>8 Hz (°)</th><th>42 Hz (°)</th><th id="obshead" hidden>Data (°)</th></tr></thead><tbody id="rows"></tbody></table></details>
+<details><summary>How the traces are calculated</summary>
+<p>Both candidates use <code>90° + 2° cos(2πft + φ)</code> with time in seconds. The phase slider is in degrees. Reversing the fast phase replaces φ by −φ for the 42 Hz model. The dots show the first 100 ms of the uniform grid, including the endpoint when it falls on that grid.</p>
+<p>The third experiment uses the first six rows of the synthetic Run C file, including one sample just past 100 ms. In scheduled mode the crosses are plotted at n/50 rather than at the actual instants. Residuals are the readings minus the predictions. All calculations use unrounded values.</p></details>
+<footer>All signals are simulated. The lab runs offline. Use the arrow buttons or the sample slider to step through a trace.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const logRows=[[0,0,91.976],[1,0.019747,90.955],[2,0.040597,89.466],[3,0.060313,88.036],[4,0.079573,88.915],[5,0.100136,90.565]];
+const wave=(f,t,p)=>90+2*Math.cos(2*Math.PI*f*t+p*Math.PI/180);
+const X=t=>55+6500*t, Y=v=>145-53*(v-90);
+const alias=(f,r)=>Math.abs(f-r*Math.round(f/r));
+let mode=0;
+function points(m,r,p,flip,actual){
+ const count=m===2?6:Math.floor(r/10)+1;
+ return Array.from({length:count},(_,n)=>{
+   const t=m===2&&actual?logRows[n][1]:n/r;
+   return {t,a:wave(8,t,p),b:wave(42,t,flip?-p:p),y:m===2?logRows[n][2]:null};
+ });
+}
+function axes(){
+ let a="";
+ for(let t=0;t<=100;t+=20){
+   let x=X(t/1000);
+   a+='<path class="gridline" d="M'+x+' 20 V270"/><text text-anchor="middle" x="'+x+'" y="294">'+t+'</text>';
+ }
+ for(let v=88;v<=92;v++){
+   let y=Y(v);
+   a+='<path class="gridline" d="M55 '+y+' H719"/><text text-anchor="end" x="43" y="'+(y+5)+'">'+v+'°</text>';
+ }
+ $("axes").innerHTML=a+'<text text-anchor="end" x="734" y="316">ms</text>';
+}
+function curve(f,p,c){
+ let d="";
+ for(let i=0;i<=510;i++){const t=i/5000;d+=(i?" L":"M")+X(t)+","+Y(wave(f,t,p));}
+ return '<path fill="none" stroke="'+c+'" stroke-width="2.6" opacity=".85" d="'+d+'"/>';
+}
+function render(){
+ const C=mode===2,rate=C?50:+$("rate").value,p=C?0:+$("phase").value,flip=!C&&$("flip").checked;
+ const actual=$("actual").checked, lines=$("lines").checked;
+ const rows=points(mode,rate,p,flip,actual);
+ const n=Math.min(+$("index").value,rows.length-1);
+ $("index").max=rows.length-1;$("index").value=n;
+ $("idxText").textContent="n = "+n;$("prev").disabled=n===0;$("next").disabled=n===rows.length-1;
+ $("rateText").textContent=rate+" Hz";$("phaseText").textContent=p+"°";
+ const pick=rows[n];
+ $("at").textContent=(pick.t*1000).toFixed(3)+" ms";
+ $("slow").textContent=pick.a.toFixed(3)+"°";$("fast").textContent=pick.b.toFixed(3)+"°";
+ $("waves").innerHTML=lines?curve(8,p,"#86eadd")+curve(42,flip?-p:p,"#ffb674"):"";
+ let marks='<path stroke="#fff" stroke-dasharray="5 5" d="M'+X(pick.t)+' 8 V273"/>';
+ let table="";
+ rows.forEach((s,i)=>{
+   const x=X(s.t),a=Y(s.a),b=Y(s.b);
+   marks+='<circle cx="'+x+'" cy="'+a+'" r="8" stroke="#86eadd" stroke-width="3" fill="#102d3d"/><path fill="#ffb674" d="M'+x+' '+(b-5.5)+'l5.5 5.5 -5.5 5.5 -5.5 -5.5 Z"/>';
+   if(C)marks+='<path stroke="white" stroke-width="2.2" d="M'+(x-10)+' '+Y(s.y)+'h20 M'+x+' '+(Y(s.y)-10)+'v20"/>';
+   table+='<tr class="'+(n===i?'pick':'')+'"><td>'+i+'</td><td>'+(s.t*1000).toFixed(3)+'</td><td>'+s.a.toFixed(3)+'</td><td>'+s.b.toFixed(3)+'</td>'+(C?'<td>'+s.y.toFixed(3)+'</td>':'')+'</tr>';
+ });
+ $("markers").innerHTML=marks;$("rows").innerHTML=table;
+ const max=Math.max(...rows.map(s=>Math.abs(s.a-s.b)));
+ $("headline").textContent=C?(actual?"Recorded times":"Scheduled times"):(max<1e-8?"The markers coincide":"The two predictions separate");
+ $("result").textContent=C?"Row "+n+" reads "+pick.y.toFixed(3)+"°. The signed residuals are "+(pick.y-pick.a).toFixed(4)+"° at 8 Hz and "+(pick.y-pick.b).toFixed(4)+"° at 42 Hz.":"Largest gap over these "+rows.length+" samples: "+max.toFixed(4)+"°. The 42 Hz tone folds to "+alias(42,rate)+" Hz at this rate.";
+ $("try").textContent=C?"Select n = 2 and switch between the two clocks. Compare each error with ±0.030°.":(!lines?"Turn on the continuous curves. Watch what happens between the recorded instants.":(rate===50?(p===0?"Try a 30° starting phase, then reverse the fast phase.":"With both starting phases equal, the samples can disagree. Reversing the fast phase restores the match here."):(rate===60?"Select n = 3. At 50 ms the two predictions separate clearly when the starting phase is zero.":"At 50 Hz the sample markers can line up. At 100 Hz both motions fall below half the sampling rate.")));
+}
+function reset(m){
+ mode=m;const C=m===2;
+ for(let i=0;i<3;i++)$("tab"+i).setAttribute("aria-pressed",String(i===m));
+ $("uniform").hidden=C;$("record").hidden=!C;$("measured").hidden=!C;$("obshead").hidden=!C;
+ $("intro").textContent=["The hinge swings 2° either side of 90°. At 50 samples per second, a slow swing and a fast vibration leave the same six marks.","Keep the same motion and sample it 60 times per second. The recorder now catches the two candidates at different angles.","A sample taken a fraction of a millisecond late can look like a bad angle reading. Use the recorded times to check the models."][m];
+ $("rate").value=m===1?60:50;$("phase").value=0;$("flip").checked=false;$("lines").checked=m!==0;$("actual").checked=false;
+ $("index").max=m===1?6:5;$("index").value=m===1?3:2;render();
+}
+for(let i=0;i<3;i++)$("tab"+i).onclick=()=>reset(i);
+for(const r of [50,60,100])$("f"+r).onclick=()=>{$("rate").value=r;render()};
+for(const k of ["phase","flip","rate","lines","index","actual"])$(k).oninput=render;
+$("prev").onclick=()=>{$("index").value=Math.max(0,+$("index").value-1);render()};
+$("next").onclick=()=>{$("index").value=+$("index").value+1;render()};
+$("reset").onclick=()=>reset(mode);axes();reset(0);
+</script></body></html>

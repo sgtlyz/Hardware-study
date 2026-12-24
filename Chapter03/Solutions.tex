@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\oc}{V_{\rm oc}}
+\newcommand{\rs}{R_{\rm th}}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 03 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{5mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\begin{document}\color{ink}\raggedright
+\newcommand{\us}{\,\mu\mathrm{s}}
+\head{LAB 03 \quad / \quad SOLUTIONS}{The two uniform records}
+\sub{1 \quad The same prediction twice \hfill 10 points}
+At 50 Hz, $42=50-8$ gives
+\[
+ \cos(2\pi\cdot42 n/50)=\cos(2\pi n-2\pi\cdot8 n/50)=\cos(2\pi\cdot8 n/50).
+\]
+The identity holds for every integer $n$. Both candidates give the following results, with residuals computed before rounding.
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+Time (ms) & Reading & Both predictions & Both residuals\\\midrule
+0 & 92.026 & 92.0000 & $+0.0260$\\
+20 & 91.098 & 91.0717 & $+0.0263$\\
+40 & 89.127 & 89.1484 & $-0.0214$\\
+60 & 87.998 & 88.0158 & $-0.0178$\\\bottomrule
+\end{tabular}
+\end{center}
+Each residual uses the same observed value. Subtracting the two residuals cancels that observation, including its noise, leaving zero. A longer recording on the same uniform grid gives another tie if the motions continue as modeled.
+
+Award 4 points for the table, 4 for the identity and 2 for the duration and noise argument.
+
+\sub{2 \quad Commit to one row \hfill 8 points}
+One convenient choice is $n=3$, giving $t=3/60=0.050$ s. The 8 Hz and 42 Hz phases are $0.4$ and $2.1$ cycles. The two predictions differ by about $3.236^\circ$.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Model & Prediction & Approximate interval (degrees)\\\midrule
+8 Hz & $88.38197^\circ$ & $[88.35197,88.41197]$\\
+42 Hz & $91.61803^\circ$ & $[91.58803,91.64803]$\\\bottomrule
+\end{tabular}
+\end{center}
+The intervals are disjoint because the gap exceeds $2(0.030^\circ)$. Other valid choices earn full credit. At index 6 both predictions coincide. This is a poor place to test them even though the clock has changed.
+
+Award 2 points for the timestamp, 3 for both predictions and 3 for a defensible separation check.
+
+\sub{3 \quad Compare with the selected reading \hfill 10 points}
+Run B gives $91.592^\circ$ at 50 ms. The residual is $+3.21003^\circ$ for 8 Hz and $-0.02603^\circ$ for 42 Hz. Only the latter is within the bound. This row rules out 8 Hz. The next page checks all the readings and explains the limit of the conclusion.
+
+\newpage
+\head{LAB 03 \quad / \quad SOLUTIONS}{A time column worth saving}
+\sub{3 \quad Check the whole record}
+Each entry below is in degrees. Compute the peak from the absolute residuals. The RMS uses all rows, including the starting point and the last row.
+\begin{center}
+\begin{tabular}{llrrrr}\toprule
+Run & Clock used & $E_8$ & $P_8$ & $E_{42}$ & $P_{42}$\\\midrule
+A & actual & .01812 & .02917 & .01812 & .02917\\
+B & actual & 1.98555 & 4.01600 & .01725 & .02897\\
+C & scheduled & .13665 & .31756 & .13665 & .31756\\
+C & actual & .16256 & .37147 & .01743 & .02839\\\bottomrule
+\end{tabular}
+\end{center}
+All readings in B fit the 42 Hz candidate. But $342=42+300$ gives six extra cycles per sample on the 50 Hz grid and five on the 60 Hz grid. The ideal samples remain unchanged. Both recordings together still allow infinitely many frequencies unless we restrict the signal. The decimal representation of the 60 Hz timestamps differs from the ideal grid by less than a nanosecond.
+
+Award 4 points for testing a reading, 2 for limiting the conclusion to the candidates and 4 for a valid additional frequency and proof.
+
+\sub{4 \quad One late sample \hfill 12 points}
+For row 2 in Run C, $y=89.466^\circ$ and $\delta=0.597$ ms. Subtracting the model predictions gives
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Time & $\theta_8$ & $r_8$ & $\theta_{42}$ & $r_{42}$\\\midrule
+40.000 ms & 89.14844 & $+0.31756$ & 89.14844 & $+0.31756$\\
+40.597 ms & 89.09453 & $+0.37147$ & 89.44291 & $+0.02309$\\\bottomrule
+\end{tabular}
+\end{center}
+Only the actual timestamp with 42 Hz is consistent with the readout bound. The two scheduled predictions tie by construction. Even a perfect angle sensor would leave a discrepancy if we evaluated the right motion at the wrong time.
+
+The maximum speed is $2\pi f(2^\circ)$ per second. Multiplying by $0.000600$ s gives upper bounds of roughly $0.06032^\circ$ and $0.31667^\circ$ for timing alone. To bound a residual relative to the schedule, add the allowed $0.030^\circ$ readout error. Do not add that allowance when reporting the timing contribution by itself.
+
+\tagg{Example specification} Save the acquisition timestamp from the sample clock and a monotonically increasing sample number with every angle. Record host arrival time in a separate column if needed.
+
+Award 5 points for residuals, 2 for distinguishing the time bases, 3 for the bound and 2 for the logger specification.
+
+\newpage
+\head{PROBLEMS \quad / \quad SOLUTIONS}{A new instant and a new filter}
+\sub{1 \quad Halfway between samples \hfill 12 points}
+At 10 ms the two angles are $91.75261^\circ$ and $88.24739^\circ$. The gap of $3.50522^\circ$ exceeds $0.060^\circ$, so the readout intervals cannot overlap. This extra sample breaks the tie between the two candidates.
+
+Write $\alpha=2\pi\cdot8n/50$ and $\phi=\pi/6$. The shifted signals give $\cos(\alpha+\phi)$ and $\cos(\phi-\alpha)$ on the grid. Their difference is $-2\sin\alpha\sin\phi$, nonzero for $n=1$. Choosing $-\phi$ for the fast tone restores agreement because $\cos(-\alpha-\phi)=\cos(\alpha+\phi)$. Award 5 points for the extra sample, 4 for the phase counterexample and 3 for the repair.
+
+\sub{2 \quad Two rows at a time \hfill 14 points}
+For independent noise samples with variance $\sigma^2$, the average has variance $\sigma^2/2$. Its standard deviation is $0.12/\sqrt{2}=0.08485^\circ$. Adjacent output noise terms share one input, giving covariance $\sigma^2/4$ and correlation $1/2$. They are dependent.
+
+With $\Omega=2\pi f/f_s$, the average of two unit-amplitude samples is
+\[
+ \tfrac12[\cos(\Omega n+\phi)+\cos(\Omega(n-1)+\phi)]
+ =\cos(\Omega/2)\cos(\Omega(n-1/2)+\phi).
+\]
+Its natural time is $(n-1/2)/f_s$, 10 ms behind the latest sample. The magnitude factor $|\cos(\pi f/f_s)|$ equals 0.87631 for both candidates. The negative factor for 42 Hz must be retained if tracking phase. Averaging cannot separate two identical input sequences. Award 4 points for the noise result, 3 for dependence, 4 for the derivation and 3 for the interpretation.
+
+\sub{3 \quad How steep must the filter be? \hfill 18 points}
+Set $a=0.95^{-2}-1$ and $b=0.10^{-2}-1=99$. The gain decreases with frequency, so checking the two edges suffices. Rearrangement gives
+\[
+ \frac{8}{a^{1/(2m)}}\le f_c\le\frac{42}{b^{1/(2m)}}.
+\]
+For $m=1$ we would need $f_c\ge24.3395$ Hz and $f_c\le4.2212$ Hz at once. No ideal single RC can pass this test. Even $m=2$ requires at least 13.9541 Hz but at most 13.3150 Hz. Continue on the next page for the first feasible order.
+
+\newpage
+\head{PROBLEMS \quad / \quad SOLUTIONS}{Two ways to protect the useful band}
+\sub{3 \quad A third-order response}
+The interval becomes nonempty once
+\[
+ m\ge\frac{\ln(b/a)}{2\ln(42/8)}\approx2.05654.
+\]
+The smallest integer is 3. The cutoff interval is approximately $[11.5921,19.5274]$ Hz. At 14 Hz the gains are 0.98303 and 0.03701 at the two edges. Both meet the requirements. A magnitude check says little about the phase delay a controller sees. A control design needs the phase response over its intended bandwidth too.
+
+Award 5 points for the edge inequalities, 5 for minimality, 5 for the interval and example, and 3 for an engineering limitation.
+
+\sub{4 \quad Protect the first sampling step \hfill 16 points}
+At 300 samples per second a tone lands within 8 Hz of zero whenever it lies within 8 Hz of a multiple of 300 Hz. The first such interval above 150 Hz begins at $300-8=292$ Hz. With the 26 Hz RC cutoff,
+\[
+ G(8)=0.95578,\qquad G(292)=0.08869.
+\]
+The wanted edge survives. A single unwanted tone at 292 Hz is reduced below $10\%$ before it folds into the useful band. The same bound applies to each still higher tone. This does not bound the sum of an arbitrary collection of disturbances.
+
+\sub{4 \quad Filter before discarding samples}
+Keeping only samples $0,6,12,\ldots$ makes the effective times $6n/300=n/50$. The 42 Hz component therefore folds to 8 Hz again. Its amplitude after the analog stage alone is still $G(42)=0.52635$ of its original value.
+
+Apply a digital low-pass filter at 300 samples per second \emph{before} keeping every sixth sample. If $D(f)$ denotes its magnitude gain, then
+\[
+ D(42)\le\frac{0.10}{G(42)}\approx0.18999,\qquad
+ D(8)\ge\frac{0.95}{G(8)}\approx0.99395 .
+\]
+The digital filter must remove at least about $81.0\%$ of the remaining 42 Hz amplitude. At the useful edge it may lose only about $0.605\%$. In practice, check the entire passband and every band that will fold into it. Filter delay and processing time also enter the controller's timing budget.
+
+Award 4 points for the first alias band, 3 for the two RC gains, 4 for the ordering and 5 for the two digital bounds.
+\end{document}
