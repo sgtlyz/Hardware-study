@@ -10,7 +10,7 @@ This is the first of a series of decisions about a wearable robot. You will foll
 
 ## Course map
 
-The six studios contain 27 chapters. **Chapters 01–06 and the Studio I project are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+The six studios contain 27 chapters. **Chapters 01–07 and the Studio I project are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 
@@ -27,11 +27,13 @@ The six studios contain 27 chapters. **Chapters 01–06 and the Studio I project
 
 Propose two ways to help the same person. Include a simpler alternative and say whose work becomes harder in each design.
 
+**Project 01 · Passive Arm Support** begins in Chapter 07. Build the first three parts with [the SOLIDWORKS workshop](Chapter07/SolidWorks.pdf) or investigate the same fit problem in [the offline experiment](Chapter07/Bench.html). The planned Chapter 08 review will compare designs and prepare a tabletop prototype.
+
 | Chapter | Design task |
 |---|---|
 | [05 · Needs and Specifications](Chapter05/README.md) | Turn a request for help into criteria the wearer can contest. |
 | [06 · Form, Function and Structure](Chapter06/README.md) | Compare a guided joint with a compliant support. |
-| 07 · Materials and Physical Constraints | Trace the load through a strap, a bracket and their contact. |
+| [07 · Materials and Physical Constraints](Chapter07/README.md) | Build a SOLIDWORKS fit study and test the link against its physical limits. |
 | 08 · Trade-offs and Design Decisions | Defend a choice when mass, fit and assistance compete. |
 
 ### III · What a Model Leaves Out

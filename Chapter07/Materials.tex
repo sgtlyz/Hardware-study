@@ -1,0 +1,359 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 07 | Materials and Physical Constraints}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}07\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\newcommand{\arm}[2]{\begin{scope}[scale=#2]
+\draw[faint,fill=faint!22] (-.2,-.2) rectangle (1.7,2.2);
+\draw[gray,dashed] (0,0)--(1.5,2);
+\begin{scope}[rotate=#1]
+\draw[blue,fill=blue!14] (-.1,-.15) rectangle (3.10,.15);
+\foreach \x in {0,1.5,3}{\draw[blue,fill=white,thin] (\x,0) circle(.04);}
+\end{scope}
+\fill[red] (1.5,2) circle(.08);
+\end{scope}}
+\newcommand{\sideview}[3]{\begin{scope}[x=.17cm,y=.27cm]
+\draw[gray,fill=faint!45] (-6,-3) rectangle (0,6);
+\draw[red,fill=red!20] (0,0) rectangle (10,3);
+\draw[blue,fill=blue,fill opacity=.35] (#1,-3) rectangle (#1+#2,6);
+\draw[gray,->,thin] (-6,-4)--(22,-4) node[right]{$z$};
+\node[below,blue] at (8,-4.4){#3};
+\end{scope}}
+\begin{document}
+
+% 01
+\begin{frame}[plain,c]
+\noindent\begin{minipage}[c]{.56\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 07\par}
+\vspace{6mm}
+{\fontsize{22}{26}\selectfont\bfseries Materials and\\Physical Constraints\par}
+\vspace{5mm}
+{\large Project 01 \enspace / \enspace Passive arm support\par}
+\vspace{5mm}
+The first two positions fit. Somewhere in between, the arm jams.\par
+\vspace{5mm}
+{\small\color{gray}Bracket kit, SparkFun Electronics\\CC BY-NC-SA 3.0\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{.43\linewidth}\includegraphics[width=\linewidth]{../Chapter00/bracket.jpg}\end{minipage}
+\end{frame}
+\topic{The first assembly}
+% 02
+\slide{A small omission in the drawing}{
+\pair{\fig{\arm{53.13}{1.61}
+\node[below left] at (0,-.04){$O$};
+\node[left] at (1.06,2){$B$};
+\node[right,red] at (2.62,3.16){anchor $A$};
+\node[right] at (3.09,3.91){$H$};
+}}{
+Last time, we let a spring pull on Mara's support at $B$. Its other end attached to the frame at $A$. At $53.13^\circ$ the line of pull ran straight through the pivot.\sepv
+In the drawing, a point could sit on top of a line. Give the anchor a head and the link a thickness. They may now want the same piece of space.}
+}{Use the red cylinder as a stand-in for a mounting post. The spring and sliding tip will come back in a later build.}
+% 03
+\slide{Start with the loads the frame has to carry}{
+{\centering\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Arm and pose & Pin $O$ & Anchor $A$ & Slider\\\midrule
+G, level & $(0,0)$ & absent & absent\\
+C, level & $(0,+3)$ & $(0,-6)$ & centred\\
+G, vertical & $(0,-4)$ & absent & absent\\
+C, vertical & $(+1.755,-2.765)$ & $(-3.705,-1.235)$ & at stop\\\bottomrule
+\end{tabular}\par}\sepv
+These are forces \emph{on the frame} in newtons, positive right and up. At vertical C the stop pushes up on the slider with 1 N. That exchange is internal to the moving assembly. Adding it to the frame loads would count it twice.
+}{Chapter 06, four static cases with a 4 N test load and a massless arm. Keep that last assumption in view.}
+% 04
+\slide{A force can get lost in a spreadsheet}{
+\pair{\fig{
+\draw[ink,thick] (0,0)--(3,1.2)--(3,3.8);
+\fill[blue] (0,0) circle(.07);\fill[red] (3,3.8) circle(.07);
+\draw[blue,->,very thick] (0,0)--(0,1.43) node[above]{3 N};
+\draw[red,->,very thick] (3,3.8)--(3,.94) node[right]{6 N};
+\node[left] at (-.08,0){$O$};\node[right] at (3.14,3.8){$A$};
+\draw[gray,<->] (0,-.36)--(3,-.36) node[midway,below]{150 mm};
+}}{
+At level C the two vertical entries sum to 3 N down. Put just that force at the pivot and the calculated moment vanishes.\sepv
+The real pair has moment
+\eqn{M_O=150(-6)=-900\ \mathrm{N\,mm}.}
+A force at $O$ plus this clockwise couple preserves the external balance. Keep the separate forces for the fasteners.}
+}{When changing the point of application, carry the moment with you. The upright offset of 200 mm matters for horizontal forces.}
+% 05
+\slide{A first model with three parts}{
+\rowx{Frame}{A $190\times240\times6$ mm plate fixes $O=(0,0)$ and $A=(150,200)$. Its lower left corner is at $(-20,-20)$. Both holes are 8 mm in diameter.}
+\rowx{Link}{A $320\times30$ mm blank with three 8 mm holes. Their centres lie 10, 160 and 310 mm from the left end. Start with 6 mm stock.}
+\rowx{Post}{A solid cylinder 16 mm across projects 10 mm out of the front face at $A$. Space for a head is the only thing it represents.}
+}{The link represents the arm at zero slider offset. This model cannot answer questions about spring routing or attachment strength.}
+% 06
+\slide{Build one relationship you expect to survive}{
+\fig{
+\draw[blue,fill=blue!7] (0,-.52) rectangle (11.2,.52);
+\foreach \x/\n in {.35/O,5.6/B,10.85/H}{\draw[ink,fill=white] (\x,0) circle(.14);\node[above] at (\x,.56){$\n$};}
+\draw[gray,<->,thin] (.35,-.97)--(5.6,-.97) node[midway,below]{Pitch};
+\draw[gray,<->,thin] (5.6,-.97)--(10.85,-.97) node[midway,below]{Pitch};
+}\sepv
+Use one variable for the two pitches. Change it from 150 to 149 mm. A good rebuild moves $B$ by 1 mm and $H$ by 2 mm. The length of the blank stays 320 mm.\sepv
+Would you still tie those dimensions together if a colleague wanted to move the spring attachment without changing the reach?
+}{SOLIDWORKS workshop, pages 1--4. Restore the pitch to 150 mm before assembly.}
+\topic{Finding interference}
+% 07
+\slide{Constrain only the motions you intend to remove}{
+\pair{\fig{
+\sideview{13}{6}{A section through the post}
+\node[above,gray] at (-.43,1.8){plate};
+\node[above,red] at (.88,.93){post};
+\node[above,blue] at (2.78,1.8){link};
+\draw[gray,<->] (0,-.51)--(2.21,-.51) node[midway,below]{$g$};
+}}{
+Fix the plate. Mate the bores at $O$ concentrically. That puts their axes on the same line. The link can still spin and slide along the axis.\sepv
+A distance mate sets the gap $g$ from the plate front to the near face of the link. Now only rotation remains. Locking it would erase the experiment.}
+}{The sketch shows the revised gap. For the first attempt set $g=2$ mm. Check which side of the plate the link occupies.}
+% 08
+\slide{The two end positions tell the same comforting story}{
+\fig{
+\begin{scope}[xshift=0cm]\arm{0}{1.23}\node[below] at (1.58,-.42){level};\end{scope}
+\begin{scope}[xshift=5.1cm]\arm{53.13}{1.23}\node[below] at (1.26,-.42){aligned};\end{scope}
+\begin{scope}[xshift=10.25cm]\arm{90}{1.23}\node[below] at (1.05,-.42){vertical};\end{scope}
+}\sepv
+At the two ends the anchor misses the link. In the middle view the post centre sits 250 mm from the pivot, well inside the blank. Look at the depth next.
+}{Workshop, pages 5--6. A successful drag in a CAD assembly may simply mean that collision checking was off.}
+% 09
+\slide{Find the entire interval with one projection}{
+Project $A=(150,200)$ onto the unit normal $(-\sin\theta,\cos\theta)$ of the link. Its distance from the centreline in the front view is
+\eqn{d_\perp=|200\cos\theta-150\sin\theta|=250|\sin(\theta_*-\theta)|.}
+Here $\theta_*=\arctan(4/3)$. A half-width of 15 mm and post radius of 8 mm give 23 mm at first contact. Positive projected overlap occurs when
+\eqn{|\theta-\theta_*|<\arcsin(23/250)\simeq 5.28^\circ.}
+That gives roughly $47.85^\circ$ to $58.41^\circ$. Both endpoint checks miss it.
+}{Near this interval the centre projects between 248.9 and 250 mm along the link, clear of the ends and bores.}
+% 10
+\slide{Depth decides whether the overlap is real}{
+\fig{
+\begin{scope}[scale=.82]\sideview{2}{6}{$g=2$ mm}\end{scope}
+\begin{scope}[xshift=4.55cm,scale=.82]\sideview{10}{6}{$g=10$ mm}\end{scope}
+\begin{scope}[xshift=9.1cm,scale=.82]\sideview{12}{6}{$g=12$ mm}\end{scope}
+}\sepv
+At alignment the post occupies $[0,10]$ mm. The original link occupies $[2,8]$ mm. The entire circular section passes through the blank, so the shared volume is $\pi(8)^2(6)=1206.37$ mm$^3$.\sepv
+At 10 mm the faces touch. At 12 mm the faces have 2 mm to spare.
+}{A negative signed gap is a positioning deficit. It need not equal the thickness of material shared by the two solids.}
+% 11
+\slide{Use two instruments in the assembly}{
+\rowx{Interference}{At the aligned pose, ask SOLIDWORKS for the overlapping pair and volume. If a 2 mm setup gives no overlap, first inspect mate direction and component selection.}
+\rowx{Clearance}{Set $g=12$ mm. Search for clearances within 4 mm. Expect the link and post to appear with 2 mm between them. Cross-check the faces with Measure.}
+\rowx{Motion}{Suppress the angle mate for a drag with collision detection. Approach the troublesome interval from both sides. Compare your observations with the projection.}
+}{\refx{https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_Clearances_verifying_in_assemblies.htm}{SOLIDWORKS Help, Checking Static Clearances}. Workshop pages 6--7.}
+% 12
+\slide{A nominal two millimetres can shrink to seven tenths}{
+Give the spacer a possible error of 0.4 mm, the post height 0.3 mm and the running position of the link 0.6 mm in either direction. These are proposed allowances.
+\eqn{c_{\min}=(g-0.4)-(10+0.3)-0.6=g-11.3}
+For $g=12$ mm this leaves 0.7 mm. A proposed minimum clearance of 1 mm requires $g\ge12.3$ mm.\sepv
+We allowed all three errors to act together. A probability of collision would require evidence about how often those errors occur together.
+}{This is a bounded calculation. Keep the errors in millimetres and the minimum inclusive.}
+% 13
+\slide{The other face of the link matters too}{
+The proposed cover leaves 20 mm from the plate front. Use a thickness allowance of $\pm0.2$ mm. In the opposite extreme the far face reaches
+\eqn{z_{\max}=(g+0.4)+(t+0.2)+0.6=g+t+1.2.}
+Moving the 6 mm link out to $g=13$ mm fixes the first problem. Its far face can now reach 20.2 mm.\sepv
+With the present link, both conditions hold for just one small interval.
+\eqn{12.3\le g\le12.8\quad\text{in mm}.}
+}{The two extremes need not occur together. Each bound must hold over the allowed set of builds.}
+\topic{Choosing a section}
+% 14
+\slide{Put the link in a different fixture}{
+\pair{\fig{
+\draw[gray,fill=faint!50] (0,1.25) rectangle (.75,2.17);
+\draw[gray,fill=faint!50] (0,.06) rectangle (.75,.98);
+\draw[blue,fill=blue!18] (0,.98) rectangle (5.18,1.25);
+\draw[red,->,very thick] (4.84,3.02)--(4.84,1.27);
+\node[above,red] at (4.84,3.04){4 N};
+\draw[blue,dashed] (.75,1.09) .. controls (2.75,1.09) and (4.12,.55) .. (4.84,.2);
+\draw[gray,dotted] (.75,.01)--(.75,-.64) (4.84,.03)--(4.84,-.64);
+\draw[gray,<->] (.75,-.43)--(4.84,-.43) node[midway,below]{120 mm};
+\node[above] at (.78,2.26){clamp};
+\node[right] at (5.18,1.1){$H$};
+}}{
+Take the link out of the assembly. Clamp it at $x=180$ mm from $O$. Apply a 4 N load through the centre of the end hole at $x=300$ mm, normal to the broad face.\sepv
+This is a separate bending test. In Chapter 06 the 4 N load acted in the plane of rotation. Here we ask how easily the link bends sideways.}
+}{The clamp represents a test fixture. The pivot of the assembled arm cannot supply a clamping moment.}
+% 15
+\slide{The clamp has to do two jobs}{
+Cut the exposed strip a distance $x$ from the clamp. The force on the remaining length has lever arm $L-x$. The internal moment magnitude is
+\eqn{M(x)=F(L-x),\qquad 0\le x\le L.}
+\fig{
+\draw[gray,->] (0,0)--(9.6,0) node[right]{$x$};
+\draw[blue,fill=blue!9] (0,0)--(0,1.42)--(9,0)--cycle;
+\node[left,blue] at (0,1.42){480 N\,mm};
+\node[below] at (0,0){clamp};\node[below] at (9,0){$L$};
+}\sepv
+At the root the clamp carries a transverse force of 4 N and a moment of 480 N\,mm. The tip moment vanishes even though the force is still there.
+}{From this slide onward $x$ starts at the clamp and $L$ denotes the exposed span.}
+% 16
+\slide{Bending stretches one side more than the other}{
+\pair{\fig{
+\draw[blue] (0,0) arc (60:120:4.8);
+\draw[blue] (-.47,-.82) arc (60:120:3.86);
+\draw[gray,dashed] (-.235,-.41) arc (60:120:4.33);
+\draw[ink] (0,0)--(-.47,-.82) (-4.8,0)--(-4.33,-.82);
+\draw[gray,dashed] (0,0)--(-2.4,-4.157)--(-4.8,0);
+\node[above,blue] at (-2.4,.71){outer layer};
+\node[below] at (-2.4,-1.04){$R$};
+}}{
+When a straight strip bends into an arc, fibres farther from the centre of curvature trace a longer arc. A neutral fibre of length $R\,d\phi$ has a neighbour of length $(R+y)d\phi$.\sepv
+Their fractional length difference gives strain. Linear elasticity gives stress.
+\eqn{\epsilon=\frac{y}{R},\qquad\sigma=E\epsilon}
+}
+}{Assume small strains, a homogeneous section and plane cross sections that remain plane. $E$ is Young's modulus.}
+% 17
+\slide{Why thickness appears three times}{
+A strip of area $dA$ at distance $y$ carries force $\sigma\,dA$ with moment arm $y$. Its contribution to the bending moment is proportional to $y^2$.
+\eqn{M=\int_A y\sigma\,dA=\frac{E}{R}\underbrace{\int_A y^2\,dA}_{I}}
+For width $b=30$ mm, integrate across the thickness $t$.
+\eqn{I=b\int_{-t/2}^{t/2}y^2\,dy=\frac{bt^3}{12}.}
+Two powers of thickness come from the distance to the neutral axis. A third comes from how much material fits in the section.
+}{David Roylance, Mechanics of Materials, \S4.2 (linked in Readings.md). Rotate the section and the roles of width and depth exchange.}
+% 18
+\slide{Root stress and tip displacement}{
+At the surface $|y|=t/2$. Substitute $1/R=M/(EI)$ into the stress law and evaluate at the root.
+\eqn{\sigma_{\max}=\frac{FL(t/2)}{I}=\frac{6FL}{bt^2}.}
+For $F=4$ N and $L=120$ mm, the 6 mm section sees a nominal 2.67 MPa. Halve the thickness and the result rises to 10.67 MPa.\sepv
+Young's modulus dropped out of this force-controlled stress calculation. To assess strength we would still need material limits, local geometry and the load history.
+}{Use $1\ \mathrm{N/mm^2}=1\ \mathrm{MPa}$. This nominal value leaves out the clamp edge and stress around the bore.}
+% 19
+\slide{Integrate the curvature twice}{
+Let positive displacement $v$ follow the load. At small slopes $v''\simeq1/R$. For our uniform strip the moment diagram gives
+\eqn{EI\,v''=F(L-x).}
+The clamp fixes the initial slope and displacement, $v'(0)=v(0)=0$. Integrate once for rotation and again for deflection.
+\eqn{EI\,v'=F(Lx-x^2/2),\qquad EI\,v=F(Lx^2/2-x^3/6)}
+\eqn{\boxed{\delta=v(L)=\frac{FL^3}{3EI}=\frac{4FL^3}{Ebt^3}}}
+}{\refx{https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/1340543ced026dab5c8444a53fe92153_lec20.pdf}{MIT 2.001, Lecture 20}. Try replacing the fixed end with a pin. Which integration condition goes missing?}
+% 20
+\slide{A unit error big enough to fake a failure}{
+For teaching stock M, take $E=70$ GPa. In our units this is $70{,}000$ N/mm$^2$. At $t=3$ mm,
+\eqn{I=30(3^3)/12=67.5\ \mathrm{mm^4}}
+\eqn{\delta=\frac{4(120)^3}{3(70{,}000)(67.5)}=0.488\ \mathrm{mm}.}
+Typing 70 into a field that expects MPa gives about 488 mm. The answer exceeds the entire span. Check the units before trying to explain the physics.
+}{For this test only, propose a maximum displacement of 1.0 mm. No measured loads or material properties are implied.}
+% 21
+\slide{One thickness tells a misleading story}{
+{\centering\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Teaching stock & $E$ (GPa) & Density (g/cm$^3$) & Tip at 6 mm\\\midrule
+M & 70 & 2.70 & 0.061 mm\\
+P & 2.5 & 1.20 & 1.707 mm\\\bottomrule
+\end{tabular}\par}\sepv
+At equal thickness, M is 28 times as stiff. Compare an available 2 mm sheet of M with an 8 mm sheet of P. The thicker P strip has $64/28$ times the bending stiffness of the thin M strip.\sepv
+The predicted tip displacements are 1.646 mm for M and 0.720 mm for P. Changing the section reversed the ranking.
+}{M and P are hypothetical, isotropic stocks. Neither stands for an approved alloy, print orientation or catalogue grade.}
+% 22
+\slide{The thicker strip wins a test and loses its place}{
+Keep $g=13$ mm. Include the thickness tolerance by using $t-0.2$ for the largest predicted displacement and $t+0.2$ for the outer extent.
+\sepv{\centering\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Candidate & Worst tip & Outer extent & Reason to revise\\\midrule
+M, 2 mm & 2.257 mm & 16.2 mm & too flexible\\
+P, 8 mm & 0.777 mm & 22.2 mm & cover conflict\\
+M, 6 mm & 0.067 mm & 20.2 mm & cover conflict\\
+M, 3 mm & 0.600 mm & 17.2 mm & none in these tests\\\bottomrule
+\end{tabular}\par}\sepv
+The minimum post clearance is 1.7 mm in every row. Moving a face on one side of the part changed only two of our three decisions.
+}{The cover and the isolated bending fixture are distinct checks. The stated running allowance must eventually be measured on the assembly.}
+% 23
+\slide{We put a massless arm on a scale}{
+\pair{
+The link's three through holes each remove a circle of area $\pi4^2$ from its face.
+\eqn{V=(320\cdot30-3\pi4^2)t}
+For M at 3 mm the volume is 28,348 mm$^3$, giving a mass of 76.54 g.}{
+Symmetry puts its centre 150 mm from $O$. At the horizontal pose its own weight adds a clockwise moment of approximately
+\eqn{0.07654(9.81)(0.150)=0.113\ \mathrm{N\,m}.}
+That adds about 0.375 N to the required holding force at a 300 mm tip.}
+}{The level C estimate in Chapter 06 was 1 N. With this link alone it becomes about 1.38 N. The other components are still missing.}
+% 24
+\slide{Where the strip calculation becomes fragile}{
+\rowx{Near the hole}{The bending moment is small near $H$, yet the applied force must enter through a finite contact. A nominal beam stress cannot predict bearing damage at the hole.}
+\rowx{At the clamp}{A rotating fixture adds tip displacement. Mark two points near the root so that a camera can separate fixture rotation from beam curvature.}
+\rowx{Over time}{A polymer may creep under sustained load. Compare initial and later readings at fixed load and temperature before accepting a single modulus.}
+}{A bending test can discredit the strip model. Even a good fit leaves clearance under motion and fatigue unresolved.}
+\topic{Following the load to a contact}
+% 25
+\slide{A bracket introduces a new surface}{
+\pair{\centering\includegraphics[width=.99\linewidth]{../Chapter00/assembly.jpg}}{
+Follow the attachment in this camera mount. Each turn in the metal and each fastener gives the load another way into the support.\sepv
+In Mara's project, a future strap would pull on a bracket. The bracket would pass the load into the link, through the pivot and into the frame. A compliant pad could change the contact pattern without changing the net force.}
+}{Pan-tilt camera mount, SparkFun Electronics, CC BY-NC-SA 3.0. Our three-part fit model stops short of this interface.}
+% 26
+\slide{Two pads that give the same scale reading}{
+\fig{
+\begin{scope}
+\draw[blue,fill=blue!18] (0,0) rectangle (4,2.15);
+\node at (2,1.07){20 kPa};
+\node[below] at (2,-.12){uniform};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\draw[blue,fill=blue!9] (0,0) rectangle (4,2.15);
+\draw[red,fill=red!30] (0,0) rectangle (.8,2.15);
+\node[red,rotate=90] at (.4,1.07){50 kPa};
+\node at (2.4,1.07){12.5 kPa};
+\node[below] at (2,-.12){edge loaded};
+\end{scope}
+}\sepv
+A dummy strap presses a $40\times50$ mm pad against a rigid block with 40 N. The mean pressure is $40/2000=0.020$ N/mm$^2$. Put half the force on the first $40\times10$ mm strip. The scale still reads 40 N.
+}{Synthetic contact maps. The strip averages do not bound a local peak. No human exposure criterion is supplied.}
+% 27
+\slide{The uneven pad also changes the moment}{
+Measure distance from the loaded edge. The uniform pressure acts at 25 mm. The two equal 20 N resultants of the second pad act at 5 mm and 30 mm.
+\eqn{x_{\rm cp}=\frac{\sum F_i x_i}{\sum F_i}=\frac{20(5)+20(30)}{40}=17.5\ \mathrm{mm}}
+About the centre of the pad the resultant has shifted by 7.5 mm. That changes the bracket moment by $40(7.5)=300$ N\,mm in magnitude.\sepv
+Two separated force sensors could help recover the resultant location. Many pressure distributions still share that location.
+}{Ask for a spatial measurement on a dummy block before making a claim about a peak. A normal pressure map leaves shear unresolved.}
+% 28
+\slide{One revision changes somebody else's work}{
+Moving the spring post farther out might preserve the original link. A taller attachment could need a stiffer bracket. A thinner link might keep the cover small and make the tip easier to push sideways.\sepv
+Now picture Mara turning a page under that cover. A bulky edge can get in the way even if none of the moving parts touch one another.\sepv
+Draw the space needed for a page turn. Put the cover on the same drawing. Give Mara a way to reject your proposed 20 mm allowance.
+}{A number started as our packaging proposal. It has yet to earn its place as a requirement.}
+\topic{The design review}
+% 29
+\slide{Commission a calculation with an opening for dissent}{
+\emph{Keep the pivot, the handle and the spring anchor where we agreed. Give me two ways to keep the link clear of the post. Show me which assumption each one depends on. If a proposed fix changes how far the hand must reach, flag it before changing the model.}\sepv
+Pass the builder the public cases. Withhold one new span or load. Ask for a drawing of the force direction as well as a number.\sepv
+Keep the authority to change the cover, the acceptable deflection and the task with the design team and Mara.
+}{Use Brief.md and lab page 3. Separate deviations in CAD geometry from discrepancies in the mechanical model.}
+% 30
+\slide{Two candidates for the next bench review}{
+\rowx{A thinner link}{M at 3 mm and $g=13$ mm. Minimum clearance 1.7 mm, outer extent 17.2 mm. Worst strip displacement about 0.60 mm. Check local bearing and clamp behaviour.}
+\rowx{A smaller gap}{M at 6 mm and $g=12.5$ mm. Minimum clearance 1.2 mm, outer extent 19.7 mm. Worst strip displacement about 0.067 mm. It weighs twice as much.}
+\rowx{An open choice}{Holding stiffness, weight and space do not have the same value in every task. Save both configurations and write down one reason to prefer each.}
+}{Both candidates satisfy the three classroom screens. Neither carries an approved load rating.}
+% 31
+\slide{A small release worth handing to a colleague}{
+\rowx{For the modeller}{Pack the three parts, assembly and link drawing. Reopen from a fresh folder. Confirm which configuration appears and whether the pivot turns when you suppress the angle mate.}
+\rowx{For the reviewer}{Include one overlap result, a later clearance measurement, both force diagrams and a case that surprised you. Label each item as predicted or observed.}
+\rowx{For Chapter 08}{Keep the alternative and the unanswered question. List the missing bearing, spring, attachment and cover before planning what to fabricate.}
+}{Project 01 continues with trade-offs and a tabletop prototype plan.}
+\end{document}

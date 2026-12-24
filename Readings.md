@@ -53,9 +53,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 11–20.** [§5.2, Statics of Open Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/) derives joint torques from endpoint forces by equating power. Apply it to the two columns of the tip displacement on slide 9. Explain why the lifting spring must use the velocity of B, even when you know the velocity of H.
 - **Slides 21–27.** [OpenStax, University Physics Volume 1, §8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system) gives an independent check. Compare spring energy just below and above a candidate angle. Do that again after increasing the free length to 120 mm. Locate the interval in which a pull-only spring stores no energy.
 
+## 07 · Materials and Physical Constraints
+
+- **Slides 2–13.** The [SOLIDWORKS workshop](Chapter07/SolidWorks.pdf) follows the desktop help topics [listed by operation](Chapter07/README.md#solidworks-help-by-task). Start with the [angle mate reference](https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_reference_entity_for_angle_mates.htm). Predict whether an apparently successful drag will prove clearance. Compare [collision detection](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_collision_detection_swassy.htm) with [clearance verification](https://help.solidworks.com/2025/english/SolidWorks/sldworks/t_Clearances_verifying_in_assemblies.htm) on the same pair.
+- **Slides 14–20.** [MIT 2.001, Mechanics and Materials I, Lecture 20](https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/1340543ced026dab5c8444a53fe92153_lec20.pdf) works from moment to curvature and applies fixed-end conditions. Sketch the moment diagram for an end couple and then for an end force. Explain why a freely turning pin cannot stand in for the clamp.
+- **Slides 16–24.** David Roylance, *Mechanics of Materials*, [§4.2, Stresses in Beams](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/04%3A_Bending/4.02%3A_Stresses_in_Beams) and [§4.3, Beam Displacements](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/04%3A_Bending/4.03%3A_Beam_Displacements). Work out which prediction changes with modulus at fixed load. Identify which section the stress formula describes and what happens near a hole.
+- **Slides 25–31.** Return to the frame forces in [Chapter 06](Chapter06/Review.md#loads-for-chapter-07). Replace the two pressure maps with their resultants, then try to recover a local maximum from a resultant and a moment. Explain the missing information to a designer who wants to make the bracket narrower.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 07–27.
+These are starting points for Chapters 08–27.
 
 - **II · Purpose and design.** Revisit the MIT 2.007 milestones with two competing design briefs. Build a separate case for each user's priorities.
 - **III · Modeling.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Choose an experiment that informs the dynamics you care about and hold a second trial out for evaluation.
