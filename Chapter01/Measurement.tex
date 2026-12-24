@@ -1,0 +1,385 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 01 | Measuring a joint angle}}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\volt}{\,\mathrm{V}}
+\newcommand{\res}{R_{\mathrm{th}}}
+\newcommand{\voc}{V_{\mathrm{oc}}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}1\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+\newcommand{\divider}[1]{
+\draw (0,4.1)node[above]{$V_s$}--(0,3.6) (0,2.5)--(0,1.6) (0,.5)--(0,0)--(3,0);
+\draw (-.17,2.5)rectangle(.17,3.6) (-.17,.5)rectangle(.17,1.6);
+\node[left] at (-.27,3.05){$(1-x)R$};\node[left] at (-.27,1.05){$xR$};
+\draw[blue] (0,2.05)--(3,2.05); \fill[blue](0,2.05)circle(.065);
+\node[above,blue] at (1.25,2.05){$v$};\node[below] at (1.5,0){reference, $0\volt$};#1}
+\newcommand{\srcpart}{\href{https://www.sparkfun.com/rotary-potentiometer-10k-ohm-linear.html}{SparkFun Electronics, COM-09939}}
+\newcommand{\srcinner}{\href{https://commons.wikimedia.org/wiki/File:Single-turn_potentiometer_with_internals_exposed,_oblique_view.jpg}{Junkyardsparkle, Wikimedia Commons}}
+\newcommand{\srcboard}{\href{https://learn.sparkfun.com/tutorials/activity-guide-for-sparkfun-tinker-kit/circuit-2-potentiometer}{SparkFun Electronics, Tinker Kit, Circuit 2}}
+\newcommand{\sparklicense}{\href{https://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0}}
+\begin{document}
+\begin{frame}[plain,c]
+\begin{minipage}[c]{.51\linewidth}
+{\small\color{gray}Hardware Systems\quad / \quad Chapter 1\par}
+\vspace{8mm}
+{\fontsize{24}{27}\selectfont\bfseries\raggedright Measuring a\\joint angle\par}
+\vspace{5mm}
+{\large\raggedright The hinge is locked at $90^\circ$.\\Why does the recorder say $72^\circ$?\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+\includegraphics[width=\linewidth]{rotary.jpg}
+\end{minipage}
+\par\vspace{1.5mm}{\scriptsize\color{gray}Linear potentiometer, $10\kR$.\quad Photo by \srcpart\ (\sparklicense).\par}
+\end{frame}
+\topic{The hinge}
+\slide{The two sensors agree on the bench}{
+\pair{\fig{
+\draw[->](0,0)--(5.43,0)node[below]{$\theta$};
+\draw[->](0,0)--(0,4.1)node[above]{$v$ (V)};
+\foreach \a/\x in {0/0,90/2.4,180/4.8}{\node[below] at (\x,0){$\a^\circ$};}
+\foreach \y/\v in {1.8/1.65,3.6/3.30}{\draw[faint](0,\y)node[left,ink]{\v}--(4.8,\y);}
+\draw[blue,line width=1.5pt](0,0)--(4.8,3.6);
+\foreach \j in {0,...,6}{\draw[red,fill=paper]({.8*\j},{.6*\j})circle(.072);}
+\node[blue,right]at(.12,3.08){A\quad line};\node[red,right]at(.12,2.57){B\quad circles};}}
+{Suppose we try two sensors on the same hinge. We turn it slowly and read each output with an ideal voltmeter.
+\sepv
+The curves lie right on top of each other. At $90^\circ$ both sensors give $1.65\volt$, exactly half the supply voltage.
+\sepv
+Now we leave B in place and plug in the recorder. The voltage drops to \hot{$1.32\volt$}. Unplug it and we're back at $1.65\volt$.}}
+{The display scales $0$ to $3.30\volt$ into $0^\circ$ to $180^\circ$. That's where the $72^\circ$ comes from. The voltage drop is what we need to explain.}
+\slide{One measurement with the hinge locked}{
+A colleague hands you an unmarked spare. It could be type A, with a $10\kR$ resistive track, or type B, with a $100\kR$ track.
+\sepv
+We can connect a resistor between the output and ground and measure the voltage once. The hinge stays at $90^\circ$.
+\par\vspace{5mm}
+{\centering\Large $1\kR$\hspace{15mm}$10\kR$\hspace{15mm}$100\kR$\par}
+\vspace{5mm}
+Which resistor would you take from the drawer? The meter has the same absolute error on every reading, so we'd like the two possible voltages to be as far apart as we can get them.}
+{}
+\topic{The potentiometer}
+\slide{Under the metal cover}{
+\begin{minipage}{.55\linewidth}
+\begin{tikzpicture}[>=stealth]
+\node[anchor=south west,inner sep=0] at (0,0){\includegraphics[width=7.35cm]{contact.jpg}};
+\begin{scope}[x=7.35cm,y=5.88cm]
+\draw[white,line width=1.9pt](.373,.77)--(.215,.77)--(.038,.77);
+\draw[ink,line width=.75pt](.373,.77)--(.215,.77)--(.038,.77);
+\fill[white](.373,.77)circle(2pt);
+\node[anchor=south west,inner sep=1pt,font=\small\bfseries] at (.033,.78){Track};
+\draw[white,line width=1.9pt](.413,.594)--(.54,.908)--(.91,.908);
+\draw[ink,line width=.75pt](.413,.594)--(.54,.908)--(.91,.908);
+\fill[ink](.413,.594)circle(1.6pt);
+\node[anchor=south east,inner sep=1pt,font=\small\bfseries] at (.91,.919){Wiper};
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.43\linewidth}\raggedright
+The black arc is a strip of resistive material. Its ends connect to two of the three terminals.
+\sepv
+The thin brass finger is the \hl{wiper}. Turn the shaft and the finger slides along the strip. The third terminal carries the voltage at the point of contact.
+\sepv
+The strip stays the same length. What changes is where we tap it.
+\end{minipage}}
+{Photo by \srcinner\ (\href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0}). Labels added. Different model from the cover.}
+\slide{One track, two resistances}{
+\pair{\fig{
+\draw[gray,line width=6pt] (0,0)arc(180:0:2.4);
+\draw[blue,line width=6pt] (0,0)arc(180:108:2.4);
+\draw[ink,line width=2pt,->] (2.4,0)--++(108:2.29);
+\fill(2.4,0)circle(.095);
+\draw[->,blue](1.32,0)arc(180:108:1.08);
+\node[blue] at (1.16,.93){$\theta$};
+\draw(0,0)--(0,-.43)node[below]{$0\volt$} (4.8,0)--(4.8,-.43)node[below]{$V_s$};
+\draw(2.4,0)--(2.4,-.95)node[below]{wiper output $v$};
+\node[blue] at (.15,1.98){$xR$};\node at (4.65,2.18){$(1-x)R$};}}
+{Call the total resistance of the strip $R$. The wiper sits a fraction $x$ of the way along it, measured from the grounded end.
+\eqn{x=\theta/180^\circ,\qquad 0\leq x\leq1}
+On a uniform strip, twice the length means twice the resistance. At $45^\circ$, the short side has $R/4$ and the long side has $3R/4$.}}
+{We use a $180^\circ$ electrical travel in this example. A real part may have a different travel or a nonlinear taper.}
+\slide{Current in the strip}{
+Connect the ends of the $10\kR$ strip to a $3.30\volt$ supply. Leave the wiper alone for a moment.
+\eqn{I=\frac{V_s}{R}=\frac{3.30\volt}{10\kR}=0.330\,\mathrm{mA}}
+A volt is a joule per coulomb. An ampere is a coulomb per second. Multiply them and you get the rate at which the track turns electrical energy into heat.
+\eqn{P=V_s I=1.089\,\mathrm{mW}}
+For the $100\kR$ strip, both current and power are ten times smaller. The voltmeter missed a real difference between these two parts.}
+{Ohm's law gives the drop along a piece of the strip as $IR$ for that piece. We assume its resistance stays constant as it warms up.}
+\slide{With the recorder unplugged}{
+\pair{\fig{\divider{\foreach \y in {0,2.05}{\draw[fill=paper](3,\y)circle(.075);}}
+\draw[->,blue](.56,3.49)--(.56,2.55)node[right,midway]{$i_u$};
+\draw[->,blue](.56,1.49)--(.56,.55)node[right,midway]{$i_d$};}}
+{Call the charge at the junction $q$. Current $i_u$ enters from above. Current $i_d$ goes down the strip and $i$ leaves through the output.
+\eqn{\frac{dq}{dt}=i_u-i_d-i}
+At steady state, $dq/dt=0$. An ideal voltmeter draws no current, so $i=0$ too.
+\sepv
+The same current must flow through both pieces of the strip.}}
+{}
+\slide{The track resistance cancels}{
+The upper piece drops $V_s-v$. The lower piece drops $v$. Equating their currents gives
+\eqn{\frac{V_s-v}{(1-x)R}=\frac{v}{xR}}
+Multiply by $Rx(1-x)$ and the track resistance disappears.
+\eqn{x(V_s-v)=(1-x)v\qquad\Longrightarrow\qquad \voc=V_s x}
+\pair{\hl{At the wiper}\sepv At $90^\circ$ we get $1.65\volt$ from either sensor. Taking more angles cannot tell us which one we have.}
+{\hot{At the supply}\sepv An ammeter would distinguish $330$ from $33\,\mu\mathrm{A}$. Our test gives us access only to the output.}}
+{At an endpoint, use the direct connection to the supply or ground. The interior derivation divides by both track segments.}
+\topic{The loaded port}
+\slide{Plugging in the recorder}{
+\pair{\fig{\divider{\draw[red](3,2.05)--(3,1.58) (3,.52)--(3,0) (2.83,.52)rectangle(3.17,1.58);
+\node[red,right] at (3.24,1.05){$L$};\draw[red,->](1.7,2.05)--(2.65,2.05)node[midway,above]{$i$};}}}
+{Model the recorder input as a resistance $L$ from the wiper to ground. The output now supplies $i=v/L$.
+\eqn{\frac{V_s-v}{(1-x)R}=\frac{v}{xR}+\frac{v}{L}}
+Try putting $1.65\volt$ back into this equation at $x=1/2$. The two track currents still match, but the recorder also draws current.
+\sepv
+The extra charge has to come from the junction, so its voltage starts to fall.}}
+{}
+\slide{Voltage at the output terminals}{
+We could solve for one particular recorder. But if we leave its current as $i$, the calculation will work for the next recorder too. Multiply the balance by $Rx(1-x)$.
+\eqn{x(V_s-v)=(1-x)v+Rx(1-x)i}
+Collect all terms in $v$. The coefficient of $i$ has units of resistance.
+\eqn{v=\underbrace{V_s x}_{\voc}-\underbrace{Rx(1-x)}_{\res}\,i}
+\pair{\hl{Intercept}\par $\voc$ is the open-circuit voltage. It gives the position when the supply is known.}
+{\hl{Negative slope}\par $\res$ tells us how much voltage we lose per unit of current drawn from the port.}}
+{This straight-line relation between terminal voltage and current is the Th\'evenin model at one fixed angle.}
+\slide{The equivalent circuit}{
+\pair{\fig{
+\draw (0,0)--(0,1.03) (0,1.97)--(0,3)--(.91,3) (2.11,3)--(4.3,3) (0,0)--(4.3,0);
+\draw (0,1.5)circle(.47) (.91,2.83)rectangle(2.11,3.17);
+\node at (0,1.71){$+$};\node at (0,1.29){$-$};\node[left]at(-.49,1.5){$\voc$};
+\node[above]at(1.51,3.24){$\res$};
+\draw[red] (4.3,3)--(4.3,2.10) (4.13,.90)rectangle(4.47,2.10) (4.3,.90)--(4.3,0);
+\node[red,right]at(4.52,1.5){$L$};
+\draw[->,blue](2.45,3)--(3.56,3)node[above,midway]{$i$};
+\draw[gray,dashed](2.92,-.4)--(2.92,3.48);
+\node[below] at (1.18,-.38){sensor};\node[below] at (4.23,-.38){recorder};}}
+{The simplified circuit has exactly the same terminal equation. The load imposes a second relation, $v=Li$.
+\eqn{i=\frac{\voc}{L+\res}}
+\eqn{v=\voc\frac{L}{L+\res}}
+Two sensors with identical $\voc$ and $\res$ give the same DC reading for every positive resistive load.}}
+{Disconnect the recorder. The equivalent circuit draws zero current. The real track still gets warm. The model only describes the two terminals.}
+\slide{Back to the $90^\circ$ hinge}{
+\pair{\fig{
+\draw[->](0,0)--(5.5,0)node[below]{$i$};
+\draw[->](0,0)--(0,4.15)node[above]{$v$ (V)};
+\draw[blue,line width=1.3pt](0,3.63)--(5.1,3.3495);
+\draw[red,line width=1.3pt](0,3.63)--(5.1,.825);
+\draw[gray,line width=1.2pt](0,0)--(1.8,3.96);
+\node[right,blue]at(4.48,3.71){A};\node[right,red]at(4.69,.70){B};
+\node[right,gray] at (1.86,3.98){$100\kR$ load};
+\draw[dashed,gray](0,2.904)node[left,ink]{1.32}--(1.32,2.904)--(1.32,0)node[below,ink]{13.2};
+\fill[red](1.32,2.904)circle(.09);\fill[blue](1.60976,3.54147)circle(.08);
+\node[left]at(0,3.63){1.65};\node[below] at (3.8,-.1){current ($\mu$A)};}}
+{At $90^\circ$, $\res=R/4$. The recorder has $L=100\kR$. Its operating point sits where the load and sensor lines cross.
+\sepv
+\hl{A}\quad $\res=2.5\kR$, so $v=1.610\volt$.
+\sepv
+\hot{B}\quad $\res=25\kR$, so $v=1.320\volt$.
+\sepv
+The display still uses the unloaded scale.
+\eqn{\hat\theta=180^\circ\frac{1.320}{3.30}=72^\circ}}}
+{The recorder draws just $13.2\,\mu\mathrm{A}$ from B. Across $25\kR$, that accounts for the entire $0.33\volt$ drop.}
+\slide{What happens if we add $18^\circ$ in software?}{
+\pair{\fig{
+\draw[->](0,0)--(5.46,0)node[below]{$\theta$};
+\draw[->](0,0)--(0,4.13)node[above right]{underreading (degrees)};
+\foreach \a in {0,45,90,135,180}{\node[below] at ({\a/36},0){$\a$};}
+\foreach \n in {5,10,15,20}{\draw[faint](0,{.177*\n})node[left,ink]{$\n$}--(5,{.177*\n});}
+\foreach \q/\col in {.1/blue,1/red}{\draw[\col,line width=1.4pt]plot[domain=0:1,samples=81]({5*\x},{.177*180*\q*\x*\x*(1-\x)/(1+\q*\x*(1-\x))});}
+\fill[red](2.5,3.186)circle(.07);
+\node[red]at(1.52,3.13){B};\node[blue]at(3.28,.67){A};}}
+{Define $q=R/L$. The display reports
+\eqn{\hat\theta=\frac{180^\circ x}{1+q\,x(1-x)}.}
+For B, the correction works at $90^\circ$. At $0^\circ$ the display would now read $18^\circ$, and at $180^\circ$ it would read $198^\circ$.
+\sepv
+A curved calibration could work. What would happen if we changed the recorder again?}}
+{The fractional drop peaks at the midpoint. Absolute angle error also depends on how large the angle was to begin with.}
+\topic{Designing a test}
+
+\slide{Choosing the test resistor}{
+At the midpoint, both have $\voc=1.65\volt$. Write $a=2.5\kR$ and $b=25\kR$ for the two source resistances.
+\eqn{D(L)=v_A-v_B=\voc\,\frac{(b-a)L}{(L+a)(L+b)}}
+\rowx{Large $L$}{Almost no current flows. The meter approaches the same open-circuit voltage on both sensors.}
+\rowx{Small $L$}{Both outputs collapse toward zero. A large difference in current can coexist with a tiny voltage difference.}
+Somewhere between those limits, the gap reaches a maximum.}
+{}
+\slide{The largest gap occurs at $7.91\kR$}{
+\pair{\fig{
+\draw[->](0,0)--(5.65,0)node[below]{$L$};
+\draw[->](0,0)--(0,4.03)node[above]{$D$ (V)};
+\foreach \y in {0.2,0.4,0.6,0.8}{\draw[faint](0,{4*\y})node[left,ink]{\y}--(5.25,{4*\y});}
+\foreach \i/\lab in {0/0.1,1/1,2/10,3/100,4/1000}{\node[below] at ({1.27*\i},0){$\lab$};}
+\draw[blue,line width=1.4pt]plot[domain=-1:3,samples=100]({1.27*(1+\x)},{4*1.65*22.5/(10^(\x)+27.5+62.5/(10^(\x)))});
+\draw[red,dashed](2.41,0)--(2.41,3.429);
+\fill[red](2.41,3.429)circle(.077);
+\node[right,red]at(2.5,3.73){$7.91\kR$};
+\node[below] at (2.56,-.53){load in k$\Omega$ (log scale)};}}
+{Divide the numerator and denominator by $L$. Only two terms in the denominator vary.
+\eqn{D=\frac{\voc(b-a)}{a+b+L+ab/L}}
+For $L>0$, the identity
+\eqn{L+\frac{ab}{L}-2\sqrt{ab}=\frac{(L-\sqrt{ab})^2}{L}}
+puts the unique maximum at $L=\sqrt{ab}$.}}
+{Swapping $L$ for $ab/L$ leaves the separation unchanged. This explains the symmetry on a log axis.}
+\slide{The $10\kR$ resistor is close enough}{
+{\centering\renewcommand{\arraystretch}{1.34}
+\begin{tabular}{rrrr}\toprule
+Load $L$ & Sensor A & Sensor B & Gap $D$\\\midrule
+$1\kR$ & 0.471 V & 0.063 V & 0.408 V\\
+\color{blue}$10\kR$ & \color{blue}1.320 V & \color{blue}0.471 V & \color{blue}0.849 V\\
+$100\kR$ & 1.610 V & 1.320 V & 0.290 V\\
+\bottomrule\end{tabular}\par}
+\sepv
+The $10\kR$ part gives about $99\%$ of the best possible gap. With $\pm20$ mV reading error, the two prediction intervals are far apart.
+\sepv
+Suppose you pick $10\kR$ and get $0.90\volt$. Would you put the part in bin A or bin B?}
+{Neither prediction comes close. Check the supply, the hinge position and the resistor you actually picked up.}
+\slide{Which wire carries the angle?}{
+\begin{minipage}{.585\linewidth}
+\includegraphics[width=\linewidth]{redboard.jpg}
+\end{minipage}\hfill
+\begin{minipage}{.395\linewidth}\raggedright
+Look at the three wires beside the blue knob. The red and black wires go to the ends of the track.
+\sepv
+Follow the \hl{blue wire} to the red board. It connects the wiper to analog input A0. That's the point we called $v$.
+\sepv
+For our test we wanted a noticeable voltage drop. When we record motion we'd like that drop to be tiny.
+\end{minipage}}
+{Photo by \srcboard\ (\sparklicense). The board uses 5 V. The $3.30\volt$ hinge circuit is a separate example.}
+\topic{An unknown sensor}
+\slide{Estimating the output resistance}{
+This time we don't know the angle or the track resistance. We hold the shaft still, change the load and write down the voltage. The meter can be off by $2$ mV either way.
+\sepv
+{\centering\renewcommand{\arraystretch}{1.3}\begin{tabular}{lrr}\toprule
+Trial & Effective load & Terminal voltage\\\midrule
+1 & $100\kR$ & $1.889\volt$\\
+2 & $33\kR$ & $1.729\volt$\\
+3 & $10\kR$ & \textit{reserved for testing}\\\bottomrule
+\end{tabular}\par}
+\sepv
+Can the first two readings tell us what to expect at $10\kR$?}
+{Synthetic data. Effective load includes the meter. Assume exact loads here. The optional bench exercise relaxes that assumption.}
+\slide{The third reading is an extrapolation}{
+\pair{\fig{
+\draw[->](0,0)--(5.36,0)node[above]{$i$};
+\draw[->](0,0)--(0,4.15)node[above]{$v$ (V)};
+\foreach \v/\h in {1.2/0.8,1.5/2,1.8/3.2}{\draw[faint](0,\h)node[left,ink]{\v}--(5.02,\h);}
+\draw[blue,thick](0,3.91684)--(1.7465,2.916);
+\draw[blue,dashed](1.7465,2.916)--(5,1.0515);
+\fill[blue](.6297,3.556)circle(.085);\fill[blue](1.7465,2.916)circle(.085);
+\node[above] at (1.10,3.62){1};\node[above]at(1.88,3.0){2};
+\draw[red] (3.333,0)--(5,2);
+\draw[red,fill=paper](4.465,1.358)circle(.09);
+\node[red,left] at (3.72,.61){prediction};
+\foreach \i in {0,50,100,150}{\node[below]at({\i/30},0){$\i$};}
+\node[below]at (2.5,-.49){current ($\mu$A)};}}
+{Convert each voltage to a current $i_j=v_j/L_j$. Solve the two port equations by subtraction.
+\eqn{\res=\frac{v_1-v_2}{i_2-i_1}}
+\eqn{\voc=v_1+\res i_1}
+The test current lies well outside the range of the two fit points. A small slope error matters here.}}
+{The graph starts at 1.0 V. Each current is computed from its voltage, so the errors in the horizontal and vertical coordinates are linked.}
+\slide{How far off could our prediction be?}{
+The first reading is $1.889\volt$. If the true voltage was $1.887\volt$, our estimate of the current changes too. Both coordinates of the point move together.
+\sepv
+There's a convenient way to keep track of this. Take the reciprocal of the loaded voltage.
+\eqn{\frac{1}{v}=\frac{1}{\voc}+\frac{\res}{\voc}\,\frac{1}{L}}
+Now the horizontal coordinate, $1/L$, is known exactly. Draw a line through the top of one error bar and the bottom of the other. Then swap ends. The two lines bound the prediction at the new load.
+\sepv
+Allow another $2$ mV on either side for the meter reading you'll take there.}
+{}
+\slide{Lab 1 \quad Two devices with the same readings}{
+Both devices in the lab give $1.889\volt$ and $1.729\volt$ under the first two loads. You have enough information to fit each line exactly.
+\sepv
+Before opening \texttt{trial3.csv}, write down the range of readings you'd accept at $10\kR$. Compare each observation with that range.
+\sepv
+Suppose a reading comes in low. The supply may have sagged, or the device itself may behave differently at higher current. Where would you put a second voltmeter to tell those explanations apart?}
+{Use page 1 of the lab sheet. The records are simulated. Page 2 describes a separate bench exercise with a real divider.}
+\topic{Design choices}
+\slide{Saving power by changing the track}{
+The $100\kR$ part drew a tenth of the supply current. That sounds appealing for a portable instrument. How far can we push this idea with the original linear display?
+\sepv
+\pair{\hl{Power budget}\par Limit unloaded track dissipation to $0.50\,\mathrm{mW}$ at $3.30\volt$.
+\eqn{P_0=\frac{V_s^2}{R}}
+This sets a \emph{lower} bound on $R$.}
+{\hot{Accuracy budget}\par Keep loading error within $1^\circ$ over the full travel with $L=500\kR$.
+\eqn{e=180^\circ x\,\frac{Rx(1-x)}{L+Rx(1-x)}}
+This sets an \emph{upper} bound on $R$.}}
+{}
+\slide{The limits already conflict at $120^\circ$}{
+The power budget demands $R\geq21.78\kR$. At $120^\circ$, $x=2/3$ and $\res=2R/9$. Just keeping the error at this one angle within a degree requires
+\eqn{120\frac{2R/9}{L+2R/9}\leq 1
+\quad\Longrightarrow\quad R\leq \frac{9L}{238}=18.91\kR}
+\sepv
+Even the smallest resistance that meets the power budget is too large. We can stop here without finding the worst angle.
+\sepv
+Would moving the recorder to $1\,\mathrm{M}\Omega$ be enough? Prove your choice for the entire stroke in Problem 3.}
+{Problem 3 includes component tolerances. A nominal $1\,\mathrm{M}\Omega$ input may be as low as $900\kR$.}
+\slide{A spring gauge stretches, too}{
+\pair{\fig{
+\draw[ink,line width=2pt] (0,.65)--(0,2.6) (5.5,.65)--(5.5,2.6);
+\draw[blue] (0,1.62)--(.34,1.62)--(.56,2.04)--(.98,1.20)--(1.40,2.04)--(1.82,1.20)--(2.24,2.04)--(2.66,1.20)--(2.88,1.62)--(3.3,1.62);
+\draw[red] (3.3,1.62)--(3.6,1.62)--(3.8,2.04)--(4.2,1.20)--(4.6,2.04)--(5,1.20)--(5.2,1.62)--(5.5,1.62);
+\draw[gray,dashed](3.3,.53)--(3.3,2.9);\fill(3.3,1.62)circle(.09);
+\node[above]at(3.3,2.86){contact};
+\node[blue]at(1.5,2.5){sample $k_s$};\node[red]at(4.5,2.5){gauge $k_g$};
+\draw[<->](0,.63)--(3.3,.63)node[midway,below]{$u$};
+\draw[<->](0,-.26)--(5.5,-.26)node[midway,below]{$X$};}}
+{Two initially relaxed springs are in series. Pull the right support by $X$. The sample stretches by $u$ and the gauge by $X-u$.
+\eqn{k_su=k_g(X-u)}
+\eqn{\frac{u}{X}=\frac{k_g}{k_s+k_g}}
+If you want the sample to take nearly all the imposed extension, should the gauge be stiff or soft?}}
+{Here we set the displacement. In Problem 4 we set the force and attach a probe in parallel. See what that does to the preferred stiffness.}
+\slide{The recorder takes a sample}{
+\pair{\fig{
+\draw[->](0,0)--(5.42,0)node[below]{$t$};
+\draw[->](0,0)--(0,3.85)node[above]{$v$};
+\draw[gray,dashed](0,3.22)node[left]{$V_f$}--(5.22,3.22);
+\foreach \tau/\col in {.46/blue,1.7/red}{
+\draw[\col,line width=1.35pt]plot[domain=0:5.2,samples=64]({\x},{3.22*(1-exp(-\x/\tau))});}
+\draw[ink,dashed](1.5,0)--(1.5,3.58);
+\node[below]at(1.50,0){sample};
+\fill[blue](1.5,3.097)circle(.08);\fill[red](1.5,1.887)circle(.08);
+\node[red] at (3.6,1.76){slower response};}}
+{A recorder can briefly draw current to charge a sampling capacitor. Even if the final voltage is correct, the recorder may sample too soon.
+\sepv
+During that brief interval, charge builds up on the capacitor. The assumption $dq/dt=0$ no longer holds.
+\sepv
+Both curves approach the same voltage. At the sampling instant, though, they give quite different answers.}}
+{Chapter 2 picks up here. How much time does the capacitor need to charge?}
+\slide{A note for the next person at the bench}{
+Someone has written \emph{sensor faulty} next to a reading that missed its prediction by $12$ mV.
+\sepv
+Would you sign off on that diagnosis?
+\sepv
+Use the uncertainty calculation from the lab to decide whether the meter alone could explain the discrepancy. Then name one more observation you'd want before replacing the part.
+\par\vspace{5mm}
+{\color{gray}Keep the sketch of the circuit with your notes. Six months from now, the most useful detail may be which two terminals you measured across.}}
+{}
+\topic{Reading}
+\slide{Further reading}{
+\rowx{\href{https://www-inst.eecs.berkeley.edu/~ee16a/sp20/lecture/Note12.pdf}{Berkeley\\EECS 16A}}{Note 12, sections 12.2--12.3, models a resistive touchscreen. A finger on a strip plays the part of the wiper in our circuit.}
+\rowx{\href{https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/lab1/}{MIT 6.002}}{The first experiment in Lab 1 uses a different pair of measurements to characterize a source. Compare the current range with the one we used.}
+\rowx{\href{https://learn.sparkfun.com/tutorials/activity-guide-for-sparkfun-tinker-kit/circuit-2-potentiometer}{SparkFun\\Tinker Kit}}{Circuit 2 gives the wiring and code for the board on slide 17. Follow the value from A0 to the timing of the blinking LED.}
+}{The photographs show real components. The hinge example and lab readings are teaching models. Click a photo credit for its source or a course name for the reading.}
+\end{document}

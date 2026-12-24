@@ -1,0 +1,101 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\oc}{V_{\rm oc}}
+\newcommand{\rs}{R_{\rm th}}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 01 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{5mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\begin{document}\color{ink}\raggedright
+\head{LAB 01 \quad / \quad 40 POINTS}{Which box can you trust?}
+Two sealed devices, C and D, each contain an unknown source. Your recorder will present a $10\kR$ load. You have two lighter-load readings from each device. Your job is to decide whether a linear port model can predict the recorder voltage for each one.
+
+\tagg{Conditions} The data are synthetic. Each voltage reading differs from the true terminal voltage by at most $2$ mV, including rounding. The effective loads are exact. The angle and supply are assumed fixed for each box. Use volts, k$\Omega$ and mA together.
+
+\sub{1 \quad Before you compute \hfill 8 points}
+Sketch the output terminals, a voltmeter and a load. Mark the current leaving the positive terminal. Explain why two voltage readings at the \emph{same} load cannot determine both $\oc$ and $\rs$. Under what conditions would even two different loads fail?
+\blank\blank
+
+\sub{2 \quad Fit the model and commit to a prediction \hfill 16 points}
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Device & $v(100\kR)$ & $v(33\kR)$ & Estimated $\oc$ & Estimated $\rs$\\\midrule
+C & 1.889 V & 1.729 V & \hspace{22mm} & \hspace{22mm}\\
+D & 1.889 V & 1.729 V &&\\\bottomrule
+\end{tabular}
+\end{center}
+Fit $v=\oc-\rs i$ using $i=v/L$. Record the nominal prediction for $10\kR$. Then find the full interval of possible \emph{readings} at that load, including all three meter errors. Justify why checking the four corners suffices. You may use the companion notebook after doing the nominal fit on paper.
+
+\textbf{Predicted voltage}\quad \rule{27mm}{.4pt}\qquad
+\textbf{Reading interval}\quad [\rule{18mm}{.4pt}, \rule{18mm}{.4pt}] V
+
+\sub{3 \quad Open the held-out observations \hfill 16 points}
+Only now open \texttt{trial3.csv}. Record each signed residual as observed minus predicted. For each box, state whether a linear port is consistent with the evidence. Give two physically different explanations for a failed prediction. Choose one extra observation and state what each explanation predicts.
+
+\tagg{Submit} A one-page decision memo with your port sketch, calculations, interval and next experiment. Score for the memo is included above. Keep raw observations separate from inferred parameters.
+\newpage
+\head{BENCH EXTENSION \quad / \quad OPTIONAL}{How much does the meter matter?}
+Use a supervised low-voltage teaching bench. This extension replaces the sealed devices with a known divider. The simulated exercises stand on their own if no equipment is available.
+
+\sub{Make a prediction before wiring}
+Use a regulated $3.30$ V teaching supply and two $10\kR$ resistors in series. The upper resistor $R_u$ connects the supply to the midpoint. The lower resistor $R_d$ connects the midpoint to the supply return. Connect a voltmeter from midpoint to return. Let $M$ be its specified DC input resistance on the selected range.
+
+For each external resistor $L_e$, draw its connection from midpoint to return. Since the meter and resistor see the same voltage, their currents add. Derive the total load $L$ from
+\[
+ \frac{1}{L}=\frac{1}{M}+\frac{1}{L_e},\qquad
+ \oc=V_s\frac{R_d}{R_u+R_d},\qquad
+ \rs=\frac{R_u R_d}{R_u+R_d}.
+\]
+The meter-only trial has $1/L_e=0$. If the meter specification is unknown, report the ideal-meter prediction and label the missing information.
+
+\sub{Run three trials}
+\textbf{1.} With the output off, have the wiring and supply settings checked. Use the black lead in COM and the red lead in the voltage jack. Select DC volts. Keep the meter in parallel with the lower resistor. Use voltage measurements only.
+
+\textbf{2.} Record the supply voltage and the midpoint voltage. Turn off the output before adding or replacing a resistor. Repeat with $10\kR$ and $4.7\kR$ external loads. Use your actual supply value for each prediction.
+
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+External load & $V_s$ (V) & $L$ (k$\Omega$) & Predicted (V) & Measured (V) & Residual (mV)\\\midrule
+Meter only &&&&&\\[2mm]
+$10\kR$ &&&&&\\[2mm]
+$4.7\kR$ &&&&&\\[2mm]\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{3.} Include the tolerances of the actual resistors and the meter's range-dependent accuracy. Does the residual exceed that combined bound? Repeat the first trial to check for drift. Do not transfer the simulated $2$ mV bound to this instrument.
+
+\sub{Record the evidence}
+Attach a labeled sketch, the meter model and range, resistor tolerances, and raw readings. Use the \href{https://www.fluke.com/en-gb/learn/blog/predictive-maintenance/troubleshooting-dc-power-supply-with-digital-multimeter}{Fluke DC voltage guide} and your instrument manual. Leave blanks for unperformed trials.
+\newpage
+\head{PROBLEM SET 01 \quad / \quad 60 POINTS}{From a circuit model to a design decision}
+Show your derivations. A numerical sweep may check a bound. Use an argument that covers the full domain when a guarantee is requested.
+\sub{1 \quad Can software undo the loading? \hfill 12 points}
+For the uniform rotary sensor let $y=v/V_s=x/[1+qx(1-x)]$, with $q=R/L>0$ and $0\le x\le 1$. Prove that $y$ uniquely determines $x$ for known $q$. Derive an inverse that also works at $y=0$ without division by zero. Apply it to $y=0.4$ and $q=1$. Exhibit a second $(x,q)$ with the same reading and explain what a calibration table assumes.
+
+\sub{2 \quad The best resistor is unavailable \hfill 14 points}
+At $90^\circ$, the candidates have $\oc=1.65$ V and source resistances $a=2.5\kR$ and $b=25\kR$. A test must keep the output current of either candidate at or below $0.10$ mA. You may choose any positive real load.
+
+Derive the feasible interval, maximize the absolute voltage separation on this interval and give a decision rule for a meter with an absolute error bound of $20$ mV. What should you report if the meter reads $0.90$ V? Treat both candidate models as exact.
+
+\sub{3 \quad Certify a replacement recorder \hfill 20 points}
+The recorder has input resistance $L\ge0.90\,\mathrm{M}\Omega$. The track has a nominal resistance of $22$, $27$ or $33\kR$, each with a $\pm10\%$ tolerance. Assume an exact $3.30$ V supply. Use the original linear display rule $\hat\theta=180^\circ y$.
+
+Choose every nominal resistance that guarantees both unloaded track power $\le0.50$ mW and absolute loading error $\le1^\circ$ at \emph{every} position. Give a specific violating condition for each rejected part. A useful inequality is $x^2(1-x)\le4/27$. Prove it before use.
+
+\sub{4 \quad Change the boundary condition \hfill 14 points}
+An external force $F$ stretches a linear sample of stiffness $k_s$. A displacement probe adds a spring of stiffness $k_p$ from the moving point to ground, in parallel with the sample. Both elements are relaxed at zero displacement.
+
+Derive the fractional loss relative to the unprobed extension. Bound $k_p/k_s$ for at most $1\%$ loss. Compare with the series gauge on slide 24, where the total extension is imposed. Explain why the two designs favor opposite stiffness choices.
+\end{document}

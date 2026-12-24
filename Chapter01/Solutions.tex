@@ -1,0 +1,83 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\oc}{V_{\rm oc}}
+\newcommand{\rs}{R_{\rm th}}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 01 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{5mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\begin{document}\color{ink}\raggedright
+\head{SOLUTIONS \quad / \quad LAB 01}{What the third reading can establish}
+\tagg{Open after committing your interval.} The calculations below use volts, k$\Omega$ and mA. The same observations support different internal mechanisms.
+\sub{1 \quad What is identifiable?}
+Draw the meter and load in parallel between the output node and return, with positive $i$ flowing into the load network. The fitted line $v=\oc-\rs i$ has two unknowns. Repeating one load repeats one operating point in the ideal model. Even with distinct positive loads, a zero source gives $v=i=0$ for both, leaving $\rs$ unknown. Nearly equal currents make the fit sensitive to small voltage errors.
+\sub{2 \quad Fit once, predict once}
+The two currents are $0.018890$ and $0.052394$ mA. Their difference gives
+\[
+ \rs=\frac{1.889-1.729}{1.729/33-1.889/100}=4.77556\kR,\qquad
+ \oc=1.889+\rs(1.889/100)=1.97921\ \mathrm{V}.
+\]
+At $10\kR$ the prediction is $1.339516$ V. Let $u_j=1/L_j$ and $w_j=1/v_j$. The model gives $w=(1+\rs u)/\oc$. Consequently
+\[
+ w_3=(1-t)w_1+tw_2,\qquad t=(u_3-u_1)/(u_2-u_1)=297/67.
+\]
+Since $t>1$, the two coefficients have opposite signs. All admissible voltages and predicted reciprocals are positive. Taking reciprocals preserves the location of the extrema at corners, reversing their order. The extreme input pairs are $(1.891,1.727)$ and $(1.887,1.731)$ V. They give a true voltage range of approximately $[1.330797,1.348345]$ V. Expand both ends for the third reading. Rounded outward to 0.1 mV, the acceptance interval is \textbf{[1.3287, 1.3504] V}.
+\sub{3 \quad Compare the boxes}
+\begin{center}\begin{tabular}{lrrl}\toprule
+Box & Reading & Signed residual & Decision\\\midrule
+C & 1.338 V & $-1.52$ mV & Consistent at this load\\
+D & 1.125 V & $-214.52$ mV & Reject the joint assumptions\\\bottomrule
+\end{tabular}\end{center}
+A falling supply and a nonlinear output resistance can both cause extra droop. Measure the supply at the source during trial 3. A pure supply explanation for D with fixed resistance needs a supply near $3.30(1.125/1.3395)=2.77$ V. A nonlinear output can leave the supply at $3.30$ V. A stable supply rules out that pure supply explanation. Check the actual load before attributing the residual to the device.
+\newpage
+\head{SOLUTIONS \quad / \quad MODEL AUDIT}{How the synthetic records were generated}
+Both boxes start with a $20\kR$ uniform track at $x=0.60$ on a $3.30$ V supply. This gives $\oc=1.980$ V and $\rs=4.800\kR$. In the following equations $i$ is in mA and $v$ is in volts.
+\[
+ v_C=1.98-4.8i,\qquad v_D=1.98-4.8i-6\max(0,i-0.060).
+\]
+At $100$ and $33\kR$, both currents are below $0.060$ mA. At $10\kR$, box D is on its second branch, $v_D=2.34-10.8i$. Solving with $v=10i$ gives $i=0.1125$ mA, consistent with that branch. Round voltages to the nearest millivolt. No random perturbation was added.
+
+\tagg{Inference limit} You could not have deduced this exact mechanism from the three readings. A different load, drift, or another nonlinear law could match the same data. The hidden model provides one constructive example.
+\sub{Optional bench extension}
+For nominal resistors, $\oc=1.65$ V and $\rs=5\kR$. The ideal-meter readings are $1.6500$, $1.1000$ and $0.7995$ V. With a hypothetical $10\,\mathrm{M}\Omega$ meter, the meter-only reading becomes $1.64918$ V. Actual acceptance limits depend on the specific meter and parts.
+
+For a bound, put $B=(1/R_d+1/M+1/L_e)^{-1}$ and write $v=V_s B/(R_u+B)$. It increases with $V_s,R_d,M,L_e$ and decreases with $R_u$. For independent positive tolerance intervals, use the corresponding endpoints to calculate the smallest and largest possible voltages. Add the voltage measurement uncertainty. Use the measured supply interval for each trial.
+\sub{Lab scoring}
+\textbf{8 points} for the port drawing (4) and the identifiability argument (4).\\
+\textbf{16 points} for the fit (5), prediction (3), interval (5) and corner proof (3).\\
+\textbf{16 points} for residuals and verdicts (6), two mechanisms (4) and a discriminating test with predicted outcomes (6).
+\sub{Exit check}
+One finite load with known effective resistance gives the second operating point if it draws nonzero current. Steady state permits zero net charge accumulation. A 12 mV residual is meaningful only against the full uncertainty bound. Here both edges of the reading interval lie within 11 mV of the nominal prediction, so either sign of 12 mV would fall outside.
+\newpage
+\head{SOLUTIONS \quad / \quad PROBLEM SET 01}{Inversion, constraints and transfer}
+\sub{1 \quad Inverting the display \hfill 12 points}
+Differentiating gives $dy/dx=(1+qx^2)/[1+qx(1-x)]^2>0$. Endpoints map to 0 and 1. Rearranging yields $yqx^2+(1-yq)x-y=0$. Rationalize the positive root to obtain
+\[
+ x=\frac{2y}{1-yq+\sqrt{(1-yq)^2+4qy^2}}.
+\]
+This returns zero at $y=0$. For $q=1$ and $y=0.4$ it gives $x=0.5$. But $x=0.6$ and $q=25/12$ give the same $y$. Inversion needs a known and stable resistance ratio. A fixed calibration also assumes a repeatable mechanical map. Award 4 points each for monotonicity, inverse and counterexample with interpretation.
+\sub{2 \quad Current-limited test \hfill 14 points}
+The smaller source resistance sets the largest current. Thus $1.65/(L+2.5)\le0.10$ forces $L\ge14\kR$. The gap decreases above $\sqrt{2.5(25)}=7.91\kR$ because $L+ab/L$ increases there. The constrained optimum is $14\kR$. The two voltages are $1.4000$ and $0.59231$ V. Accept A within $0.020$ V of 1.4000, B within $0.020$ V of $0.59231$, and neither elsewhere. The $0.90$ V reading requires investigation. Award 5 points for feasibility, 4 for the optimum and 5 for the decision.
+\sub{3 \quad A guarantee across travel \hfill 20 points}
+Unloaded power forces $R\ge21.78\kR$. The $22\kR$ option can be $19.8\kR$, drawing $0.55$ mW. At the other extreme, $33\kR$ can be $36.3\kR$. For $L=900\kR$ and $x=2/3$ its error is $1.066^\circ$.
+
+Only \textbf{27 k$\Omega$} survives. Its minimum $24.3\kR$ gives $0.4482$ mW or less. The derivative of $x^2(1-x)$ is $x(2-3x)$, giving the maximum $4/27$ at $2/3$ after checking both endpoints. Dropping the positive loading term in the denominator gives
+\[
+ e\le180^\circ (R/L)x^2(1-x)\le180^\circ(29.7/900)(4/27)=0.88^\circ.
+\]
+Award 5 points for each counterexample and 10 for the two guarantees including the proof.
+\sub{4 \quad Why the preferred stiffness reverses \hfill 14 points}
+The unprobed extension is $F/k_s$. Force balance with the probe gives $F=(k_s+k_p)u$. The fractional loss is $k_p/(k_s+k_p)$, so $k_p/k_s\le1/99$. A soft parallel probe diverts little force. In series under imposed displacement, both springs carry the same force and a stiff gauge takes little extension, requiring $k_g/k_s\ge99$ for the same limit. Award 5 points for equilibrium, 4 for the bound and 5 for the comparison.
+\end{document}
