@@ -19,6 +19,7 @@ You’ll need algebra, basic calculus and enough Python to read a data file. The
 | [00 · Introduction](Chapter00/README.md) | [Project and course map](Chapter00/Introduction.pdf) | Inspect the sensor mount on slide 2 | [Acceptance tests](Chapter00/Introduction.pdf#page=11) |
 | [01 · Measuring a joint angle](Chapter01/README.md) | [Sensor voltage and loading](Chapter01/Measurement.pdf) | [Lab](Chapter01/Lab.pdf) · [Notebook](Chapter01/Lab.ipynb) | [Solutions](Chapter01/Solutions.pdf) |
 | [02 · Stored energy and settling time](Chapter02/README.md) | [Charging and sampling](Chapter02/Settling.pdf) | [Lab](Chapter02/Lab.pdf) · [Notebook](Chapter02/Lab.ipynb) | [Solutions](Chapter02/Solutions.pdf) |
+| [03 · Sampling, aliasing and noise](Chapter03/README.md) | [Motion between samples](Chapter03/Sampling.pdf) | [Lab](Chapter03/Lab.pdf) · [Notebook](Chapter03/Lab.ipynb) | [Solutions](Chapter03/Solutions.pdf) |
 
 The labs include a paper version. If you use a notebook, download the chapter folder so the CSV files stay beside it. The calculations use the Python standard library. Lab data are simulated unless marked as bench measurements.
 
@@ -31,6 +32,10 @@ Download **Bench.html** and open it in a browser. It runs offline.
 1. **Plug it in.** Connect the recorder’s 100 kΩ load. The displayed angle falls to about 72°. Chapter 1 explains how connecting a second device changes the voltage.
 2. **Swap channels.** The recorder reads several inputs in turn. Change the input it reads just before the hinge from Ground to Supply. Watch which way the angle shifts.
 3. **Beat the clock.** Find the shortest sampling time that keeps both readings within 0.25° of 90°. Chapter 2 shows how to calculate that time.
+
+## Sampling a moving joint in Chapter 3
+
+The hinge now swings two degrees to either side of 90°. Download [Sampling.html](Chapter03/Sampling.html) and open it offline. The first six readings fit two different motions. Turn on **Show continuous motion**, then choose **Change the clock** to see the two sets of readings separate.
 
 ## Course plan
 

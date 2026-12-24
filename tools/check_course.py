@@ -75,6 +75,57 @@ def check_timing():
     print("Chapter 02 calibration, held-out readings and timing bounds OK.")
 
 
+def check_sampling():
+    """Check the Chapter 03 clocks without resampling the recorded data."""
+    folder = ROOT / "Chapter03"
+
+    def angle(f, t, phase=0):
+        return 90 + 2 * math.cos(2 * math.pi * f * t + phase)
+
+    def score(rows, f, nominal=None):
+        e = [y - angle(f, t if nominal is None else n / nominal) for n, t, y in rows]
+        return math.sqrt(sum(x*x for x in e)/len(e)), max(map(abs, e))
+
+    expected = {
+        "A": ((.01812, .02917), (.01812, .02917)),
+        "B": ((1.98555, 4.01600), (.01725, .02897)),
+        "C": ((.16256, .37147), (.01743, .02839)),
+    }
+    for label, rate in (("A", 50), ("B", 60), ("C", 50)):
+        with (folder / f"run_{label}.csv").open(encoding="utf-8-sig", newline="") as src:
+            rows = [(int(r["n"]), float(r["t_s"]), float(r["angle_deg"]))
+                    for r in csv.DictReader(src)]
+        require([r[0] for r in rows] == list(range(rate+1)), f"Index in run {label}")
+        require(all(a[1] < b[1] for a,b in zip(rows, rows[1:])), "Nonmonotone clock")
+        offset = max(abs(t - n/rate) for n,t,_ in rows)
+        require(offset <= (.000600 if label == "C" else 5e-10), "Clock error")
+        for f, target in zip((8,42), expected[label]):
+            require(all(abs(x-y) < .0000051 for x,y in zip(score(rows, f), target)),
+                    f"Score mismatch in {label} at {f} Hz")
+        if label == "C":
+            for f in (8,42):
+                rms, peak = score(rows, f, 50)
+                require(abs(rms-.13665) < .000005 and abs(peak-.31756) < .000005,
+                        "Scheduled clock comparison")
+            html = (folder / "Sampling.html").read_text(encoding="utf-8")
+            excerpt = json.loads(html.split("const logRows=",1)[1].split(";",1)[0])
+            require(excerpt == [list(row) for row in rows[:6]], "Stale virtual lab data")
+        else:
+            require(all(abs(angle(42,n/rate)-angle(342,n/rate)) < 1e-9
+                        for n,_,_ in rows), "Common aliases on both ideal grids")
+    phase = math.pi/6
+    require(all(abs(angle(8,n/50,phase)-angle(42,n/50,-phase)) < 1e-9
+                for n in range(51)), "Phase reversal")
+    for m in (1, 2, 3):
+        lower = 8 / (.95**-2-1)**(1/(2*m))
+        upper = 42 / (.10**-2-1)**(1/(2*m))
+        require((lower <= upper) == (m == 3), "Feasible filter order")
+    for f, target in ((8,.95578), (42,.52635), (292,.08869)):
+        require(abs(1 / math.sqrt(1+(f/26)**2) - target) < .000005, "RC gain")
+    print("Chapter 03 acquisition times, alias pairs, residuals and filter checks OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_timing()
+    check_sampling()
