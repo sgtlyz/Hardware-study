@@ -1,51 +1,43 @@
-# Hardware Systems · Chapter 01
-## Measuring a joint angle
+# 01 · Measurement and Reality
 
-The hinge turns the shaft of a rotary potentiometer. Inside, a small sliding contact called the *wiper* moves along a resistive strip. Its position sets the voltage that the recorder uses to calculate the angle.
+The recorder says 72°. An independent fixture holds the joint at 90°. If we can reproduce the voltage right down to the millivolt, there is still a question about what we have measured.
 
-At 90°, a meter reads 1.65 V. Connecting the recorder brings that voltage down to 1.32 V even though the shaft stays still. This chapter shows how to calculate the change.
+Start with [the illustrated lecture](Measurement.pdf). Give yourself 4–5 hours over two sittings. You need a pencil and algebra. A derivative appears in two of the design problems. The optional bench extension is separate from the no-purchase route.
 
-Compare the opened sensor on slide 4 with the circuit drawing on slide 5. On slide 17, follow the wire from the wiper to the board.
+## First sitting · Reconstruct the instrument
 
-### Study sequence
+1. Read slides 1–5. Put the angle, terminal voltage and displayed angle on three lines. Write one test that can tell a change in voltage from a change in joint position.
+2. Follow the sliding contact in the photograph on slide 6 into the drawing on slide 7. Use conservation of charge to derive the loaded voltage. Cover the worked example on slide 14 until you can explain where the missing 0.33 V went.
+3. On slides 15–19, choose a resistor before looking at the optimum. Draw the second meter if you propose using one. Its current must go somewhere.
+4. Use slides 20–23 and [Lab.pdf](Lab.pdf), page 1. Predict the reading of two sealed devices at a third load. Commit to an interval before opening [trial3.csv](trial3.csv). The [optional notebook](Lab.ipynb) uses the Python standard library. Keep it beside the CSV.
 
-Set aside about four hours for the core work. You need algebra, a little calculus, paper and a pencil. The numerical checks use the Python standard library. The optional physical extension needs a supervised teaching bench.
+## Second sitting · Decide what to change
 
-| Time | Work | Evidence to keep |
-|---|---|---|
-| 10 min | Open [Measurement.pdf](Measurement.pdf) and stop on slide 3. | Pick a resistor. Sketch what happens at both extreme loads. |
-| 50 min | Work through slides 4–17. Cover the right half of slide 12 and solve for the operating point. | A port drawing, a derivation from charge conservation and a revised choice. |
-| 55 min | Read slides 18–21 and [Lab.pdf](Lab.pdf), page 1. Use [Lab.ipynb](Lab.ipynb) after your hand calculation. | An interval for the third reading, committed before opening the CSV. |
-| 25 min | Compare the two boxes. Write a one-page decision memo. | Signed residuals, competing explanations and one discriminating observation. |
-| 80 min | Finish the lecture. Solve the four problems on page 3 of the lab sheet. | An inverse, a constrained optimum, a tolerance guarantee and a mechanical comparison. |
-| 20 min | Respond to the bench note on slide 26, then open [Solutions.pdf](Solutions.pdf). | Mark the first assumption or equation that failed in each incorrect solution. |
+Use slides 24–30. Download [Bench.html](Bench.html) and open it offline. Set the previous channel to ground, then supply. Compare a longer acquisition with a longer wait after the switch opens. Try the 100 kΩ load and repeat. Keep the two explanations for a low reading separate.
 
-**Optional bench extension** · Lab page 2. Allow another 45–60 minutes. Label synthetic observations and real measurements separately. The simulated meter specification does not apply to your hardware.
+Solve the problems on page 3 of the lab. Page 2 is an optional extension for a supervised teaching bench. Finish slides 31–34, then compare your reasoning with [Solutions.pdf](Solutions.pdf). The point values grade the calculations. Use the following design review to judge the interpretation.
 
-### How to judge your work
+## Design review · A cable across a soft support
 
-The lab carries 40 points and the problems carry 60. The answer key includes a scoring guide. Before moving on, check whether you can explain why two perfect calibration curves can conceal different behavior under load, why the third reading matters and why one favorable angle cannot certify a design.
+The recorder will move to a wearable prototype. Suppose routing a cable across the support might change its motion. Give an assistant the brief on slide 33. If you work alone, treat the two proposals on slide 32 as its response.
 
-### Course references
+Keep one electrical test to yourself. For example, choose a new angle and recorder input resistance. Ask for the terminal voltage, displayed angle and model assumptions. Test one mechanical explanation separately. Save one paragraph explaining what change you would authorize and the observation that would make you reverse it.
 
-- [UC Berkeley EECS 16A, Note 12](https://www-inst.eecs.berkeley.edu/~ee16a/sp20/lecture/Note12.pdf) develops a resistive touchscreen from its physical structure. Here the unknown is a rotary position. The recorder changes the circuit.
-- [MIT 6.002, Lab 1](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/lab1/) separates pre-lab reasoning, port characterization and post-lab analysis. Here two finite loads identify the port and a third tests the prediction.
-- [Michigan ROB 311](https://bulletin.engin.umich.edu/courses/robotics-courses/) connects mechanical design, sensing, fabrication and control. Our bench hinge is a smaller system for practicing interface decisions.
+<details>
+<summary>One way to check the handoff</summary>
 
-These public materials informed the chapter design. The exercises, simulated devices and scoring guide were created for independent study. No institutional affiliation or course equivalency is implied.
+At 60° with a 100 kΩ track, 200 kΩ load and 3.30 V supply, the unloaded output is 1.10 V. The source resistance is 22.22 kΩ. Expect 0.990 V and a 54° display. Adding 18° now overshoots by 12°. The commissioning brief should require a record of the paired sensor and recorder.
 
-### Files and reproducibility
+For a separate mechanical test, use a compliant fixture with a repeatable applied load and an independent optical reference. Change the cable routing while keeping the electronics and supply fixed. A shift in the optical record challenges an electrical-only explanation. A null result applies to the loads and routing you tried. No test on a person is needed here.
 
-Extract the entire folder before opening the notebook. Keep trial3.csv beside it. Use any existing Python 3 notebook environment. The reveal cell waits for a prediction and a hypothesis. You can also do the whole lab on paper and open the CSV manually.
+</details>
 
-The three PDFs have matching LaTeX sources. With a current TeX distribution and Beamer, TikZ, Latin Modern, booktabs and hyperref available, compile each source twice with XeLaTeX. No TeX installation is needed for reading.
-
-**Question for Chapter 02** · If a recorder draws almost no current after it settles, why can it still report the wrong voltage during sampling?
+[Course readings](../Readings.md) · [Next chapter · Calibration and Uncertainty](../Chapter02/README.md)
 
 ## Photograph credits
 
 - Slide 1, rotary.jpg — [SparkFun Electronics, Rotary Potentiometer COM-09939](https://www.sparkfun.com/rotary-potentiometer-10k-ohm-linear.html). [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
-- Slide 4, contact.jpg — [Junkyardsparkle, Single-turn potentiometer with internals exposed, oblique view](https://commons.wikimedia.org/wiki/File:Single-turn_potentiometer_with_internals_exposed,_oblique_view.jpg). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The two labels are editable TikZ overlays. The photograph shows another example of the same mechanism.
-- Slide 17, redboard.jpg — [SparkFun Electronics, Activity Guide for SparkFun Tinker Kit, Circuit 2](https://learn.sparkfun.com/tutorials/activity-guide-for-sparkfun-tinker-kit/circuit-2-potentiometer). [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The blue wire runs from the wiper to A0 on this 5 V breadboard circuit.
+- Slide 6, contact.jpg — [Junkyardsparkle, Single-turn potentiometer with internals exposed, oblique view](https://commons.wikimedia.org/wiki/File:Single-turn_potentiometer_with_internals_exposed,_oblique_view.jpg). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The two labels are editable TikZ overlays. The photograph shows another example of the same mechanism.
+- Slide 19, redboard.jpg — [SparkFun Electronics, Activity Guide for SparkFun Tinker Kit, Circuit 2](https://learn.sparkfun.com/tutorials/activity-guide-for-sparkfun-tinker-kit/circuit-2-potentiometer). [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The blue wire runs from the wiper to A0 on this 5 V breadboard circuit.
 
 The photographs are reproduced at presentation resolution. [SparkFun's image use announcement](https://news.sparkfun.com/735) covers attribution and reuse. The 3.30 V hinge circuit and the two unknown devices are examples for calculation. No measurements are inferred from the photos. Keep all three JPG files in the same folder as Measurement.tex when compiling.

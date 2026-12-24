@@ -89,26 +89,21 @@ Here’s my revised request.
 
 > Let the machinist record clearance directly. Keep the original readings on disputed assemblies and leave room to explain a snag. Show me one assembly that clears the tray but would still frustrate its user. Before we drop continuous logging, tell me how we would notice that case.
 
-## The reversal on page 6
+## A shared error on page 5
 
-Each column uses samples available by that time. Angular velocity is in degrees per second. The four measurements immediately before time zero are all +10.
+For the same additive reference error on both days, that term disappears. The difference of the two independent mounting errors has variance 2 × 0.4² = 0.32 square degrees. Its standard uncertainty is **0.566°**. With independent reference errors, the variance becomes 2 × (0.6² + 0.4²) = 1.04 square degrees. The standard uncertainty rises to **1.020°**.
 
-| Trace | 0 ms | 10 ms | 20 ms | 30 ms |
-|---|---:|---:|---:|---:|
-| A · Raw | −10 | +10 | +10 | +10 |
-| B · Raw | −10 | −10 | −10 | −10 |
-| A · Five-sample mean | +6 | +6 | +6 | +6 |
-| B · Five-sample mean | +6 | +2 | −2 | −6 |
-| A · Three-sample mean | +10/3 | +10/3 | +10/3 | +10 |
-| B · Three-sample mean | +10/3 | −10/3 | −10 | −10 |
+A shared scale may drift or have angle-dependent error. Using the same piece of equipment does not by itself establish a common additive term. With a uniform model on [−1°, +1°], the standard uncertainty is 1/√3 ≈ 0.577°. The specified maximum magnitude remains 1°.
 
-At time zero the sample histories match. The first difference arrives 10 ms later. A program limited to that history must give the same answer at time zero, or leave the event undecided. An assistant that classifies both correctly at time zero may have used a future sample or the log label.
+## The installation trial on page 6
 
-On B, the three-sample mean turns negative at 10 ms. The five-sample mean turns negative at 20 ms, when three of its five inputs are negative. These delays describe this particular switch from +10 to −10. Try changing the second speed to −2. The first negative five-sample mean now needs five negative readings, or 40 ms from the first. A filter's sign change depends on the signal as well as the window.
+The installation means are 73.5°, 75° and 76.5°. Their average is 75°. Their sample standard deviation is 1.5°. The entire range within A is only 0.2°. These statistics describe different kinds of variation. Repeating a reading without touching the straps cannot test what happens when they are refitted.
 
-If a reviewer is comparing the timing of a reversal with a button press, I would retain the raw timestamps and show the filtered trace alongside the observations. For a summary of a long steady interval, I might accept more smoothing. To make a claim about intent, I would seek an independent account from the wearer and a record of the task. A direction change alone cannot settle that question.
+With independent, representative installation means of common variance, 1.5/√3 ≈ 0.866° estimates the standard uncertainty due to sampling in the **average of the three means**. It does not predict the spread of the next individual mean. It also carries no guarantee of coverage. The observed mean on C already lies outside that proposed interval. Only three groups inform the estimate.
 
-Use [the replay](replay.py) to check the original logs. For the slower reversal, keep a fifth negative reading beyond the printed table. That extension is a new hypothetical trial.
+I would compare both stops within each mounting and alternate or randomize their order across fresh installations. Keep the load, rest period and independent reference the same. A consistent result in both orders weakens the simple explanation that the second run always looks better. Replacing a stop might itself move the sensor. I would record a block check before and after each swap.
+
+I would sign “With the fixture held at 75°, the three installation means ranged from 73.5° to 76.5°.” It reports what happened without promising anything about a fourth installation.
 
 ## Review your own work
 

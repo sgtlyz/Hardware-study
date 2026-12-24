@@ -16,9 +16,16 @@ def require(condition, message):
 
 def check_files():
     folders = sorted(ROOT.glob("Chapter[0-9][0-9]"))
-    folders.extend(sorted(ROOT.glob("Studio[0-9][0-9]")))
     index = (ROOT / "README.md").read_text(encoding="utf-8")
-    docs = [ROOT / "README.md", ROOT / "CONTRIBUTING.md"]
+    docs = list(ROOT.glob("*.md"))
+    intro = (ROOT / "Chapter00" / "Introduction.tex").read_text(encoding="utf-8")
+    titles = re.findall(r"\\courseitem\{(\d\d)\}\{([^{}]+)\}", intro)
+    require([n for n, _ in titles] == [f"{i:02}" for i in range(1,28)], "Chapter order")
+    previous = -1
+    for n, title in titles:
+        pos = index.find(n + " · " + title.replace("--", "–"))
+        require(pos > previous, f"Course map disagrees at {n}")
+        previous = pos
     for folder in folders:
         require(folder.name + "/README.md" in index, "Missing from index: " + folder.name)
         docs.extend(folder.glob("*.md"))
@@ -26,7 +33,7 @@ def check_files():
             pdf = file.with_suffix(".pdf").read_bytes()
             require(pdf.startswith(b"%PDF-") and b"%%EOF" in pdf[-1024:], str(file))
             source = file.read_text(encoding="utf-8")
-            for asset in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", source):
+            for asset in re.findall(r"\\(?:photo|includegraphics)(?:\[[^\]]*\])?\{([^}]+)\}", source):
                 if not asset.startswith("#"):
                     require((folder / asset).is_file(), "Missing photo: " + asset)
         for file in folder.glob("*.ipynb"):
@@ -43,42 +50,32 @@ def check_files():
     print(f"{len(folders)} course folders checked. Local links, PDF markers, images and Python syntax OK.")
 
 
-def records(name):
-    with (ROOT / "Chapter02" / name).open(encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
-            low, high = float(row["low_V"]), float(row["high_V"])
-            yield row.get("recorder"), int(row["time_us"]), (low + high) / 2, (high - low) / 2
+def check_measurement():
+    """Independent circuit predictions. Loads and track values in kOhm."""
+    for theta, load, target in [(90, 100, 72), (60, 200, 54)]:
+        x = theta / 180
+        measured = 180*x*load/(load + 100*x*(1-x))
+        require(math.isclose(measured, target), "Recorder loading")
+    ticks = math.ceil(1.04 * math.log(90/.25) / .26)
+    require(ticks == 24, "Acquisition from either rail")
 
+    def third(v1, v2):
+        r = (v1-v2)/(v2/33-v1/100)
+        return (v1 + r*v1/100)*10/(10+r)
 
-def check_timing():
-    (_, t1, m1, d1), (_, t2, m2, d2) = records("fit.csv")
-    require((t1, t2) == (1, 2) and d1 > d2 > 0, "Calibration design")
-    tau = (t2-t1) / math.log(d1/d2)
-    require(math.isclose(tau, 1/math.log(2)), "Gap does not halve")
-    require(all(math.isclose(m, 1.65) for m in (m1, m2)), "Calibration center")
-    require(math.isclose(d1*math.exp(t1/tau), 1.5), "Precharge")
-    decisions = {}
-    for label, t, center, gap in records("validation.csv"):
-        require(abs(gap-1.5*math.exp(-t/tau)) <= .001, "Unexpected gap")
-        require(math.isclose(center, {"A": 1.65, "B": 1.67}[label]), "Unexpected center")
-        worst = abs(center-1.65) + gap
-        decisions[label, t] = worst + .001 <= .010
-    require(decisions == {("A", 4): False, ("A", 8): True,
-                          ("B", 4): False, ("B", 8): False}, "Wrong decision table")
-    require(math.ceil(1.04*math.log(8192)/.26) == 37, "Conservative ticks")
-    require(math.ceil(1.04*math.log(360)/.26) == 24, "Midpoint ticks")
-    def slope(x):
-        return (100-200*x)*math.log(8192*x)+(1+100*x*(1-x))/x
-    lo, hi = .52923, .52924
-    require(slope(lo) > 0 > slope(hi), "Stationary point bracket")
-    worst_upper = .04*(1+100*lo*(1-lo))*math.log(8192*hi)
-    require(.26*33 < 1.04*math.log(4096) < worst_upper < .26*34, "Tight ticks")
-    print("Chapter 02 calibration, held-out readings and timing bounds OK.")
+    corners = [third(1.889+i, 1.729+j) for i in (-.002,.002) for j in (-.002,.002)]
+    require(math.floor(10000*(min(corners)-.002)) == 13287, "Third reading lower bound")
+    require(math.ceil(10000*(max(corners)+.002)) == 13504, "Third reading upper bound")
+    with (ROOT / "Chapter01" / "trial3.csv").open(encoding="utf-8", newline="") as stream:
+        observations = list(csv.DictReader(stream))
+    require([(row["box"], float(row["load_kohm"]), float(row["reading_V"])) for row in observations]
+            == [("C",10,1.338), ("D",10,1.125)], "Sealed readings")
+    print("Chapter 01 loading, acquisition and held-out interval OK.")
 
 
 def check_sampling():
-    """Check the Chapter 03 clocks without resampling the recorded data."""
-    folder = ROOT / "Chapter03"
+    """Check the Chapter 04 clocks without resampling the recorded data."""
+    folder = ROOT / "Chapter04"
 
     def angle(f, t, phase=0):
         return 90 + 2 * math.cos(2 * math.pi * f * t + phase)
@@ -123,13 +120,13 @@ def check_sampling():
         require((lower <= upper) == (m == 3), "Feasible filter order")
     for f, target in ((8,.95578), (42,.52635), (292,.08869)):
         require(abs(1 / math.sqrt(1+(f/26)**2) - target) < .000005, "RC gain")
-    print("Chapter 03 acquisition times, alias pairs, residuals and filter checks OK.")
+    print("Chapter 04 acquisition times, alias pairs, residuals and filter checks OK.")
 
 
 def check_judgment():
     """Recompute the two classroom scores and audit both lists from the source data."""
-    folder = ROOT / "Studio01"
-    case = (folder / "Case.tex").read_text(encoding="utf-8")
+    folder = ROOT / "Chapter02"
+    case = (folder / "Calibration.tex").read_text(encoding="utf-8")
     table = [[int(v) for v in line.split("\\")[0].split("&")]
              for line in case.splitlines() if re.match(r"^\d+ & ", line)]
     require([r[0] for r in table] == [15, 45, 75, 105, 120], "Fixture angles")
@@ -164,13 +161,13 @@ def check_judgment():
     require(actions(False, 5) == ["skip"]*6, "Strict raw list")
     require(actions(True, 5) == ["skip"]*4 + ["repeat", "skip"], "Strict block list")
     require([row[-1] for row in rows] == [0, 4, 4, 0, 4, 0], "Audit reference")
-    print("Studio 01 installation scores, trial data and inspection lists OK.")
+    print("Chapter 02 installation scores, trial data and inspection lists OK.")
 
 
 def check_technique():
     """Run the companion's calculations and compare to independently specified cases."""
     import runpy
-    module = runpy.run_path(str(ROOT / "Studio01" / "replay.py"))
+    module = runpy.run_path(str(ROOT / "Chapter02" / "replay.py"))
     calibrate, trial = module["calibrate"], module["trial"]
     require((calibrate(77, 47), calibrate(77, 43)) == (75, 79), "R3 endpoints")
     require((calibrate(78, 45), calibrate(78, 45, 67)) == (78, 75), "Scale error")
@@ -180,21 +177,50 @@ def check_technique():
     require(trial(75)[1] == (73, 77), "Unchanged endpoint")
     require(all(math.isclose(value, target) for value, target in
                 zip(trial(70)[1], (70-5/6, 70+5/6))), "Held-out angle")
-    require(module["smooth"]([1, 2, 3, 4], 3) == [None, None, 2, 3], "Window timing")
-    rows = list(module["replay"]())
-    for label, raw, third_sums, means in [
-        ("A", [-10, 10, 10, 10], [10, 10, 10, 30], [6, 6, 6, 6]),
-        ("B", [-10]*4, [10, -10, -30, -30], [6, 2, -2, -6]),
-    ]:
-        observations = [r[1:] for r in rows if r[0] == label]
-        expected = list(zip([0, 10, 20, 30], raw, [s/3 for s in third_sums], means))
-        require(observations == expected, f"Motion sequence {label}")
-    print("Studio 01 calibration, independent angle and moving averages OK.")
+    print("Chapter 02 calibration and independent angle OK.")
+
+
+def check_signals():
+    import runpy
+    module = runpy.run_path(str(ROOT / "Chapter03" / "signals.py"))
+    smooth = module["smooth"]
+    require(smooth([1, 2, 3, 4], 3) == [None, None, 2, 3], "Window timing")
+    for speed, label, expected in [(10,"A",[6]*5), (10,"B",[6,2,-2,-6,-10]),
+                                   (2,"B",[7.6,5.2,2.8,.4,-2])]:
+        rows = [r for r in module["replay"](speed) if r[0] == label]
+        require([r[1] for r in rows] == [0,10,20,30,40], "Motion clock")
+        require([r[4] for r in rows] == expected, "Reversal " + label)
+    for hz, error in [(20,0), (50,.6)]:
+        means = smooth(module["vibration"](hz), 5)[4:]
+        require(abs(max(abs(y-10) for y in means)-error) < 1e-10, "Periodic noise")
+    print("Chapter 03 glitches, reversals, latency and frequency response OK.")
+
+
+def check_handoff():
+    import runpy
+    m = runpy.run_path(str(ROOT / "Chapter04" / "handoff.py"))
+    rows, extra = m["read"]("fixture.csv"), m["read"]("extra.csv")
+    for records, expected in ((rows, [8,42]), (rows+extra, [42])):
+        offset, check, series, peak = m["assess"](records)
+        require(abs(offset-2) <= m["LIMIT"] and abs(check-70) <= m["LIMIT"], "Controls")
+        require([f for f in peak if peak[f] <= m["LIMIT"]] == expected, "Model selection")
+        require(max(abs(q-m["predict"](58,t)) for t, _, q in series) <= m["LIMIT"],
+                "Outside the candidate class")
+    for invalid in (rows[1:], [rows[0], dict(rows[1], voltage_V="0")]+rows[2:],
+                    rows + [rows[-1]], rows[:2]):
+        try:
+            m["assess"](invalid)
+        except ValueError:
+            continue
+        raise ValueError("Replay accepted a bad record.")
+    print("Studio I controls, independent test, ambiguity and rejection cases OK.")
 
 
 if __name__ == "__main__":
     check_files()
+    check_measurement()
     check_judgment()
     check_technique()
-    check_timing()
+    check_signals()
     check_sampling()
+    check_handoff()

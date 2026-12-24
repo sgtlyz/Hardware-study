@@ -1,51 +1,90 @@
 # Hardware Systems
 
-A technician changes the stop on a hinge, puts the sensors back on and gets four more degrees on the display. By Friday, a designer has to decide whether to credit the new part. The machinist would be happy to know that the arm clears the tray.
+*Engineering Judgment, Physical Reality, and Artificial Intelligence*
 
-This course is about the judgment involved in making things with AI. You will work out what each person needs, decide what the instrument can establish and commission something they can try. Sometimes the most useful thing you can do for a project is to change what counts as success.
+A hinge is clamped at 90°. Someone plugs in a recorder. The screen now says 72°. Before replacing a sensor or correcting a line of code, it helps to draw the circuit that came into existence when the plug went in.
 
-## Start here
+This is the first of a series of decisions about a wearable robot. You will follow a measurement from a workbench into a motion record, then design a support, model its behavior and decide how much authority to give a controller. You will also commission work from an AI assistant and check it with evidence you kept out of its instructions.
 
-Read [Engineering Judgment](Chapter00/EngineeringJudgment.pdf) for the course introduction. Then set aside 90 minutes for [Studio 01](Studio01/README.md). Begin with the [case sheet](Studio01/Case.pdf). Download [Review.html](Studio01/Review.html) and open it locally to test your decision. The first exercise works on paper or in a browser. No purchases or programming experience are needed.
-
-By the final project, you should be able to take an idea from a few sentences to an AI-assisted prototype someone else can run, challenge and revise. You should know which conclusion you would defend, which choice you kept for yourself and what would make you change your mind. A simulation can establish how your rule behaves in the cases you tried. Claims about a physical build require measurements on that build.
-
-## How we will work
-
-In every studio, learn a technique by following the problem that made someone reach for it. Work through just enough mathematics to predict what it will do on a new case. Find out which assumption you relied on and what you would change if it failed.
-
-In the shop, a reference block can tell us how far the reading has shifted at one position. The calculation on [pages 3–4 of the case](Studio01/Case.pdf#page=3) shows exactly when we can carry that correction over to the end of the swing. On page 6, try the same reasoning on a moving average that smooths a wearable motion log.
-
-**Critique** means tracing a claim back to the conditions that would justify it. The same display reading can have two quite different histories. Find both and ask what evidence would distinguish them.
-
-**Reflection** turns the inquiry back on our own choices. We chose to measure an angle. The machinist cares about clearance. If we start checking only clearance, someone investigating a snag may lose the motion record they needed.
-
-**Judgment** means choosing what to do while some of that uncertainty remains. Name who takes the risk and give that person a way to question the decision.
-
-Each studio puts those ideas to work in a design. Draw the boundary between the device, the assistant and the people who use the result. Give the assistant a [brief in ordinary language](Studio01/Brief.md). Ask for competing proposals, choose one and try to break the delivery with a case of your own.
+**Start with [00 · The Nature of Engineering](Chapter00/Introduction.pdf)**, then open [01 · Measurement and Reality](Chapter01/README.md). The introduction takes about 25 minutes. The first studio can be completed on paper or with the included offline exercises. The examples use synthetic data. Claims about real performance require separate bench evidence.
 
 ## Course map
 
-| Studio | Work to bring to the review | Status |
-|---|---|---|
-| [00 · Introduction](Chapter00/README.md) | A claim you might be willing to sign | Available |
-| [01 · Evidence for a decision](Studio01/README.md) | A calibration tested on a fresh angle | Available |
-| 02 · The purpose of a device | Two rival designs, including a simpler alternative | Planned |
-| 03 · What a model leaves out | A prediction and a trial that could overturn it | Planned |
-| 04 · Authority and interfaces | A working tool with a clear limit on its authority | Planned |
-| 05 · Failure and responsibility | A failure demonstration and a recovery procedure | Planned |
-| 06 · Independent project | A prototype another person can test and challenge | Planned |
+The six studios contain 27 chapters. **Chapters 01–04 and the Studio I project are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
-## Technical references
+### I · Evidence for a Decision
 
-The studios teach the principles needed for each decision. These earlier chapters go further into circuits, timing and sampling. Their numbering belongs to the original technical sequence. Each has a lecture, a lab and worked solutions.
+[Studio project](Chapter04/Project.md) · Deliver an angle record with a defensible claim about motion, one observation that could overturn it and an independent test.
 
-| When you need to understand… | Reference | Offline experiment |
-|---|---|---|
-| Why connecting a recorder can move a reading from 90° to 72° | [01 · Measuring a joint angle](Chapter01/README.md) | [Connect a load](Chapter02/Bench.html) |
-| Why the previous channel affects the next reading | [02 · Stored energy and settling time](Chapter02/README.md) | [Vary the sampling time](Chapter02/Bench.html) |
-| How two different motions can leave the same samples | [03 · Sampling, aliasing and noise](Chapter03/README.md) | [Change the clock](Chapter03/Sampling.html) |
+| Chapter | Design task |
+|---|---|
+| [01 · Measurement and Reality](Chapter01/README.md) | Identify what the recorder changes when it is plugged in. |
+| [02 · Calibration and Uncertainty](Chapter02/README.md) | Find how much of a reported gain could come from remounting. |
+| [03 · Signals, Noise and Information](Chapter03/README.md) | Decide which reversals a smoother may hide. |
+| [04 · Sampling and Reconstruction](Chapter04/README.md) | Separate two motions that agree at every recorded instant. |
 
-Download HTML files to run them locally. Keep each notebook with its CSV files. Unless marked as bench measurements, the data are synthetic.
+### II · The Purpose of a Device
 
-[Course issues](https://github.com/sgtlyz/Hardware-study/issues) · [Contributing](CONTRIBUTING.md)
+Propose two ways to help the same person. Include a simpler alternative and say whose work becomes harder in each design.
+
+| Chapter | Design task |
+|---|---|
+| 05 · Needs and Specifications | Turn a request for help into criteria the wearer can contest. |
+| 06 · Form, Function and Structure | Compare a guided joint with a compliant support. |
+| 07 · Materials and Physical Constraints | Trace the load through a strap, a bracket and their contact. |
+| 08 · Trade-offs and Design Decisions | Defend a choice when mass, fit and assistance compete. |
+
+### III · What a Model Leaves Out
+
+Build a physical model and a learned predictor. Reserve a new installation for a test that could discredit either model.
+
+| Chapter | Design task |
+|---|---|
+| 09 · Modeling Physical Systems | Choose a boundary and say which effects disappear outside it. |
+| 10 · Dynamics and Energy | Account for work, stored energy and dissipation over a cycle. |
+| 11 · Identification and Observability | Design a motion that separates two plausible parameter sets. |
+| 12 · Estimation and Prediction | Compare a state estimate with a forecast on a fresh run. |
+| 13 · Simulation and Reality | Find a simulation success that depends on an idealization. |
+
+### IV · Authority and Interfaces
+
+Simulate a complete sensing and control loop. Demonstrate what happens when the wearer interrupts a motion.
+
+| Chapter | Design task |
+|---|---|
+| 14 · Abstraction and Decomposition | Specify what each component promises its neighbors. |
+| 15 · Computation in the Physical World | Allocate sensing and decisions across a controller and a host. |
+| 16 · Communication and Timing | Budget delay from acquisition to command, including stale data. |
+| 17 · Feedback and Control | Find a delay or disturbance that spoils a controller's performance. |
+| 18 · Actuation and Physical Interaction | Compare motor and pneumatic drives under a changing load. |
+| 19 · Human–Machine Agency | Preserve an interruption even when it hurts the tracking score. |
+
+### V · Failure and Responsibility
+
+Inject faults into the simulated prototype. Give a second reviewer a recovery procedure and the evidence for stopping a trial.
+
+| Chapter | Design task |
+|---|---|
+| 20 · Failure as a Source of Knowledge | Make a hidden dependency visible by breaking it. |
+| 21 · Robustness and Reliability | Map the conditions under which performance degrades. |
+| 22 · Verification and Validation | Test the specification and the original need separately. |
+| 23 · Safety, Ethics and Responsibility | Assign authority to halt, investigate and resume a trial. |
+
+### VI · Independent Creation
+
+Hand over an AI-assisted prototype, a reusable procedure, a test someone else can run and a record of your decisions.
+
+| Chapter | Design task |
+|---|---|
+| 24 · Expressing Engineering Intent | Write a brief that leaves design freedom and names its limits. |
+| 25 · Designing AI Engineering Tools | Expose one useful operation and specify how it can fail. |
+| 26 · Skills, MCP and Reusable Engineering Workflows | Separate a repeatable review procedure from tool permissions. |
+| 27 · Independent Capstone Project | Defend a prototype against a new case chosen by a reviewer. |
+
+## How to use the material
+
+Write down a prediction before revealing a trial. Keep the raw observation, the calculation and the claim in separate lines. When the prediction fails, locate the assumption that did the work. Sometimes a different measurement helps. Sometimes the person using the device needs a different answer altogether.
+
+Ask an assistant for competing designs, a small implementation and a way to reproduce its output. Choose the tradeoff yourself. A good handoff includes an example on which your chosen method gives bad advice. No subscription is needed for the supplied exercises.
+
+[Introduction and reading guide](Chapter00/README.md) · [Sources and teaching choices](Readings.md) · [Development](CONTRIBUTING.md) · [Issues](https://github.com/sgtlyz/Hardware-study/issues)

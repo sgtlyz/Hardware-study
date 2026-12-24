@@ -18,8 +18,6 @@ Choose one prediction to make yourself. If the proposed design uses a reference 
 
 > Walk me through the correction on one installation. Point out where you assume the mounting error behaves the same at two angles. Pick a case that breaks that assumption and explain what I would see. Tell me which measurements you used to fit the model. I’ll choose a separate check.
 
-For the motion log on page 6, keep the first negative sample in view. Ask for the earliest instant at which the assistant can distinguish a spike from a sustained reversal using only the observations available so far.
-
 ## Once you have chosen a design
 
 > Build a small offline replay of the inspection list. Use synthetic examples and keep them separate from any real measurements. Let me enter two endpoint readings, compare them with checks made at a fixed block and try a different threshold. Keep every reading visible. When a check your method relies on is missing, mark the case for a repeat.

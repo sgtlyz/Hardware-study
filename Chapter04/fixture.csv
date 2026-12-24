@@ -1,0 +1,9 @@
+kind,time_ms,voltage_V
+reference45,,0.722310
+check70,,1.064516
+motion,0,1.379212
+motion,20,1.365369
+motion,40,1.336887
+motion,60,1.320231
+motion,80,1.330653
+motion,100,1.358628
