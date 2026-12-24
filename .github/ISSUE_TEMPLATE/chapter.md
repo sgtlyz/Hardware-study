@@ -1,20 +1,24 @@
 ---
-name: Chapter proposal
-about: Plan an experiment or a chapter
-title: "Chapter NN — "
+name: Studio or reference proposal
+about: Plan a design decision or a supporting technical exercise
+title: "Studio NN — "
 ---
 
-## Topic and background
+## The situation
 
-Describe what readers already know and any equipment or terminology they will need.
+Describe the people involved, the decision they face and what it would cost to get it wrong.
 
-## Learning goal
+## A choice worth examining
 
-Describe what students should be able to explain, calculate or build by the end.
+Give two plausible accounts of the same evidence or two defensible purposes. Explain how a different purpose would change the design.
+
+## Student work
+
+Describe the brief, the boundary between the assistant and the user, and a test the reviewer controls. For a reference, identify the design decision it supports.
 
 ## Acceptance checks
 
-- [ ] The chapter introduces unfamiliar parts and terms before students need them.
-- [ ] Students can complete the work with the stated tools and budget.
-- [ ] The solution explains a plausible wrong answer.
-- [ ] The files build, the exercise runs and the course index points to them.
+- [ ] A new reader has enough context to make a first prediction.
+- [ ] The exercise is possible with the stated tools and budget.
+- [ ] The review explains a rival interpretation and when to revise the decision.
+- [ ] Sources, links and program outputs have been checked. Synthetic data are labeled.

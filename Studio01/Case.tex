@@ -1,0 +1,109 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\oc}{V_{\rm oc}}
+\newcommand{\rs}{R_{\rm th}}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad STUDIO 01 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{5mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\begin{document}\color{ink}\raggedright
+
+\head{Case file \quad / \quad 10 minutes}{A new stop for the shop hinge}
+
+At the end of each day, a technician takes the two sensors off a tabletop hinge. Each morning she straps them back on, zeroes the instrument and swings the arm as far as the stop allows. On Monday the display reads $73^\circ$. She fits a new stop. On Tuesday it reads $77^\circ$.
+
+The designer wants to put \emph{four degrees more travel} in Friday's report. The technician has time for one more check. The machinist says all that matters is whether the arm now clears the edge of the tray.
+
+\sub{Write two sentences before looking at the numbers below}
+Choose who you are working for. Say what that person will do if you give the go-ahead. Name a mistake you would spend the extra check to avoid.
+\blank\blank
+
+\sub{Two instruments passed the same test}
+The class tested two candidate instruments on a separate fixture. A scale gave the reference angle. The table shows what each instrument displayed after three fresh installations. Read down a column to follow a single installation. All values are in degrees.
+
+\begin{center}
+\begin{tabular}{@{}r@{\qquad}rrr@{\qquad}rrr@{}}\toprule
+&\multicolumn{3}{c}{Instrument K}&\multicolumn{3}{c}{Instrument C}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Scale & I & II & III & I & II & III \\\midrule
+15 & 17 & 17 & 17 & 13 & 15 & 17\\
+45 & 47 & 47 & 47 & 43 & 45 & 47\\
+75 & 77 & 77 & 77 & 73 & 75 & 77\\
+105 & 107 & 107 & 107 & 103 & 105 & 107\\
+120 & 122 & 122 & 122 & 118 & 120 & 122\\\bottomrule
+\end{tabular}
+\end{center}
+
+The old exercise allowed an average absolute error of $3^\circ$ over all fifteen readings and a spread of $5^\circ$ across installations at any one angle. Both instruments passed. K averaged $2^\circ$ of absolute error. C averaged about $1.33^\circ$.
+
+\tagg{Make a choice} Pick one for detecting a change across installations. Explain how you expect it to behave tomorrow and which part of that prediction you have yet to test.
+\blank\blank
+\vfill{\small All readings and characters in this case are invented. Keep your first answer even if you change your mind.}
+\newpage
+\head{Design review \quad / \quad 20 minutes}{Two ways to get the same result}
+
+\sub{1 \quad Reconstruct the week}
+For a first model, suppose a mounting error simply adds to the true angle. A display of $73^\circ$ could mean an angle of $75^\circ$ with an error of $-2^\circ$. Complete both accounts. In each, the displays must read $73^\circ$ on Monday and $77^\circ$ on Tuesday.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Actual angle}&\multicolumn{2}{c}{Mounting error}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Account & Mon & Tue & Mon & Tue \\\midrule
+The arm went farther & $75^\circ$ & $79^\circ$ & \rule{12mm}{.4pt} & \rule{12mm}{.4pt} \\
+The arm stopped as before & $75^\circ$ & $75^\circ$ & \rule{12mm}{.4pt} & \rule{12mm}{.4pt} \\\bottomrule
+\end{tabular}
+\end{center}
+
+Write one sentence both accounts support. Mark the part of the designer's proposed report that goes beyond that evidence.
+\blank
+
+\sub{2 \quad Decide where the measurement ends}
+Suppose you can put the arm against a separate fixed block at $45^\circ$ once per installation. The block stays put when the moving stop changes. Predict the two block readings for each account, assuming the mounting error stays constant over the swing.
+\blank
+
+Sketch what the instrument should send the person writing the report. Consider what a single green light would conceal. Mark who gets to call for a repeat, especially if a check is missing.
+\blank\blank
+
+\sub{3 \quad Try the rule}
+Open \texttt{Review.html} locally. Use a flag to put a case on tomorrow's inspection list. Compare the raw readings with the rule that subtracts the change seen at the fixed block. Predict which case each rule might mishandle before revealing the independent readings.
+
+Find a case in which the second rule helps and one in which it fails. Change the cutoff. Explain one failure you cannot repair by moving it. The paper version is in \texttt{Review.md}.
+\blank
+\vfill{\small The independent readings are available to the reviewer in this exercise. The rules cannot use them as inputs.}
+\newpage
+\head{Commission and challenge \quad / \quad 30 minutes}{The instruction you would actually send}
+
+\sub{4 \quad Give the assistant a purpose}
+Use the two sentences you wrote on page 1. Add the evidence you want back and a decision the assistant should leave to you. Read \texttt{Brief.md} if you get stuck. Ask for two proposals before approving a build. One should take the machinist's observation seriously.
+\blank\blank
+
+\tagg{A change of purpose} The tray clears. A week later someone reports an occasional snag halfway through the swing. Explain what you lost by choosing the simpler test, or what you spent keeping a record of the motion. Would that trade still be worth making?
+\blank\blank
+
+\sub{5 \quad Keep one trial to yourself}
+Invent an input that could expose a hidden assumption. Write the result you expect before you send your brief. Keep your trial separate from the examples you share. You can use the local replay as a first delivery and enter your own trial there.
+
+Ask your assistant for a small program you can run again. Run your trial against its output. If you work on paper, trace the proposed rule instead and mark the build as pending.
+\blank\blank
+
+\sub{6 \quad Sign only what you can defend}
+Keep one page with your first brief, the rival explanation, the evidence that survived the interface, and the result of your private trial. End with the line you would allow in Friday's report and one observation that would make you withdraw it.
+\blank\blank
+
+\tagg{Transfer} In a project of your own, find a number that has quietly become a goal. Describe a situation where improving it would make the device less useful to someone. Revise one sentence of your brief in response.
+\blank
+\vfill{\small Compare your reasoning with \texttt{Review.md} after you have written your own decision.}
+\end{document}
