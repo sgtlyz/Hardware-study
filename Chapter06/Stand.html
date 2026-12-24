@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The arm after release · Hardware Systems 06</title>
+<style>
+:root{--ink:#142c3d;--blue:#195b79;--red:#af4328;--line:#bfd1da;--pale:#f1f6f7}
+*{box-sizing:border-box} body{font:16px/1.46 system-ui,sans-serif;color:var(--ink);margin:auto;padding:26px 5%;max-width:1200px}
+h1,h2,p{margin:0 0 12px}h1{font:600 clamp(1.85rem,4vw,2.65rem)/1.14 Georgia,serif}
+h2{font-size:1.16rem}header{border-bottom:2px solid var(--ink);padding-bottom:8px}
+small{color:var(--blue);font-weight:700;letter-spacing:.09em;display:block;margin-bottom:8px}
+main{display:grid;grid-template-columns:1fr 1.27fr;gap:6%;margin:20px 0}
+button,select{font:inherit;background:white;border:1px solid var(--blue);padding:6px 11px;border-radius:4px;color:var(--blue);cursor:pointer}button:hover{background:var(--blue);color:white}
+label{display:block;font-weight:600;margin:14px 0 2px}output{float:right;color:var(--blue);font-variant-numeric:tabular-nums}
+select,input{width:100%;accent-color:var(--blue);margin:4px 0}input{cursor:pointer;min-height:20px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}svg{display:block;width:100%;height:auto;max-height:410px;background:var(--pale)}
+.legend{font-size:.92rem;color:var(--blue);margin-top:6px}.rust{color:var(--red)}
+#verdict{font-size:1.08rem;padding:12px 0;border-block:1px solid var(--line);font-weight:600;min-height:3.25em}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px 0;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}td:last-child{color:var(--red)}details{margin:20px 0}summary{font-weight:600;cursor:pointer}details p{margin-top:10px}
+@media(max-width:720px){body{padding:16px}main{grid-template-columns:1fr;gap:14px}svg{max-height:310px}td,th{font-size:.91rem}output{float:none;margin-left:10px}}
+</style>
+<header><small>HARDWARE SYSTEMS &nbsp; / &nbsp; 06 &nbsp; &nbsp; MECHANICS LAB</small>
+<h1>The arm after release</h1>
+<p>Both drives are off. Hold the angle fixed and decide who should carry the radial load.</p></header>
+<main><section><h2>Fixture settings</h2>
+<label for="mode">Radius of arm C</label><select id="mode"><option value="held">Hold the chosen offset</option><option value="free">Let the slider find equilibrium</option></select>
+<label for="angle">Angle above horizontal <output id="angleVal"></output></label><input id="angle" type="range" min="0" max="90" step="any" value="0">
+<label for="load">Downward load <output id="loadVal"></output></label><input id="load" type="range" min="0" max="10" step="0.1" value="4">
+<label for="offset">Slider offset <output id="offsetVal"></output></label><input id="offset" type="range" min="-14.5" max="14.5" step="0.5" value="0">
+<label for="rest">Lifting spring free length <output id="restVal"></output></label><input id="rest" type="range" min="50" max="220" step="1" value="80">
+<nav aria-label="Experiments"><button id="reset">Reset</button><button id="align">Align A and B</button><button id="up">Vertical</button><button id="detour">Try +10 mm</button></nav>
+</section>
+<section><svg viewBox="0 0 460 420" role="img" aria-labelledby="drawing">
+<title id="drawing">Arm C in side view, showing the slider, fixed anchor, spring and weight</title>
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#142c3d"/></marker></defs>
+<path d="M60 35V345H417 M60 45A300 300 0 0 1 360 345" stroke="#96adb9" fill="none" stroke-dasharray="5 5"/>
+<g id="rotor"><path d="M60 345H375" stroke="#195b79" stroke-width="9" stroke-linecap="round"/>
+<path d="M345 332V358M375 332V358" stroke="#195b79" stroke-width="3"/>
+<rect id="slider" x="353" y="334" width="14" height="22" fill="white" stroke="#142c3d" stroke-width="2"/></g>
+<path id="spring" stroke="#af4328" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path id="weight" stroke="#142c3d" stroke-width="2" marker-end="url(#tip)"/>
+<g stroke="#142c3d" fill="white" stroke-width="2"><circle cx="60" cy="345" r="6"/><circle cx="210" cy="145" r="6"/><circle id="pin" r="5"/><circle id="end" r="4"/></g>
+<g font-family="system-ui" font-size="16" fill="#142c3d"><text x="39" y="368">O</text><text x="220" y="134">A</text><text id="pointB">B</text><text id="pointH">H</text><text id="loadText">W</text><text x="356" y="24" font-size="13" fill="#195b79">C · side view</text></g>
+</svg><p class="legend">The dashed arc shows G’s path. <span class="rust">The lifting spring joins B to A.</span> Its dashed line means slack. The centering spring is inside the rail.</p></section></main>
+<section aria-live="polite"><p id="verdict"></p>
+<table><thead><tr><th>Fixture reading</th><th>Guide G</th><th>Slider C</th></tr></thead><tbody>
+<tr><td>Radius</td><td id="rg"></td><td id="rc"></td></tr>
+<tr><td>Tangential force P</td><td id="pg"></td><td id="pc"></td></tr>
+<tr><td>Radial force Q</td><td id="qg"></td><td id="qc"></td></tr>
+<tr><td>Inner stop force</td><td>—</td><td id="normal"></td></tr>
+</tbody></table><p id="springInfo" class="legend"></p></section>
+<details><summary>Reading the instrument</summary>
+<p>The fixture exerts positive P counterclockwise and positive Q outward. G carries its radial load internally. A nonzero prescribed offset is impossible for G. With C free, compare the radii before subtracting forces. At a stop the allowed direction changes.</p>
+<p>The weight arrow is schematic. Each setting gives one equilibrium of the fictional rig with ideal joints. It says nothing about speed, comfort or stopping distance. At contact the free test determines the stop reaction. Held tests stay inside the stops.</p>
+<p>Try an angle where the spring helps and the slider cannot move any farther inward. Then reduce the load by half. Predict which of the two observations will change.</p></details>
+<noscript>Use the equations on lab pages 2 and 4 or enable JavaScript for the live experiment.</noscript>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const set = (id,t) => $(id).textContent=t;
+const attr = (id,props) => Object.entries(props).forEach(([k,v])=>$(id).setAttribute(k,v));
+const fmt=(x,n=3)=> (Math.abs(x)<0.5*10**(-n)?0:x).toFixed(n);
+const force=x=>fmt(x)+" N";
+function calculate(deg,w,free,offset,rest){
+  const a=deg*Math.PI/180, c=Math.cos(a), u=Math.sin(a);
+  const bx=150*c, by=150*u, d=Math.hypot(150-bx,200-by);
+  const T=Math.max(d-rest,0)*.05, arm=(bx*200-by*150)/d, tau=T*arm/1000;
+  const s=free?Math.max(-15,-5*w*u):offset;
+  const N=free?Math.max(0,w*u-3):0, Q=free?0:w*u+s*.2;
+  const possible=free||offset===0, pg=possible?w*c:null, pc=w*c-tau*1000/(300+s);
+  return {bx,by,c,u,d,T,arm,tau,s,N,Q,pg,pc};
+}
+function update(){
+ const deg=+$("angle").value, w=+$("load").value, rest=+$("rest").value, free=$("mode").value==="free";
+ const {bx,by,c,u,d,T,arm,tau,s,N,Q,pg,pc}=calculate(deg,w,free,+$("offset").value,rest);
+ $("offset").disabled=free;
+ set("angleVal",fmt(deg,2)+"°");set("loadVal",fmt(w,1)+" N");set("restVal",rest+" mm");
+ set("offsetVal",fmt(s,2)+" mm"+(free?" (free)":""));
+ set("rg",pg===null?"Blocked":"300 mm");set("rc",fmt(300+s,2)+" mm");
+ set("pg",pg===null?"—":force(pg));set("pc",force(pc));
+ set("qg",pg===null?"—":"Guide carries load");set("qc",force(Q));set("normal",force(N));
+ const turn=Math.abs(tau)<1e-10?(T<1e-9?"The lifting spring is slack.":"The tension has zero moment arm."):
+  tau>0?"The spring helps lift.":"The spring opposes the lift.";
+ const motion=pg===null?"G cannot reach this point.":N>1e-10?"The inner stop blocks inward motion.":s<=-15+1e-9?"The slider just touches the stop.":Math.abs(s)>1e-10?"The two radii differ.":"Both tips occupy the same point.";
+ set("verdict",turn+" "+motion+(pc< -1e-9?" C needs a clockwise holding force.":""));
+ set("springInfo","Span "+fmt(d,2)+" mm  ·  Tension "+force(T)+"  ·  Signed arm "+fmt(arm,2)+" mm  ·  Moment "+fmt(tau,4)+" N m");
+ const x=60+bx,y=345-by, h=60+(300+s)*c,j=345-(300+s)*u;
+ attr("rotor",{transform:"rotate("+(-deg)+" 60 345)"});attr("slider",{x:353+s});
+ attr("pin",{cx:x,cy:y});attr("end",{cx:h,cy:j});
+ attr("pointB",{x:x-20,y:y+22});attr("pointH",{x:h+20,y:j-13});
+ const wy=j+33+2*w;
+ attr("weight",{d:"M"+h+" "+j+"V"+wy,visibility:w?"visible":"hidden"});
+ attr("loadText",{x:h+10,y:wy,visibility:w?"visible":"hidden"});
+ const dx=210-x,dy=145-y;
+ let path="M"+x+" "+y;
+ if(T>1e-9)for(let i=0;i<=16;i++){
+   const f=.14+.72*i/16,z=i===0||i===16?0:(i%2?5:-5);
+   path+="L"+(x+f*dx-z*dy/d)+" "+(y+f*dy+z*dx/d);
+ }
+ attr("spring",{d:path+"L210 145","stroke-dasharray":T>1e-9?"none":"4 5"});
+}
+for(const id of ["angle","load","rest","mode","offset"]) $(id).addEventListener("input",update);
+$("reset").onclick=()=>{for(const [k,v] of Object.entries({angle:0,load:4,rest:80,mode:"held",offset:0}))$(k).value=v;update()};
+$("align").onclick=()=>{$("angle").value=Math.atan2(4,3)*180/Math.PI;update()};
+$("up").onclick=()=>{$("angle").value=90;update()};
+$("detour").onclick=()=>{$("mode").value="held";$("offset").value=10;update()};
+update();
+</script></html>

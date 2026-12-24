@@ -1,0 +1,6 @@
+case,angle_deg,weight_N,mode,offset_mm,rest_mm
+empty,0,2,held,0,80
+loaded,0,6,held,0,80
+loose,53.130102354156,4,held,0,120
+between,50,4,free,,80
+inward,30,4,held,-12,80

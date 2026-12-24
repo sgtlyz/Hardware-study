@@ -46,9 +46,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 10–18.** [NASA Systems Engineering Handbook, Appendix C](https://www.nasa.gov/reference/system-engineering-handbook-appendix/) gives a checklist for requirements. Test the sentence “the arm stops promptly” against it. Split the sentence into clauses for timing, continued withdrawal and physical behavior. Identify which clause the event log cannot verify.
 - **Slides 19–29.** Compare the handbook’s discussions of [verification](https://www.nasa.gov/reference/5-3-product-verification/) and [validation](https://www.nasa.gov/reference/5-4-product-validation/). Construct one design that passes the supplied checks and still obstructs a page turn. Decide which test to keep and which part of the brief to reopen.
 
+## 06 · Form, Function and Structure
+
+- **Slides 2–6.** [MIT 2.007, Design and Manufacturing I, Milestone 3](https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/47b7c701231ba8a0a99ed848a7032f22_MIT2_007s09_m03.pdf) asks students to compare ways of carrying out a critical function. Try the exercise twice. First keep the ring fixed at the print table. Then let the designer move objects on the desk. Notice which parts of the original task disappear.
+- **Slides 7–10.** Kevin Lynch and Frank Park, *Modern Robotics*, [§2.2, Degrees of Freedom](https://modernrobotics.northwestern.edu/nu-gm-book-resource/2-2-degrees-of-freedom-of-a-robot/). Count independent coordinates. A slider in the middle of its travel and a slider pressing against a stop need different descriptions of the next possible motion.
+- **Slides 11–20.** [§5.2, Statics of Open Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/) derives joint torques from endpoint forces by equating power. Apply it to the two columns of the tip displacement on slide 9. Explain why the lifting spring must use the velocity of B, even when you know the velocity of H.
+- **Slides 21–27.** [OpenStax, University Physics Volume 1, §8.1](https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system) gives an independent check. Compare spring energy just below and above a candidate angle. Do that again after increasing the free length to 120 mm. Locate the interval in which a pull-only spring stores no energy.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 06–27.
+These are starting points for Chapters 07–27.
 
 - **II · Purpose and design.** Revisit the MIT 2.007 milestones with two competing design briefs. Build a separate case for each user's priorities.
 - **III · Modeling.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Choose an experiment that informs the dynamics you care about and hold a second trial out for evaluation.
