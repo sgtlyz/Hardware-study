@@ -1,0 +1,5 @@
+trial,controller,request,x_mm,release_ms,off_ms,restart_ms,logged_to_ms
+F,Yield,release,187,910,974,1340,2000
+G,Yield,release,214,1080,1158,,2000
+H,Yield,reach,309,,,,2000
+J,Yield,release,164,700,766,,1000

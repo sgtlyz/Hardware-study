@@ -1,0 +1,11 @@
+trial,controller,request,x_mm,release_ms,off_ms,restart_ms,logged_to_ms
+A,Drive,reach,299,,,,2000
+A,Yield,reach,294,,,,2000
+B,Drive,reach,302,,,,2000
+B,Yield,reach,307,,,,2000
+C,Drive,reach,300,,,,2000
+C,Yield,reach,292,,,,2000
+D,Drive,release,300,600,760,,2000
+D,Yield,release,146,600,660,,2000
+E,Drive,release,299,1200,1320,,2000
+E,Yield,release,223,1200,1275,,2000

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the cup can go · Hardware Systems 05</title>
+<style>
+:root{--ink:#142c3d;--blue:#185970;--rust:#a64428;--line:#c1d0d4}
+*{box-sizing:border-box}body{max-width:920px;margin:0 auto;padding:clamp(14px,4vw,36px);font:17px/1.52 system-ui,sans-serif;color:var(--ink);background:#fafaf7}
+header{display:flex;align-items:center;justify-content:space-between;color:var(--blue);font-size:.85rem}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.13}h1{font-size:clamp(32px,6vw,52px);margin:.5em 0 .2em}h2{font-size:30px;margin:0}
+p{max-width:70ch}section{padding:24px 0 10px;border-top:1px solid var(--line);margin-top:28px}
+label{display:block;font-size:15px;font-weight:600}output{float:right;font-weight:650;color:var(--blue);font-variant-numeric:tabular-nums}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+input[type=range]{width:100%;margin:.65em 0;accent-color:var(--blue)}
+button{background:#fff;border:1px solid #6a868e;padding:8px 14px;font-size:14px;color:var(--ink);cursor:pointer;border-radius:3px}button:hover{background:#eaf0ef}
+svg{display:block;width:100%;height:auto;overflow:visible;margin:12px auto 19px}
+svg text{fill:var(--ink);font:17px system-ui,sans-serif}svg .note{font-size:15px}
+.result{border-left:3px solid var(--blue);padding:4px 0 4px 16px;color:var(--blue);font-weight:550;min-height:3.4em;font-variant-numeric:tabular-nums}
+.result[data-kind=FAIL]{color:var(--rust);border-color:var(--rust)}.result[data-kind=OPEN]{color:#725019;border-color:#936315}
+small,details{font-size:15px}summary{color:var(--blue);cursor:pointer}footer{margin:28px 0;color:#465d69;font-size:14px}
+@media(max-width:560px){.controls{grid-template-columns:1fr;gap:6px}svg text{font-size:21px}svg .note{font-size:19px}body{font-size:16px}}
+</style>
+<header><span>Hardware Systems &nbsp; / &nbsp; 05</span><button id="reset">Reset both trials</button></header>
+<main>
+<h1>Where the cup can go</h1>
+<p>Mara needs room to turn a page. The cup can move, but the near edge of its coaster must stay at least 20 mm beyond the paper. Before changing the layout, predict what a wider drawing will do.</p>
+<svg viewBox="0 0 720 219" role="img" aria-label="Magnified ruler from 140 to 280 millimetres, showing the edge of the page, coaster and target range">
+<rect id="paper" x="45" y="66" width="135" height="62" fill="#dce6e8"/>
+<text id="paperlabel" x="48" y="54">Page edge</text>
+<rect id="base" x="315" y="66" width="270" height="62" rx="6" fill="#df9362" fill-opacity=".45" stroke="#924826" stroke-width="2"/>
+<text id="baselabel" y="103" text-anchor="middle">Coaster</text>
+<line x1="495" x2="495" y1="34" y2="156" stroke="#943a20" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="504" y="28" class="note">Reach limit 240</text>
+<path d="M45 156H675" stroke="#44616c"/>
+<g id="ticks"></g>
+<rect id="band" y="194" height="16" fill="#17637a"/>
+<path id="nom" stroke="#142c3d" stroke-width="3"/>
+<path id="unc" stroke="#a64428" stroke-width="5"/>
+</svg>
+<small>Numbers in mm. The blue strip shows feasible marks. The dark line is the chosen mark. The red segment shows placement error. The drawing shows the nominal coaster.</small>
+<div class="controls" style="margin-top:20px">
+<label>Page edge <output id="pO"></output><input type="range" min="160" max="210" value="170" id="p"></label>
+<label>Handle mark <output id="hO"></output><input type="range" min="190" max="250" value="230" id="h"></label>
+<label>Placement error ± <output id="eO"></output><input type="range" min="0" max="12" value="4" id="e"></label>
+<label>Coaster overhang <output id="aO"></output><input type="range" min="20" max="30" value="30" id="a"></label>
+</div>
+<p id="layout" class="result" aria-live="polite"></p>
+<details><summary>Show the two inequalities</summary><p>With mark h, error bound e, overhang a and page edge p, the closest placement needs h − e − a ≥ p + 20. The farthest needs h + e ≤ 240. Increase the page size until these conditions conflict. Decide which constraint you have permission to change.</p></details>
+<section>
+<h2>The print table</h2>
+<p>The cup stays in its ring. The drive starts on and the switch is released at 600 ms. Find the last measured delay that proves the 80 ms requirement. Then change the later history without touching that delay.</p>
+<svg viewBox="0 0 720 196" role="img" aria-label="Drive event log near release, aligned to an 80 millisecond deadline">
+<rect x="100" width="200" y="37" height="100" fill="#deebec"/>
+<line x1="100" x2="100" y1="28" y2="152" stroke="#456671" stroke-dasharray="4 4"/>
+<line x1="300" x2="300" y1="28" y2="152" stroke="#a64428" stroke-dasharray="4 4"/>
+<text x="100" y="20" text-anchor="middle">Release</text><text x="307" y="20">Deadline</text>
+<text x="4" y="62" class="note">ON</text><text x="4" y="130" class="note">OFF</text>
+<path id="events" stroke="#145570" stroke-width="4" fill="none"/>
+<path id="bounds" stroke="#a64428" stroke-width="7"/>
+<path d="M50 149H675" stroke="#596e78"/>
+<text x="100" y="176" text-anchor="middle">600</text><text x="300" y="176" text-anchor="middle">680</text><text x="600" y="176" text-anchor="middle">800 ms</text>
+</svg>
+<small>The red segment represents the ±5 ms delay bound relative to the reported release. The graph shows the first 230 ms after release. The verdict also uses the stated coverage below.</small>
+<div class="controls" style="margin-top:20px">
+<label>Logged delay <output id="dO"></output><input type="range" min="20" max="140" value="75" id="d"></label>
+<label>Command log ends <output id="tO"></output><input type="range" min="850" max="2000" step="50" value="2000" id="t"></label>
+</div>
+<label><input type="checkbox" id="again"> Add an unrequested drive pulse from 780 to 800 ms</label>
+<p class="result" id="decision" aria-live="polite"></p>
+<p>Try a late switch-off and an early end to the log. Decide whether a longer record alone could change the verdict.</p>
+</section>
+</main>
+<footer>Fictional bench cases · Local calculations only · No hardware control or data collection</footer>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const coord = x => 45 + (x-140)*4.5;
+const attr = (id,key,val) => el(id).setAttribute(key,String(val));
+const initial = {p:170,h:230,e:4,a:30,d:75,t:2000};
+for(let i=140;i<=280;i+=20){
+ const x=coord(i);
+ el("ticks").innerHTML += '<path d="M'+x+' 151v10" stroke="#526c74"/><text x="'+x+'" y="181" text-anchor="middle" class="note">'+i+'</text>';
+}
+function solve(p,h,e,a){
+ const lo=p+20+a+e, hi=240-e;
+ return {lo,hi,ok:h>=lo&&h<=hi,gap:h-e-a-p};
+}
+function audit(d,t,restart){
+ const r2=d+5<=80?"PASS":d-5>80?"FAIL":"OPEN";
+ const r3=restart?"FAIL":t===2000?"PASS":"OPEN";
+ const both=[r2,r3];
+ return {r2,r3,overall:both.includes("FAIL")?"FAIL":both.includes("OPEN")?"OPEN":"PASS"};
+}
+function show(){
+ const v={};
+ for (const k in initial){v[k]=Number(el(k).value);el(k+"O").textContent=v[k]+("dt".includes(k)?" ms":" mm")}
+ const {p,h,e,a,d,t}=v;
+ const {lo,hi,ok,gap}=solve(p,h,e,a);
+ attr("paper","width",coord(p)-45);
+ attr("base","x",coord(h-a));attr("base","width",9*a);attr("baselabel","x",coord(h));
+ attr("nom","d","M"+coord(h)+" 115V151");attr("unc","d","M"+coord(h-e)+" 140H"+coord(h+e));
+ attr("band","x",coord(lo));attr("band","width",lo>hi?0:Math.max(2,(hi-lo)*4.5));
+ el("layout").dataset.kind=ok?"PASS":"FAIL";
+ el("layout").textContent=(lo>hi?"No feasible mark.":"Feasible marks from "+lo+" to "+hi+" mm.")+" Chosen mark "+(ok?"passes.":"fails.")+" Smallest gap "+gap+" mm. Farthest position "+(h+e)+" mm.";
+ const again=el("again").checked,x=100+2.5*d;
+ attr("events","d","M50 56H"+x+"V124"+(again?"H550V56H600V124":"")+"H675");
+ attr("bounds","d","M"+(x-12.5)+" 92h25");
+ const {r2,r3,overall}=audit(d,t,again);
+ el("decision").dataset.kind=overall;
+ el("decision").textContent="R2 "+r2+" ["+(d-5)+", "+(d+5)+"] ms. R3 "+r3+". Overall "+overall+". "+(again?"The command restarted without a new press.":t<2000?"The end of the trial is missing.":"No restart through 2,000 ms.");
+}
+for(const k of [...Object.keys(initial),"again"])el(k).oninput=show;
+el("reset").onclick=()=>{for(const k in initial)el(k).value=initial[k];el("again").checked=false;show()};
+show();
+</script></html>

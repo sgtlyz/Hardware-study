@@ -30,4 +30,4 @@ Start with [Run A](run_A.csv). Write both predictions for your chosen time befor
 
 Finish with the [Studio I project](Project.md). Its review combines this record with the load, mounting and filtering decisions from Chapters 1–3.
 
-[Reading guide](../Readings.md) · [Course map](../README.md)
+[Next chapter · Needs and Specifications](../Chapter05/README.md) · [Reading guide](../Readings.md) · [Course map](../README.md)

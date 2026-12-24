@@ -1,0 +1,141 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 05 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{5mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\begin{document}\color{ink}\raggedright
+
+\head{LAB 05 \quad / \quad 40 POINTS}{A reach that Mara can interrupt}
+
+Mara draws at two tables. She wants to reach her tea while one hand keeps the page flat. At the print table a fixed ring holds the cup. At home she can move it, provided it stays clear of her drawing. She wants to end assistance by releasing a switch.
+
+\sub{1 \quad Before choosing hardware \hfill 8 points}
+Write one sentence for the print table and another for the desk. Each should say what Mara wants to be able to do and name one choice that stays hers. Leave the mechanism open. Give one reason why a short press that triggers a full reach might suit somebody else.
+\blank\blank
+
+In the desk model all positions are in millimetres along a single axis. The paper ends at $p=170$. The near edge of the coaster lies $30$ before the handle target $h$. Leave a gap of at least $20$. The unpowered fixture can reach $h\le240$.
+\begin{center}
+\begin{tikzpicture}[x=.043cm,y=.88cm,>=stealth,font=\sffamily\small]
+\draw[gray,->](0,0)--(324,0)node[right]{mm};
+\fill[blue!9](0,.12)rectangle(170,1.05);
+\node[blue]at(85,.58){drawing area};
+\draw[blue](170,0)--(170,1.38);
+\draw[red,thick](200,.12)rectangle(260,1.05);
+\draw[red,dashed](230,0)--(230,1.42)node[above]{handle};
+\draw[<->,ink](170,.58)--node[above]{gap}(200,.58);
+\foreach \v in {0,170,200,230,260,300}{\draw[gray](\v,0)--++(0,-.1)node[below]{\v};}
+\end{tikzpicture}
+\end{center}
+Find the interval of feasible $h$. Now allow a placement error of $\pm4$ around a nominal mark $h_0$. Derive the interval of marks that works for \emph{every} placement in that band. Repeat for $p=185$. Decide who could authorize the change if the feasible set disappears.
+\blank\blank
+
+\sub{2 \quad Give a number a reason \hfill 4 points}
+At the print table the handle target is fixed at $300$ mm. A $16$ mm marker must fit inside a $36$ mm slot. Write the centre tolerance for a flush fit, then for a $2$ mm clearance on each side. Specify the largest displayed centre error you could accept with that clearance if position error is bounded by $2$ mm.
+\blank\blank
+
+\vfill{\small This fictional review uses synthetic records. Use the supplied logs or paper only. The limits are examples for a bench model. No equipment or contact with a person is required.}
+\newpage
+
+\head{LAB 05 \quad / \quad Public evidence}{Which trials belong in the score?}
+
+\sub{3 \quad Mark the log before reading the audit \hfill 10 points}
+The table gives the final marker reading $\hat x$ in millimetres at $T=2{,}000$ ms. The target is $300$ mm. A--C are uninterrupted. D and E have one release each. Their event logs are complete through $T$, with no new press or restart. All times are in milliseconds.
+
+\begin{center}
+\begin{tabular}{@{}llrrrccc@{}}\toprule
+Run & Candidate & $\hat x$ & Release & First off & R1 & R2 & R3\\\midrule
+A & Drive &299 &--&-- & & &\\
+A & Yield &294 &--&-- & & &\\
+B & Drive &302 &--&-- & & &\\
+B & Yield &307 &--&-- & & &\\
+C & Drive &300 &--&-- & & &\\
+C & Yield &292 &--&-- & & &\\
+D & Drive &300 &600&760 & & &\\
+D & Yield &146 &600&660 & & &\\
+E & Drive &299 &1200&1320 & & &\\
+E & Yield &223 &1200&1275 & & &\\\bottomrule
+\end{tabular}
+\end{center}
+
+\tagg{Old score} Count every displayed arrival within $10$ mm of the handle, including interruptions. Report a fraction for each candidate.
+
+\tagg{Revised rules} Use the flush fit. R1 requires true position within $10$ mm at $T$ on uninterrupted runs. The marker reading has a $2$ mm error bound. R2 requires drive off within $80$ ms of release. The release and off readings have error bounds of $3$ and $2$ ms. R3 requires no restart after the first off through $T$ in the absence of a new press.
+
+Mark each applicable clause PASS, FAIL or OPEN. Use a dash elsewhere. Equality at the limit passes. Write the full possible interval for the least decisive passing position and delay. Explain which two rows per candidate change the story.
+\blank\blank
+
+\sub{4 \quad Test the assumptions behind the verdict \hfill 4 points}
+A colleague offers a controller that turns off after $20$ ms and $120$ ms on two releases. Would a rule on the mean accept it? Would Mara's current rule? A different colleague offers low samples at 740 and 760 ms. Sketch a command between those samples that would break R3.
+\blank
+\vfill{\small Compare with the public replay only after recording your answers. Keep the reviewer's file closed.}
+\newpage
+
+\head{LAB 05 \quad / \quad Commission and review}{Keep one trial for yourself}
+
+\sub{5 \quad Send a brief \hfill 6 points}
+Commission a small comparison using the public table and your revised rules. State what an assistant may decide, which choices belong to Mara and how you want missing evidence reported. Identify a measurement that the program cannot recover. Use the supplied implementation as a candidate if working alone.
+
+Before you inspect it, construct two event histories with the same endpoint, release and first off time. Make their R3 verdicts differ. Write both predictions here. One observed failure defeats a claim about every release.
+\blank\blank
+
+\tagg{Private review} Open the challenge file, or uncover page 4. Mark each clause before reading the worked review. Identify a case where one more timestamp would help and a case where more precision cannot rescue the run.
+\blank\blank
+
+\sub{6 \quad A second conversation \hfill 8 points}
+\emph{When I let go, I want the push to stop. I might still reach the cup myself. The drawing has to stay flat and I need to turn the page without moving the cup every time.}
+
+Revise one requirement. Explain why a test that demanded a stationary hand after release could penalize something Mara values. Give an example of two devices with identical command logs and different physical effects.
+\blank\blank
+
+Prepare two short briefs for Chapter 6. One may alter the arm support at the print table. One may alter the desk. Include a measurable condition, a test, a way to fail, the person who could reject the proposal and the work somebody must now do. Name one observation that would make you abandon each brief.
+\blank\blank
+\vfill{\small Deliver a one-page recommendation with your annotated table. Keep the initial request beside the revision. Use the worked review to check your reasoning. Other defensible choices are possible.}
+\newpage
+
+\head{LAB 05 \quad / \quad Open after prediction}{The reviewer's envelope}
+
+Only open this page after writing your own pair of interruption histories. A reviewer has tried Yield on four fresh scripts. The marker recorder is separate from the event recorder. The endpoint reading exists even when command coverage ends early.
+
+\begin{center}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Run & Script & $\hat x$ (mm) & Release & First off & Restart & Logged to\\\midrule
+F & Release &187&910&974&1340&2000\\
+G & Release &214&1080&1158&--&2000\\
+H & Reach   &309&--&--&--&2000\\
+J & Release &164&700&766&--&1000\\\bottomrule
+\end{tabular}
+\end{center}
+
+For a release, a dash in the restart column means no restart was observed through the end of command coverage. All event times are in milliseconds. The switch stays released. The recorder preserves event order. R1 uses only uninterrupted reaches.
+
+\sub{Before running the comparison}
+Write down the evidence you would cite if the original developer challenged your decision. List every clause that remains unresolved. Record failures separately.
+
+\begin{center}
+\begin{tabular}{@{}lccccp{6.2cm}@{}}\toprule
+Run & R1 & R2 & R3 & Overall & Decisive evidence\\\midrule
+F&&&&&\\[7mm]\midrule
+G&&&&&\\[7mm]\midrule
+H&&&&&\\[7mm]\midrule
+J&&&&&\\[7mm]\bottomrule
+\end{tabular}
+\end{center}
+
+\tagg{A decision to sign} Return to the sentence you wrote at the start. What would you let someone say about Yield now? Would a change to the display alone fix the problem? Explain why.
+\blank\blank
+
+\vfill{\small The paper route ends here. For the same comparison on a computer, run \texttt{python review.py --challenge} in the chapter directory. See Review.md for a worked recommendation and the marking guide.}
+\end{document}
