@@ -1,0 +1,180 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 03 | Signals, Noise and Information}}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\volt}{\,\mathrm{V}}
+\newcommand{\res}{R_{\mathrm{th}}}
+\newcommand{\voc}{V_{\mathrm{oc}}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}03\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+\newcommand{\credit}[2]{\href{#1}{Photo by SparkFun Electronics, #2} (\href{https://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0}).}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.35cm,keepaspectratio]{#1}\par}
+\newcommand{\chaps}[1]{\par\vspace{1.8mm}{\small\color{gray}#1\par}}
+\newcommand{\vtitle}[1]{{\large\bfseries\color{blue}#1\par}\vspace{1.6mm}}
+\newcommand{\traceaxes}{
+\draw[->,gray] (-.4,0)--(11.9,0)node[right]{ms};
+\draw[->,gray] (0,-1.75)--(0,1.98)node[right]{$^\circ$/s};
+\foreach \y in {-10,10}{\draw[faint] (0,.14*\y)node[left,gray]{\y}--(11.25,.14*\y);}
+\foreach \i in {-4,...,4}{\draw[faint]({1.35*(\i+4)},-1.49)--({1.35*(\i+4)},1.49);
+\node[gray,below] at({1.35*(\i+4)},-1.49){\pgfmathparse{int(10*\i)}\pgfmathresult};}}
+\newcommand{\series}[2]{\foreach \n/\v in {#2}{\fill[#1] ({1.35*(\n+4)},.14*\v)circle(.081);}}
+\newcommand{\axesplot}[1]{{\centering\begin{tikzpicture}[>=stealth,every node/.style={font=\small}]\traceaxes #1\end{tikzpicture}\par}}
+\begin{document}
+\begin{frame}[plain,c]\noindent
+{\small\color{gray}Hardware Systems\qquad / \qquad Chapter 3\par}
+\vspace{4mm}
+{\fontsize{23}{26}\selectfont\bfseries Signals, Noise and Information\par}
+\vspace{5mm}
+\axesplot{\series{blue}{-4/10,-3/10,-2/10,-1/10}\series{red}{0/-10}}
+{\small\color{gray}An angular velocity log at 100 samples per second. The reviewer sees a single negative reading. Everything to the right is still in the future.\par}
+\end{frame}
+\topic{Reading a motion log}
+\slide{An interruption in a familiar motion}{
+A prototype records the angular velocity of a joint every 10 milliseconds. Positive means forward. At time zero, the newest sample is $-10^\circ$/s. All four earlier samples were $+10^\circ$/s.
+\sepv
+The person preparing a demonstration wants a steady trace. A colleague investigating missed reversals wants every abrupt change preserved.
+\sepv
+Write one sentence about what each of them would call noise. Decide who you are working for today.
+}{This chapter uses synthetic records. The sign of a measured velocity tells us about motion. The intention behind a movement is a separate claim.}
+
+\slide{Two histories share a beginning}{
+\axesplot{\series{blue}{-4/10,-3/10,-2/10,-1/10,0/-10,1/10,2/10,3/10,4/10}
+\series{red}{1/-10,2/-10,3/-10,4/-10}
+\node[blue] at(9.1,.87){A\quad isolated error};
+\node[red] at(9.05,-.85){B\quad reversal};}
+The records differ for the first time at $+10$ ms. A decision at time zero has to use the same five values in both cases.
+}{If an assistant reports perfect classification at time zero, check whether it could see the next sample or a filename that gave the answer away.}
+
+\slide{What the first five numbers cannot tell us}{
+Call a rule \hl{causal} if the output at time $n$ uses only data available by $n$. Write a deterministic rule as $D_n(x_0,\ldots,x_n)$, where the index starts at the beginning of the record.
+\sepv
+For A and B the inputs match through the disputed sample. Any such rule must therefore give the same answer on both records at that instant. If it must choose between spike and reversal, one answer will be wrong.
+\sepv
+A third output, \emph{pending}, buys time. A second sensor might provide information sooner. Each option changes what the reviewer receives.
+}{A delay is worth paying for only if the additional observation can change a decision. These two constructed histories separate after one extra sample. Other pairs may stay identical longer.}
+
+\topic{Averaging}
+\slide{A short memory for a noisy sensor}{
+Record the mean of the latest $N$ samples. A trailing window ends at the sample whose timestamp labels the output.
+\eqn{m_n=\frac{1}{N}\sum_{k=0}^{N-1}x_{n-k}}
+For five samples at time zero the result is $(40-10)/5=+6^\circ$/s. In A, the single negative reading contributes to five consecutive windows. In B, each new reading replaces another $+10$ with a $-10$.
+\sepv
+Predict the next two outputs on B before turning the page.
+}{A missing history at the start is a design choice. Here the program waits for a full window. Filling the missing entries with zeros would introduce another assumption.}
+
+\slide{The reversal comes through late}{
+\axesplot{\series{blue}{-4/10,-3/10,-2/10,-1/10,0/-10,1/-10,2/-10,3/-10,4/-10}
+\draw[red,thick] (5.4,.84)--(6.75,.28)--(8.1,-.28)--(9.45,-.84)--(10.8,-1.4);
+\series{red}{0/6,1/2,2/-2,3/-6,4/-10}
+\node[red] at(8.7,1){five-sample mean};\node[blue] at(2.75,.85){raw samples};}
+In B the mean becomes negative at $+20$ ms. A three-sample window crosses at $+10$ ms. The red line helps us follow the sequence of averages.
+}{The first negative output is an event defined by a threshold. Its timing can change even when the filter stays the same.}
+
+\slide{A slower reversal changes the delay}{
+Let the initial speed be $p>0$. The new samples all equal $-q$ with $q>0$. After $j$ new samples enter a full window of length $N$, the mean is
+\eqn{m=\frac{(N-j)p-jq}{N}.}
+The first negative mean requires $j>Np/(p+q)$. Count the first negative input as sample one, arriving at time zero.
+\sepv
+For $N=5$, $p=10$ and $q=2$, four new samples give $+0.4$. The fifth gives $-2$. The sign changes at $40$ ms.
+}{The earlier value of 20 ms describes one particular reversal. A specification for event timing must say which events count and how their times are measured.}
+
+\slide{Why the trace gets quieter}{
+Suppose motion stays constant at $s$ and $x_n=s+\epsilon_n$. Take the errors to have zero mean and variance $\sigma^2$. Independent errors have zero covariance, so the sum of their variances is $N\sigma^2$.
+\eqn{\operatorname{Var}(m_n)=\frac{N\sigma^2}{N^2}=\frac{\sigma^2}{N}}
+This is a statement about the average of repeated noise realizations at a fixed signal level. A longer window also averages different physical states when the arm moves.
+}{The standard deviation falls by a factor of $\sqrt{N}$. A fixed offset passes through untouched. Relate both conclusions to the installation experiment in Chapter 2.}
+
+\slide{Five readings can share one error}{
+Suppose each sample contains a shared random mounting error $b$ plus independent electrical noise $\eta_n$. Both have zero mean and are independent of each other.
+\eqn{x_n=s+b+\eta_n\qquad
+\operatorname{Var}(m_n)=\sigma_b^2+\sigma_\eta^2/N}
+If $\sigma_b=0.6$ and $\sigma_\eta=0.4$ in degrees per second, a five-point mean has standard deviation $\sqrt{0.392}\approx 0.626$. Increasing the window without limit can only bring it down to $0.6$ in this model.
+}{A different mounting experiment may tell us more than another thousand observations during one installation.}
+
+\topic{The frequency view}
+\slide{A window gives each frequency a different weight}{
+Start with a rotating unit vector $x_n=e^{i\omega n}$. Its real part is a cosine. A delay of $k$ samples rotates the vector by $-k\omega$. Factor the current vector out of the average.
+\eqn{m_n=e^{i\omega n}\underbrace{\frac1N\sum_{k=0}^{N-1}e^{-i\omega k}}_{H(\omega)}}
+The magnitude of $H$ scales the oscillation. Its angle shifts the phase. You can check this using sines and cosines separately because the rule is linear.
+}{Here $\omega=2\pi f/f_s$ is in radians per sample. A constant has $\omega=0$ and passes with gain one. Adding shifted, weighted samples is discrete convolution.}
+
+\slide{The missing vibration}{
+At $f_s=100$ Hz, a 20 Hz vibration completes a cycle in five samples. Five equally spaced vectors add to zero.
+\sepv
+\pair{\fig{
+\foreach \n in {0,...,4}{\draw[->,blue] (0,0)--({72*\n}:1.46);}
+\draw[gray,thin] (0,0)circle(1.46);
+\fill[red](0,0)circle(.055);
+}}{A five-point mean erases this vibration completely once the window is full. A reviewer looking for a loose part might have wanted to see precisely that vibration.
+\sepv
+A second process could add any amount of this tone to the raw log without changing a single full-window mean.}}
+{Try adding a sine wave instead of a cosine. A phase shift rotates all five arrows together. Their sum stays zero.}
+
+\slide{A short derivation of the frequency response}{
+For $z=e^{-i\omega}$, multiplying $1+z+\cdots+z^{N-1}$ by $1-z$ leaves $1-z^N$. Factoring out half the phase from numerator and denominator gives
+\eqn{H(\omega)=\frac{1-e^{-iN\omega}}{N(1-e^{-i\omega})}
+=e^{-i\omega(N-1)/2}\frac{\sin(N\omega/2)}{N\sin(\omega/2)}.}
+At zero frequency use the original sum. Away from zeros, the phase has slope $-(N-1)/2$ within each lobe. Its negative is the group delay in samples.
+}{For $N=5$ at 100 Hz the group delay is 20 ms where defined. A threshold crossing need not shift by that amount. See the slower reversal on slide 7.}
+
+\slide{What the five-point average leaves behind}{
+{\centering\begin{tikzpicture}[x=.225cm,y=3.0cm,>=stealth,every node/.style={font=\small}]
+\foreach \v in {0,.5,1}{\draw[faint] (0,\v)node[left,gray]{\v}--(50,\v);}
+\draw[->](0,0)--(52,0)node[right]{Hz};
+\draw[->](0,0)--(0,1.16)node[right]{gain};
+\foreach \n in {0,10,...,50}{\node[below]at(\n,0){\n};}
+\draw[blue,very thick] plot[domain=0:50,samples=161] (\x,{abs(1+2*cos(3.6*\x)+2*cos(7.2*\x))/5});
+\foreach \n in {20,40}{\fill[red](\n,0)circle(2pt);}
+\end{tikzpicture}\par}
+A 20 Hz component vanishes. A 50 Hz alternating sequence survives at one fifth of its original amplitude. A moving average is a poor choice if we need to reject every tone above 20 Hz.
+}{Plot computed from the five symmetric coefficients at 100 samples per second. Test the two frequencies by adding their raw samples on paper.}
+
+\topic{Design review}
+\slide{A graph can borrow from the future}{
+\pair{\vtitle{A reviewer after the run}
+A five-point centered mean uses two past samples, the current one and two future samples. It can make the center of a transition easier to see. The reviewer has the entire file.}
+{\vtitle{An alert during the run}
+To display that same number live, the recorder must wait for two more samples. A time label placed at the center of the window hides that wait if the release time is missing.}
+\sepv
+Keep two fields. One describes the time represented by the point. The other records the earliest time at which the result was available.
+}{Check an assistant's implementation by changing only future observations. An output already released at time zero should remain unchanged.}
+
+\slide{Three ways to respond to one bad sample}{
+\rowx{Mean}{Reduce the variance of independent noise. Measure the cost in event timing on both the fast and slow reversals.}
+\rowx{Median}{Take the middle value of three ordered samples. This rejects an isolated outlier on a flat trace. It will also remove a genuine one-sample movement with the same neighbors.}
+\rowx{Keep the event}{Preserve the raw record and mark the first negative sample as pending. Seek new evidence before assigning a cause. Specify who reviews unresolved cases.}
+}{Give each method the same test. A smooth plot, an accurate mean and a timely event log are three different objectives.}
+
+\slide{Handoff to the next chapter}{
+The reviewer keeps the raw samples. A vibration still seems to come and go when the recorder changes its clock.
+\sepv
+You have investigated what a filter can erase after sampling. Chapter 4 moves the boundary back a step. Two continuous motions can leave the very same raw samples in the first place.
+\sepv
+For the lab, use the paper sheet or run \texttt{signals.py}. Keep the independent trial off the assistant's desk until it has made a prediction.
+}{Reading\quad \href{https://www.dspguide.com/ch15/2.htm}{Smith, chapter 15 on noise and step response}\quad and\quad\href{https://www.dspguide.com/ch15/3.htm}{frequency response}.}
+\end{document}

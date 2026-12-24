@@ -1,6 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=0.9in]{geometry}
 \usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
 \usepackage[implicit=false]{hyperref}
 \definecolor{ink}{HTML}{142C3D}
 \definecolor{blue}{HTML}{1555BB}
@@ -19,83 +20,57 @@
 \newcommand{\blank}{\par\vspace{5mm}{\color{faint}\hrule}\par}
 \renewcommand{\arraystretch}{1.28}
 \begin{document}\color{ink}\raggedright
-\newcommand{\us}{\,\mu\mathrm{s}}
-\head{LAB 03 \quad / \quad 40 POINTS}{A hinge on two clocks}
-A recorder follows the small oscillation of a tabletop hinge. Two plausible sources are an 8 Hz drive and a 42 Hz vibration. In this experiment each candidate starts at the same peak.
+
+\head{LAB 03 \quad / \quad First prediction}{The reversal that looked like noise}
+
+A colleague is reviewing a synthetic motion log for a wearable prototype. Positive angular velocity means the joint is turning forward. An occasional bad sample makes the trace jump. She offers to smooth the log before you see it.
+
+\sub{Why averaging helps}
+Her recorder takes one sample every $10$ milliseconds. Let $x_n$ be the latest angular velocity in degrees per second. The proposed filter reports a trailing average of five readings.
 \[
- \theta_f(t)=90^\circ+2^\circ\cos(2\pi ft), \qquad f\in\{8,42\}\ \mathrm{Hz}.
+    m_n=\frac{x_n+x_{n-1}+x_{n-2}+x_{n-3}+x_{n-4}}{5}.
 \]
-The time $t$ is in seconds. Use radians in your calculator. The mean, amplitude and initial phase are known. All three runs are synthetic. With the correct acquisition times, additive error including rounding is bounded by $0.030^\circ$ in each row.
+For constant motion with independent, zero-mean measurement errors of variance $\sigma^2$, the five error variances add. Dividing their sum by five scales its variance by $1/25$. The average has error variance $5\sigma^2/25=\sigma^2/5$. A bias shared by all five readings survives unchanged.
 
-\tagg{Keep the clock} Each CSV has three columns. The sample number $n$ starts at zero. \texttt{t\_s} is the acquisition time in seconds. \texttt{angle\_deg} is the recorded angle in degrees. Leave both the original timestamps and the row order intact.
+\sub{The first negative sample}
+Four readings of $+10$ are followed by a reading of $-10$. In log A a single sample is corrupted. In log B the joint reverses direction. Time zero is the first negative sample. Fill the two blank rows before you look at the worked review.
 
-\sub{1 \quad One second at 50 Hz \hfill 10 points}
-Open \texttt{run\_A.csv}. It includes both endpoints. The first few readings are printed here so you can start with pencil and paper.
 \begin{center}
-\begin{tabular}{rrrrr}\toprule
-$n$ & $t$ (ms) & Reading & Predicted at 8 Hz & Predicted at 42 Hz\\\midrule
-0 & 0  & 92.026 & &\\
-1 & 20 & 91.098 & &\\
-2 & 40 & 89.127 & &\\
-3 & 60 & 87.998 & &\\\bottomrule
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Time in milliseconds & $-10$ & $0$ & $10$ & $20$ & $30$ \\\midrule
+A \quad Recorded & $+10$ & $-10$ & $+10$ & $+10$ & $+10$\\
+B \quad Recorded & $+10$ & $-10$ & $-10$ & $-10$ & $-10$\\\midrule
+A \quad Smoothed & --- & \rule{9mm}{.4pt} & \rule{9mm}{.4pt} & \rule{9mm}{.4pt} & \rule{9mm}{.4pt}\\
+B \quad Smoothed & --- & \rule{9mm}{.4pt} & \rule{9mm}{.4pt} & \rule{9mm}{.4pt} & \rule{9mm}{.4pt}\\\bottomrule
 \end{tabular}
 \end{center}
-Complete the table. Show algebraically whether the candidates agree in every row. If you recorded a second minute at the same rate, could you decide between the models? Explain what happens to the difference of their residuals if the readings contain noise.
-\blank\blank
 
-\sub{2 \quad Choose one decisive row \hfill 8 points}
-Keep the two candidates, but trigger a second recording at 60 Hz from the same peak. Before opening Run B, choose an index $n$ between 1 and 6. Calculate both predictions at $t=n/60$. Give an interval around each prediction including the allowed error. Choose another index if the intervals overlap.
-\par\vspace{3mm}
-$n=$ \rule{13mm}{.4pt} \quad $t=$ \rule{22mm}{.4pt} s \qquad Prediction gap \rule{21mm}{.4pt} degrees
+\tagg{A limit on any method} At time zero, both logs have the same history. Explain why a rule using only the samples so far cannot label the first negative reading correctly in both cases. When do the raw histories first differ? When does the five-sample average in B first turn negative?
 \blank
+
+\tagg{Commission a comparison} Ask an AI assistant to replay both logs with three and five samples. Decide which traces and timestamps a reviewer should receive. Name a use for which a delayed sign change would undermine the result. Explain what other evidence you would seek before attributing a change in motion to the wearer's intention.
+\blank
+\vfill{\small This exercise concerns recorded motion only. The data give no evidence about intent or how a physical device should act on a person.}
 \newpage
-\head{LAB 03 \quad / \quad RESULTS}{Test the prediction}
-\sub{3 \quad Read the second record \hfill 10 points}
-Open \texttt{run\_B.csv}. Compare the reading you chose with both intervals. The notebook can also check all 61 readings. For a candidate $f$, use the signed residual $r_n=y_n-\theta_f(t_n)$, the root mean square error $E=\sqrt{\sum_n r_n^2/N}$ and the largest absolute residual $P=\max_n|r_n|$.
-\begin{center}
-\begin{tabular}{lrrr}\toprule
-Model & Chosen residual & $E$ (degrees) & $P$ (degrees)\\\midrule
-8 Hz &&&\\
-42 Hz &&&\\\bottomrule
-\end{tabular}
-\end{center}
-Use a single impossible reading to reject a candidate. A small RMS alone cannot certify the error bound. If other frequencies are possible, exhibit a third frequency that produces the winning model's samples on \emph{both} ideal grids. Ignore decimal timestamp rounding for the proof.
+\head{LAB 03 \quad / \quad Review}{A test the smoother never saw}
+
+\sub{1 \quad Change the motion}
+Keep the four $+10$ readings. Replace the sustained reversal with five consecutive readings of $-2$. Use 10 ms intervals and keep the same time origin. Give the first time a three-sample trailing mean is strictly negative. Repeat for five samples. Show why the first sample is counted at zero.
 \blank\blank
 
-\sub{4 \quad A slightly irregular clock \hfill 12 points}
-Run C is nominally 50 Hz. Its acquisition times can differ from the schedule by up to $0.600$ ms. Here is one row from \texttt{run\_C.csv}.
-\begin{center}
-\begin{tabular}{rrrr}\toprule
-$n$ & Scheduled (ms) & Actual (ms) & Reading (degrees)\\\midrule
-2 & 40.000 & 40.597 & 89.466\\\bottomrule
-\end{tabular}
-\end{center}
-Calculate all four residuals for this row using each frequency with each time. Explain which combination is consistent with the readout error. Then bound the error caused by using the schedule in place of the timestamp, for each frequency. Report a sentence you would add to a logger specification.
+\sub{2 \quad Change the evidence}
+At 100 samples per second add $3\cos(2\pi\,20n/100)$ to a constant speed of $10^\circ$/s. Compare one full cycle with five readings at constant speed. Predict both five-point means. Explain whether a reviewer with only the full-window means could put an upper bound on the missing tone in this ideal model.
 \blank\blank
 
-\tagg{What to turn in} One page with your prediction, decision and the part of the conclusion that depends on the two-candidate assumption. For the paper route, the selected row is enough for part 3. The RMS and peak columns are optional checks. For the notebook route, include the score table for all three runs.
+\sub{3 \quad Inspect the timestamps}
+Take the fast reversal from page 1. Compute a five-point centered average labeled at time zero. Give the first time that value can be available to a live reviewer. Design a pair of input logs whose future samples reveal an implementation that reports the centered value too early.
+\blank\blank
 
-\newpage
-\head{PROBLEMS \quad / \quad 60 POINTS}{Designing a measurement}
-\sub{1 \quad Move one sample \hfill 12 points}
-Run A contains no sample between $0$ and $20$ ms. Add a single sample at $10$ ms. Find the two predicted angles and decide whether the same $0.030^\circ$ readout error could mask the difference. Without adding a sample, suppose instead that both oscillators start with the same $+30^\circ$ phase. Do they still agree on the 50 Hz grid? Give a phase for the 42 Hz oscillator that restores agreement with the shifted 8 Hz oscillator.
+\sub{4 \quad Write the contract}
+The designer wants a quiet display for a demonstration. A colleague needs to investigate abrupt changes. Specify what to keep in storage, what to show each person, how to mark an unresolved event and what a new tool must do with an incomplete window.
+\blank\blank
 
-\sub{2 \quad The price of an average \hfill 14 points}
-At 50 samples per second the recorder reports $z_n=(y_n+y_{n-1})/2$. For independent, zero-mean additive noise with standard deviation $0.12^\circ$, find the output noise standard deviation. Derive the amplitude factor and effective time of the average for a cosine at $f$ Hz. Evaluate it at 8 and 42 Hz. Decide whether the average can remove the vibration while preserving a wanted 8 Hz swing. State whether successive output noise terms are independent.
+\tagg{Final check} Send the contract to an assistant or compare it with the supplied replay. Save a prediction it never saw. Record one case where you would reject a technically correct implementation because it answers the wrong question.
 
-\sub{3 \quad Choose an analog filter \hfill 18 points}
-The useful motion spans 0 to 8 Hz. Its amplitude loss must be at most $5\%$. A vibration at 42 Hz and any higher-frequency tone must emerge with at most $10\%$ of its input amplitude. Assume ideal steady-state magnitude responses.
-
-\tagg{a} Use the single RC gain from slide 21 to derive both bounds on the cutoff. Then consider a Butterworth response of integer order $m\ge1$,
-\[
- G_m(f)=\left(1+(f/f_c)^{2m}\right)^{-1/2}.
-\]
-\tagg{b} Find the smallest order that can meet both targets. Give the interval of feasible cutoffs for that order and check one design numerically. Explain one limitation of a magnitude-only specification for a feedback controller.
-
-\sub{4 \quad Sample faster, then keep fewer values \hfill 16 points}
-A different design samples at 300 Hz and saves 50 readings per second. Ahead of the converter sits one ideal RC stage with a 26 Hz cutoff. Only 0 to 8 Hz is useful.
-
-\tagg{a} Find the lowest frequency above 150 Hz that can alias directly into the useful band at the first sampler. Evaluate the RC gain there and at 8 Hz.
-
-\tagg{b} A colleague proposes keeping every sixth raw sample. Explain exactly what happens to a 42 Hz vibration. Specify where to put a digital filter and the minimum rejection needed at 42 Hz to leave at most $10\%$ of the original amplitude after both filters. Check how much digital attenuation is still affordable at 8 Hz.
+\vfill{\small Use \texttt{signals.py} to check the arithmetic. Compare the reasoning with \texttt{Review.md}. The exercise uses invented logs only.}
 \end{document}

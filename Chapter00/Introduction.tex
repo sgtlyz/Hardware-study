@@ -12,7 +12,7 @@
 \setbeamercolor{background canvas}{bg=paper}
 \setbeamertemplate{navigation symbols}{}
 \setbeamersize{text margin left=9mm,text margin right=9mm}
-\hypersetup{pdftitle={Hardware Systems | 00 | Introduction}}
+\hypersetup{pdftitle={Hardware Systems | 00 | The Nature of Engineering}}
 \newcommand{\kR}{\,\mathrm{k}\Omega}
 \newcommand{\volt}{\,\mathrm{V}}
 \newcommand{\res}{R_{\mathrm{th}}}
@@ -23,7 +23,7 @@
 \newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
 \newcommand{\topic}[1]{\section{#1}\def\where{#1}}
 \newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
-{\fontsize{9}{10}\selectfont\color{gray}0\enspace /\enspace \where\hfill\insertframenumber\par}
+{\fontsize{9}{10}\selectfont\color{gray}00\enspace /\enspace \where\hfill\insertframenumber\par}
 \vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
 \vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
 \if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
@@ -33,242 +33,153 @@
 \newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
 \newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
 \newcommand{\credit}[2]{\href{#1}{Photo by SparkFun Electronics, #2} (\href{https://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0}).}
-\newcommand{\lessonno}[2]{\par\vspace{1.15mm}\noindent{\color{blue}\small\bfseries\makebox[8mm][l]{#1}}{\small #2}\par}
 \newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.35cm,keepaspectratio]{#1}\par}
 \newcommand{\chaps}[1]{\par\vspace{1.8mm}{\small\color{gray}#1\par}}
 \newcommand{\vtitle}[1]{{\large\bfseries\color{blue}#1\par}\vspace{1.6mm}}
+\newcommand{\courseitem}[3]{\par\noindent\begin{minipage}[t]{.51\linewidth}\raggedright\color{blue}\textbf{#1\quad #2}\end{minipage}\hfill\begin{minipage}[t]{.476\linewidth}\raggedright #3\end{minipage}\par\vspace{1.8mm}}
 \begin{document}
 \begin{frame}[plain,c]\noindent
-{\color{gray}Chapter 0\quad /\quad Introduction\par}
+{\small\color{gray}Hardware Systems\qquad / \qquad 00\quad Introduction\par}
 \vspace{7mm}
-\begin{minipage}{.414\linewidth}\raggedright
-{\fontsize{26}{29}\selectfont\bfseries Hardware\\Systems\par}
+\begin{minipage}{.51\linewidth}\raggedright
+{\fontsize{24}{28}\selectfont\bfseries The Nature of\\Engineering\par}
 \vspace{5mm}
-{\large Designing and testing a\\robotic joint on the bench\par}
+{\large Engineering Judgment,\\Physical Reality, and\\Artificial Intelligence\par}
 \end{minipage}\hfill
-\begin{minipage}{.565\linewidth}
-\includegraphics[width=\linewidth]{assembly.jpg}
-\end{minipage}
-\vspace{7mm}\par{\scriptsize\color{gray}\credit{https://learn.sparkfun.com/tutorials/setting-up-the-pi-zero-wireless-pan-tilt-camera/all}{Pi Zero pan-tilt camera assembly}\par}
+\begin{minipage}{.46\linewidth}\includegraphics[width=\linewidth]{assembly.jpg}\end{minipage}
+\par\vspace{6mm}{\scriptsize\color{gray}\credit{https://learn.sparkfun.com/tutorials/setting-up-the-pi-zero-wireless-pan-tilt-camera/all}{Pi Zero pan-tilt assembly}\par}
 \end{frame}
-\topic{The project}
-\slide{The hinge hasn't moved}{
-\pair{\fig{
-\draw[gray,dashed] (0,0)--(4.85,0);
-\draw[line width=8pt,ink] (0,0)--(4.5,0) (0,0)--(60:4.4);
-\draw[blue,->,line width=1.3pt] (1.20,0)arc(0:60:1.2);
-\node[blue] at (1.45,.84){$60^\circ$};
-\foreach \a in {0,60}{
-\begin{scope}[rotate=\a]
-\draw[fill=white,ink] (2.38,-.33)rectangle(3.48,.33);
-\draw[fill=blue,blue] (2.5,-.235)rectangle(3.36,.235);
-\fill[white] (2.65,.10)circle(.044) (3.20,-.10)circle(.044);
-\end{scope}}
-\draw[red,line width=2.9pt](60:2.93)++(150:.49)--++(-30:.98);
-\draw[red,->] (3.45,3.65)node[right]{strap}--(1.76,2.39);
-\draw[thin,gray](3.02,-.34)--(3.5,-.9)node[right]{sensor};
-\filldraw[fill=white,draw=ink,line width=1.7pt](0,0)circle(.25);
-\fill(0,0)circle(.07);
-\draw[gray,thin](0,-.27)--(0,-.82)node[below]{pivot};
-}}
-{Imagine a small rig with two rigid arms. You lock the hinge at $60^\circ$. Each arm carries a sensor.
+\topic{A first decision}
+\slide{The hinge stayed put}{
+A technician locks a hinge at a right angle. A sensor gives a steady 1.65 volts. She connects a recorder and the reading falls to 1.32 volts. The software translates that voltage into $72^\circ$.
 \sepv
-A labmate takes one sensor off, threads the cable under the strap and puts it back. The display now reads \hot{$64^\circ$}.
+Someone suggests adding eighteen degrees to every reading. At the test position, this works beautifully.
 \sepv
-You have ten minutes before the next trial. What would you check first?}}
-{The rig stands in for an elbow. A hinge lets us hold the angle still while we change the mount, the wiring or the software.}
+You have ten minutes before a colleague takes the fixture away. Write down the next position you would try and what a failed test would tell you.
+}{Chapter 1 develops the circuit from the sliding contact inside the sensor. Keep your first prediction for comparison.}
 
-\slide{What you will build}{
-\rowx{The instrument}{Two removable sensor mounts, a hinge with an independent angle scale, and a small controller that estimates the angle and signals when the data go stale.}
-\rowx{The test rig}{A fixture for repeating a motion and comparing the estimate with a reference. A separate supervised drive exercise adds a motor and a lightweight pointer.}
-\rowx{The handoff}{A second person gets the parts, drawings, firmware and instructions. They should be able to reassemble the instrument and check three angles while you watch.}
-}
-{The course project is a tabletop prototype. A powered mechanism stays on the bench. The photos in this introduction show examples of components.}
+\slide{Two kinds of work at the bench}{
+\pair{\vtitle{Explaining a result}
+We can build a model of the sensor and recorder. It predicts how much current flows and which voltage the electronics will see. Another observation could prove it wrong.}
+{\vtitle{Choosing what to build}
+The shop might need an angle, a continuous record of motion or a quick check that the arm clears a tray. Each purpose calls for different evidence. Someone has to choose which errors are worth preventing.}}
+{Scientific inquiry and engineering design meet at this bench. The result of a test can change what the team decides to build.}
 
-\topic{Course map}
-\slide{How the 26 chapters fit together}{
-{\centering\renewcommand{\arraystretch}{1.43}
-\begin{tabular}{@{}lll@{}}
-\toprule
-{\color{gray}Chapters} & {\color{gray}Subject} & {\color{gray}What you should have by the end}\\\midrule
-01--04 & Physical models & A prediction you can check on a new trial\\
-05--09 & Electronics and firmware & A board that records time-stamped samples\\
-10--14 & Mechanical design & A mount you can remove and reinstall\\
-15--18 & Actuation and power & A drive sized for a specified motion\\
-19--22 & Estimation and control & A tested response to delay and missing data\\
-23--26 & Integration and testing & A prototype someone else can reproduce\\
-\bottomrule
-\end{tabular}\par}}
-{This is the planned sequence. The early circuits use a rotary potentiometer. The later instrument uses two inertial sensors so we can study mounting and timing errors.}
-
-\topic{Part I \quad / \quad Chapters 01--04}
-\slide{How a sensor turns an angle into a number}{
-\pair{\fig{
-\draw[->](0,0)--(5.45,0)node[below]{$t$};
-\draw[->](0,0)--(0,3.75)node[above]{$v$};
-\draw[gray,dashed](0,3.1)node[left]{$V_f$}--(5.22,3.1);
-\draw[blue,line width=1.4pt]plot[domain=0:5.12,samples=55]({\x},{3.1*(1-exp(-\x/1.05))});
-\draw[red,dashed](1.18,0)--(1.18,3.10);
-\draw[red,<->](1.18,2.094)--(1.18,3.10);
-\draw[red,->](1.65,3.42)--(1.23,2.70);
-\node[right,red] at (1.31,3.51){remaining error};
-\fill[red](1.18,2.094)circle(.075);
-\node[below] at (1.18,0){sample};
-\node[blue] at (3.9,1.48){charging};
-}}
-{A recorder can pull a voltage down. It can also sample a rising voltage too early. Both faults give a low number, but only one goes away if you wait.
+\slide{The person who uses the result}{
+\pair{\photo{bracket.jpg}}{\vtitle{A choice that looks technical}
+A clearance gauge would save time. The machinist could check every assembly. Without a motion log, a designer investigating a snag halfway through travel would lose a useful clue.
 \sepv
-\lessonno{01}{Measurement and loading}
-\lessonno{02}{Stored energy and settling time}
-\lessonno{03}{Sampling, noise and aliasing}
-\lessonno{04}{Fitting and testing physical models}
-}}
-{In the first lab, two readings determine a model. You predict a third reading and decide how far it can miss before you investigate.}
+Write the strongest case for each instrument. Identify the person who pays for the information you decide to discard.}}
+{\credit{https://www.sparkfun.com/pan-tilt-bracket-kit-multi-attachment.html}{bracket kit} The shop and its records are fictional.}
 
-\topic{Part II \quad / \quad Chapters 05--09}
-\slide{What does a fresh sample look like?}{
-\pair{\photo{imu.jpg}}
-{An inertial measurement unit (IMU) senses motion. A controller can send packets on time while reading the same sample twice.
-\sepv
-\lessonno{05}{Analog signals and amplifiers}
-\lessonno{06}{Logic levels and digital interfaces}
-\lessonno{07}{Microcontrollers and real-time tasks}
-\lessonno{08}{Communication and synchronization}
-\lessonno{09}{Circuit boards and integration}
-}}
-{Trace a sample from the chip to the log. Keep its acquisition time separate from the packet arrival time.\\ \credit{https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html}{ISM330DHCX breakout}}
+\topic{Engineering judgment}
+\slide{Critique, reflection and a decision}{
+\rowx{Critique}{Trace a claim to the conditions that would justify it. In our case a correct voltage can still produce a misleading angle. Find the step where the inference goes wrong.}
+\rowx{Reflection}{Examine the purpose that led you to ask for an angle. A simpler gauge changes what the shop can notice. Experience with it may change what the shop values.}
+\rowx{Judgment}{Choose a course of action while some doubt remains. Explain what you would accept, what would make you stop and who can reopen the decision.}
+}{Read after the case\quad \href{https://plato.stanford.edu/entries/dewey-moral/}{Dewey's Moral Philosophy, section 3 on means and ends.}}
 
-\topic{Part III \quad / \quad Chapters 10--14}
-\slide{A cable can turn a sensor}{
-\pair{\photo{bracket.jpg}}
-{A slot gives you room to adjust a part. It can also leave room for that part to slip. Where will the cable force go when the arm rotates?
-\sepv
-\lessonno{10}{Forces and constraints}
-\lessonno{11}{Stress, strain and stiffness}
-\lessonno{12}{Kinematics and mechanisms}
-\lessonno{13}{Friction and compliant mounts}
-\lessonno{14}{Tolerances, CAD and fabrication}
-}}
-{Sketch the load path. Print a test piece and check for play before making the full bracket.\\ \credit{https://www.sparkfun.com/pan-tilt-bracket-kit-multi-attachment.html}{pan and tilt bracket kit}}
+\slide{A technical idea you can use}{
+\rowx{The problem}{A plug changes the reading. Learn enough circuit theory to draw the new current path.}
+\rowx{The mechanism}{Derive the voltage the recorder should see. Make a prediction at an angle you have yet to try.}
+\rowx{The limit}{The calculation assumes that the voltage has settled. Change the acquisition time. If the reading moves, decide which part of the model needs attention.}
+}{Each chapter develops a technique through the difficulty it resolves. A useful derivation gives you a prediction and a place to look when the prediction fails.}
 
-\topic{Part IV \quad / \quad Chapters 15--18}
-\slide{How much torque does the joint need?}{
-\pair{\photo{motor.png}}
-{Hold a $100$ g mass at the tip of a horizontal $10$ cm arm. The load alone requires $0.098$ N\,m at the pivot. Accelerating upward takes more torque.
+\topic{The long project}
+\slide{From a hinge to a wearable robot}{
+\pair{\photo{imu.jpg}}{Begin with a joint you can clamp, observe and adjust. Then imagine that the sensors sit on straps and the person wearing them can interrupt a movement.
 \sepv
-\lessonno{15}{Motors and energy conversion}
-\lessonno{16}{Gearing, speed and leverage}
-\lessonno{17}{Pneumatics and soft actuators}
-\lessonno{18}{Power electronics and heat}
-}}
-{Size a drive for a specified load and speed. Compare it with a tendon drive whose moment arm changes as the joint bends.\\ \credit{https://www.sparkfun.com/metal-gearmotor-with-encoder-12v-9-7-1.html}{gearmotor with encoder}}
+A sensor may move relative to its mounting. A change of direction can be a deliberate choice. Neither fact comes with a label in the log.}}
+{\credit{https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html}{inertial sensor breakout} The board is an illustration. No purchase is required.}
 
+\slide{What a prototype can establish}{
+\pair{\photo{motor.png}}{You will design a support, compare physical and learned models, and simulate a closed loop. Later, a reviewer will introduce faults and a new task.
+\sepv
+A simulated drive lets us explore an idea cheaply. A bench test can tell us about a particular assembly. Neither establishes that people benefit from wearing it.}}
+{\credit{https://www.sparkfun.com/metal-gearmotor-with-encoder-12v-9-7-1.html}{gearmotor with encoder} No powered trials on people are part of the coursework.}
 
-\topic{Part V \quad / \quad Chapters 19--22}
-\slide{Both sensors work. The angle is still wrong.}{
-\pair{\fig{
-\draw[->](0,0)--(5.4,0)node[below]{time};
-\draw[->](0,0)--(0,4.04)node[above]{orientation};
-\draw[blue,line width=1.4pt](.25,1.94)--(4.95,3.82)node[above]{B};
-\draw[ink,line width=1.4pt](.25,.22)--(4.95,2.10)node[right]{A};
-\draw[gray,dashed](2.20,0)--(2.20,2.72) (3.47,0)--(3.47,3.228);
-\fill[red](2.20,2.72)circle(.08) (3.47,1.508)circle(.08);
-\draw[blue,fill=white](3.47,3.228)circle(.078);
-\draw[red,<->](2.20,.43)--(3.47,.43)node[midway,below]{10 ms};
-\draw[gray,->](.76,3.52)node[above]{older B}--(2.08,2.83);
-}}
-{Lock the hinge and rotate the rig at $+200^\circ$/s. If B's angle is 10 ms older than A's, $B-A$ reads $2^\circ$ low even though the hinge is locked.
-\sepv
-\lessonno{19}{What sensors can observe}
-\lessonno{20}{Sensor fusion and estimation}
-\lessonno{21}{Feedback with physical limits}
-\lessonno{22}{Learning and adaptation}
-}}
-{Compare a simple estimator with a learned correction on a separate installation. Check the timestamps before attributing a gain to the algorithm.}
+\topic{The course map}
+\slide{I\quad Evidence for a Decision}{
+{\small
+\courseitem{01}{Measurement and Reality}{Identify what the recorder changes when it is plugged in.}
+\courseitem{02}{Calibration and Uncertainty}{Find how much of a reported gain could come from remounting.}
+\courseitem{03}{Signals, Noise and Information}{Decide which reversals a smoother may hide.}
+\courseitem{04}{Sampling and Reconstruction}{Separate two motions that agree at every recorded instant.}}
+}{\hl{Studio review}\quad Deliver an angle record with a defensible claim about motion, one observation that could overturn it and an independent test.}
 
-\topic{Part VI \quad / \quad Chapters 23--26}
-\slide{Give the rig to someone else}{
-\pair{\vtitle{The handoff test}
-Put the parts and instructions on the bench. Ask a classmate to rebuild the instrument, zero it and check three angles in 15 minutes.
-\sepv
-Write down the first place they stop. A missing dimension or a connector that fits both ways is a useful result.}
-{\vtitle{What goes in the box}
-Include the circuit diagram, editable part drawings, bill of materials, firmware version, calibration record and raw test data.
-\sepv
-\lessonno{23}{System architecture and interfaces}
-\lessonno{24}{Experiment design and reliability}
-\lessonno{25}{Manufacturing and cost}
-\lessonno{26}{Capstone demonstration}
-}}
-{In the final review, show one failure you reproduced and the measurement that convinced you the fix worked.}
+\slide{II\quad The Purpose of a Device}{
+{\small
+\courseitem{05}{Needs and Specifications}{Turn a request for help into criteria the wearer can contest.}
+\courseitem{06}{Form, Function and Structure}{Compare a guided joint with a compliant support.}
+\courseitem{07}{Materials and Physical Constraints}{Trace the load through a strap, a bracket and their contact.}
+\courseitem{08}{Trade-offs and Design Decisions}{Defend a choice when mass, fit and assistance compete.}}
+}{\hl{Studio review}\quad Propose two ways to help the same person. Include a simpler alternative and say whose work becomes harder in each design.}
 
-\topic{What counts as a pass}
-\slide{A good average can hide a bad mount}{
-\pair{\fig{
-\foreach \a/\lab in {0/71,1/73,2/75,3/77,4/79}{
-\draw[faint](.48,\a)--(5.26,\a);
-\node[left]at(.42,\a){$\lab^\circ$};}
-\draw[gray,dashed](.48,2)--(5.26,2);
-\foreach \x/\y/\t in {1.1/.5/1,2.62/2/2,4.14/3.5/3}{
-\draw[blue,line width=1.6pt](\x,2)--(\x,\y);
-\fill[blue](\x,\y)circle(.1);
-\node[below]at(\x,-.12){\t};}
-\draw[red,<->](4.85,.50)--(4.85,3.50);
-\node[red,fill=white,inner sep=1.5pt]at(4.85,2){$6^\circ$};
-\node[below]at(2.62,-.62){installation};
-}}
-{After three installations, a hinge set to $75^\circ$ gives readings of $72^\circ$, $75^\circ$ and $78^\circ$.
-\sepv
-The mean is exactly right. The mean absolute error at this angle is $2^\circ$.
-\sepv
-But the range is \hot{$6^\circ$}. Our limit is $5^\circ$, so we already know the mount fails one requirement.}}
-{Illustrative data. One angle is enough to show this failure. A full accuracy test still needs the other reference angles.}
+\slide{III\quad What a Model Leaves Out}{
+{\small
+\courseitem{09}{Modeling Physical Systems}{Choose a boundary and say which effects disappear outside it.}
+\courseitem{10}{Dynamics and Energy}{Account for work, stored energy and dissipation over a cycle.}
+\courseitem{11}{Identification and Observability}{Design a motion that separates two plausible parameter sets.}
+\courseitem{12}{Estimation and Prediction}{Compare a state estimate with a forecast on a fresh run.}
+\courseitem{13}{Simulation and Reality}{Find a simulation success that depends on an idealization.}}
+}{\hl{Studio review}\quad Build a physical model and a learned predictor. Reserve a new installation for a test that could discredit either model.}
 
-\slide{Acceptance tests for the angle sensor}{
-\rowx{Angle}{Zero once after each of three installations. Average two seconds at rest at $15^\circ$, $45^\circ$, $75^\circ$, $105^\circ$ and $120^\circ$. Target a mean absolute error of at most $3^\circ$ across the 15 readings.}
-\rowx{Reassembly}{At each angle, find the range across the three installations. No range should exceed $5^\circ$.}
-\rowx{Data}{Expect 30,000 fresh pairs in 10 minutes at 50 Hz. Allow less than 1\% loss. Report the longest gap. Flag either stream when its data age exceeds 200 ms.}
-\rowx{Handoff}{A new operator has 15 minutes to assemble, zero and check three angles without coaching.}
-}
-{These are course targets. Check the uncertainty of the reference first. A passing static test says nothing about accuracy during rapid motion.}
+\slide{IV\quad Authority and Interfaces}{
+{\small
+\courseitem{14}{Abstraction and Decomposition}{Specify what each component promises its neighbors.}
+\courseitem{15}{Computation in the Physical World}{Allocate sensing and decisions across a controller and a host.}
+\courseitem{16}{Communication and Timing}{Budget delay from acquisition to command, including stale data.}
+\courseitem{17}{Feedback and Control}{Find a delay or disturbance that spoils a controller's performance.}
+\courseitem{18}{Actuation and Physical Interaction}{Compare motor and pneumatic drives under a changing load.}
+\courseitem{19}{Human--Machine Agency}{Preserve an interruption even when it hurts the tracking score.}}
+}{\hl{Studio review}\quad Simulate a complete sensing and control loop. Demonstrate what happens when the wearer interrupts a motion.}
 
-\topic{What you should be able to do}
-\slide{How independently should you be able to work?}{
-\rowx{On your own}{Given an unfamiliar sensor, read its datasheet, check its power and signal requirements, sketch the interface, estimate the error and write a test that could expose a bad assumption.}
-\rowx{At the bench}{Build and debug a low-voltage sensing prototype. Modify a mount in CAD, check it against the real part, collect synchronized data and show whether a change improved the result.}
-\rowx{With guidance}{Use unfamiliar shop equipment and supervised actuator rigs. Explain what limits the motion, how faults are detected and what happens if measurements stop.}
-}
-{The goal is to independently complete a small undergraduate mechatronics project. Clinical use, powered human trials and production qualification need separate expertise and testing.}
+\slide{V\quad Failure and Responsibility}{
+{\small
+\courseitem{20}{Failure as a Source of Knowledge}{Make a hidden dependency visible by breaking it.}
+\courseitem{21}{Robustness and Reliability}{Map the conditions under which performance degrades.}
+\courseitem{22}{Verification and Validation}{Test the specification and the original need separately.}
+\courseitem{23}{Safety, Ethics and Responsibility}{Assign authority to halt, investigate and resume a trial.}}
+}{\hl{Studio review}\quad Inject faults into the simulated prototype. Give a second reviewer a recovery procedure and the evidence for stopping a trial.}
 
-\slide{What would you put in a lab report?}{
-\pair{\vtitle{If you work entirely in simulation}
-You can derive a model, size a component, write a controller and test fault handling on synthetic records.
-\sepv
-A defensible conclusion is that your design meets a target \emph{under the stated assumptions}.}
-{\vtitle{If you also build the instrument}
-You can compare that prediction with an independent reference, investigate a discrepancy and repeat the experiment after a hardware change.
-\sepv
-State the fixture, speed, mounting procedure and uncertainty with every performance claim.}}
-{A failed bench test can still show excellent engineering. Keep the failed run, explain what you changed and rerun the same test.}
+\slide{VI\quad Independent Creation}{
+{\small
+\courseitem{24}{Expressing Engineering Intent}{Write a brief that leaves design freedom and names its limits.}
+\courseitem{25}{Designing AI Engineering Tools}{Expose one useful operation and specify how it can fail.}
+\courseitem{26}{Skills, MCP and Reusable Engineering Workflows}{Separate a repeatable review procedure from tool permissions.}
+\courseitem{27}{Independent Capstone Project}{Defend a prototype against a new case chosen by a reviewer.}}
+}{\hl{Studio review}\quad Hand over an AI-assisted prototype, a reusable procedure, a test someone else can run and a record of your decisions.}
 
-\topic{Studying the course}
-\slide{What to bring to the first session}{
-\rowx{Background}{Algebra, basic calculus and enough Python to read a data file. No prior circuit analysis is assumed.}
-\rowx{Time}{Plan on four to seven hours per chapter, roughly 100--180 hours overall. Chapter 1 takes about four hours plus an optional hour at the bench. Allow extra time for fabrication and rework.}
-\rowx{Tools}{Start with a pencil and the slides. Use the Python installation you already have. Check the lab inventory before buying parts.}
-\rowx{Using AI}{Ask for a first draft of a driver or a plot. Pick the reference and predict one result independently before you trust either.}
-}
-{The course is being written one chapter at a time. The chapter map describes the intended scope. The course index lists the materials available now.}
+\topic{Working with an assistant}
+\slide{A brief a designer could actually send}{
+{\large I want to see when the arm changes direction. A single bad reading can look like a reversal. I would rather leave an event undecided for a moment than erase it from the record.\par}
+\sepv
+Give me two ways to review the motion. Show what each one does to a short interruption and a sustained reversal. Keep the original readings and their times. Tell me the earliest moment at which your answer was available.
+\sepv
+I will choose a third recording to test the design.
+}{The brief leaves an important word open. Before writing code, decide how long a moment can be for the person who will act on this record.}
 
-\topic{Chapter 1}
-\slide{Back to the $60^\circ$ hinge}{
-\pair{\vtitle{Before taking anything apart}
-Mark the board and the arm with a single line across both. Hold the hinge fixed and move the cable. If the line splits, you have evidence that the board moved relative to the arm.
+\slide{Deciding what to delegate}{
+\rowx{You}{Define the purpose, say whose interests are at stake and keep one independent trial. Work through the mechanism well enough to predict a failure.}
+\rowx{The assistant}{Compare alternatives, implement a candidate, expose the assumptions and produce a reproducible record. Have it flag anything it could not test.}
+\rowx{The interface}{A skill can describe a review procedure. A tool exposed through MCP can return a named log. Reading that log, moving hardware and approving a report are separate permissions.}
+}{In Studio I you can inspect every supplied record offline. Designing reusable tools and procedures is the subject of Studio VI.}
+
+\topic{Independent study}
+\slide{What you should be able to do by the end}{
+\rowx{Explain}{Derive a prediction for a physical system, say where the model can fail and distinguish an observation from an inference.}
+\rowx{Design}{Defend a choice of structure, sensor, controller and interface. Show how a different purpose would change at least one choice.}
+\rowx{Deliver}{Direct an AI-assisted build. Give a second person a working prototype, a repeatable test and a clear account of the evidence you would need before going further.}
+}{The final review includes an unfamiliar condition. You can defend a decision to withhold approval if you demonstrate the failure and propose a way to investigate it.}
+
+\slide{The first afternoon}{
+\pair{\vtitle{Start with Chapter 1}
+Sketch the current path. Make one prediction before opening the test data. Put a paragraph you would sign next to the calculation.
 \sepv
-If the line stays aligned, the motion could still be too small to see. Check the raw readings and the supply next.}
-{\vtitle{A simpler experiment}
-In Chapter 1 we replace the two inertial sensors with a single rotary potentiometer. We keep the hinge locked and change only the electrical load.
+You can work on paper. The optional notebooks use Python. Keep each one beside its data files.}
+{\vtitle{Plan your time}
+Allow 4--5 hours for Chapter 1, split across two sittings. The full 27 chapters are planned for roughly 150--220 hours.
 \sepv
-The voltage drops from $1.65$ V to $1.32$ V when we plug in a recorder. How can we tell whether the sensor is faulty?}}
-{Open Chapter 1, \emph{Measuring a joint angle}. On slide 3, choose a test resistor before looking at the circuit calculation.}
+Start with algebra. Later chapters introduce calculus, probability, complex numbers and linear algebra as the work calls for them.}}
+{Available now\quad Chapters 1--4 and the first studio review. The remaining studios are planned. See the course index for the current release.}
 \end{document}

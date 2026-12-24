@@ -1,7 +1,7 @@
 ---
-name: Studio or reference proposal
+name: Chapter or studio proposal
 about: Plan a design decision or a supporting technical exercise
-title: "Studio NN — "
+title: "Chapter NN — "
 ---
 
 ## The situation
@@ -18,7 +18,7 @@ Name the technique, the problem it solves and the assumption readers will test. 
 
 ## Student work
 
-Describe the brief, the boundary between the assistant and the user, and a test the reviewer controls. For a reference, identify the design decision it supports.
+Describe the brief, the boundary between the assistant and the user, and a test the reviewer controls. Point to one specific source and explain what the chapter adds.
 
 ## Acceptance checks
 

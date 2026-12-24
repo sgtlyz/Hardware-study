@@ -12,7 +12,7 @@
 \setbeamercolor{background canvas}{bg=paper}
 \setbeamertemplate{navigation symbols}{}
 \setbeamersize{text margin left=9mm,text margin right=9mm}
-\hypersetup{pdftitle={Hardware Systems | 03 | Sampling, aliasing and noise}}
+\hypersetup{pdftitle={Hardware Systems | 04 | Sampling and Reconstruction}}
 \newcommand{\kR}{\,\mathrm{k}\Omega}
 \newcommand{\volt}{\,\mathrm{V}}
 \newcommand{\res}{R_{\mathrm{th}}}
@@ -23,7 +23,7 @@
 \newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
 \newcommand{\topic}[1]{\section{#1}\def\where{#1}}
 \newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
-{\fontsize{9}{10}\selectfont\color{gray}3\enspace /\enspace \where\hfill\insertframenumber\par}
+{\fontsize{9}{10}\selectfont\color{gray}4\enspace /\enspace \where\hfill\insertframenumber\par}
 \vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
 \vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
 \if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
@@ -46,10 +46,10 @@
 \newcommand{\fullgraph}[1]{\par{\centering\begin{tikzpicture}[>=stealth,every node/.style={font=\small}]\timeline#1\end{tikzpicture}\par}\vspace{1mm}}
 \begin{document}
 \begin{frame}[plain,c]\noindent
-{\small\color{gray}Hardware Systems\quad / \quad Chapter 3\par}
+{\small\color{gray}Hardware Systems\quad / \quad Chapter 4\par}
 \vspace{6mm}
 \begin{minipage}{.42\linewidth}\raggedright
-{\fontsize{23}{26}\selectfont\bfseries Sampling,\\aliasing and noise\par}
+{\fontsize{23}{26}\selectfont\bfseries Sampling and\\Reconstruction\par}
 \vspace{5mm}
 {\large Recording motion at regular intervals\par}
 \end{minipage}\hfill
@@ -78,11 +78,11 @@ The flash fired at a steady 25 Hz. Each gap covers the same amount of time, even
 \draw[<->,blue](8.28,1.38)--(9.48,1.38)node[midway,above]{$T_{\rm acq}$};
 \end{tikzpicture}\par}
 \sepv
-\rowx{Acquisition}{For a few microseconds the converter tracks the sensor voltage. Chapter 2 showed how to make that interval long enough.}
+\rowx{Acquisition}{For a few microseconds the converter tracks the sensor voltage. In Chapter 1 we allowed time for the sampling capacitor to charge.}
 \rowx{Sampling}{At 50 readings per second on this channel, the recorder freezes one voltage every 20 ms. The hinge keeps moving between readings.}
 }{The drawing exaggerates the shaded acquisition windows. In this chapter, assume the voltage has settled by each blue mark.}
 
-\slide{The last six dots from Chapter 2}{
+\slide{Six readings from the recorder}{
 \fullgraph{\points{50}{5}{8}}
 The hinge swings about $90^\circ$. Here the motion extends $2^\circ$ to either side. The black dots show the exact angles recorded every 20 ms.
 }{Sketch the path you expect between the dots. Keep your sketch for the next two slides.}
@@ -265,11 +265,11 @@ Before sampling, their frequencies are still distinct. A low-pass filter can red
 \node[above] at(1.92,3.65){$R$};
 \node[blue] at(2.98,1.63){$C$};
 \fill[blue](4.15,3.4)circle(.08);\node[blue,above] at(4.15,3.48){$v(t)$};}}
-{The filter stays connected continuously. Its equation is familiar from Chapter 2.
+{The filter stays connected continuously. Use the charging equation from Chapter 1 with a changing input.
 \eqn{RC\,\dot v+v=u(t)}
 Drive it with $u(t)=U\cos(\omega t)$, where $\omega=2\pi f$. After the initial transient fades, try
 \eqn{v(t)=a\cos(\omega t)+b\sin(\omega t).}}
-}{Here we idealize the sensor as a voltage source and the sampler as a high-impedance load. A real design must also check the loading and acquisition constraints from Chapters 1 and 2.}
+}{Here we idealize the sensor as a voltage source and the sampler as a high-impedance load. A real design must also check the loading and acquisition constraints from Chapter 1.}
 
 \slide{The gain at each frequency}{
 \pair{\vtitle{Match the coefficients}
@@ -312,7 +312,33 @@ The cutoff must be at most \hot{4.22 Hz} to the precision shown.}}
 It passes $98.3\%$ at 8 Hz and $3.70\%$ at 42 Hz. The red curve shows a single RC with a 26 Hz cutoff.}}
 {Here we use a standard response to check feasibility. Three identical RC sections do not give this shape. Component tolerances, phase lag and delay still matter in a controller.}
 
-\topic{Lab 3}
+\topic{Putting a curve back}
+\slide{Three curves through the same two samples}{
+Suppose the first two ideal samples, at 0 and 20 ms, are $92^\circ$ and $91.0717^\circ$. At their midpoint, 10 ms, three drawing rules give
+\sepv
+\rowx{Straight line}{The average of the two points is about $91.536^\circ$.}
+\rowx{8 Hz model}{$90+2\cos(2\pi\cdot 8\cdot 0.010)\approx91.753^\circ$.}
+\rowx{42 Hz model}{$90+2\cos(2\pi\cdot 42\cdot 0.010)\approx88.247^\circ$.}
+}{Both sinusoidal models fit the entire ideal 50 Hz record. A straight segment also hits the two endpoints. The choice of how to draw the curve determines what happens in between.}
+
+\slide{Where the sinc function enters}{
+With ideal uniform spacing $T$ and a continuous signal strictly band-limited below $1/(2T)$, the ideal reconstruction uses the entire sequence.
+\eqn{x(t)=\sum_{n=-\infty}^{\infty}x(nT)\,\operatorname{sinc}(t/T-n)}
+Here $\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)$ for $u\ne0$ and $\operatorname{sinc}(0)=1$. At $t=kT$, the $k$th weight is one and all the others vanish.
+\sepv
+Matching the samples is easy. The bandwidth restriction is what lets the ideal low-pass reconstruction recover the original signal.
+}{At the midpoint the two closest weights are each $2/\pi$. Their sum exceeds one. Throwing away the remaining terms changes the interpolation rule.}
+
+\slide{A boundary the plot should show}{
+\pair{\vtitle{An honest plot}
+Draw the measured samples as points. Identify an interpolated path by name and mark intervals with no observations. At the edges of a finite record, document what you assumed outside the file.}
+{\vtitle{A test for your assistant}
+Give it the 50 Hz samples. Ask for the angle at 10 ms and the assumption its estimate needs. Then allow one more observation. Predict the result under each model before revealing it.}
+\sepv
+A single new observation can distinguish these two models when the error intervals separate. It cannot certify a bandwidth for every future trial.
+}{Reading\quad \href{https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-17-interpolation/}{Oppenheim, Lecture 17, Interpolation}.}
+
+\topic{Lab 4}
 \slide{A record can fit more than one explanation}{
 \rowx{Run A}{Start with one second of data on a 50 Hz grid. Compare the two candidate motions at each timestamp. Keep the original time column.}
 \rowx{Run B}{Before opening the second file, choose one time on a 60 Hz grid where the predictions differ enough to resolve. Check it, then use the whole record.}
@@ -334,6 +360,6 @@ Also find $\max_n|r_n|$. One impossible row can rule out a model with a hard err
 \slide{A record worth keeping}{
 \rowx{The clock}{Save the acquisition timestamp and the sample index. A missing row and a long interval can have different causes.}
 \rowx{The signal path}{Keep the channel order, acquisition time, analog filter and any digital rate changes with the data. They determine which motions the log could contain.}
-\rowx{The next trial}{In Chapter 4 you will fit a model on one run, choose between explanations and test the final prediction on a recording you have kept aside.}
-}{Further reading\quad \href{https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/}{\hl{MIT Signals and Systems, Lecture 16}}\quad /\quad \href{https://www.analog.com/en/resources/faqs/FAQ_antialiasing_filter.html}{\hl{Analog Devices on input filters}}}
+\rowx{The next trial}{Submit the Studio I record for independent review. In Chapter 5 the wearer gets a say in which event the device should detect.}
+}{Further reading\quad \href{https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/}{\hl{MIT Signals and Systems, Lecture 16}}\quad /\quad \href{https://www.analog.com/en/resources/faqs/faq_antialiasing_filter.html}{\hl{Analog Devices on input filters}}}
 \end{document}

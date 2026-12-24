@@ -12,7 +12,7 @@
 \setbeamercolor{background canvas}{bg=paper}
 \setbeamertemplate{navigation symbols}{}
 \setbeamersize{text margin left=9mm,text margin right=9mm}
-\hypersetup{pdftitle={Hardware Systems | 01 | Measuring a joint angle}}
+\hypersetup{pdftitle={Hardware Systems | 01 | Measurement and Reality}}
 \newcommand{\kR}{\,\mathrm{k}\Omega}
 \newcommand{\volt}{\,\mathrm{V}}
 \newcommand{\res}{R_{\mathrm{th}}}
@@ -47,9 +47,9 @@
 \begin{minipage}[c]{.51\linewidth}
 {\small\color{gray}Hardware Systems\quad / \quad Chapter 1\par}
 \vspace{8mm}
-{\fontsize{24}{27}\selectfont\bfseries\raggedright Measuring a\\joint angle\par}
+{\fontsize{24}{27}\selectfont\bfseries\raggedright Measurement\\and Reality\par}
 \vspace{5mm}
-{\large\raggedright The hinge is locked at $90^\circ$.\\Why does the recorder say $72^\circ$?\par}
+{\large\raggedright The hinge is locked at $90^\circ$.\\The recorder says $72^\circ$.\par}
 \end{minipage}\hfill
 \begin{minipage}[c]{.48\linewidth}
 \includegraphics[width=\linewidth]{rotary.jpg}
@@ -72,6 +72,21 @@ The curves lie right on top of each other. At $90^\circ$ both sensors give $1.65
 \sepv
 Now we leave B in place and plug in the recorder. The voltage drops to \hot{$1.32\volt$}. Unplug it and we're back at $1.65\volt$.}}
 {The display scales $0$ to $3.30\volt$ into $0^\circ$ to $180^\circ$. That's where the $72^\circ$ comes from. The voltage drop is what we need to explain.}
+\topic{What counts as a measurement}
+\slide{Three entries for the same moment}{
+\rowx{Reference}{The two arms form a right angle under the fixture load. A mechanical stop and an independent scale give us a way to check this.}
+\rowx{Observation}{The recorder sees $1.32\volt$ between two terminals while connected. We could verify that voltage and still disagree about the angle.}
+\rowx{Inference}{The software assumes that voltage is proportional to angle with a known scale factor. That assumption turns $1.32\volt$ into $72^\circ$.}
+}{The \emph{measurand} is the quantity we intend to measure. State the two arms, the load and the moment of interest. Compare the battery example in \href{https://jcgm.bipm.org/vim/en/2.3.html}{JCGM VIM 2.3, note 3}.}
+
+\slide{A disagreement about the word accurate}{
+A colleague puts a second meter across the same terminals. It agrees with the recorder to the last digit. She writes \emph{angle verified} in the log.
+\sepv
+Suppose the two meters share the same formula for turning voltage into angle. Explain why their agreement might tell us very little about that formula.
+\sepv
+\hl{Before you continue}\quad Sketch a test in which a mistaken formula and a moving hinge would lead you to expect different observations.
+}{An extra meter can itself alter the voltage. For this thought experiment give the second meter infinite input resistance. Keep this drawing for your final review.}
+\topic{The hinge}
 \slide{One measurement with the hinge locked}{
 A colleague hands you an unmarked spare. It could be type A, with a $10\kR$ resistive track, or type B, with a $100\kR$ track.
 \sepv
@@ -366,7 +381,34 @@ If you want the sample to take nearly all the imposed extension, should the gaug
 During that brief interval, charge builds up on the capacitor. The assumption $dq/dt=0$ no longer holds.
 \sepv
 Both curves approach the same voltage. At the sampling instant, though, they give quite different answers.}}
-{Chapter 2 picks up here. How much time does the capacitor need to charge?}
+{The voltage at the sampling instant is the starting point for digitization. The recorder can be wrong even when its final voltage is right.}
+\topic{A second way to disturb a signal}
+\slide{The reading left by the previous channel}{
+A small capacitor stores charge $Q=Cv$. The recorder connects it to a new channel through a total resistance $R_t$. The difference between the source voltage $V_f$ and the stored voltage $v$ drives a current.
+\eqn{C\frac{dv}{dt}=\frac{V_f-v}{R_t}}
+Write $e=v-V_f$. If $V_f$ stays still during the sample, $de/dt=-e/(R_t C)$. Every interval of length $\tau=R_t C$ leaves the same fraction of the error.
+\eqn{v(t)=V_f+(v_0-V_f)\exp(-t/\tau)}
+}{Check the initial value and differentiate the expression. A fixed offset would keep its sign when the previous channel changes from ground to supply. The charging error can reverse.}
+
+\slide{One pause helps. The other comes too late.}{
+\pair{\hl{While connected}\par
+The $25\kR$ source and a $1\kR$ switch charge a 40 pF capacitor. Here $\tau=1.04\,\mu$s. At $t=0$ the previous channel left it at zero.
+\sepv
+To get within $0.25^\circ$ of $90^\circ$ we need $90\exp(-t/\tau)\le 0.25$.}
+{\hl{After disconnection}\par
+The ideal capacitor holds the sampled voltage. Waiting another millisecond before reading the result cannot improve it.
+\sepv
+In \texttt{Bench.html}, compare the two delays. Predict how many $0.26\,\mu$s ticks suffice before moving either slider.}}
+{The answer is $\lceil 4\ln 360\rceil=24$ acquisition ticks. Try the $100\kR$ load. More time lets the reading approach $72^\circ$. It cannot repair the steady error.}
+
+\slide{From volts to a code}{
+For an idealized 12-bit analog-to-digital converter with a $3.30\volt$ span, there are $2^{12}=4096$ codes. Suppose the converter assigns equal bins, reports their midpoints and stays inside its range.
+\eqn{\text{bin width}=3.30/4096\ \mathrm{V}\approx 0.806\ \mathrm{mV}}
+With the original angle scale, half a bin corresponds to roughly $0.022^\circ$. That calculation bounds the rounding step alone.
+\sepv
+An engineer proposes a 16-bit replacement. Predict what happens to the $18^\circ$ discrepancy and to the rounding bound.
+}{Resolution, acquisition time and the load placed on the source enter the measurement at different steps. Specify which step a proposed change would affect.}
+
 \slide{A note for the next person at the bench}{
 Someone has written \emph{sensor faulty} next to a reading that missed its prediction by $12$ mV.
 \sepv
@@ -376,10 +418,26 @@ Use the uncertainty calculation from the lab to decide whether the meter alone c
 \par\vspace{5mm}
 {\color{gray}Keep the sketch of the circuit with your notes. Six months from now, the most useful detail may be which two terminals you measured across.}}
 {}
+\topic{Design review}
+\slide{A cable that changed the answer}{
+\pair{\hl{One possible response}\par
+Keep the recorder. Measure its input resistance, fit a correction over the intended travel and record which recorder the calibration belongs to.}
+{\hl{Another response}\par
+Choose a recorder that draws less current. Retest the settling time and power budget. Identify the part of the calculation that must change.}
+\sepv
+A designer is about to route a cable across a soft wearable support. The cable itself may pull on the support. Propose an observation that could detect the effect before committing to either electrical design.
+}{Revise the test you drew on slide 4. Identify the intervention, what you will hold fixed and a result that would change your recommendation.}
+
+\slide{Instructions for an assistant}{
+\emph{The display changes when I connect the recorder. I need an angle estimate I can defend after someone replaces the recorder. Compare a software correction with a change to the measurement circuit. Keep the original voltages, identify the assumptions you need and give me a test I can run without the original designer.}
+\sepv
+Before sharing any results, choose a new load and angle. Calculate the voltage independently. Check whether the assistant's method predicts it or quietly assumes that the original load never changes.
+}{Next\quad Chapter 2 takes the sensors off the fixture. Even a well-characterized recorder leaves us with the problem of a changing mount.}
+
 \topic{Reading}
-\slide{Further reading}{
-\rowx{\href{https://www-inst.eecs.berkeley.edu/~ee16a/sp20/lecture/Note12.pdf}{Berkeley\\EECS 16A}}{Note 12, sections 12.2--12.3, models a resistive touchscreen. A finger on a strip plays the part of the wiper in our circuit.}
-\rowx{\href{https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/lab1/}{MIT 6.002}}{The first experiment in Lab 1 uses a different pair of measurements to characterize a source. Compare the current range with the one we used.}
-\rowx{\href{https://learn.sparkfun.com/tutorials/activity-guide-for-sparkfun-tinker-kit/circuit-2-potentiometer}{SparkFun\\Tinker Kit}}{Circuit 2 gives the wiring and code for the board on slide 17. Follow the value from A0 to the timing of the blinking LED.}
-}{The photographs show real components. The hinge example and lab readings are teaching models. Click a photo credit for its source or a course name for the reading.}
+\slide{Three ways to read the experiment}{
+\rowx{\href{https://jcgm.bipm.org/vim/en/2.3.html}{JCGM VIM}}{Read entry 2.3. Compare the intended voltage in the battery example with the intended angle in our fixture. What extra inference do we have to make?}
+\rowx{\href{https://openstax.org/books/university-physics-volume-2/pages/10-4-electrical-measuring-instruments}{OpenStax}}{In University Physics, volume 2, section 10.4, draw the voltmeter in parallel. Put its resistance into the equation you used for the recorder.}
+\rowx{\href{https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/lab1/}{MIT 6.002}}{Compare the first network in Lab 1 with our two unknown devices. Explain what extra evidence a third load gives you after two parameters have been fitted.}
+}{The photographs show real components. The fixture and lab readings are teaching models. Each photo credit links to its source.}
 \end{document}

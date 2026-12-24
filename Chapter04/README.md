@@ -1,0 +1,33 @@
+# 04 · Sampling and Reconstruction
+
+A strobe flashed 25 times a second as this ball bounced. The dots are positions. Any curve through them is partly our own work.
+
+![A bouncing ball recorded at equal time intervals](strobe.jpg)
+
+[MichaelMaggs, edited by Richard Bartz](https://commons.wikimedia.org/wiki/File:Bouncing_ball_strobe_edit.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Published edit shown at reduced resolution.
+
+Open [Sampling.pdf](Sampling.pdf). This chapter follows a small hinge oscillation from a clocked voltage reading to a reconstructed motion. The two candidate frequencies are 8 Hz and 42 Hz. All three runs are synthetic.
+
+## A first experiment
+
+Download [Sampling.html](Sampling.html) and open it locally. The circles and diamonds initially coincide. Sketch the motion before selecting **Show continuous motion**. Try a phase of 30° for the slower swing and reverse the phase of the faster one. Choose **Change the clock** and inspect sample 3 at 60 Hz.
+
+## Study guide
+
+| Time | Work | Evidence to keep |
+|---|---|---|
+| 20 min | Slides 1–6 and the offline experiment | Two motions through the same six samples |
+| 45 min | Slides 7–14 | A proof of the ambiguity and an experiment to separate the candidates |
+| 35 min | Slides 15–18 | Two estimates of the effect of timing error |
+| 45 min | Slides 19–23 | A filter that meets the two gain targets and a reason to place it before sampling |
+| 30 min | Slides 24–26 | Three answers at 10 ms, with the assumptions behind them |
+| 60 min | Slides 27–29 and [Lab.pdf](Lab.pdf), pages 1–2 | A prediction for a new run and a decision using the original times |
+| 60 min | Lab page 3 and [Solutions.pdf](Solutions.pdf) | A revised measurement plan |
+
+## Make a prediction first
+
+Start with [Run A](run_A.csv). Write both predictions for your chosen time before opening [Run B](run_B.csv). On [Run C](run_C.csv), compare a calculation based on the row number with one using the actual acquisition time. Both endpoints of the nominal interval are included. The [notebook](Lab.ipynb) uses standard Python and expects the CSV files in its own directory. The lab also gives a paper route.
+
+Finish with the [Studio I project](Project.md). Its review combines this record with the load, mounting and filtering decisions from Chapters 1–3.
+
+[Reading guide](../Readings.md) · [Course map](../README.md)
