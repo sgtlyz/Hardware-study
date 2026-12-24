@@ -1,19 +1,17 @@
 # Working on Hardware Systems
 
-Use one issue per chapter or correction. Keep chapter numbers aligned with [the course map](Chapter00/Introduction.pdf#page=4).
+Use one issue per studio, technical reference or correction. The [course map](README.md) tracks what students can use today. Keep reference chapter numbers separate from studio numbers.
 
-## Writing for a new reader
+## Designing a studio
 
-The course index introduces the project, prerequisites and reading order. In a chapter, choose an opening that fits the material. A photograph of a part, a short explanation of its job or a result from the last lab can give readers the context they need. Use a question when they have enough information to reason about it.
+Give the reader a person, a setting and a decision. A photograph, a short scene or a result from the last experiment can establish what is at stake. Ask a question when readers have enough context to reason about it.
 
-For example, show where the recorder connects and what its display measures before asking students to explain a change from 90° to 72°.
+Show a plausible conflict between two purposes. Let the reader examine what would justify a claim, move the boundary of the system and direct an AI-assisted build. Keep at least one trial under the reviewer's control. The worked review should make room for another defensible decision and specify what would change the author's mind.
 
 ## Submitting a change
 
-1. Branch from main. Use a name such as `chapter/03-sampling` or `fix/02-gap-units`.
-2. Explain the physical setup before using it in a calculation. Define new quantities, give their units and state the assumptions behind the model.
-3. Keep the PDF, editable sources, original photo credits, data and solutions together. Label simulated data. Offer a paper or offline route when possible.
-4. Run `python tools/check_course.py` from the repository root. Rebuild changed PDFs twice with XeLaTeX. Inspect diagrams, captions and page breaks. Run changed notebooks with the original data and at least one different prediction.
-5. Open a pull request linking the issue with `Closes #number`. Record what you tested, what remains untested and any cost or equipment change. Merge after reviewing the diff and checking the rendered files.
-
-The [course index](README.md) lists released chapters. Use issues for plans. Keep one current syllabus. Previous editions are available in Git history.
+1. Branch from main. Use a name such as `studio/02-purpose` or `fix/02-gap-units`.
+2. Define new terms and units when a decision calls for them. Identify assumptions and distinguish simulated evidence from physical tests.
+3. Keep sources, credits, data and worked reviews with the exercise. State the cost and offer an offline route when possible.
+4. Run `python tools/check_course.py` from the repository root. Compile edited PDFs twice with XeLaTeX or Tectonic. Inspect figures, captions and page breaks. Test changed programs with the published case and a fresh one.
+5. Open a pull request with `Closes #number`. Describe what students can do, the checks you ran and what remains untested. Review the diff and rendered files before merging.

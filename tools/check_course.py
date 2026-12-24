@@ -16,6 +16,7 @@ def require(condition, message):
 
 def check_files():
     folders = sorted(ROOT.glob("Chapter[0-9][0-9]"))
+    folders.extend(sorted(ROOT.glob("Studio[0-9][0-9]")))
     index = (ROOT / "README.md").read_text(encoding="utf-8")
     docs = [ROOT / "README.md", ROOT / "CONTRIBUTING.md"]
     for folder in folders:
@@ -39,7 +40,7 @@ def check_files():
                 continue
             dest = doc.parent / unquote(link.split("#")[0])
             require(dest.is_file(), f"Broken link in {doc.name}: {link}")
-    print(f"{len(folders)} chapter folders checked. Local links, PDF markers, images and Python syntax OK.")
+    print(f"{len(folders)} course folders checked. Local links, PDF markers, images and Python syntax OK.")
 
 
 def records(name):
@@ -125,7 +126,49 @@ def check_sampling():
     print("Chapter 03 acquisition times, alias pairs, residuals and filter checks OK.")
 
 
+def check_judgment():
+    """Recompute the two classroom scores and audit both lists from the source data."""
+    folder = ROOT / "Studio01"
+    case = (folder / "Case.tex").read_text(encoding="utf-8")
+    table = [[int(v) for v in line.split("\\")[0].split("&")]
+             for line in case.splitlines() if re.match(r"^\d+ & ", line)]
+    require([r[0] for r in table] == [15, 45, 75, 105, 120], "Fixture angles")
+    for i, avg, spread in [(1, 2, 0), (4, 4 / 3, 4)]:
+        readings = [r[i:i+3] for r in table]
+        error = sum(abs(y-r[0]) for r, ys in zip(table, readings) for y in ys)
+        require(math.isclose(error/15, avg), "Installation error")
+        require(max(max(ys)-min(ys) for ys in readings) == spread, "Mount spread")
+
+    html = (folder / "Review.html").read_text(encoding="utf-8")
+    rows = json.loads(html.split("const runs=", 1)[1].split(";", 1)[0])
+    paper = (folder / "Review.md").read_text(encoding="utf-8")
+    require([row[0] for row in rows] == [f"R{i}" for i in range(1, 7)], "Trial IDs")
+    for name, a, b, c, d, actual in rows:
+        check = "missing" if d is None else str(d)
+        ref = f"+{actual}" if actual else "0"
+        line = f"| {name} | {a} → {b} | {c} → {check} | {ref} |"
+        require(line in paper, f"Offline table differs at {name}")
+
+    def actions(use_block, threshold):
+        out = []
+        for _, a, b, c, d, _ in rows:
+            if use_block and None in (c, d):
+                out.append("repeat")
+            else:
+                change = b-a - (d-c if use_block else 0)
+                out.append("flag" if change >= threshold else "skip")
+        return out
+
+    require(actions(False, 2) == "flag flag skip flag flag skip".split(), "Raw list")
+    require(actions(True, 2) == "skip flag flag flag repeat skip".split(), "Block list")
+    require(actions(False, 5) == ["skip"]*6, "Strict raw list")
+    require(actions(True, 5) == ["skip"]*4 + ["repeat", "skip"], "Strict block list")
+    require([row[-1] for row in rows] == [0, 4, 4, 0, 4, 0], "Audit reference")
+    print("Studio 01 installation scores, trial data and inspection lists OK.")
+
+
 if __name__ == "__main__":
     check_files()
+    check_judgment()
     check_timing()
     check_sampling()

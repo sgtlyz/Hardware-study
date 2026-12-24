@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The shop hinge · Hardware Systems</title>
+<style>
+:root{color-scheme:light;--ink:#162f3d;--teal:#086560;--line:#ccd9d7;--red:#a5411c;--soft:#eff5f3}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f0;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1030px;margin:auto;padding:2.2em 4% 3em}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:1em}
+header span,.step,th{letter-spacing:.08em;text-transform:uppercase;font-size:.76rem;font-weight:700}
+.step{color:var(--teal);margin-right:1em}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12}
+h1{font-size:clamp(36px,6vw,60px);margin:.55em 0 .25em}
+h2{font-size:26px;margin:.2em 0 .6em}
+p{max-width:74ch;margin:.65em 0}
+section{background:white;border:1px solid var(--line);margin-top:1.25em;padding:clamp(16px,3vw,30px);border-radius:5px}
+textarea,select,input,button{font:inherit;border-radius:4px;padding:.55em .7em;border:1px solid #7a9498;background:#fff;color:inherit;min-width:0;max-width:100%}
+input,select,textarea{width:100%;display:block;margin-top:.32rem}
+textarea{resize:vertical}
+button{color:white;background:var(--teal);border-color:var(--teal);font-weight:600;cursor:pointer}
+button:hover{background:#12413e}
+button.alt{color:var(--teal);background:white}
+button.alt:hover{background:var(--soft)}
+label{display:block;font-size:.93rem;font-weight:600}
+label>*{font-weight:400}
+.row{display:flex;gap:1em;flex-wrap:wrap;align-items:end;margin:1em 0}
+.row>*{flex:1 1 200px}
+.trial>*{flex:1 1 110px}
+.scroll{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:.65rem .55rem;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:.7rem}
+tr.changed{background:#fff5dc}
+.bad{color:var(--red);font-weight:bold}
+.note,small{color:#48616c;font-size:.9rem}
+#counts{font-weight:600;color:var(--teal)}
+#ruleText{background:var(--soft);padding:.7em 1em;border-left:3px solid var(--teal)}
+#status{color:var(--red)}
+footer{margin-top:1em}
+@media print{button{display:none} section{break-inside:avoid}main{padding:0}body{background:white}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Hardware Systems &nbsp; / &nbsp; Studio 01</span><small>Offline · Synthetic trials</small></header>
+<h1>The shop hinge</h1>
+<p>On Monday the display read 73°. On Tuesday it read 77°. A technician replaced the stop and refitted the sensors between readings. You have one more inspection before the report goes out.</p>
+<section>
+<h2><span class="step">01</span>Choose your commitment</h2>
+<label for="purpose">Write your original two sentences. Who will act on the result, and which mistake matters to them?</label>
+<textarea rows="3" id="purpose" placeholder="I am writing for the machinist who…"></textarea>
+<p class="note">This replay only decides which cases to inspect again. A flag puts a job on tomorrow’s list. Nobody has approved a claim about the redesign.</p>
+</section>
+<section>
+<h2><span class="step">02</span>Build an inspection list</h2>
+<p>The endpoint is the farthest the arm travels. Each pair shows Monday → Tuesday in degrees. The block is a separate reference fixed at 45°. A dash marks a missing reading.</p>
+<div class="row">
+<label>Rule<select id="mode"><option value="raw">Use the endpoint alone</option><option value="block">Subtract the shift at the block</option></select></label>
+<label>Flag a gain of at least<select id="cut"><option value="1">1°</option><option value="2" selected>2°</option><option value="3">3°</option><option value="4">4°</option><option value="5">5°</option></select></label>
+</div>
+<div id="ruleText"></div>
+<p class="note">The 2° starting point is halfway between the two changes in these examples, 0° and 4°. Try 5° to see what a stricter rule costs.</p>
+<div class="scroll" tabindex="0" aria-label="Inspection results">
+<table><thead><tr><th>Run</th><th>Endpoint</th><th>Block</th><th>Estimate</th><th>List</th><th id="truthHead">Audit</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
+<p class="note">Shaded rows would receive a different action under the other rule at this cutoff. “Repeat” means a required reading is missing.</p>
+<label>Predict one mistake and give a reason.<textarea id="guess" rows="2" placeholder="I expect run … to … because …"></textarea></label>
+<div class="row"><button id="reveal">Reveal independent changes</button><div id="counts" aria-live="polite"></div></div>
+<p id="status" role="status"></p>
+<p id="hint" hidden>Compare R2 and R4. Even after the block check, both estimated gains are identical. What would you have to observe near the endpoint to tell them apart?</p>
+</section>
+<section>
+<h2><span class="step">03</span>Challenge the delivery</h2>
+<p>Keep a trial out of the examples you give your assistant. Set your own reference change, predict the action and then run it. This trial stays separate from the six above.</p>
+<form id="trial">
+<div class="row trial">
+<label>Endpoint Mon<input id="a" type="number" required value="75" min="0" max="180"></label>
+<label>Endpoint Tue<input id="b" type="number" required value="78" min="0" max="180"></label>
+<label>Block Mon<input id="c" type="number" value="45" min="0" max="180" placeholder="Missing"></label>
+<label>Block Tue<input id="d" type="number" value="47" min="0" max="180" placeholder="Missing"></label>
+<label>Actual gain<select id="gain"><option value="0">0°</option><option value="4">4°</option></select></label>
+</div>
+<div class="row">
+<label>Your prediction<select id="prediction" required><option value="">Choose an action</option><option>Flag</option><option>Skip</option><option>Repeat</option></select></label>
+<button type="submit">Try this case</button></div>
+</form>
+<p id="response" aria-live="polite"></p>
+</section>
+<section>
+<h2><span class="step">04</span>Write the report</h2>
+<label>What will you sign? What would change your mind?<textarea id="sign" rows="3"></textarea></label>
+<label>Revise the brief. Include the evidence to return and the decision you keep.<textarea id="revise" rows="3"></textarea></label>
+<p class="note">No assistant runs here. Everything stays in this tab until you save it. The record includes the private trial. Share only the revised brief with your assistant.</p>
+<button id="save">Save my review (.md)</button>
+</section>
+<footer><small>Hardware Systems · Evidence for a decision · All angles in degrees · Refreshing the page clears unsaved work.</small></footer>
+</main>
+<script>
+"use strict";
+const runs=[["R1",73,77,43,47,0],["R2",73,77,43,43,4],["R3",77,77,47,43,4],["R4",73,77,45,45,0],["R5",75,79,45,null,4],["R6",76,76,46,46,0]];
+const el=id=>document.getElementById(id);
+const val=id=>el(id).value.trim();
+const pair=(x,y)=>(x??"–")+" → "+(y??"–");
+let revealed=false, probe=null;
+function decide([id,a,b,c,d],mode,cut){
+  if(mode==="block" && (c==null || d==null)) return {gain:null,action:"Repeat"};
+  const gain=b-a-(mode==="block"?d-c:0);
+  return {gain,action:gain>=cut?"Flag":"Skip"};
+}
+function audit(action,actual){
+  if(action==="Repeat") return "Open";
+  if(action==="Flag") return actual===4?"Hit":"False flag";
+  return actual===4?"Miss":"Correct skip";
+}
+function describe(row,mode,cut,show){
+  const {gain,action}=decide(row,mode,cut);
+  return [row[0],pair(row[1],row[2]),pair(row[3],row[4]),gain==null?"–":gain+"°",action,
+    show?row[5]+"° · "+audit(action,row[5]):"Hidden"];
+}
+function render(clearTrial=true){
+  const mode=val("mode"),cut=Number(val("cut")),other=mode==="block"?"raw":"block";
+  el("ruleText").textContent=mode==="block"?"Estimate = endpoint change − block change. Repeat the check if a block reading is missing.":"Estimate = Tuesday endpoint − Monday endpoint. Ignore the block.";
+  el("rows").replaceChildren();
+  let totals={};
+  for(const r of runs){
+    const fields=describe(r,mode,cut,revealed);
+    const tr=document.createElement("tr");
+    if(fields[4]!==decide(r,other,cut).action)tr.className="changed";
+    const label=audit(fields[4],r[5]);
+    totals[label]=(totals[label]||0)+1;
+    fields.forEach((item,i)=>{
+      const td=document.createElement("td");
+      td.textContent=item;
+      if(i===5 && revealed && ["False flag","Miss"].includes(label)) td.className="bad";
+      tr.append(td);
+    });
+    el("rows").append(tr);
+  }
+  el("truthHead").textContent=revealed?"Actual gain · audit":"Audit";
+  el("counts").textContent=revealed?"False flags "+(totals["False flag"]||0)+" · Misses "+(totals.Miss||0)+" · Open "+(totals.Open||0):"";
+  el("hint").hidden=!revealed;
+  el("reveal").textContent=revealed?"Hide independent changes":"Reveal independent changes";
+  el("status").textContent="";
+  if(clearTrial){probe=null;el("response").textContent=""}
+}
+el("mode").onchange=el("cut").onchange=render;
+el("reveal").onclick=()=>{
+  if(!revealed&&!val("guess")){el("status").textContent="Write a prediction before checking the results.";el("guess").focus();return}
+  revealed=!revealed;render(false);
+};
+el("trial").oninput=()=>{probe=null;el("response").textContent=""};
+el("trial").onsubmit=event=>{
+  event.preventDefault();
+  const row=["Private",...["a","b","c","d","gain"].map(k=>val(k)===""?null:Number(val(k)))];
+  probe=describe(row,val("mode"),Number(val("cut")),true);
+  el("response").textContent="Predicted "+val("prediction")+" · Rule says "+probe[4]+" · Estimated change "+probe[3]+" · Actual change "+probe[5];
+};
+function record(){
+  const mode=val("mode"),cut=Number(val("cut"));
+  return ["# The shop hinge","Synthetic replay. Angles in degrees.","## My original purpose",val("purpose"),
+    "## Prediction",val("guess"),"## Inspection list",el("ruleText").textContent+" Flag at "+cut+"° or above.",
+    ["Run | Endpoint | Block | Estimate | List | Actual gain and audit","---|---|---|---|---|---",
+      ...runs.map(r=>describe(r,mode,cut,revealed).join(" | "))].join("\n"),
+    "## Private trial",probe?("Prediction · "+val("prediction")+"\n\n"+probe.join(" / ")):"No current trial.",
+    "## What I would sign",val("sign"),"## Revised brief",val("revise")].join("\n\n")+"\n";
+}
+el("save").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([record()],{type:"text/markdown;charset=utf-8"}));
+  a.download="Hinge-review.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+render();
+</script>
+</body>
+</html>

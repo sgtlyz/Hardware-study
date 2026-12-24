@@ -1,0 +1,209 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 00 | Engineering Judgment}}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\volt}{\,\mathrm{V}}
+\newcommand{\res}{R_{\mathrm{th}}}
+\newcommand{\voc}{V_{\mathrm{oc}}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}00\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+\newcommand{\credit}[2]{\href{#1}{Photo by SparkFun Electronics, #2} (\href{https://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0}).}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.35cm,keepaspectratio]{#1}\par}
+\newcommand{\chaps}[1]{\par\vspace{1.8mm}{\small\color{gray}#1\par}}
+\newcommand{\vtitle}[1]{{\large\bfseries\color{blue}#1\par}\vspace{1.6mm}}
+\begin{document}
+\begin{frame}[plain,c]\noindent
+{\small\color{gray}Hardware Systems\qquad / \qquad Course introduction\par}
+\vspace{7mm}
+\begin{minipage}{.49\linewidth}\raggedright
+{\fontsize{25}{28}\selectfont\bfseries Engineering\\Judgment\par}
+\vspace{5mm}
+{\large Designing physical systems\\with AI\par}
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\includegraphics[width=\linewidth]{assembly.jpg}\end{minipage}
+\par\vspace{6mm}{\scriptsize\color{gray}\credit{https://learn.sparkfun.com/tutorials/setting-up-the-pi-zero-wireless-pan-tilt-camera/all}{Pi Zero pan-tilt assembly}\par}
+\end{frame}
+\topic{The purpose of the course}
+\slide{The judgment behind a working prototype}{
+Imagine a lab partner gives you a working instrument, its source code and a report saying it passed every test. An AI assistant did most of the design and implementation.
+\sepv
+Tomorrow someone will use that report to decide whether a change to a machine was worth making.
+\sepv
+The work of this course begins with the distance between those two sentences. You will learn to decide which claims the tests support, change the design when the claims outrun the evidence, and commission a better test.
+}{Bring a project you care about. The first case uses a small hinge so everyone can examine the same evidence. You can begin without programming or buying parts.}
+
+\slide{Three responsibilities on the same project}{
+\rowx{Critique}{Explain what a proposed measurement would let you know. Give a second plausible account of the very same observations.}
+\rowx{Architecture}{Choose where the system begins and ends. Specify what has to pass between the instrument, its software and the person making the decision.}
+\rowx{Making}{Give an AI assistant room to choose and implement a method. Inspect what comes back, run a test the assistant did not design and decide what you would put into use.}
+}{By the end, someone else should be able to reproduce your result and identify a condition under which you would withdraw it.}
+
+\slide{The course follows six design decisions}{
+{\small\centering\renewcommand{\arraystretch}{1.40}
+\begin{tabular}{@{}lll@{}}\toprule
+& Studio & What you will hand over\\\midrule
+01 & Evidence for a decision & A rule tested against a counterexample\\
+02 & The purpose of a device & Two rival designs, including a simpler alternative\\
+03 & What a model leaves out & A prediction and a trial that could overturn it\\
+04 & Authority and interfaces & A working tool with a clear limit on its authority\\
+05 & Failure and responsibility & A failure demonstration and a recovery procedure\\
+06 & Independent project & A prototype another person can test and challenge\\\bottomrule
+\end{tabular}\par}
+\sepv
+You will revisit your initial purpose whenever a design choice changes what a person can observe or do.
+}{Studio 1 is ready. Studios 2--6 describe the proposed progression. The earlier technical chapters are a reference shelf. Read them as a design decision calls for them.}
+
+\topic{A shared case}
+\slide{A removable sensor on a tabletop hinge}{
+\pair{\fig{
+\draw[gray,dashed] (0,0)--(4.85,0);
+\draw[line width=8pt,ink] (0,0)--(4.5,0) (0,0)--(60:4.4);
+\draw[blue,->,line width=1.3pt] (1.20,0)arc(0:60:1.2);
+\node[blue] at (1.45,.84){$60^\circ$};
+\foreach \a in {0,60}{
+\begin{scope}[rotate=\a]
+\draw[fill=white,ink] (2.38,-.33)rectangle(3.48,.33);
+\draw[fill=blue,blue] (2.5,-.235)rectangle(3.36,.235);
+\fill[white] (2.65,.10)circle(.044) (3.20,-.10)circle(.044);
+\end{scope}}
+\draw[red,line width=2.9pt](60:2.93)++(150:.49)--++(-30:.98);
+\draw[red,->] (3.45,3.65)node[right]{strap}--(1.76,2.39);
+\draw[thin,gray](3.02,-.34)--(3.5,-.9)node[right]{sensor};
+\filldraw[fill=white,draw=ink,line width=1.7pt](0,0)circle(.25);
+\fill(0,0)circle(.07);
+\draw[gray,thin](0,-.27)--(0,-.82)node[below]{pivot};
+}}%
+{The two arms of a fixture meet at a hinge. One sensor sits on each arm. A separate scale tells us the angle during a bench test.
+\sepv
+A team is changing the mechanical stop to give the joint a little more travel. The sensors come off each evening and go back on the next morning.
+\sepv
+The team needs to tell a real increase in travel from a change in the fit of the sensors.}}
+{The drawing shows the geometry at $60^\circ$. In the first case we work near $75^\circ$. All readings in the case are synthetic.}
+
+\slide{A number we wrote into the old syllabus}{
+\pair{\vtitle{The original exercise}
+Set the hinge to five known angles. Measure each one after three separate installations. Accept a mean absolute error no larger than $3^\circ$ and a range at each angle no larger than $5^\circ$.
+\sepv
+Those limits made the exercise easy to grade.}
+{\vtitle{Where the numbers came from}
+We chose them as classroom targets. Nobody had established how much error a decision about the new stop could tolerate.
+\sepv
+An engineer can compute the average correctly and still have no reason to sign the report.}}
+{The old targets are useful evidence about a particular test. Whether that test is adequate depends on what someone will do with the result.}
+
+\slide{Critique examines the inference}{
+\pair{\vtitle{What the display says}
+On Monday the recorder says $73^\circ$. On Tuesday it says $77^\circ$. The lab book records a difference of $4^\circ$.
+\sepv
+The tempting next line is that the new stop added four degrees of travel.}
+{\vtitle{What that line assumes}
+Let $y$ be the display, $q$ the actual angle and $b$ a mounting error. For this simple model,
+\eqn{y=q+b,\qquad \Delta y=\Delta q+\Delta b.}
+To read $\Delta y$ as $\Delta q$, we need grounds for treating $\Delta b$ as negligible.}}
+{Try constructing two histories with the same readings and different changes in travel. One counterexample is enough to defeat a claim of necessity.}
+
+\slide{Reflection examines our choice of task}{
+\pair{\photo{bracket.jpg}}
+{We started with the idea of a better angle sensor. A machinist points out that the team only needs to know whether the arm clears a particular stop.
+\sepv
+A simple gauge might settle that question in seconds. It would tell us very little about the motion on the way there.
+\sepv
+Which information would anyone actually use?}}
+{\credit{https://www.sparkfun.com/pan-tilt-bracket-kit-multi-attachment.html}{pan-tilt bracket kit} The picture illustrates a pivot. The machine shop conversation is a thought experiment.}
+
+\slide{A choice of means can change the end}{
+Suppose the gauge works. The team now checks clearance on every assembly. Each check takes seconds. Nobody records the joint's path any more.
+\sepv
+A month later, an intermittent snag appears midway through travel. The old logs would have helped. Their absence gives the team a reason to reconsider what it wanted from inspection.
+\sepv
+\hl{Reflection exercise}\quad Write a defense of the gauge and a defense of keeping the motion log. Describe the experience that would make you switch sides.
+}{Reading\quad \href{https://plato.stanford.edu/entries/dewey-moral/}{\hl{Dewey's Moral Philosophy, section 3, Means and Ends.}} Consider how the means available to us reshape what we take to be worth doing.}
+
+\topic{Architecture}
+\slide{An interface can hide a decision}{
+\rowx{Proposal 1}{The instrument sends a single field called \texttt{improved}. The technician receives a clear answer. A later reviewer cannot tell which readings or assumptions produced it.}
+\rowx{Proposal 2}{The instrument sends both readings, their installation IDs, a check at a fixed stop and the time of each check. The reviewer can examine the evidence before approving the conclusion.}
+\rowx{A real cost}{Every extra stop check takes time. A busy technician may skip it. Decide what a missing check should do to the result, and who will notice.}
+}{Sketch the boundary in two places. Give one example of information that disappears when a decision moves inside the device.}
+
+\slide{The same reading can justify different actions}{
+\pair{\vtitle{A private workbench note}
+A flag sends the designer back to the fixture to look again. A false alarm costs five minutes. Missing a useful idea might cost another week.
+\sepv
+A sensitive screen may be worth the interruptions.}
+{\vtitle{A result in a report}
+A flag becomes a statement that a redesign worked. Other people may stop exploring alternatives on that basis.
+\sepv
+You may want an independent check before anyone makes that statement.}}
+{A practical judgment names the consequences and explains why one risk is worth accepting here. The examples describe two different uses of a flag.}
+
+\topic{Delegating to AI}
+\slide{A brief written in ordinary language}{
+{\large\raggedright
+I need to decide whether a new stop gave our hinge more travel. The sensors come off between trials. I would rather repeat a test than credit the redesign for a change in the mount.\par}
+\sepv
+Compare the cheapest way to check clearance with a way to measure the size of the change. Show me one observation both explanations can produce. Build a small test I can rerun without you.
+\sepv
+Keep the original readings. If a necessary check is missing, leave the decision open and tell me what to measure next.
+}{This brief leaves the choice of sensors, code and calculations open. It specifies what matters, who bears the cost of an error and what evidence the person commissioning the work expects.}
+
+\slide{What to ask for before implementation}{
+\rowx{An interpretation}{Ask the assistant to restate the intended use in its own words. Correct any shift from checking travel to declaring a product better.}
+\rowx{A proposal}{Have it draw the measurement boundary, name the strongest rival explanation and propose a trial that distinguishes the two. Ask what a simpler design would give up.}
+\rowx{A decision}{Keep choices about acceptable mistakes with the people who face the consequences. Record what you approve and what remains unsettled.}
+}{Once the method is clear, the assistant can implement it. Keep a case of your own to test the result. An assistant's tests will often share its interpretation of the task.}
+
+\slide{What to package for reuse}{
+\pair{\vtitle{A reusable procedure}
+When a project recurs, a skill can capture how to read a brief, challenge an assumption, run the appropriate checks and report contrary evidence.
+\sepv
+Leave the current project's purpose and acceptable risks open for discussion.}
+{\vtitle{A tool boundary}
+A future MCP tool could read one named run and return raw readings with units, timestamps and mounting history.
+\sepv
+The tool need not have permission to move hardware or publish a conclusion.}}
+{Studio 1 supplies an editable brief and a small local program. Both work without installing a skill or connecting a tool server. The interface above is a design proposal.}
+
+\topic{Assessment}
+\slide{The review at the end of a project}{
+\rowx{Demonstrate}{Run the instrument or simulation. Give another person enough information to reproduce the result and inspect the evidence.}
+\rowx{Defend}{Explain the most consequential design decision, the strongest case for an alternative and whose interests your choice protects.}
+\rowx{Revise}{Let the reviewer change one condition. Name the first claim that no longer follows. Change the brief, the design or the claim and rerun the affected test.}
+}{A working prototype earns credit for execution. A justified decision to reject it can earn full credit for judgment. State explicitly whether each result came from a simulation or a physical test.}
+
+\slide{Start with one claim you might sign}{
+\pair{\vtitle{Studio 1}
+Allow about an hour. Open the case sheet and write the first two sentences of a brief. No equations or tools are required for this first pass.
+\sepv
+Then open the local review exercise. Change one rule and inspect the cases whose outcomes change.}
+{\vtitle{Keep a record}
+Save your original purpose, one assumption you had to give up and the revised instruction you would send an AI assistant.
+\sepv
+Take the same exercise to your own project. Identify one measurement you have been treating as a goal.}}
+{The first case concerns a tabletop fixture. To make a claim about a person wearing a sensor, you would also need evidence about what wearing it changes.}
+\end{document}

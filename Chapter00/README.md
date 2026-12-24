@@ -1,29 +1,32 @@
-# Hardware Systems · Chapter 0
-## Introduction
+# Hardware Systems · Introduction
 
-The course project is a small instrument that measures the angle between two hinged arms. A scale on the hinge gives you a reference. You can compare the sensor readings with that scale before and after you take the instrument apart.
+[Engineering Judgment](EngineeringJudgment.pdf) introduces the course through a small dispute about the travel of a hinge. The team has a working instrument and a passing grade. Before anyone signs a report, the team needs to know what that grade means.
 
-[Open the lecture](Introduction.pdf) for a tour of the apparatus, the six parts of the course and the final handoff test. Slide 2 shows one reason the design of the sensor mount matters.
-
-| Slides | What to look for |
+| Slides | A place to pause |
 |---|---|
-| 2–3 | The joint, the instrument and the test fixture |
-| 4–10 | How the six parts of the course fit together, with all 26 planned chapters |
-| 11–12 | Why a correct average can hide a problem, and how to test a rebuild |
-| 13–14 | What you can do independently and which claims need bench evidence |
-| 15–16 | Time, prerequisites and the first measurement problem |
+| 1–4 | Pick a project you would like to direct. Keep it in mind as you read the course map. |
+| 5–9 | Construct a rival account of the display readings. Consider what changes when the shop takes up a simpler gauge. |
+| 10–14 | Mark the decision hidden inside a proposed interface. Draft the instruction you would give an AI assistant. |
+| 15–16 | Decide what someone else should be able to reproduce. Start [Studio 01](../Studio01/README.md). |
 
-The numerical limits are design targets for the class. Slide 11 uses illustrative readings. The photographs show examples of hardware you may encounter. You can start Chapter 1 without ordering any of it.
+## Read after the case
+
+- [Philosophy of Technology](https://plato.stanford.edu/entries/technology/), sections 2.3 and 3.1.2. Identify a value judgment that entered the design before the technician took a reading.
+- [Dewey’s Moral Philosophy](https://plato.stanford.edu/entries/dewey-moral/), section 3, on means and ends. Trace how adopting a gauge might alter what the team means by a good inspection.
+- [NIST on metrological traceability](https://www.nist.gov/metrology/metrological-traceability), FAQ 5.1.4. Try defending the old 3° limit to a person who has to decide whether a part fits.
+
+## Earlier edition
+
+[Introduction.pdf](Introduction.pdf) preserves the original syllabus as a historical document. Its chapter sequence has been retired. The limits on slide 12 were classroom targets. Studio 01 examines whether they justify a different decision. Use the [current course map](../README.md) to plan your study.
 
 ## Rebuilding the slides
 
-Keep the four images beside `Introduction.tex`. Run `xelatex Introduction.tex` twice from this folder with a current LaTeX installation that includes Beamer, Latin Modern, TikZ and booktabs. All diagrams are drawn in the source.
+Keep `assembly.jpg` and `bracket.jpg` beside [EngineeringJudgment.tex](EngineeringJudgment.tex). Run `xelatex EngineeringJudgment.tex` twice from this directory with Beamer, Latin Modern, TikZ and booktabs installed. The historical source uses all four images.
 
 ## Photograph credits
 
-SparkFun Electronics, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The photographs are included unchanged and scaled to fit the slides. [SparkFun's licensing statement](https://news.sparkfun.com/735).
+SparkFun Electronics, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Images are unchanged and scaled for the slides. [Licensing statement](https://news.sparkfun.com/735).
 
 - Slide 1 · [Pi Zero pan-tilt camera assembly](https://learn.sparkfun.com/tutorials/setting-up-the-pi-zero-wireless-pan-tilt-camera/all)
-- Slide 6 · [ISM330DHCX inertial measurement unit](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html)
-- Slide 7 · [Pan-tilt bracket kit](https://www.sparkfun.com/pan-tilt-bracket-kit-multi-attachment.html)
-- Slide 8 · [Metal gearmotor with encoder](https://www.sparkfun.com/metal-gearmotor-with-encoder-12v-9-7-1.html)
+- Slide 8 · [Pan-tilt bracket kit](https://www.sparkfun.com/pan-tilt-bracket-kit-multi-attachment.html)
+- The earlier edition also includes the [ISM330DHCX inertial measurement unit](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html) and [metal gearmotor with encoder](https://www.sparkfun.com/metal-gearmotor-with-encoder-12v-9-7-1.html).
