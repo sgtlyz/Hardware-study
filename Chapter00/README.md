@@ -1,9 +1,9 @@
 # Hardware Systems · Chapter 0
 ## Introduction
 
-[Open the lecture](Introduction.pdf)
+The course project is a small instrument that measures the angle between two hinged arms. A scale on the hinge gives you a reference. You can compare the sensor readings with that scale before and after you take the instrument apart.
 
-Lock a hinge at 60°. Remove one sensor and put it back. Now the display says 64°. Before you start reading, write down one test that could tell you whether the sensor moved on its mount.
+[Open the lecture](Introduction.pdf) for a tour of the apparatus, the six parts of the course and the final handoff test. Slide 2 shows one reason the design of the sensor mount matters.
 
 | Slides | What to look for |
 |---|---|

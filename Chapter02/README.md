@@ -1,12 +1,16 @@
-# How long should the recorder listen?
+# Stored energy and settling time
 
-A fixed hinge reads 85.52° after one input and 94.48° after another. The technician offers to adjust the zero. Would you let them?
+Chapter 1 looked at the voltage after the circuit had settled. Now we’ll look at the first few microseconds after the recorder connects to the sensor.
 
-## Try it before looking at the circuit
+The recorder uses one small capacitor to sample several inputs in turn. When it switches to the hinge, the capacitor still holds the voltage from the previous input. It takes time for that voltage to change.
 
-Download [Bench.html](Bench.html) and open it in a browser. It works offline. Choose **Swap channels**, then change Ground to Supply. Can you make the sign flip without moving the hinge? Now move each time slider separately. Write down which one changes the voltage.
+## Watch the capacitor charge
 
-Try **Beat the clock**. Aim for the shortest acquisition that keeps *both* starting rails within 0.25° at the midpoint. If you get stuck, read slide 15. The 12-bit design later in the lecture has a different error allowance.
+Download [Bench.html](Bench.html) and open it in a browser. Choose **Swap channels**. The hinge is fixed at 90°. Change the previous input from Ground to Supply and watch the trace approach the dashed line from the other side.
+
+The orange line marks the instant the recorder freezes the reading. Move **Acquisition** and **Wait after hold** separately. Which slider changes the voltage at the orange line?
+
+In **Beat the clock**, find the shortest setting that keeps both starting conditions within 0.25° of 90°. Slide 15 walks through the calculation. The 12-bit design on the next two slides uses a tighter error allowance.
 
 ## One way through the chapter
 

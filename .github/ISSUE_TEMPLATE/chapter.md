@@ -4,13 +4,17 @@ about: Plan an experiment or a chapter
 title: "Chapter NN — "
 ---
 
-## What will the student notice?
+## Topic and background
 
-## What can they predict or change?
+Describe what readers already know and any equipment or terminology they will need.
+
+## Learning goal
+
+Describe what students should be able to explain, calculate or build by the end.
 
 ## Acceptance checks
 
-- [ ] The opening experiment connects to the preceding chapter.
-- [ ] A student can test the prediction with the stated tools and budget.
+- [ ] The chapter introduces unfamiliar parts and terms before students need them.
+- [ ] Students can complete the work with the stated tools and budget.
 - [ ] The solution explains a plausible wrong answer.
 - [ ] The files build, the exercise runs and the course index points to them.
