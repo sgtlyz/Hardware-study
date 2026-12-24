@@ -60,11 +60,17 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 16–24.** David Roylance, *Mechanics of Materials*, [§4.2, Stresses in Beams](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/04%3A_Bending/4.02%3A_Stresses_in_Beams) and [§4.3, Beam Displacements](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/04%3A_Bending/4.03%3A_Beam_Displacements). Work out which prediction changes with modulus at fixed load. Identify which section the stress formula describes and what happens near a hole.
 - **Slides 25–31.** Return to the frame forces in [Chapter 06](Chapter06/Review.md#loads-for-chapter-07). Replace the two pressure maps with their resultants, then try to recover a local maximum from a resultant and a moment. Explain the missing information to a designer who wants to make the bracket narrower.
 
+## 08 · Trade-offs and Design Decisions
+
+- **Slides 1–5.** [MIT 2.009, Product Engineering Process](https://ocw.mit.edu/courses/2-009-product-engineering-process-fall-2021/) uses several kinds of model to reason about alternatives. Compare our flat sweep, balance and full-size CAD assembly. Give each a question that the other two cannot settle.
+- **Slides 6–11.** [NASA Systems Engineering Handbook, §6.8, Decision Analysis](https://www.nasa.gov/reference/6-8-decision-analysis/). Separate a requirement from a preference and vary the mass weight. Explain why a different weight changes the ranking but cannot make a link fit a smaller package.
+- **Slides 12–23.** [OpenStax, College Physics 2e, §9.2](https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium) develops moment balance. Apply it at two positions of the same load. Identify the quantity that cancels and one experimental change that prevents cancellation.
+- **Slides 24–30.** Review [SOLIDWORKS assembly envelopes](https://help.solidworks.com/2025/English/SolidWorks/sldworks/c_Assembly_Envelopes.htm) alongside [inserting a bill of materials](https://help.solidworks.com/2025/english/solidworks/sldworks/t_Inserting_a_Bill_of_Materials_into_a_Drawing.htm). Identify which solids exist to reserve space and which parts need a supplier and a price.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 08–27.
+These are starting points for Chapters 09–27.
 
-- **II · Purpose and design.** Revisit the MIT 2.007 milestones with two competing design briefs. Build a separate case for each user's priorities.
 - **III · Modeling.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Choose an experiment that informs the dynamics you care about and hold a second trial out for evaluation.
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.

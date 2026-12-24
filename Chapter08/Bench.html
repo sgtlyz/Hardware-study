@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four coins · Hardware Systems 08</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:24px auto;padding:0 4%;color:#152e40;font:16px/1.5 system-ui,sans-serif}
+h1{font:600 clamp(32px,4vw,46px) Georgia;margin:2px 0}h2{margin:0 0 10px;font-size:1.34em}header{border-bottom:2px solid #152e40}
+small{color:#195a76;font-weight:700;letter-spacing:.08em}p{margin:7px 0 14px}section{padding:20px 0;border-bottom:1px solid #a1b9c5}
+.flex{display:grid;grid-template-columns:1fr 1.45fr;gap:5%}button,select,input{font:inherit;accent-color:#195a76}
+button,select{color:#195a76;border:1px solid #195a76;background:white;border-radius:4px;cursor:pointer;padding:5px 10px}button:hover{background:#195a76;color:white}
+label{display:block;font-weight:600;margin:5px 0}output{float:right;color:#195a76}input[type=range],select,svg{width:100%}
+svg{background:#f1f6f8;display:block}svg text{font:14px system-ui;fill:#152e40}strong,.accent{color:#a94127}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:5px;border-bottom:1px solid #d5e1e7}
+th:first-child,td:first-child{text-align:left}td input{width:100%;max-width:66px;text-align:center;text-transform:uppercase;border:1px solid #91b0be;border-radius:3px}
+input[aria-invalid=true]{background:#ffe6dc}#bands{font-weight:600}#readings th{font-size:14px}details{margin:16px 0}summary{cursor:pointer;font-weight:650}nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#message{color:#a94127}button:disabled{opacity:.45}
+@media(max-width:760px){.flex{grid-template-columns:100%;gap:14px}body{padding:0 3%;font-size:15px}th,td{padding:4px 1px}#readings th{font-size:11px}td input{font-size:13px;padding:4px 0}svg text{font-size:17px}}
+</style>
+<header><small>HARDWARE SYSTEMS &nbsp; / &nbsp; PROJECT 01</small><h1>Four coins on a pivot</h1>
+<p>Try a prediction, log your own releases, then revisit the full-size candidates. Nothing leaves this browser.</p></header>
+<section class="flex"><div><h2>1 &nbsp; Predict the first motion</h2>
+<label for="x">Single coin</label><select id="x"><option value="75">B · 75 mm</option><option value="150" selected>H · 150 mm</option><option value="112.5">C · 112.5 mm</option></select>
+<label for="r">Rear radius <output id="rOut"></output></label><input id="r" type="range" min="20" max="80" step=".5" value="50">
+<label for="k">Strip offset K <output id="kOut"></output></label><input id="k" type="range" min="-15" max="90" step="1" value="30">
+<label for="f">Pivot resistance <output id="fOut"></output></label><input id="f" type="range" min="0" max="36" value="6">
+</div><div>
+<svg viewBox="0 0 530 200" role="img" aria-label="Side view of a four-coin beam showing the predicted initial direction">
+<path d="M12 95H515" stroke="#8ca9b8" stroke-dasharray="5 4"/><path d="M184 138L200 95L216 138Z" fill="#8ba9b8"/>
+<g id="beam"><rect x="20" y="80" width="490" height="30" fill="#bddce8" stroke="#195a76" stroke-width="2"/>
+<g id="ticks" stroke="#195a76"/><g id="rear" fill="#efb6a2" stroke="#ab4228"><circle cx="-5" cy="92" r="16"/><circle cx="-2" cy="93" r="16"/><circle cy="95" r="16"/></g>
+<circle id="front" cy="95" r="16" fill="#efb6a2" stroke="#ab4228"/><circle cx="200" cy="95" r="6" fill="white" stroke="#152e40" stroke-width="2"/></g>
+<text x="18" y="26">Three coins</text><text x="405" y="26">One coin</text><text x="18" y="179">Direction only · tilt exaggerated</text></svg>
+<p id="motion" aria-live="polite"></p>
+<p>Offsets are moments divided by one coin’s weight, in mm. Positive torque lifts the long end. The drawing shows the initial tendency, without a time model.</p></div></section>
+<section><h2>2 &nbsp; Keep your own evidence</h2>
+<p>Enter three letters per visit. D means down, U means up and S means still or unclear. Leave unused cells empty. Try C only after recording your prediction. Save the CSV before closing or refreshing this page. Use one setup per file.</p>
+<nav><button id="save">Export my CSV</button><button id="sample">Show worked example</button><span id="message" role="status"></span></nav>
+<p id="bands" aria-live="polite"></p>
+<table id="readings"><thead><tr><th>mm</th><th>B out</th><th>B back</th><th>H out</th><th>H back</th><th>C out</th><th>C back</th></tr></thead><tbody id="entries"></tbody></table>
+<details><summary>How the review works</summary>Each radius earns a direction only when all releases there agree. Take the last down and first up in order of radius. A missing direction leaves a band open. A reversed order is a conflict. For a band [d,u], K lies in [3d − x, 3u − x] under this model. Intersect B and H to predict C. A common interval means compatibility, even if other models would fit too. The calculation ignores placement error.</details></section>
+<section class="flex"><div><h2>3 &nbsp; Compare full-size links</h2>
+<label for="w">Weight on mass <output id="wOut"></output></label><input id="w" type="range" min="0" max="1" step=".01" value=".7">
+<label for="cover">Cover depth <output id="coverOut"></output></label><input id="cover" type="range" min="16" max="23" step=".1" value="20">
+<label for="load">Strip test</label><select id="load"><option value="base">4 N over 120 mm</option><option value="new">6 N over 130 mm</option></select></div>
+<div><table><thead><tr><th>Link</th><th>Mass</th><th>Outer</th><th>Tip</th><th>Score</th></tr></thead><tbody id="options"></tbody></table>
+<p id="choice"></p><p>Score = w × mass / 160 g + (1 − w) × tip / 1 mm. Lower wins among feasible designs. Clearance is 1.7 mm for T3 and 1.2 mm for T6. Both meet the 1 mm minimum.</p></div></section>
+<script>
+"use strict";
+const $=s=>document.getElementById(s),set=(s,v)=>$(s).textContent=v,num=s=>+$(s).value;
+for(let r=20;r<=80;r+=5)$("ticks").innerHTML+='<path d="M'+(200-2*r)+' 80v8"/>';
+function direction(x,r,k,f){const t=3*r-x-k;return t>f?"up":t< -f?"down":"still";}
+function draw(){
+ const x=num("x"),r=num("r"),k=num("k"),f=num("f"),motion=direction(x,r,k,f);
+ for(const id of ["r","k","f","cover","w"])set(id+"Out",num(id)+(id==="w"?"":" mm"));
+ $("rear").setAttribute("transform","translate("+(200-2*r)+" 0)");$("front").setAttribute("cx",200+2*x);
+ $("beam").setAttribute("transform","rotate("+({up:-5,down:5,still:0})[motion]+" 200 95)");
+ set("motion","Model · "+motion+" at release. Net driving moment in coin-weight units "+(3*r-x-k).toFixed(1)+" mm. Ideal radius "+((x+k)/3).toFixed(1)+" mm.");
+ const w=num("w"),options=rank(w,num("cover"),$("load").value==="new");
+ $("options").innerHTML=options.map(o=>"<tr><td>"+o.id+"</td><td>"+o.m.toFixed(1)+" g</td><td>"+o.z.toFixed(1)+" mm</td><td>"+o.tip.toFixed(3)+" mm</td><td>"+(o.ok?o.cost.toFixed(3):"out")+"</td></tr>").join("");
+ const pass=options.filter(o=>o.ok).sort((a,b)=>a.cost-b.cost);
+ set("choice",pass.length?pass[0].id+" ranks first under these assumptions.":"Neither candidate meets both limits.");
+}
+function rank(w,cover,moved){return [[3,13],[6,12.5]].map(([t,g])=>{
+ const m=(9600-48*Math.PI)*t*2.7/1000,z=g+t+1.2,tip=4*(moved?6:4)*(moved?130:120)**3/(70000*30*(t-.2)**3);
+ return {id:"T"+t,m,z,tip,cost:w*m/160+(1-w)*tip,ok:z<=cover+1e-9&&tip<=1};
+})}
+const log=[],cells=[],points=["B","H","C"];
+for(let r=20;r<=80;r+=5){
+ const tr=document.createElement("tr");tr.innerHTML="<td>"+r+"</td>";
+ for(const p of points)for(const pass of ["out","back"]){
+ const td=document.createElement("td"),el=document.createElement("input");
+ el.setAttribute("aria-label",p+" "+pass+" "+r+" mm");el.autocomplete="off";el.spellcheck=false;
+ td.append(el);tr.append(td);cells.push({p,r,pass,el});el.addEventListener("input",review);
+ }$("entries").append(tr);
+}
+function assess(rows){
+ const b={},bands=[];
+ for(const p of points){
+  const pool={};for(const row of rows.filter(t=>t.p===p))pool[row.r]=(pool[row.r]||"")+row.s;
+  const rs=Object.keys(pool).map(Number),d=Math.max(...rs.filter(r=>/^D+$/.test(pool[r]))),u=Math.min(...rs.filter(r=>/^U+$/.test(pool[r])));
+  b[p]=!rs.length?"empty":d>=u?"conflict":!Number.isFinite(d+u)?"open":[d,u];
+  bands.push(p+" "+(Array.isArray(b[p])?"["+b[p]+"]":b[p]));
+ }
+ let msg=bands.join(" · ")+". ";
+ if(Object.values(b).includes("conflict"))return msg+"Conflicting directions. Inspect the joint.";
+ if(!Array.isArray(b.B)||!Array.isArray(b.H))return msg+"Need both directions at B and H.";
+ const low=b.H[0]-b.B[1],high=b.H[1]-b.B[0];
+ msg+="Shift ["+low+", "+high+"] mm. ";
+ const l=Math.max(b.B[0]+12.5,b.H[0]-12.5),u=Math.min(b.B[1]+12.5,b.H[1]-12.5);
+ if(l>u)return msg+"B and H disagree with the model.";
+ msg+="Predicted C ["+l+", "+u+"] mm. ";
+ return msg+(Array.isArray(b.C)?(b.C[1]<l||b.C[0]>u?"C challenges the model.":"C is compatible."):"Keep the C test independent.");
+}
+let example=false,backup=[];
+function review(){
+ log.length=0;let bad=false;
+ for(const {p,r,pass,el} of cells){
+ const s=el.value.trim().toUpperCase(),valid=!s||/^[DUS]{3}$/.test(s);el.setAttribute("aria-invalid",String(!valid));
+ if(!valid)bad=true;else if(s)log.push({p,r,pass,s});
+ }
+ $("save").disabled=example||bad||!log.length;
+ set("bands",bad?"Each completed cell needs exactly three letters from D, U and S.":assess(log));
+ set("message",example?"Synthetic example · your entries are held separately.":"Your observations · export before leaving.");
+}
+$("sample").onclick=()=>{
+ const sample={B30:"DDD",B35:"DSS",B40:"UUU",H55:"DDD",H60:"SSS",H65:"UUU"};
+ if(!example)backup=cells.map(c=>c.el.value);example=!example;
+ cells.forEach(({p,r,pass,el},i)=>{el.readOnly=example;el.value=example?(pass==="out"?sample[p+r]||"":""):backup[i]});
+ set("sample",example?"Return to my log":"Show worked example");review();
+};
+function csv(){return ["setup,point,r_mm,pass,trials",...log.map(o=>["bench",o.p,o.r,o.pass,o.s].join(","))].join("\r\n")+"\r\n"}
+$("save").onclick=()=>{if($("save").disabled)return;const url=URL.createObjectURL(new Blob([csv()],{type:"text/csv"})),a=document.createElement("a");a.href=url;a.download="my_trials.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+for(const id of ["x","r","k","f","w","load","cover"])$(id).addEventListener("input",draw);draw();review();
+</script></html>
