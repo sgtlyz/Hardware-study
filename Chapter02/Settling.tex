@@ -1,0 +1,369 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 02 | Stored energy and settling time}}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\volt}{\,\mathrm{V}}
+\newcommand{\res}{R_{\mathrm{th}}}
+\newcommand{\voc}{V_{\mathrm{oc}}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}2\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+\newcommand{\credit}[2]{\href{#1}{Photo by SparkFun Electronics, #2} (\href{https://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0}).}
+\newcommand{\lessonno}[2]{\par\vspace{1.15mm}\noindent{\color{blue}\small\bfseries\makebox[8mm][l]{#1}}{\small #2}\par}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.35cm,keepaspectratio]{#1}\par}
+\newcommand{\chaps}[1]{\par\vspace{1.8mm}{\small\color{gray}#1\par}}
+\newcommand{\vtitle}[1]{{\large\bfseries\color{blue}#1\par}\vspace{1.6mm}}
+\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\vfin}{V_{\!f}}
+\newcommand{\vinit}{V_0}
+\newcommand{\ts}{T_{\mathrm{acq}}}
+\newcommand{\plate}{\draw[blue,line width=1.65pt](3.46,1.9)--(4.74,1.9) (3.46,1.58)--(4.74,1.58);}
+\newcommand{\circfig}{
+\draw (0,0)--(0,1.04) (0,1.65)circle(.61) (0,2.26)--(0,3.5)--(1,3.5);
+\node at(0,1.89){$+$};\node at(0,1.41){$-$};\node[left] at(-.68,1.65){$\vfin$};
+\draw (1,3.28)rectangle(2.3,3.72) (2.3,3.5)--(4.1,3.5)--(4.1,1.9) (4.1,1.58)--(4.1,0)--(0,0);
+\plate\node[blue,right] at(4.8,1.73){$C$};\node[above] at(1.65,3.77){$R$};
+\node[left,blue] at(3.73,2.30){$+$};\node[left,blue] at(3.73,1.10){$-$};
+\node[blue] at(2.70,1.73){$v(t)$};\draw[red,->](2.67,3.82)--(3.91,3.82)node[midway,above]{$i$};}
+\begin{document}
+\begin{frame}[plain,c]\noindent
+{\small\color{gray}Hardware Systems\quad / \quad Chapter 2\par}
+\vspace{6mm}
+\begin{minipage}{.46\linewidth}
+{\fontsize{23}{26}\selectfont\bfseries\raggedright Stored energy\\and settling time\par}
+\vspace{5mm}
+{\large\raggedright Why does the reading depend on which channel we read first?\par}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\includegraphics[width=\linewidth]{redboard.jpg}\end{minipage}
+\par\vspace{5mm}{\scriptsize\color{gray}\credit{https://learn.sparkfun.com/tutorials/activity-guide-for-sparkfun-tinker-kit/circuit-2-potentiometer}{Tinker Kit, Circuit 2} The timing example uses a separate model.\par}
+\end{frame}
+
+\topic{A locked hinge}
+\slide{Only the order changed}{
+The $100\kR$ potentiometer from Chapter 1 is still at $90^\circ$. We removed the resistive load. A meter reads $1.650$ V. The new recorder scans several inputs.
+\par\vspace{4mm}
+{\centering\begin{tabular}{lrr}\toprule
+Previous input & Hinge reading & Reported angle\\\midrule
+Ground, $0.00$ V & $1.568$ V & $85.5^\circ$\\
+Supply, $3.30$ V & $1.732$ V & $94.5^\circ$\\\bottomrule
+\end{tabular}\par}
+\vspace{4mm}
+A labmate wants to recalibrate the zero. What correction would you enter?
+}{These are rounded model readings. Each trial starts with the previous channel fully settled. The scale is linear from $0$ to $180^\circ$ over $0$ to $3.30$ V.}
+
+\slide{You have one more run}{
+\rowx{A}{Wait twice as long \emph{after} the converter has frozen the sample, then read the result.}
+\rowx{B}{Leave the hinge connected to the converter for twice as long \emph{before} it freezes the sample.}
+\rowx{C}{Leave the timing alone. Average 100 trials, each preceded by ground.}
+\par\vspace{3mm}
+Choose a run. Predict which way each reading will move, and sketch a mechanism that could explain both signs of the error.
+}{Write down your prediction now. On slide 14 you can put a number on it.}
+
+\topic{Where the old reading lives}
+\slide{One capacitor serves several inputs}{
+\pair{\fig{
+\foreach \y/\l in {3.9/supply,2.35/hinge,0.8/ground}{
+\draw[gray](.45,\y)node[left]{\l}--(1.5,\y);\fill[gray](1.5,\y)circle(.07);}
+\draw[blue,line width=1.7pt](.45,2.35)--(3.12,2.35);
+\fill[blue](3.12,2.35)circle(.09);
+\draw (3.12,2.35)--(4.1,2.35)--(4.1,1.9) (4.1,1.58)--(4.1,.28)--(3.65,.28)--(4.55,.28);
+\plate
+\draw[->,red](2.6,3.75)node[above]{selector}--(2.15,2.55);
+\node[blue] at(2.26,1.74){\small hold capacitor};
+}}
+{The blue wire on the cover carries the wiper voltage to an analog input. Several input pins can share one analog-to-digital converter (ADC).
+\sepv
+A switch selects an input. While it is closed, a small capacitor inside the converter exchanges charge with that input.
+\sepv
+When the switch opens, the converter uses the voltage left on the capacitor.}}
+{The blue path shows the selected input. Our simplified recorder retains its previous voltage between acquisitions. Some converters reset or redistribute charge.}
+
+\slide{What does a capacitor remember?}{
+\pair{\photo{ceramic.jpg}}
+{Put charge $+q$ on one plate and $-q$ on the other. An electric field forms between them. For a linear capacitor,
+\eqn{q=Cv,\qquad i=\frac{dq}{dt}=C\frac{dv}{dt}.}
+One farad means one coulomb per volt. A $40$ pF capacitor needs just $66$ pC to go from zero to $1.65$ V.
+\sepv
+With the switch open, ideal isolation gives $i=0$. The voltage stays where it was.}}
+{\href{https://commons.wikimedia.org/wiki/File:Electronic-Component-Ceramic-Capacitor.jpg}{Photo by Evan-Amos, public domain.} This discrete ceramic part illustrates the component. The $40$ pF value belongs to the model.}
+
+\slide{Why the voltage cannot jump here}{
+\pair{\fig{\circfig}}
+{Close the switch at $t=0$. The resistor keeps the current finite. Integrate the capacitor law across the switching instant.
+\eqn{v(0^+)-v(0^-)=\lim_{h\to0^+}\frac{1}{C}\int_{-h}^{h} i(t)\,dt=0.}
+The incoming channel changes the current immediately. The initial voltage still belongs to the last channel.}}
+{We use $v$ for the potential of the upper plate relative to the lower plate. Positive current enters the upper plate. An ideal zero-resistance connection would require a different analysis.}
+
+\slide{How much work did it take?}{
+\pair{\fig{
+\draw[->](0,0)--(5.18,0)node[below]{$q$};
+\draw[->](0,0)--(0,4.12)node[left]{$v$};
+\fill[blue!13](0,0)--(4.3,3.55)--(4.3,0)--cycle;
+\draw[blue,line width=1.3pt](0,0)--(4.3,3.55);
+\draw[gray,dashed](4.3,0)node[below]{$CV$}--(4.3,3.55)--(0,3.55)node[left]{$V$};
+\node[blue] at(2.98,1.12){work};
+\draw[red,->](1.1,2.88)node[above]{slope $1/C$}--(2.46,2.03);
+}}
+{Moving the next bit of charge $dq$ takes work $v\,dq$. At first the plates are uncharged. Near the end, each additional coulomb costs more.
+\eqn{U=\int_0^{CV}\frac{q}{C}\,dq=\frac12 CV^2.}
+At $1.65$ V, the field in our $40$ pF capacitor stores about $54.5$ pJ.}}
+{Try doubling the voltage. The charge doubles, and the work per unit charge also doubles on average. Problem 1 asks where the rest of the source energy went.}
+
+\topic{The acquisition circuit}
+\slide{Which resistance charges the capacitor?}{
+\pair{\fig{\circfig}}
+{At a fixed position $x=\theta/180^\circ$, the wiper looks like a voltage source in series with a resistance.
+\eqn{\vfin=3.30x\ \mathrm{V},\quad \res=R_{\rm track}\,x(1-x)}
+The switch adds $R_{\rm sw}=1\kR$. During acquisition the current passes through both.
+\eqn{R=\res+R_{\rm sw}}}
+}{At the midpoint of the $100\kR$ track, $R=25\kR+1\kR=26\kR$. We ignore leakage, stray capacitance and changes in switch resistance.}
+
+\slide{The first few nanoseconds}{
+\pair{\fig{\circfig}}
+{Start at zero. The source initially supplies
+\eqn{i(0^+)=\frac{1.65\ \mathrm{V}}{26\kR}=63.5\,\mu\mathrm{A}.}
+That gives $dv/dt=1.59$ V per microsecond. Extrapolating this slope suggests we will reach $1.65$ V in $1.04\us$.
+\sepv
+At half the target voltage, what happened to the current?}}
+{It halved. The initial straight line is a tangent. The charging curve must bend away from it.}
+
+\slide{Solve for the error first}{
+\pair{\vtitle{Current balance}
+The current through the resistor has only one place to go.
+\eqn{C\frac{dv}{dt}=\frac{\vfin-v}{R}}
+Define the signed error $e=v-\vfin$. For a constant target,
+\eqn{\frac{de}{dt}=-\frac{e}{RC}.}}
+{\vtitle{One step of integration}
+When $e(0)\ne0$, divide by $e$ and integrate. Its sign stays fixed.
+\eqn{\ln\left|\frac{e(t)}{e(0)}\right|=-\frac{t}{RC}}
+So, with $v(0)=\vinit$,
+\eqn{v(t)=\vfin+(\vinit-\vfin)e^{-t/(RC)}.}}}
+{If the capacitor already sits at the target, $e(t)=0$ solves the equation directly. Check the formula at $t=0$ and as $t$ grows.}
+
+\slide{One time constant leaves 37\% of the error}{
+\pair{\fig{
+\draw[->](0,0)--(5.35,0)node[above]{$t/\tau$};\draw[->](0,0)--(0,4.15)node[above]{$v/V_f$};
+\draw[gray,dashed](0,3.5)node[left]{1}--(5.12,3.5);
+\draw[red,dashed](0,0)--(1.1,3.85);
+\draw[blue,line width=1.4pt]plot[domain=0:5.1,samples=55]({\x},{3.5*(1-exp(-\x))});
+\draw[gray,dotted](0,2.212)node[left]{.63}--(1,2.212)--(1,0);
+\fill[blue](1,2.212)circle(.07);
+\foreach \x in {1,2,3,4,5}{\draw(\x,0)--(\x,-.09)node[below]{\x};}
+}}
+{The time constant $\tau=RC$ has units of seconds. In our circuit,
+\eqn{\tau=(26\kR)(40\,\mathrm{pF})=1.04\us.}
+After one $\tau$, the voltage has covered $1-e^{-1}$ of the distance. The remaining gap shrinks by the same factor $e^{-1}$ every $\tau$.
+\sepv
+After five, $0.674\%$ remains. Can you afford that much?}}
+{The dashed tangent reaches 1 at $t=\tau$. The actual curve never quite reaches 1 in finite time, so we need a numerical tolerance.}
+
+\slide{Two ways to start the same measurement}{
+\pair{\fig{
+\draw[->](0,0)--(5.44,0)node[below]{$t/\tau$};\draw[->](0,0)--(0,4.44)node[above]{V};
+\foreach \y/\l in {0/0,2/1.65,4/3.30}{\draw[gray,dashed](0,\y)node[left]{\l}--(5.10,\y);}
+\foreach \s/\col in {1/red,-1/blue}{
+\draw[\col,line width=1.35pt]plot[domain=0:5.1,samples=61]({\x},{2+2*\s*exp(-\x)});
+\fill[\col](3,{2+2*\s*exp(-3)})circle(.065);}
+\draw[gray,dotted](3,0)node[below]{3}--(3,4);
+\node[red] at(2.4,3.24){from supply};\node[blue] at(2.4,.79){from ground};
+}}
+{Read at $\ts=3.12\us=3\tau$. The residual is about 5\% of the initial difference.
+\eqn{v_{\rm low}=1.65-1.65e^{-3}=1.568\ \mathrm{V}}
+\eqn{v_{\rm high}=1.65+1.65e^{-3}=1.732\ \mathrm{V}}
+The angle error is about $4.48^\circ$ in either direction. A single zero correction would make one of the readings worse.}}
+{The midpoint of the two readings happens to equal the target here because the starting voltages are symmetric around it. That trick fails at most other angles.}
+
+\topic{Choosing a delay}
+\slide{Where would you put the extra time?}{
+{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\foreach \a/\b/\c/\lab in {0/2.35/gray/previous input,2.35/6.88/blue/acquire the hinge,6.88/10.35/red/hold and convert,10.35/12.56/gray/read result}{
+\fill[\c!10](\a,0)rectangle(\b,1.0);\node[\c] at({(\a+\b)/2},.5){\small\lab};}
+\draw[->](0,-.18)--(13,-.18)node[right]{$t$};
+\draw[blue,->](2.35,1.74)node[above]{close switch}--(2.35,1.02);
+\draw[red,->](6.88,1.74)node[above]{open switch}--(6.88,1.02);
+\draw[blue,|<->|](2.35,-.63)--(6.88,-.63)node[midway,below]{$T_{\rm acq}$};
+\end{tikzpicture}\par}
+\sepv
+In this recorder the hold stage isolates the capacitor. Once that switch has opened, the source cannot supply the missing charge. Look for a setting that changes the width of the blue region.
+}{A slower software loop might leave the blue region unchanged. Trace when the switch closes and opens in the timing diagram for the specific part.}
+
+\slide{Run B brings the two readings together}{
+\rowx{A \quad Wait later}{The held voltages remain $1.568$ and $1.732$ V in this ideal model. The result arrives later.}
+\rowx{B \quad Track longer}{Double the acquisition from $3\tau$ to $6\tau$. The remaining error falls from $82.1$ mV to $1.65e^{-6}$ V, or $4.09$ mV. You get $1.646$ and $1.654$ V.}
+\rowx{C \quad Average}{Each trial begins at ground. In the absence of noise, all 100 readings are identical. Their average is still $1.568$ V.}
+}{Run B improves the angle dramatically. To decide whether it is good enough, we need an error budget.}
+
+\slide{A tolerance turns the curve into a deadline}{
+\pair{\vtitle{Start with the specification}
+Let $\Delta=|\vinit-\vfin|$. Allocate $\varepsilon>0$ volts to settling. Require
+\eqn{\Delta\,e^{-\ts/\tau}\leq\varepsilon.}
+For $\Delta>\varepsilon$, take logarithms.
+\eqn{\ts\geq\tau\ln(\Delta/\varepsilon)}
+If the initial error is small enough, this model adds no delay.}
+{\vtitle{A hinge example}
+An angle error of $0.25^\circ$ corresponds to
+\eqn{3.30\,\mathrm{V}\frac{0.25}{180}=4.58\,\mathrm{mV}.}
+From either rail to midscale, we need
+\eqn{\ts\geq 1.04\us\,\ln(360)\approx6.12\us.}
+Run B gives $6.24\us$. It passes this particular test.}}
+{This budget covers acquisition alone. Offset, gain error, noise, quantization and mounting errors still need their own allowances.}
+
+\slide{Why five time constants can be a poor choice}{
+\pair{\vtitle{Use the converter scale}
+An ideal $N$-bit converter divides a span $F$ into $2^N$ bins. One least significant bit (LSB) is $F/2^N$.
+\sepv
+For a conservative full-span step, set $\Delta=F$ and allocate half an LSB to settling.
+\eqn{\frac{\ts}{\tau}\geq(N+1)\ln 2}}
+{\centering
+\begin{tabular}{rrr}\toprule
+Bits & Half LSB & Min. $\ts/\tau$\\\midrule
+8 & 6.445 mV & 6.238\\
+10 & 1.611 mV & 7.625\\
+12 & 0.403 mV & 9.011\\
+16 & 0.025 mV & 11.784\\\bottomrule
+\end{tabular}\par\vspace{3mm}
+\raggedright At $5\tau$, a full-span step still leaves $22.2$ mV. Even the 8-bit row needs longer.}}
+{The table assumes a 3.30 V span. Use the unrounded logarithm when choosing the setting. A half-LSB settling budget does not guarantee the same output code near a bin boundary.}
+
+\slide{Nine time constants miss by a few microvolts}{
+\pair{\vtitle{A deliberately close call}
+For $N=12$, $\tau=1.04\us$ and a $3.30$ V step, we need at least $9.37135\us$ to the precision shown.
+\sepv
+The recorder allows multiples of $0.26\us$. Which integer setting should we use?}
+{\centering
+\begin{tabular}{rrr}\toprule
+Ticks & Time & Error\\\midrule
+35 & $9.10\us$ & $523\,\mu$V\\
+36 & $9.36\us$ & \hot{$407\,\mu$V}\\
+37 & $9.62\us$ & \hl{$317\,\mu$V}\\\bottomrule
+\end{tabular}\par\vspace{3mm}
+\raggedright The budget is $402.8\,\mu$V. Setting 36 gives exactly $9\tau$. We need 37 ticks.}}
+{This bound combines the largest step and largest resistance. A potentiometer cannot realize both simultaneously, but the bound covers every position. Problem 2 tightens it.}
+
+\slide{High resistance costs time}{
+\pair{\fig{
+\draw[->](0,0)--(5.3,0)node[below]{$x$};
+\draw[->](0,0)--(0,4.05)node[above]{$\tau$ ($\mu$s)};
+\foreach \x/\l in {0/0,2.45/0.5,4.9/1}{\draw(\x,0)--(\x,-.10)node[below]{\l};}
+\foreach \y/\l in {.462/0.14,3.432/1.04}{\draw[gray,dotted](0,\y)node[left]{\l}--(2.45,\y);}
+\foreach \r/\col in {10/blue,100/red}{
+\draw[\col,line width=1.45pt]plot[domain=0:1,samples=50]({4.9*\x},{.132*(1+\r*\x*(1-\x))});}
+\node[red] at(2.45,2.74){$100\kR$};\node[blue] at(2.45,.93){$10\kR$};
+}}
+{Both tracks produce the same final voltage, yet their source resistances vary with position.
+\eqn{\tau(x)=[R_{\rm sw}+R_{\rm track}x(1-x)]C}
+Replacing the $100\kR$ track with $10\kR$ cuts the midpoint time constant to $0.14\us$.
+\sepv
+What happens to the power drawn from the supply?}}
+{The resistive track alone draws $V_s^2/R_{\rm track}$. At 3.30 V it goes from $0.109$ to $1.089$ mW. You may prefer the longer acquisition if battery life matters.}
+
+\topic{Testing the explanation}
+\slide{Would more time fix Chapter 1?}{
+\pair{\fig{
+\draw[->](0,0)--(5.4,0)node[below]{$t$};\draw[->](0,0)--(0,4.2)node[above]{V};
+\foreach \v/\y/\t/\col in {1.650/3.65/1.15/blue,1.320/2.92/.94/red}{
+\draw[gray,dashed](0,\y)node[left]{\v}--(5.13,\y);
+\draw[\col,line width=1.3pt]plot[domain=0:5.1,samples=55]({\x},{\y*(1-exp(-\x/\t))});}
+\node[blue] at(3.66,4.01){no DC load};\node[red] at(3.57,2.15){resistive load};
+}}
+{Reconnect a $100\kR$ load to the midpoint of the $100\kR$ track. The sampling switch still feeds the capacitor.
+\eqn{\vfin=1.65\frac{100}{25+100}=1.320\ \mathrm V}
+The capacitor now sees $25\kR\parallel100\kR=20\kR$ plus the $1\kR$ switch. It settles \emph{faster}, to the wrong final voltage.}}
+{A time sweep reveals the approach to a plateau. Compare the plateau with an independent reference before attributing a persistent error to the sampling window.}
+
+\slide{Use two histories to separate two effects}{
+\pair{\vtitle{A controlled experiment}
+Choose starting voltages $V_f-a$ and $V_f+a$. At the same elapsed time, suppose both readings share an additive offset $b$.
+\eqn{L=V_f+b-ae^{-t/\tau}}
+\eqn{H=V_f+b+ae^{-t/\tau}}
+Keep the hinge and supply fixed while you change the starting voltage.}
+{\vtitle{Two useful quantities}
+The midpoint exposes common shifts.
+\eqn{M=(H+L)/2=V_f+b}
+The half-difference isolates memory.
+\eqn{D=(H-L)/2=ae^{-t/\tau}}
+An offset in the readout and a change in the true target need separate checks.}}
+{The midpoint formula uses symmetry about the fixed target. The half-difference still decays for any two fixed starts with a shared time constant.}
+
+\slide{Can two readings of the gap predict a third?}{
+\pair{\fig{
+\draw[->](0,0)--(5.43,0)node[below]{$t$};\draw[->](0,0)--(0,4.13)node[above]{$\ln(D/a)$};
+\draw[gray,dotted](0,3.7)node[left]{0}--(4.83,3.7);
+\foreach \x/\y in {1/3,2/2.3,4/.9}{\draw[faint](\x,0)node[below,ink]{\x}--(\x,\y);}
+\draw[blue,line width=1.4pt](1,3)--(2,2.3);\draw[blue,dashed](2,2.3)--(4,.9);
+\fill[blue](1,3)circle(.075) (2,2.3)circle(.075);
+\draw[red](4,.9)circle(.10);\node[red] at(4.47,1.65){test};
+}}
+{If a single time constant explains the data, $\ln(D/a)$ is linear in time. Take a ratio to eliminate $a$.
+\eqn{\widehat{\tau}=\frac{t_2-t_1}{\ln(D_1/D_2)}}
+Fit the two solid points. Write down a prediction for the open circle before looking at it.
+\sepv
+What if the gap is too small to measure reliably?}}
+{A positive, decreasing gap is essential for this two-point estimate. If uncertainty can reverse the order, try earlier times or a wider separation between starts.}
+
+\slide{Lab 2 \quad / \quad Two recorders, one timing setting}{
+\rowx{First pass}{Use the paired readings at $1$ and $2\us$ on the lab sheet. Estimate the time constant and predict both readings at $4\us$.}
+\rowx{Second pass}{Open the test file. Compare the midpoint and half-difference for each recorder. A device can get one right and the other wrong.}
+\rowx{Decision}{Would you spend another four microseconds per channel? State the accuracy you need and the one measurement that would change your decision.}
+}{The lab uses its own unknown time constant. All records are synthetic. You can solve the experiment on paper or use the notebook.}
+
+\topic{Limits of the model}
+\slide{The hinge starts to move}{
+\pair{\vtitle{Constant-speed motion}
+Suppose the input is a ramp $u(t)=u_0+st$. Over a short interval take $R$ and $C$ as constant, with the switch closed.
+\eqn{\tau\dot v+v=u(t)}
+With $e=v-u$, this becomes
+\eqn{\tau\dot e+e=-\tau s.}}
+{\vtitle{A persistent lag}
+The solution is
+\eqn{e(t)=-\tau s+[e(0)+\tau s]e^{-t/\tau}.}
+Even after the initial condition has faded, the remaining error approaches $-\tau s$.
+\sepv
+For a rising ramp, does the sign match your intuition?}}
+{Here the comparison is with the input at the end of acquisition. A separate delay appears if you time-stamp the result at the end of conversion.}
+
+\slide{Read the timing section of a real datasheet}{
+\rowx{Find the path}{In the Microchip example below, trace the source, internal interconnect, sampling switch and hold capacitor. Which terms did we lump into $R$?}
+\rowx{Find the clock}{Identify when acquisition starts, how its length is programmed and what the part requires after changing inputs.}
+\rowx{Find the limits}{Compare the manufacturer's acquisition requirement with our RC estimate. It also accounts for internal settling and temperature. Use the device specification for hardware.}
+}{\href{https://onlinedocs.microchip.com/oxy/GUID-BA964748-63AC-4D4B-AD5F-E96EAA995DF8-en-US-22/GUID-27235A57-0619-428A-86DB-257BEE32FC2F.html}{\hl{Microchip, ADC Acquisition Requirements, section 43.3.}} Read the notes on charge retention and source impedance. The component values in this chapter are for teaching.}
+
+\topic{Next experiment}
+\slide{Every voltage passes. The motion looks wrong.}{
+\pair{\fig{
+\draw[->](0,0)--(5.61,0)node[below]{ms};
+\draw[->](0,0)--(0,4.2)node[above]{angle};
+\draw[gray,dashed](0,2.05)--(5.28,2.05);
+\foreach \i in {0,...,5}{\draw[gray](\i,0)--(\i,-.10)node[below]{\pgfmathparse{int(20*\i)}\pgfmathresult};\fill[blue](\i,{2.05+1.44*cos(57.6*\i)})circle(.09);}
+}}
+{Take 50 samples per second. The six dots are exact. Sketch a motion that could connect them.
+\sepv
+Now try $8$ Hz and $42$ Hz. Evaluate $\cos(2\pi f n/50)$ at integer $n$.
+\sepv
+Which frequency did the hinge actually follow?}}
+{Chapter 3 begins with this ambiguity. For another derivation of the charging curve, see \href{https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/lecture-12/}{\hl{MIT 6.002, Lecture 12, Capacitors and First-Order Systems.}}}
+\end{document}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The locked hinge · Hardware Systems</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142c3d;background:#f6f5ef;font:16px/1.5 system-ui,sans-serif}main{width:min(1100px,94vw);margin:30px auto 55px}header,.row,.metrics,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #a4b5b6;padding-bottom:12px}header span,small{font-size:.79rem;letter-spacing:.08em;font-weight:650;text-transform:uppercase;color:#45616d}h1{font:normal clamp(30px,4.4vw,55px)/1.07 Georgia,serif;margin:24px 0 10px;letter-spacing:-.025em}p{margin:6px 0 16px}button,select,input{font:inherit;color:inherit;accent-color:#136560}button,select{border:1px solid #a5b5b3;background:#fff;padding:7px 13px;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:#135e5e;color:white;border-color:#135e5e}button:hover{border-color:#135e5e}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #db873c;outline-offset:3px}nav{justify-content:start;gap:5px;margin:18px 0 14px}.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);gap:18px}.panel{border:1px solid #cdd6d4;background:white;border-radius:9px;padding:20px}.screen{background:#112f3d;color:#fff;border-color:#112f3d}.metrics{font-size:.89rem;color:#c7dce0;align-items:start}.metrics strong{display:block;font:500 clamp(24px,3vw,38px)/1.5 ui-monospace,monospace;color:#86ebd5;letter-spacing:-.04em}.metrics div:last-child strong{color:#ffca91}svg{display:block;width:100%;height:auto;margin:12px 0 3px}svg text{fill:#ccdde0;font:14px ui-monospace,monospace}svg .gridline{stroke:#345363;stroke-width:1}#trace{stroke:#87ead7;stroke-width:3.2;fill:none}#sample{stroke:#ffbe7c;stroke-width:1.8}#target{stroke:#fff;stroke-width:1.6;stroke-dasharray:6 6}.key{display:flex;flex-wrap:wrap;gap:8px 17px;font-size:.84rem}.key span{display:flex;align-items:center;gap:6px}.key i{display:block;width:20px;border-top:3px solid #87ead7}.key i.d{border-top:2px dashed white}.key i.t{border-color:#ffbe7c}.controls label{font-size:.93rem;font-weight:600}#prior{width:100%;margin:6px 0 13px}.controls .row{margin:10px 0 1px;gap:4px}output{font-variant-numeric:tabular-nums;color:#136560;font-weight:600}input[type=range]{width:100%;margin:9px 0 13px}.hint{color:#486370;font-size:.88rem}.check{display:block;margin-top:12px}.bottom{margin-top:16px;border-left:4px solid #b45323;background:#fff;padding:14px 20px}.bottom p{margin:4px 0}details{margin:18px 0 0}summary{font-weight:600;cursor:pointer}code{font-size:.95em}.controls button{margin-top:16px}.controls hr{border:0;border-top:1px solid #dfe6e6;margin:14px 0} @media(max-width:790px){.grid{grid-template-columns:1fr}.panel{padding:15px}main{margin:14px auto}.metrics{gap:8px}.metrics strong{font-size:21px}.metrics div{font-size:12px}nav button{font-size:14px;padding:7px 9px}}@media(max-width:380px){.metrics strong{font-size:18px}}
+</style></head>
+<body><main><header><b>Hardware Systems</b><span>Bench 01–02 · Simulation</span></header>
+<h1>The hinge hasn’t moved.</h1>
+<p id="prompt"></p>
+<nav aria-label="Experiments"><button id="m0">1 &nbsp;Plug it in</button><button id="m1">2 &nbsp;Swap channels</button><button id="m2">3 &nbsp;Beat the clock</button></nav>
+<div class="grid">
+<section class="panel screen" aria-label="Virtual oscilloscope">
+<div class="metrics" aria-live="polite"><div>Reference<strong>90.00°</strong></div><div>Recorder<strong id="angle"></strong></div><div>Signed error<strong id="error"></strong></div></div>
+<svg viewBox="0 0 570 302" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Voltage on the hold capacitor over time. The orange marker indicates the instant the sample freezes.</title>
+<g id="gridlines"></g><path id="target"/><path id="trace"/><path id="sample"/><circle id="dot" r="5.5" fill="#ffbe7c"/><text x="48" y="16">V</text><text x="540" y="296" text-anchor="end">time (µs)</text></svg>
+<div class="key"><span><i></i>Capacitor</span><span><i class="d"></i>Unloaded target</span><span><i class="t"></i>Switch opens</span></div>
+</section>
+<section class="panel controls" aria-label="Controls">
+<label for="prior">Previous channel</label>
+<select id="prior"><option value="0">Ground · 0 V</option><option value="3.3">Supply · 3.30 V</option><option value="1.65">Midpoint · 1.65 V</option></select>
+<div class="row"><label for="ticks">Acquisition</label><output id="acq" for="ticks"></output></div>
+<input id="ticks" type="range" min="1" max="40" step="1" value="12">
+<div class="row"><label for="pause">Wait after hold</label><output for="pause" id="wait"></output></div>
+<input id="pause" type="range" min="0" max="6" step=".25" value="0">
+<label class="check"><input id="load" type="checkbox"> Plug in the 100 kΩ load</label>
+<hr><div class="row">Held voltage <output id="voltage"></output></div><div class="row">Read result at <output id="read"></output></div>
+<button id="reset">Reset this experiment</button>
+</section></div>
+<div class="bottom"><small>What did you notice?</small><p id="feedback" aria-live="polite"></p></div>
+<details><summary>Where do the numbers come from?</summary>
+<p>The hinge stays at the midpoint of a 100 kΩ track across 3.30 V. Its open-circuit voltage is 1.650 V and its source resistance is 25 kΩ. Plugging in the load changes these to 1.320 V and 20 kΩ. The switch adds 1 kΩ and the hold capacitor is 40 pF.</p>
+<p>While connected, <code>v(t) = Vfinal + (Vprevious − Vfinal) exp(−t/τ)</code>. Each tick lasts 0.26 µs. The switch opens at the orange marker. The capacitor then holds that voltage indefinitely, even if the program waits to read it. The display shows the first 12 µs and assumes no conversion latency.</p>
+<p>This analog model omits quantization, leakage and noise. The signed error uses the full unrounded voltage. The last challenge tests only a rail-to-midpoint step and the 0.25° target from slide 15.</p></details>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const X=t=>55+t*40.5, Y=v=>248-65*v;
+const prompts=[
+"The pointer is locked at 90°. Plug in the recorder load. Can you get the original reading back by allowing more acquisition time?",
+"The display says 85.52°. Before switching from Ground to Supply, guess which side of 90° you’ll land on.",
+"With the load unplugged, find the fewest ticks that keep the error within 0.25° for either starting rail. Try moving the wait slider first."
+];
+function model(prior,ticks,loaded){
+ const tau=loaded ? 0.84 : 1.04, finalV=loaded?1.32:1.65, T=ticks*.26;
+ const at=t=>finalV+(prior-finalV)*Math.exp(-Math.min(T,t)/tau);
+ const held=at(T), angle=held*180/3.3;
+ return {tau,finalV,T,at,held,angle,err:angle-90};
+}
+let mode=1;
+let grid="";
+for(let i=0;i<=12;i+=2)grid+='<path class="gridline" d="M'+X(i)+' 26 V248"/><text text-anchor="middle" x="'+X(i)+'" y="270">'+i+'</text>';
+for(const v of [0,.825,1.65,2.475,3.30])grid+='<path class="gridline" d="M55 '+Y(v)+' H541"/><text x="47" text-anchor="end" y="'+(Y(v)+5)+'">'+v.toFixed(3)+'</text>';
+$("gridlines").innerHTML=grid;
+function render(){
+ const ticks=+$("ticks").value, prior=+$("prior").value, loaded=$("load").checked, wait=+$("pause").value;
+ const {T,at,held,angle,err}=model(prior,ticks,loaded);
+ $("angle").textContent=angle.toFixed(2)+"°";
+ $("error").textContent=(err>=.005?"+":"")+(Math.abs(err)<.005?0:err).toFixed(2)+"°";
+ $("voltage").textContent=held.toFixed(5)+" V";
+ $("acq").textContent=ticks+" ticks · "+T.toFixed(2)+" µs";
+ $("wait").textContent=wait.toFixed(2)+" µs";
+ $("read").textContent=(T+wait).toFixed(2)+" µs";
+ $("target").setAttribute("d","M55 "+Y(1.65)+" H541");
+ let d="M55 "+Y(prior);
+ for(let i=1;i<=220;i++){const t=T*i/220;d+=" L"+X(t)+" "+Y(at(t))}
+ $("trace").setAttribute("d",d+" H541");
+ $("sample").setAttribute("d","M"+X(T)+" 26 V248");
+ $("dot").setAttribute("cx",X(T));$("dot").setAttribute("cy",Y(held));
+ let msg="";
+ if(loaded)msg="With the load connected, the curve tends to 1.320 V (72°). A longer acquisition brings you closer to that value. Unplug the load to restore the 1.650 V target.";
+ else if(mode===0)msg="Start by plugging in the load. Watch the flat part of the trace and compare it with the dashed line.";
+ else if(mode===2){
+  const worst=Math.max(...[0,3.3].map(v=>Math.abs(model(v,ticks,false).err)));
+  msg="Worst error across both rails: "+worst.toFixed(4)+"°. ";
+  if(worst>.25)msg+="Too early. Move the orange marker to the right.";
+  else if(Math.abs(model(0,ticks-1,false).err)<=.25)msg+="Both pass. Can you save another tick?";
+  else msg+="That’s the shortest setting. Drop one tick to see why.";
+ }else if(prior===1.65)msg="The capacitor starts at the target. No charge has to move.";
+ else msg=(prior>1.65?"The capacitor starts above the target. Swap back to Ground and watch the sign change.":"The capacitor starts below the target. Try Supply with the same timing.")+" Now double the acquisition time.";
+ if(wait>0)msg+=" Waiting after hold delays the result but leaves the stored voltage alone.";
+ $("feedback").textContent=msg;
+}
+function choose(i){
+ mode=i;$("prompt").textContent=prompts[i];
+ $("ticks").value=i===0?40:12;$("prior").value="0";$("pause").value=0;$("load").checked=false;
+ for(let k=0;k<3;k++)$("m"+k).setAttribute("aria-pressed",String(i===k));
+ render();
+}
+for(let i=0;i<3;i++)$("m"+i).onclick=()=>choose(i);
+for(const id of ["ticks","prior","pause","load"])$(id).oninput=render;
+$("reset").onclick=()=>choose(mode);
+choose(location.hash==="#loading"?0:1);
+</script></body></html>

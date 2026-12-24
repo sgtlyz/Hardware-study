@@ -1,0 +1,100 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\kR}{\,\mathrm{k}\Omega}
+\newcommand{\oc}{V_{\rm oc}}
+\newcommand{\rs}{R_{\rm th}}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 02 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{5mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\begin{document}\color{ink}\raggedright
+\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\e}{\mathrm{e}}
+\head{LAB 02 \quad / \quad 40 POINTS}{Which recorder gets another four microseconds?}
+The hinge is clamped at the midpoint. Two recorders, A and B, must each report the hinge voltage to within $10$ mV of a $1.650$ V reference. You can choose a $4\us$ or $8\us$ acquisition for each recorder. The longer setting costs four microseconds on every scan.
+
+\tagg{Conditions} All records are synthetic. Treat the reference, starts and times as exact. Each reported value can differ from the underlying recorder output by up to $1$ mV including rounding. This bound describes the test readout, so an error inside the recorder can be larger.
+
+\sub{1 \quad Plan the test \hfill 6 points}
+Precharge the hold capacitor to $0.150$ V for the low history and $3.150$ V for the high history. Start each trial afresh. Switch to the hinge for time $t$. Sketch both trajectories and mark the sign of the error. What should remain unchanged as you sweep $t$?
+\blank\blank
+
+\sub{2 \quad Fit a single time constant \hfill 10 points}
+The first two pairs are the same on both recorders. You can also find them in \texttt{fit.csv}.
+\begin{center}
+\begin{tabular}{crrrr}\toprule
+$t$ ($\mu$s) & Low $L$ (V) & High $H$ (V) & $M=(H+L)/2$ & $D=(H-L)/2$\\\midrule
+1 & 0.900 & 2.400 & &\\
+2 & 1.275 & 2.025 & &\\\bottomrule
+\end{tabular}
+\end{center}
+Use $D(t)=a\exp(-t/\tau)$ to estimate $\tau$ from the ratio. Extrapolate back to $t=0$. Check whether your fitted $a$ agrees with the precharge voltages. Find the predicted $L$ and $H$ at $4\us$ and $8\us$ assuming no offset.
+
+\sub{3 \quad Commit before looking \hfill 8 points}
+Allow each calibration gap $D_i$ to vary by $1$ mV. Treat $a$ as a free fit parameter for this bound. Express $D_4$ directly in terms of $D_1,D_2$, where the subscript gives time in microseconds. Bound the \emph{measured} $D_4$ including its own readout error. Also bound the measured midpoint if the reference is correct and the readout is the only disturbance.
+\par\vspace{3mm}
+$L_4=$ \rule{19mm}{.4pt} V \qquad $H_4=$ \rule{19mm}{.4pt} V \qquad $\widehat{\tau}=$ \rule{19mm}{.4pt} $\mu$s
+\par\vspace{3mm}
+$D_4$ interval \rule{47mm}{.4pt} V \quad $M_4$ interval \rule{42mm}{.4pt} V
+
+\newpage
+\head{LAB 02 \quad / \quad TEST DATA}{A gap can shrink around the wrong center}
+\tagg{Now open} \texttt{validation.csv}. The notebook reads the same file. If you are working on paper, copy its four pairs below. Leave the fit unchanged.
+
+\sub{4 \quad Decide what to do \hfill 16 points}
+\begin{center}
+\begin{tabular}{lcrrrr}\toprule
+Recorder & $t$ ($\mu$s) & $M$ (V) & $D$ (V) & $L-1.650$ (mV) & $H-1.650$ (mV)\\\midrule
+A & 4 &&&&\\
+A & 8 &&&&\\
+B & 4 &&&&\\
+B & 8 &&&&\\\bottomrule
+\end{tabular}
+\end{center}
+\tagg{a} Compare both $4\us$ pairs with your two intervals. Would a fit to the gaps alone detect every failure? Show the calculation. \hfill (5)
+\blank\blank
+
+\tagg{b} For each recorder, select $4\us$, $8\us$ or neither. Require both histories to pass even after allowing for readout uncertainty. State which results are clear failures and which, if any, are inconclusive. Limit your claim to the settings and conditions tested. \hfill (6)
+\blank\blank
+
+\tagg{c} Give two physically different explanations for a late shift shared by both histories. Propose one additional observation that would distinguish them. Say what you expect under each explanation. \hfill (5)
+\blank\blank
+
+\sub{Optional extension \quad / \quad No equipment required}
+With a fresh low start every time, average 32 identical $1\us$ acquisitions. Then keep the capacitor connected for $32\us$ instead. Compute the outputs under the fitted model. Explain what assumption would have to change for averaging to reduce this error.
+
+\tagg{Keep} Your original prediction, the four signed error pairs and a brief recommendation. Report any change you made to the model after opening the validation file.
+
+\newpage
+\head{PROBLEMS \quad / \quad 60 POINTS}{Four design checks}
+Use a linear capacitor, ideal isolation during hold and a constant resistance during each acquisition unless a problem specifies otherwise. Show units and keep full precision until the last step.
+
+\sub{1 \quad Account for the energy \hfill 12 points}
+An initially uncharged $40$ pF capacitor charges through $26\kR$ from an ideal $1.65$ V supply. Find the total charge delivered, the work done by the supply, and the final field energy. Integrate $i^2R$ from zero to infinity to find the heat in the resistor. If $R$ doubles, what changes? Explain the answer without appealing to conservation alone.
+
+\sub{2 \quad Recover three clock ticks \hfill 20 points}
+Return to the 12-bit example in the lecture. The track is $100\kR$, the switch is $1\kR$, $C=40$ pF, and the clock period is $0.26\us$. The wiper fraction is $x\in[0,1]$ and the previous voltage can lie anywhere in $[0,3.30]$ V. Allow half an LSB for settling.
+
+\tagg{a} At fixed $x$, find the most adverse previous voltage. Write the minimum required time $T(x)$ in microseconds. Why is it enough to search $[1/2,1]$?
+
+\tagg{b} Show that the maximum on that half occurs at a unique stationary point. Bracket the root of $T'(x)$ numerically. Use a bound or adequate precision to certify the smallest integer clock setting. Explain why the conservative answer on slide 17 is also valid.
+
+\sub{3 \quad Can the scan finish on time? \hfill 16 points}
+A different scanner guarantees $\tau\le1.60\us$ on every channel. Allow a full-span step on each of four inputs. The ADC has 12 bits and a $0.25\us$ acquisition tick. Conversion takes an additional $2\us$ per input. Nothing overlaps. One scan must finish in $64\us$.
+
+With a half-LSB acquisition allowance, find the smallest guaranteed setting and the scan time. Can you meet the deadline? Derive the largest permissible worst-case $\tau$ if the clock and the conversion time stay fixed. Give one change to the analog path and its cost.
+
+\sub{4 \quad A moving target \hfill 12 points}
+During continuous tracking the input is $u(t)=u_0+st$ and $v(0)=u_0$. Derive the signed error relative to the instantaneous input. Take $\tau=1$ ms, $s=5.50$ V/s, and a scale of $3.30$ V over $180^\circ$. Find the angular error at $3$ ms and its limiting value for a continuing ramp. Would waiting longer satisfy a $0.20^\circ$ error budget? Assume the linear model remains valid over the interval of interest.
+\end{document}
