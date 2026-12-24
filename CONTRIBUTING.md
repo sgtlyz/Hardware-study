@@ -6,6 +6,8 @@ Use one issue per studio, technical reference or correction. The [course map](RE
 
 Give the reader a person, a setting and a decision. A photograph, a short scene or a result from the last experiment can establish what is at stake. Ask a question when readers have enough context to reason about it.
 
+Teach each technique through a problem that calls for it. Work through its mechanism far enough for a reader to predict an unfamiliar result. Name the assumption behind the prediction, change it and show where the method fails. Ask for an alternative and use the result to revise the brief or the test. Keep this reasoning in the studio itself. Use reference chapters for additional depth.
+
 Show a plausible conflict between two purposes. Let the reader examine what would justify a claim, move the boundary of the system and direct an AI-assisted build. Keep at least one trial under the reviewer's control. The worked review should make room for another defensible decision and specify what would change the author's mind.
 
 ## Submitting a change

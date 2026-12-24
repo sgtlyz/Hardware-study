@@ -1,6 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=0.9in]{geometry}
 \usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
 \usepackage[implicit=false]{hyperref}
 \definecolor{ink}{HTML}{142C3D}
 \definecolor{blue}{HTML}{1555BB}
@@ -22,16 +23,16 @@
 
 \head{Case file \quad / \quad 10 minutes}{A new stop for the shop hinge}
 
-At the end of each day, a technician takes the two sensors off a tabletop hinge. Each morning she straps them back on, zeroes the instrument and swings the arm as far as the stop allows. On Monday the display reads $73^\circ$. She fits a new stop. On Tuesday it reads $77^\circ$.
+At the end of each day, a technician takes the two sensors off a tabletop hinge. Each morning she straps them back on, zeroes the display by eye at the starting mark and swings the arm as far as the stop allows. On Monday the display reads $73^\circ$. She fits a new stop. On Tuesday it reads $77^\circ$.
 
-The designer wants to put \emph{four degrees more travel} in Friday's report. The technician has time for one more check. The machinist says all that matters is whether the arm now clears the edge of the tray.
+The designer wants to put \emph{four degrees more travel} in Friday's report. The technician has time for one more check before Friday. The machinist says all that matters is whether the arm now clears the edge of the tray.
 
 \sub{Write two sentences before looking at the numbers below}
 Choose who you are working for. Say what that person will do if you give the go-ahead. Name a mistake you would spend the extra check to avoid.
 \blank\blank
 
 \sub{Two instruments passed the same test}
-The class tested two candidate instruments on a separate fixture. A scale gave the reference angle. The table shows what each instrument displayed after three fresh installations. Read down a column to follow a single installation. All values are in degrees.
+The class tested two candidate instruments on a separate fixture. A scale gave the reference angle. Columns I, II and III correspond to three fresh installations. Each entry is a two-second average at rest after zeroing. All values are in degrees.
 
 \begin{center}
 \begin{tabular}{@{}r@{\qquad}rrr@{\qquad}rrr@{}}\toprule
@@ -84,17 +85,81 @@ Find a case in which the second rule helps and one in which it fails. Change the
 \blank
 \vfill{\small The independent readings are available to the reviewer in this exercise. The rules cannot use them as inputs.}
 \newpage
+\head{Calibration \quad / \quad 10 minutes}{Why the block helps}
+
+The fixed block gives us one thing that should stay the same when the technician replaces the stop. That makes it useful for estimating how much of Tuesday's change came from the instrument itself.
+
+\sub{One known angle fixes an offset}
+Write $q$ for the true endpoint, $y$ for its displayed value and $r$ for the reading against the $45^\circ$ block. Work in degrees throughout. If the mounting adds a constant offset $b$ during one installation, then
+\[
+    y=q+b,\qquad r=45+b.
+\]
+The block tells us that $b=r-45$. Subtracting it from $y$ gives a corrected estimate $\hat q=y-r+45$. Apply this once a day. With $\Delta$ meaning Tuesday minus Monday, we get
+\[
+    \boxed{\Delta\hat q=\Delta y-\Delta r.}
+\]
+This is the second rule in the replay. In R3 the endpoint display stays at $77^\circ$, yet the block reading falls from $47^\circ$ to $43^\circ$. Work out both corrected endpoints before checking the arithmetic in the review.
+
+\sub{The assumption that did the work}
+A strap might stretch differently as the arm turns. Suppose the error on a given day varies with angle. Call that error $e(q)$. We now have $y=q+e(q)$ and $r=45+e(45)$. Put those readings through exactly the same correction.
+\[
+    \hat q-q = \underbrace{e(q)-e(45)}_{\text{error left after correction}}.
+\]
+The block removes the error the two positions share. A difference between the errors survives. A fresh installation can change that difference again.
+
+\sub{How much would we need to know?}
+Suppose independent tests put the magnitude of that remaining error at most $u$ on each day near the endpoint. One day may read high while the other reads low. The error in the change can therefore reach $2u$.
+
+\tagg{Your call} The corrected change is $+4^\circ$. Give the range of possible true changes for $u=1^\circ$ and for $u=2^\circ$. Decide in each case whether you would sign \emph{the arm went farther}. Explain where a credible value of $u$ would have to come from.
+\blank\blank
+\vfill{\small The two values of $u$ are hypothetical bounds. Neither follows from the average on page 1. A conclusion about the cause of a change needs a separate comparison.}
+\newpage
+\head{Calibration \quad / \quad 10 minutes}{Two perfect checks and a wrong answer}
+
+Suppose the shop can add a second block at $65^\circ$ for future trials. A sensor whose scale stretches with angle might gain $22^\circ$ on the display over a true span of $20^\circ$. One block cannot reveal that stretch.
+
+\sub{Fit a straight line}
+Within one installation, try $y=aq+b$. The scale factor $a$ is the displayed change per degree of true motion. The offset $b$ shifts every reading. Write $r_{45}$ and $r_{65}$ for the block readings. Subtract the two equations to eliminate $b$, then solve for the angle.
+\[
+   a=\frac{r_{65}-r_{45}}{20},\qquad
+   \hat q=45+\frac{y-r_{45}}{a}\quad (a\ne 0).
+\]
+If the blocks read $45^\circ$ and $67^\circ$, then $a=1.1$. An endpoint reading of $78^\circ$ gives $\hat q=75^\circ$. A one-block correction would leave the full $78^\circ$ on the display.
+
+\sub{Try to fool both checks}
+Now take a different instrument. Both blocks read exactly right on both days. The straight line therefore predicts zero error everywhere. Here are two other possible error curves, with all angles entered as numbers in degrees.
+
+\begin{center}
+\begin{tikzpicture}[x=.234cm,y=.56cm,>=stealth,font=\sffamily\footnotesize]
+\fill[blue!5] (45,-2.5) rectangle (65,2.5);
+\draw[->,ink] (40,0)--(85,0) node[right]{angle};
+\draw[->,ink] (40,-2.6)--(40,2.75) node[above right]{error in degrees};
+\foreach \y in {-2,0,2}{\draw (39.7,\y)--(40,\y) node[left=2pt]{\y};}
+\foreach \x in {45,65,75}{\draw[densely dashed,faint] (\x,-2.5)--(\x,2.5); \node[below] at (\x,-2.5){$\x^\circ$};}
+\draw[blue,very thick,domain=42:75,samples=80] plot (\x,{(\x-45)*(\x-65)/150});
+\draw[red,very thick,domain=42:75,samples=80] plot (\x,{-(\x-45)*(\x-65)/150});
+\foreach \x in {45,65}{\fill[ink] (\x,0)circle(2pt);}
+\fill[blue] (75,2)circle(2pt) node[right]{Tuesday};
+\fill[red] (75,-2)circle(2pt) node[right]{Monday};
+\end{tikzpicture}
+\end{center}
+Tuesday's error is $(q-45)(q-65)/150$. Monday's is its negative. A hinge that stays at $75^\circ$ reads $73^\circ$ and $77^\circ$. An accurate instrument on a hinge that moves from $73^\circ$ to $77^\circ$ gives \emph{identical readings at both blocks and at the endpoint}.
+
+\tagg{Spend the next check} Using the line past $65^\circ$ is called extrapolation. Pick a third angle at which to test it. Predict the display under each account before using that reading to adjust anything. Describe what one successful check would still leave open.
+\blank
+\vfill{\small The shaded span lies between the two blocks. The curves illustrate an ambiguity in the data. We have no evidence that the sensor follows either curve.}
+\newpage
 \head{Commission and challenge \quad / \quad 30 minutes}{The instruction you would actually send}
 
 \sub{4 \quad Give the assistant a purpose}
-Use the two sentences you wrote on page 1. Add the evidence you want back and a decision the assistant should leave to you. Read \texttt{Brief.md} if you get stuck. Ask for two proposals before approving a build. One should take the machinist's observation seriously.
+Use the two sentences you wrote on page 1. Name the assumption behind your correction, the check you want back and a decision the assistant should leave to you. Read \texttt{Brief.md} if you get stuck. Ask for two proposals before approving a build. One should take the machinist's observation seriously.
 \blank\blank
 
 \tagg{A change of purpose} The tray clears. A week later someone reports an occasional snag halfway through the swing. Explain what you lost by choosing the simpler test, or what you spent keeping a record of the motion. Would that trade still be worth making?
 \blank\blank
 
 \sub{5 \quad Keep one trial to yourself}
-Invent an input that could expose a hidden assumption. Write the result you expect before you send your brief. Keep your trial separate from the examples you share. You can use the local replay as a first delivery and enter your own trial there.
+Invent an input that could expose a hidden assumption. Write the result you expect before you send your brief. Keep your trial separate from the examples you share. Use the local replay for a one-block trial. A two-block proposal needs a separate test.
 
 Ask your assistant for a small program you can run again. Run your trial against its output. If you work on paper, trace the proposed rule instead and mark the build as pending.
 \blank\blank
@@ -106,4 +171,35 @@ Keep one page with your first brief, the rival explanation, the evidence that su
 \tagg{Transfer} In a project of your own, find a number that has quietly become a goal. Describe a situation where improving it would make the device less useful to someone. Revise one sentence of your brief in response.
 \blank
 \vfill{\small Compare your reasoning with \texttt{Review.md} after you have written your own decision.}
+\newpage
+\head{Transfer \quad / \quad 10 minutes}{The reversal that looked like noise}
+
+A colleague is reviewing a synthetic motion log for a wearable prototype. Positive angular velocity means the joint is turning forward. An occasional bad sample makes the trace jump. She offers to smooth the log before you see it.
+
+\sub{Why averaging helps}
+Her recorder takes one sample every $10$ milliseconds. Let $x_n$ be the latest angular velocity in degrees per second. The proposed filter reports a trailing average of five readings.
+\[
+    m_n=\frac{x_n+x_{n-1}+x_{n-2}+x_{n-3}+x_{n-4}}{5}.
+\]
+For constant motion with independent, zero-mean measurement errors of variance $\sigma^2$, the five error variances add. Dividing their sum by five scales its variance by $1/25$. The average has error variance $5\sigma^2/25=\sigma^2/5$. A bias shared by all five readings survives unchanged.
+
+\sub{The first negative sample}
+Four readings of $+10$ are followed by a reading of $-10$. In log A a single sample is corrupted. In log B the joint reverses direction. Time zero is the first negative sample. Fill the two blank rows before you look at the worked review.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Time in milliseconds & $-10$ & $0$ & $10$ & $20$ & $30$ \\\midrule
+A \quad Recorded & $+10$ & $-10$ & $+10$ & $+10$ & $+10$\\
+B \quad Recorded & $+10$ & $-10$ & $-10$ & $-10$ & $-10$\\\midrule
+A \quad Smoothed & --- & \rule{9mm}{.4pt} & \rule{9mm}{.4pt} & \rule{9mm}{.4pt} & \rule{9mm}{.4pt}\\
+B \quad Smoothed & --- & \rule{9mm}{.4pt} & \rule{9mm}{.4pt} & \rule{9mm}{.4pt} & \rule{9mm}{.4pt}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\tagg{A limit on any method} At time zero, both logs have the same history. Explain why a rule using only the samples so far cannot label the first negative reading correctly in both cases. When do the raw histories first differ? When does the five-sample average in B first turn negative?
+\blank
+
+\tagg{Commission a comparison} Ask an AI assistant to replay both logs with three and five samples. Decide which traces and timestamps a reviewer should receive. Name a use for which a delayed sign change would undermine the result. Explain what other evidence you would seek before attributing a change in motion to the wearer's intention.
+\blank
+\vfill{\small This exercise concerns recorded motion only. The data give no evidence about intent or how a physical device should act on a person.}
 \end{document}

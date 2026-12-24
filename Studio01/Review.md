@@ -48,6 +48,33 @@ R4 is possible if the error is zero at the block but changes from −2° to +2°
 
 I would ask the technician to compare the old and new stops against an independent scale near the endpoint under the same load, holding the sensor installation fixed. If the old setup cannot be reproduced, I would leave the historical causal claim open. A new paired trial could still guide the next design.
 
+## Checking the correction on pages 3–4
+
+For R3, Monday’s endpoint corrects to 77 − 47 + 45 = 75°. Tuesday’s corrects to 77 − 43 + 45 = 79°. The four-degree change comes entirely from our assumption that the block shift also occurred at the endpoint.
+
+Let the remaining errors be δ₁ and δ₂. The reported change exceeds the true change by δ₂ − δ₁. If each error lies between −u and +u, the most extreme pair has opposite signs.
+
+| Bound on each day | Possible true change given +4° corrected | What I would sign |
+|---|---|---|
+| 1° | +2° to +6° | The arm went farther, conditional on the bound. |
+| 2° | 0° to +8° | No increase is still possible. |
+
+I would look for checks against a separate reference near the endpoint across fresh installations, including uncertainty in that reference. A handful of good trials cannot establish an unconditional worst-case bound. A claim about the stop causing the increase needs a comparison that isolates the stop.
+
+### My extra check
+
+When the two blocks stretch from 20° apart to 22° apart on the display, the scale factor is 22/20. The displayed distance from the first block is 33°. Dividing by 1.1 gives 30° of travel above 45°. The extra block paid for itself here because it let me estimate a scale factor.
+
+The curved example is trickier. We used up both observations fitting the line. A line through two distinct points always passes through them, so a perfect fit offers no independent check on straightness. At 75°, the curved error has magnitude (75 − 45)(75 − 65)/150 = 2°.
+
+I picked **70°** for my independent check. Both candidate hinges reach it. That matters because one of them may stop at 73°. The accurate instrument would read 70° both days. With the curved errors it would read about 69.17° and 70.83°. If I only have Tuesday’s installation, I can still compare 70° with 70.83°, provided my reference and reading precision can distinguish them. I cannot reconstruct Monday’s mounting from Tuesday’s test.
+
+I would write down both predictions before collecting the reading. If I used the new point to fit a curve, I’d need fresh evidence to evaluate that curve. Even an exact match here would leave open other error shapes and changes with load.
+
+### A new instruction for the assistant
+
+> Keep the observations used for fitting separate from my independent check. Show me what each model predicts at my chosen angle before I reveal its reading. Mark estimates outside the span of the reference blocks. If the models still agree within our reading precision, tell me what extra observation you would seek.
+
 ## Where I would put the decision
 
 Let the technician record the fixture and installation IDs, the two endpoint readings, the fixed-block values, units and times. The replay returns a proposed inspection action and the readings it used. A missing check triggers a repeat under the corrected rule. The report writer can see every flagged, skipped and open case. Giving the instrument only a green light would hide R5 from the person who can arrange a second trial.
@@ -62,7 +89,30 @@ Here’s my revised request.
 
 > Let the machinist record clearance directly. Keep the original readings on disputed assemblies and leave room to explain a snag. Show me one assembly that clears the tray but would still frustrate its user. Before we drop continuous logging, tell me how we would notice that case.
 
+## The reversal on page 6
+
+Each column uses samples available by that time. Angular velocity is in degrees per second. The four measurements immediately before time zero are all +10.
+
+| Trace | 0 ms | 10 ms | 20 ms | 30 ms |
+|---|---:|---:|---:|---:|
+| A · Raw | −10 | +10 | +10 | +10 |
+| B · Raw | −10 | −10 | −10 | −10 |
+| A · Five-sample mean | +6 | +6 | +6 | +6 |
+| B · Five-sample mean | +6 | +2 | −2 | −6 |
+| A · Three-sample mean | +10/3 | +10/3 | +10/3 | +10 |
+| B · Three-sample mean | +10/3 | −10/3 | −10 | −10 |
+
+At time zero the sample histories match. The first difference arrives 10 ms later. A program limited to that history must give the same answer at time zero, or leave the event undecided. An assistant that classifies both correctly at time zero may have used a future sample or the log label.
+
+On B, the three-sample mean turns negative at 10 ms. The five-sample mean turns negative at 20 ms, when three of its five inputs are negative. These delays describe this particular switch from +10 to −10. Try changing the second speed to −2. The first negative five-sample mean now needs five negative readings, or 40 ms from the first. A filter's sign change depends on the signal as well as the window.
+
+If a reviewer is comparing the timing of a reversal with a button press, I would retain the raw timestamps and show the filtered trace alongside the observations. For a summary of a long steady interval, I might accept more smoothing. To make a claim about intent, I would seek an independent account from the wearer and a record of the task. A direction change alone cannot settle that question.
+
+Use [the replay](replay.py) to check the original logs. For the slower reversal, keep a fifth negative reading beyond the printed table. That extension is a new hypothetical trial.
+
 ## Review your own work
+
+- **Mechanism.** Can you predict a reading on an unfamiliar input and identify the step where your assumption enters the calculation?
 
 - **Critique.** Can someone reconstruct two different histories from your numbers? Name the assumption that distinguishes them.
 - **Reflection.** Whose idea of success did you start with? Identify a consequence that made you change or defend it.
