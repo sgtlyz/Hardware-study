@@ -6,11 +6,15 @@ This course is about the judgment involved in making things with AI. You will wo
 
 ## Start here
 
-Read [Engineering Judgment](Chapter00/EngineeringJudgment.pdf) for the course introduction. Then take an hour for [Studio 01](Studio01/README.md). Begin with the [case sheet](Studio01/Case.pdf). Download [Review.html](Studio01/Review.html) and open it locally to test your decision. The first exercise works on paper or in a browser. No purchases or programming experience are needed.
+Read [Engineering Judgment](Chapter00/EngineeringJudgment.pdf) for the course introduction. Then set aside 90 minutes for [Studio 01](Studio01/README.md). Begin with the [case sheet](Studio01/Case.pdf). Download [Review.html](Studio01/Review.html) and open it locally to test your decision. The first exercise works on paper or in a browser. No purchases or programming experience are needed.
 
 By the final project, you should be able to take an idea from a few sentences to an AI-assisted prototype someone else can run, challenge and revise. You should know which conclusion you would defend, which choice you kept for yourself and what would make you change your mind. A simulation can establish how your rule behaves in the cases you tried. Claims about a physical build require measurements on that build.
 
 ## How we will work
+
+In every studio, learn a technique by following the problem that made someone reach for it. Work through just enough mathematics to predict what it will do on a new case. Find out which assumption you relied on and what you would change if it failed.
+
+In the shop, a reference block can tell us how far the reading has shifted at one position. The calculation on [pages 3–4 of the case](Studio01/Case.pdf#page=3) shows exactly when we can carry that correction over to the end of the swing. On page 6, try the same reasoning on a moving average that smooths a wearable motion log.
 
 **Critique** means tracing a claim back to the conditions that would justify it. The same display reading can have two quite different histories. Find both and ask what evidence would distinguish them.
 
@@ -25,7 +29,7 @@ Each studio puts those ideas to work in a design. Draw the boundary between the 
 | Studio | Work to bring to the review | Status |
 |---|---|---|
 | [00 · Introduction](Chapter00/README.md) | A claim you might be willing to sign | Available |
-| [01 · Evidence for a decision](Studio01/README.md) | A rule tested against a counterexample | Available |
+| [01 · Evidence for a decision](Studio01/README.md) | A calibration tested on a fresh angle | Available |
 | 02 · The purpose of a device | Two rival designs, including a simpler alternative | Planned |
 | 03 · What a model leaves out | A prediction and a trial that could overturn it | Planned |
 | 04 · Authority and interfaces | A working tool with a clear limit on its authority | Planned |
@@ -34,7 +38,7 @@ Each studio puts those ideas to work in a design. Draw the boundary between the 
 
 ## Technical references
 
-Use these earlier chapters when a design calls for them. Their numbering belongs to the original technical sequence. Each has a lecture, a lab and worked solutions.
+The studios teach the principles needed for each decision. These earlier chapters go further into circuits, timing and sampling. Their numbering belongs to the original technical sequence. Each has a lecture, a lab and worked solutions.
 
 | When you need to understand… | Reference | Offline experiment |
 |---|---|---|

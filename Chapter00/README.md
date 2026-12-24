@@ -4,10 +4,14 @@
 
 | Slides | A place to pause |
 |---|---|
-| 1–4 | Pick a project you would like to direct. Keep it in mind as you read the course map. |
+| 1–4 | Pick a project you would like to direct. Name one technical choice you would want to understand before approving it. |
 | 5–9 | Construct a rival account of the display readings. Consider what changes when the shop takes up a simpler gauge. |
 | 10–14 | Mark the decision hidden inside a proposed interface. Draft the instruction you would give an AI assistant. |
 | 15–16 | Decide what someone else should be able to reproduce. Start [Studio 01](../Studio01/README.md). |
+
+## From the lecture to the shop
+
+Slide 7 breaks the displayed change into motion and mounting error. In [the case, pages 3–4](../Studio01/Case.pdf#page=3), work out how the instrument could separate the two. Fit a correction, commit to a prediction and test it at an angle you kept out of the fit. The last page carries the same reasoning into a motion log.
 
 ## Read after the case
 

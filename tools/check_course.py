@@ -167,8 +167,34 @@ def check_judgment():
     print("Studio 01 installation scores, trial data and inspection lists OK.")
 
 
+def check_technique():
+    """Run the companion's calculations and compare to independently specified cases."""
+    import runpy
+    module = runpy.run_path(str(ROOT / "Studio01" / "replay.py"))
+    calibrate, trial = module["calibrate"], module["trial"]
+    require((calibrate(77, 47), calibrate(77, 43)) == (75, 79), "R3 endpoints")
+    require((calibrate(78, 45), calibrate(78, 45, 67)) == (78, 75), "Scale error")
+    require(math.isclose(calibrate(71.5, 46.5, 66.5), 70), "Fresh offset")
+    for angle in (45, 65):
+        require(trial(angle) == ((angle, angle), (angle, angle)), "Fit points")
+    require(trial(75)[1] == (73, 77), "Unchanged endpoint")
+    require(all(math.isclose(value, target) for value, target in
+                zip(trial(70)[1], (70-5/6, 70+5/6))), "Held-out angle")
+    require(module["smooth"]([1, 2, 3, 4], 3) == [None, None, 2, 3], "Window timing")
+    rows = list(module["replay"]())
+    for label, raw, third_sums, means in [
+        ("A", [-10, 10, 10, 10], [10, 10, 10, 30], [6, 6, 6, 6]),
+        ("B", [-10]*4, [10, -10, -30, -30], [6, 2, -2, -6]),
+    ]:
+        observations = [r[1:] for r in rows if r[0] == label]
+        expected = list(zip([0, 10, 20, 30], raw, [s/3 for s in third_sums], means))
+        require(observations == expected, f"Motion sequence {label}")
+    print("Studio 01 calibration, independent angle and moving averages OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_judgment()
+    check_technique()
     check_timing()
     check_sampling()

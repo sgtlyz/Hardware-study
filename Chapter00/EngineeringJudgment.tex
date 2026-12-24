@@ -54,12 +54,12 @@ Imagine a lab partner gives you a working instrument, its source code and a repo
 \sepv
 Tomorrow someone will use that report to decide whether a change to a machine was worth making.
 \sepv
-The work of this course begins with the distance between those two sentences. You will learn to decide which claims the tests support, change the design when the claims outrun the evidence, and commission a better test.
+To read that report well, you need to understand how the instrument works. We will derive the correction it uses, find an error that slips past it and decide what to ask the assistant to build next.
 }{Bring a project you care about. The first case uses a small hinge so everyone can examine the same evidence. You can begin without programming or buying parts.}
 
 \slide{Three responsibilities on the same project}{
-\rowx{Critique}{Explain what a proposed measurement would let you know. Give a second plausible account of the very same observations.}
-\rowx{Architecture}{Choose where the system begins and ends. Specify what has to pass between the instrument, its software and the person making the decision.}
+\rowx{Mechanism}{Start with the problem that called for a technique. Derive its prediction and find an assumption you can test. You should be able to explain why it works and where it fails.}
+\rowx{Judgment}{Question the goal. Choose what the instrument should measure and what it should leave for a person to decide. Trace the cost of an error to someone who would have to live with it.}
 \rowx{Making}{Give an AI assistant room to choose and implement a method. Inspect what comes back, run a test the assistant did not design and decide what you would put into use.}
 }{By the end, someone else should be able to reproduce your result and identify a condition under which you would withdraw it.}
 
@@ -67,7 +67,7 @@ The work of this course begins with the distance between those two sentences. Yo
 {\small\centering\renewcommand{\arraystretch}{1.40}
 \begin{tabular}{@{}lll@{}}\toprule
 & Studio & What you will hand over\\\midrule
-01 & Evidence for a decision & A rule tested against a counterexample\\
+01 & Evidence for a decision & A calibration tested on a fresh angle\\
 02 & The purpose of a device & Two rival designs, including a simpler alternative\\
 03 & What a model leaves out & A prediction and a trial that could overturn it\\
 04 & Authority and interfaces & A working tool with a clear limit on its authority\\
@@ -76,7 +76,7 @@ The work of this course begins with the distance between those two sentences. Yo
 \end{tabular}\par}
 \sepv
 You will revisit your initial purpose whenever a design choice changes what a person can observe or do.
-}{Studio 1 is ready. Studios 2--6 describe the proposed progression. The earlier technical chapters are a reference shelf. Read them as a design decision calls for them.}
+}{Studio 1 is ready. Studios 2--6 describe the proposed progression. Each studio teaches the technical ideas behind its decision. The earlier chapters offer longer treatments.}
 
 \topic{A shared case}
 \slide{A removable sensor on a tabletop hinge}{
@@ -192,15 +192,15 @@ The tool need not have permission to move hardware or publish a conclusion.}}
 \topic{Assessment}
 \slide{The review at the end of a project}{
 \rowx{Demonstrate}{Run the instrument or simulation. Give another person enough information to reproduce the result and inspect the evidence.}
-\rowx{Defend}{Explain the most consequential design decision, the strongest case for an alternative and whose interests your choice protects.}
+\rowx{Defend}{Derive one prediction from your model. Explain the strongest case for an alternative and whose interests your choice protects.}
 \rowx{Revise}{Let the reviewer change one condition. Name the first claim that no longer follows. Change the brief, the design or the claim and rerun the affected test.}
 }{A working prototype earns credit for execution. A justified decision to reject it can earn full credit for judgment. State explicitly whether each result came from a simulation or a physical test.}
 
 \slide{Start with one claim you might sign}{
 \pair{\vtitle{Studio 1}
-Allow about an hour. Open the case sheet and write the first two sentences of a brief. No equations or tools are required for this first pass.
+Allow 90 minutes. Write the first two sentences of a brief, then try the inspection rule. Derive the correction and predict where it will fail.
 \sepv
-Then open the local review exercise. Change one rule and inspect the cases whose outcomes change.}
+Commission a revision. Finish by applying the same reasoning to a filter that smooths a motion log.}
 {\vtitle{Keep a record}
 Save your original purpose, one assumption you had to give up and the revised instruction you would send an AI assistant.
 \sepv
