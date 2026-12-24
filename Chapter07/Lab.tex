@@ -1,0 +1,108 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 07 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{11mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\begin{document}\color{ink}\raggedright
+
+
+\head{LAB \quad / \quad 1 of 4}{The reach that jams halfway}
+Mara wants to interrupt a reach and take a different path. You have inherited two proposed arms. The guided arm G has a pivot alone. Arm C also has a spring anchor. Study C with the spring removed and a solid post reserving the mounting space. Use paper and a calculator or the accompanying SOLIDWORKS workshop. These are synthetic exercises on an unoccupied fixture.
+
+\sub{1 \quad Keep the point of application \hfill 6 points}
+In the plane, $O=(0,0)$ and $A=(150,200)$ mm. For level C the arm pushes up at $O$ with 3 N and the spring pulls down at $A$ with 6 N. Replace the pair by a force and couple at $O$. Sketch a fastening decision for which the original pair is still necessary.
+\blank\blank
+
+In vertical C the forces at $O$ and $A$ are $(1.755,-2.765)$ and $(-3.705,-1.235)$ N. Find the moment of the pair about $O$. One colleague would add the 1 N slider stop load. Mark the boundary that settles the disagreement. Give the level and vertical G loads as a check.
+\blank\blank
+
+\sub{2 \quad Identify the missed poses \hfill 8 points}
+The moving part is 30 mm wide, with its long axis at angle $\theta$ above horizontal. It extends 10 mm behind $O$ and 310 mm ahead. A post of radius 8 mm sits at $A$. Find the interval of projected overlap for $0^\circ\le\theta\le90^\circ$. Explain why neither end of the blank nor the three 8 mm bores at 0, 150 and 300 mm enter your calculation.
+\blank\blank
+\tagg{Depth} The post occupies $[0,10]$ mm. At alignment calculate the common volume for a 6 mm link whose near face is 2 mm from the plate. Repeat for 10 and 12 mm. Distinguish a touch from a gap.
+\blank
+\run{Record your prediction now. Use workshop pages 1--6 or the first two controls of Bench.html to check it.}
+\newpage
+\head{LAB \quad / \quad 2 of 4}{One problem on each side}
+\sub{3 \quad Determine an allowable gap \hfill 6 points}
+Gap $g$ is measured from the front of Frame to the nearer surface of Link. Allow $\pm0.4$ mm in $g$, $\pm0.3$ mm in post height, $\pm0.2$ mm in link thickness $t$ and $\pm0.6$ mm of running position error. Assume any combination is possible. Require 1 mm minimum post clearance and at most 20 mm outer extent.
+
+Find the lowest clearance and greatest outer extent for these alternatives. Mark every violated condition.
+\begin{center}\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$g$ & $t$ & Lowest gap & Outer extent & Decision\\\midrule
+12 & 6 & \hspace{24mm} & \hspace{24mm} & \hspace{22mm}\\[3mm]
+13 & 6 &&&\\[3mm]
+13 & 3 &&&\\\bottomrule
+\end{tabular}\end{center}
+Find the full range of acceptable nominal $g$ for T6. Propose a revision that leaves the 6 mm link intact. State which dimension your mate controls.
+\blank
+\sub{4 \quad A different load on the same part \hfill 8 points}
+Clamp a 30 mm wide strip with 120 mm exposed. Apply 4 N normal to its broad face at the free end. Use $I=bt^3/12$ and $EI v''=F(L-x)$. Derive the free-end displacement and the nominal root stress. Show the two clamp conditions.
+\vspace{37mm}
+
+Stock M has $E=70{,}000$ MPa and density 2.70 g/cm$^3$. Stock P has $E=2{,}500$ MPa and density 1.20 g/cm$^3$. Compare their nominal tip displacements at equal 6 mm thickness. Then compare M at 2 mm with P at 8 mm. Use a 1 mm maximum strip displacement and recheck the 8 mm option against the cover.
+\blank
+\tagg{Weight} Calculate the mass of M at 3 mm. The whole blank is $320\times30$ mm with three 8 mm through holes. Use $9.81$ m/s$^2$ for gravity. How does this mass change the level C estimate of 1 N at a 300 mm tip?
+\run{Keep the strip calculation separate from the motion test. The link is clamped in only one of them.}
+\newpage
+\head{LAB \quad / \quad 3 of 4}{An independent check}
+\sub{5 \quad A pressure map with one missing measurement \hfill 5 points}
+A dummy strap presses a $40\times50$ mm rectangular pad against a rigid block with 40 N. Consider two distributions. The first is uniform. The second puts 20 N uniformly on the first 10 mm of length, and the rest uniformly on the remaining 40 mm. Draw both maps and calculate the mean pressure, the largest strip average and the centre of pressure. Find the moment difference about the middle of the pad.
+\vspace{31mm}
+
+Give two different maps with the same total force and centre of pressure. Propose a measurement that could distinguish them. Explain what the measurement still leaves open.
+\blank\blank
+\sub{6 \quad Commission the next revision \hfill 7 points}
+Tell a builder what Mara needs, which geometry may change and what must survive a rebuild. Use Brief.md and public.csv. Keep page 4 private. Choose a fresh angle, span or thickness and predict a numerical result before receiving the implementation. On paper, review the proposal below.
+\begin{quote}\itshape
+Both endpoints clear. I checked the nominal strip thickness and changed the cover depth until every row passed. I kept the original one-newton holding estimate.
+\end{quote}
+\tagg{My reserved test}\blank
+\tagg{A choice the builder cannot make for us}\blank
+
+Identify a second viable design under the same rules. State which question you would put to Mara before choosing between the two.
+\blank
+\run{Stop here until you have committed to a prediction. If the builder has read all four pages, invent a new case.}
+\newpage
+\head{LAB \quad / \quad 4 of 4}{A second reviewer changes the fixture}
+\tagg{Task 6 continued} Cases are independent. Each row gives the nominal thickness, face gap, assembly angle, transverse force and exposed span. Only the last two inputs belong to the separate strip test.
+
+\begin{center}\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Case & Stock & $t$ (mm)& $g$ (mm)& Angle & $F$ (N)& $L$ (mm)\\\midrule
+just & M & 6 & 12.3 & $48^\circ$ & 4 & 120\\
+flush & M & 3 & 10 & $53.1301^\circ$ & 4 & 120\\
+thicker & P & 7.5 & 12.5 & $65^\circ$ & 4 & 120\\
+moved & M & 3 & 13 & $65^\circ$ & 6 & 130\\
+short & P & 6 & 12.5 & $50^\circ$ & 4 & 90\\\bottomrule
+\end{tabular}\end{center}
+Use $c_{\min}=g-11.3$ and $z_{\max}=g+t+1.2$ in mm. Check the tip using $t-0.2$. Accept equality at each limit. Keep unrounded results until you decide. For each case record the instantaneous geometric state, the three bounds and the decision.
+\blank\blank\blank
+For the moved case, compare nominal and worst tip displacement. In the short case, explain why passing with a shorter span cannot rescue the original design without a conversation about the fixture.
+\blank\blank
+
+\sub{Send a review packet to Chapter 08}
+Attach your drawing and a note on the chosen dimensions, two competing revisions, the test that separates them and one missing component. Identify the evidence still needed to check contact at the bracket. Distinguish CAD observations, analytic predictions and things you have yet to measure.
+\blank\blank
+\run{Check your work against Review.md. The three numerical screens are project proposals. They cannot establish suitability for use on a person.}
+\end{document}

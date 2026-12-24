@@ -32,6 +32,8 @@ python model.py --file my_cases.csv
 
 A dash in the reduction column means the tips do not share a position or the requested point is blocked. Read the [input definitions](Brief.md#the-file) before changing a row.
 
+[Next chapter · Materials and Physical Constraints](../Chapter07/README.md)
+
 [Previous chapter](../Chapter05/README.md) · [Reading guide](../Readings.md) · [Course map](../README.md)
 
 ## Photographs and sources

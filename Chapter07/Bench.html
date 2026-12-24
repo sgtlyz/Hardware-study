@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First fit · Hardware Systems 07</title>
+<style>
+*{box-sizing:border-box}body{margin:22px auto;padding:0 4%;max-width:1250px;font:16px/1.44 system-ui,sans-serif;color:#142c3d}header{border-bottom:2px solid #142c3d;margin-bottom:16px}
+h1{font:600 clamp(28px,4vw,40px) Georgia;margin:4px 0}p{margin:8px 0 12px}small{color:#195b79;font-weight:700;letter-spacing:.1em}
+main{display:grid;grid-template-columns:32% 1fr;gap:4%}label{display:block;font-weight:600;margin-top:9px}output{float:right;color:#195b79;font-variant-numeric:tabular-nums}
+button,input,select{accent-color:#195b79;cursor:pointer;font:inherit}input,select{width:100%;margin:4px 0}button,select{border:1px solid #195b79;background:#fff;color:#195b79;border-radius:4px;padding:5px 8px}
+button:hover{color:white;background:#195b79}nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+svg{display:block;width:100%;background:#f2f6f7}svg text{font-size:14px;fill:#142c3d}.note{color:#426071;font-size:15px}
+#state{font-size:18px;border-top:1px solid #bfd1da;padding:10px 0;margin:0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:7px 0;border-bottom:1px solid #bfd1da}td:first-child,th:first-child{text-align:left}.bad{color:#ae4229;font-weight:700}.ok{color:#165d56;font-weight:700}
+details{margin-top:15px}summary{cursor:pointer;font-weight:650}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:10px}body{font-size:15px;margin-top:12px}header p{font-size:14px}td,th{padding:6px 1px}svg text{font-size:17px}output{float:none;margin-left:12px}}
+</style>
+<header><small>HARDWARE SYSTEMS &nbsp; / &nbsp; PROJECT 01</small><h1>The missing millimetre</h1><p>Predict the first collision. Turn the arm, change the spacing, then check the other side of the link.</p></header>
+<main><section>
+<nav><button id="reset">Reset</button><button id="align">Align</button><button id="vertical">Vertical</button><button id="rev">Try T3</button></nav>
+<label for="angle">Angle <output id="angleOut"></output></label><input id="angle" type="range" min="0" max="90" step="any" value="0">
+<label for="gap">Face gap g <output id="gapOut"></output></label><input id="gap" type="range" min="2" max="18" step=".1" value="2">
+<label for="thick">Link thickness <output id="thickOut"></output></label><input id="thick" type="range" min="2" max="10" step=".1" value="6">
+<label for="material">Teaching stock</label><select id="material"><option value="M">M · 70 GPa</option><option value="P">P · 2.5 GPa</option></select>
+<label for="span">Test span <output id="spanOut"></output></label><input id="span" type="range" min="50" max="130" step="1" value="120">
+<label for="load">Transverse load <output id="loadOut"></output></label><input id="load" type="range" min="0" max="8" step=".1" value="4">
+<p class="note">Only the strip test uses the last two controls. Its clamp is separate from the pivot.</p></section>
+<section>
+<svg viewBox="0 0 720 425" role="img" aria-label="Front view of the pivoted link, axial depth comparison and angle scale">
+<text x="16" y="24" font-weight="bold">Front view</text>
+<g transform="translate(49 347) scale(1 -1)">
+<rect x="-20" y="-20" width="190" height="240" fill="#e1eaed" stroke="#829daa"/>
+<path d="M0 0L150 200 M300 0 A300 300 0 0 1 0 300" fill="none" stroke="#7895a4" stroke-dasharray="5 4"/>
+<g id="link"><rect x="-10" y="-15" width="320" height="30" fill="#b6d9e9" stroke="#185b79" stroke-width="2"/>
+<g fill="white" stroke="#185b79" stroke-width="2"><circle r="4"/><circle cx="150" r="4"/><circle cx="300" r="4"/></g></g>
+<circle id="post" cx="150" cy="200" r="8" fill="#aa4128" stroke="#762a19" stroke-width="1.5"/>
+</g>
+<text x="31" y="366">O</text><text x="215" y="142">A</text><text id="H">H</text>
+<text x="398" y="24" font-weight="bold">Depth from plate face</text>
+<g transform="translate(451 50)">
+<rect x="-48" y="0" width="48" height="154" fill="#ccdade" stroke="#718f9f"/>
+<rect x="0" y="53" width="80" height="48" fill="#efb7a4" stroke="#aa4128"/>
+<rect id="bar" y="8" height="138" fill="#195b79" fill-opacity=".46" stroke="#195b79" stroke-width="2"/>
+<path d="M160 -3V166" stroke="#ac4328" stroke-dasharray="4 3" stroke-width="2"/>
+<path d="M0 164H224M0 160V168M80 160V168M160 160V168" stroke="#7895a4" fill="none"/>
+<text x="-4" y="186">0</text><text x="71" y="186">10</text><text x="151" y="186">20</text><text x="197" y="186">mm</text>
+<text x="166" y="16">cover</text></g>
+<text x="400" y="272" id="z"></text><text x="400" y="298" id="side"></text>
+<text x="400" y="335">Post and link depths matter</text><text x="400" y="356">where their front views meet.</text>
+<rect x="49" y="389" width="610" height="9" fill="#cbdbe3"/><rect id="band" y="389" height="9" fill="#bf5a37"/>
+<line id="cursor" y1="380" y2="406" stroke="#142c3d" stroke-width="3"/>
+<text x="15" y="399">0°</text><text x="667" y="399">90°</text>
+</svg>
+<p class="note">The orange band marks overlap in projection. Compare the depths before calling it a collision. The section uses an enlarged scale.</p>
+<div aria-live="polite"><p id="state"></p>
+<table><thead><tr><th>Separate checks</th><th>Bound</th><th>Target</th><th>Result</th></tr></thead>
+<tbody><tr><td>Post gap</td><td id="low"></td><td>≥ 1 mm</td><td id="gapTest"></td></tr>
+<tr><td>Outer face</td><td id="outer"></td><td>≤ 20 mm</td><td id="coverTest"></td></tr>
+<tr><td>Strip tip</td><td id="tip"></td><td>≤ 1 mm</td><td id="stripTest"></td></tr></tbody></table>
+<p id="more"></p></div>
+</section></main>
+<details><summary>Model, tolerances and limits</summary>
+<p>The link swings about O. Its half-width is 15 mm and the post radius is 8 mm. At angle θ the perpendicular distance from A to the centreline is |200 cos θ − 150 sin θ| mm. Projected contact begins at 23 mm. The post occupies 0 to 10 mm in depth. The link occupies g to g + t.</p>
+<p>The pose uses nominal solids. The three rows use separate bounds over a sweep or a transverse strip test. Minimum gap is g − 11.3, maximum extent is g + t + 1.2. Negative gap values are deficits. The worst tip estimate uses t − 0.2 in 4FL³/(Ebt³) with b = 30 mm. A large displacement flags a possible breakdown of the linear model. The 5% flag is a teaching heuristic. Compare unrounded values.</p>
+<p>These are synthetic dimensions, densities and loads. No spring, pivot hardware, joint play model or actual cover is present. No claim of wearability or load rating follows.</p></details>
+<noscript>Use the paper lab for these same checks or enable JavaScript for the live view.</noscript>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), set=(id,v)=>$(id).textContent=v;
+const attrs=(id,o)=>Object.entries(o).forEach(([k,v])=>$(id).setAttribute(k,v));
+const align=Math.atan2(200,150)*180/Math.PI,half=Math.asin(23/250)*180/Math.PI;
+attrs("band",{x:49+610*(align-half)/90,width:1220*half/90});
+function compute(mat,t,g,angle,F,L){
+ const a=angle*Math.PI/180, side=Math.abs(200*Math.cos(a)-150*Math.sin(a));
+ const E=mat==="M"?70000:2500, density=mat==="M"?2.7:1.2;
+ const metric=Math.max(side-23,g-10);
+ const pose=Math.abs(metric)<1e-9?"touch":metric<0?"overlap":"separate";
+ const def=h=>4*F*L**3/(30*E*h**3);
+ return {side,pose,mass:(9600-48*Math.PI)*t*density/1000,tip:def(t),stress:F*L/(5*t*t),
+   worst_tip:def(t-.2),clearance:g-11.3,outer:g+t+1.2};
+}
+function row(id,val,check,ok){
+ set(id,val.toFixed(3)+" mm");set(check,ok?"Pass":"Revise");$(check).className=ok?"ok":"bad";
+}
+function update(){
+ const [deg,g,t,L,F]=["angle","gap","thick","span","load"].map(id=>+$(id).value);
+ const r=compute($("material").value,t,g,deg,F,L), a=deg*Math.PI/180;
+ for(const [id,v] of Object.entries({angle:deg.toFixed(2)+"°",gap:g.toFixed(1)+" mm",thick:t.toFixed(1)+" mm",span:L+" mm",load:F.toFixed(1)+" N"}))set(id+"Out",v);
+ attrs("link",{transform:"rotate("+deg+")"});attrs("bar",{x:g*8,width:t*8});
+ attrs("post",{"fill-opacity":g>10 ? .46 : 1});attrs("H",{x:62+300*Math.cos(a),y:334-300*Math.sin(a)});
+ const x=49+610*deg/90;attrs("cursor",{x1:x,x2:x});
+ set("z","Link depth "+g.toFixed(1)+" to "+(g+t).toFixed(1)+" mm");
+ set("side","Distance to axis "+r.side.toFixed(2)+" mm");
+ set("state","Nominal pose · "+({touch:"the post touches the link",overlap:"the solids overlap",separate:"the solids are separate"})[r.pose]);
+ row("low",r.clearance,"gapTest",r.clearance>=1-1e-9);
+ row("outer",r.outer,"coverTest",r.outer<=20+1e-9);
+ row("tip",r.worst_tip,"stripTest",r.worst_tip<=1+1e-9);
+ set("more","Link "+r.mass.toFixed(2)+" g · Nominal tip "+r.tip.toFixed(3)+" mm · Root "+r.stress.toFixed(2)+" MPa"+(r.worst_tip/L>.05?" · Large displacement. Revisit the model.":""));
+}
+for(const k of ["angle","gap","thick","material","span","load"])$(k).addEventListener("input",update);
+function preset(t,g,a){for(const [k,v] of Object.entries({thick:t,gap:g,angle:a,material:"M",load:4,span:120}))$(k).value=v;update()}
+$("reset").onclick=()=>preset(6,2,0);$("align").onclick=()=>{$("angle").value=align;update()};
+$("vertical").onclick=()=>{$("angle").value=90;update()};$("rev").onclick=()=>preset(3,13,align);update();
+</script></html>

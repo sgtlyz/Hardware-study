@@ -382,6 +382,99 @@ def check_structure():
     print("Chapter 06 geometry, spring energy, stop contact, unseen cases and trial D OK.")
 
 
+
+def check_materials():
+    import runpy
+    from collections import Counter
+    folder = ROOT / "Chapter07"
+    geom = runpy.run_path(str(folder / "cad" / "profiles.py"))
+    calc = runpy.run_path(str(folder / "screen.py"))
+
+    def close(x, answer, label, tol=1e-6):
+        require(math.isclose(x, answer, abs_tol=tol), label)
+
+    # Check the geometry files in the package, including edge reuse across the shell.
+    for name, dims in geom["PARTS"].items():
+        path = folder / "cad" / name
+        dx = path.with_suffix(".dxf").read_text(encoding="ascii")
+        st = path.with_suffix(".step").read_text(encoding="ascii")
+        require(dx == geom["dxf"](*dims) and st == geom["step"](name,*dims),
+                name + " export differs from source")
+        expected = {"Frame": (2, 10, 272996.814), "Link": (3, 12, 56695.221),
+                    "Post": (1, 4, 2010.619)}[name]
+        close(geom["volume"](*dims), expected[2], name + " nominal volume", .00051)
+        require(dx.splitlines().count("CIRCLE") == expected[0], name+" DXF circles")
+        obj = dict(re.findall(r"^(#\d+)=(.+);$",st,re.M))
+        refs = lambda s: re.findall(r"#\d+",s)
+        select = lambda kind: [k for k,v in obj.items() if v.startswith(kind+"(")]
+        require(all(i in obj for i in refs(st)), name+" unresolved STEP reference")
+        require(len(select("MANIFOLD_SOLID_BREP")) == len(select("CLOSED_SHELL")) == 1,
+                name+" STEP solid count")
+        faces = refs(obj[select("CLOSED_SHELL")[0]])
+        require(len(set(faces)) == expected[1] and set(faces) == set(select("ADVANCED_FACE")),
+                name+" surface count")
+        uses = Counter()
+        for f in faces:
+            for b in refs(obj[f])[:-1]:
+                loop = obj[refs(obj[b])[0]]
+                vertices = []
+                for oe in refs(loop):
+                    e = refs(obj[oe])[0]
+                    a,z,_ = refs(obj[e])
+                    forward = obj[oe].endswith(".T.)")
+                    vertices.append((a,z) if forward else (z,a))
+                    uses[e,forward] += 1
+                require(all(v[1] == w[0] for v,w in zip(vertices,vertices[1:]+vertices[:1])),
+                        name+" open face loop")
+        require(all(uses[e,True] == uses[e,False] == 1 for e in select("EDGE_CURVE")),
+                name+" unpaired edge")
+        require(len(select("CYLINDRICAL_SURFACE")) == 2*expected[0],name+" analytic bores")
+
+    p = calc["read"](folder/"public.csv")
+    c = calc["read"](folder/"challenge.csv")
+    require(list(p) == ["start","cross","end","spaced","raised","thin","tall","revision"],
+            "Chapter 07 public cases")
+    require(list(c) == ["just","flush","thicker","moved","short"],"Chapter 07 challenge cases")
+    require([k for k,v in {**p, **c}.items() if v["verdict"] == "KEEP"] ==
+            ["revision","just","short"], "Material screening")
+    require([p[k]["pose"] for k in ("start","cross","end")] ==
+            ["separate","overlap","separate"] and c["flush"]["pose"]=="touch", "Sweep")
+    close(p["revision"]["mass"],76.538549,"T3 weight")
+    close(p["revision"]["worst_tip"],.599750,"T3 tip")
+    close(c["moved"]["tip"],.929947,"Moved nominal",.0005)
+    close(c["moved"]["worst_tip"],1.144,"Moved bound",.0005)
+    close(p["spaced"]["clearance"],.7,"Short gap")
+    close(p["raised"]["outer"],20.2,"Raised cover")
+    close(6*math.pi*8**2,1206.372,"Overlap volume",.00051)
+    close(150*(-1.235)-200*(-3.705),555.75,"Frame moment")
+    close((20*5+20*30)/40,17.5,"Pad centre")
+    for i in range(901):
+        a=i/10
+        # Intersect the circle with the nearest point on the finite rectangle.
+        q=math.radians(a-calc["ALIGN"])
+        distance=math.hypot(max(250*math.cos(q)-310,0),max(abs(250*math.sin(q))-15,0))
+        require((calc["evaluate"]("M",6,2,a)["pose"]=="overlap") == (distance<8),
+                "Sweep mismatch at "+str(a))
+    for sign in (-1,1):
+        require(calc["evaluate"]("M",6,2,calc["ALIGN"]+sign*calc["HALF"])["pose"]=="touch",
+                "Tangent pose")
+    for g in [12.2,12.3,12.5,12.8,12.9]:
+        keep=calc["evaluate"]("M",6,g,12)["verdict"]=="KEEP"
+        require(keep == (12.3<=g<=12.8),"T6 interval")
+    # Independent virtual-work integral and a fresh load.
+    trial=calc["evaluate"]("P",7.6,12.7,34,3.7,95)
+    I=30*7.6**3/12
+    f=lambda x: 3.7*(95-x)**2/(2500*I)
+    close(trial["tip"],95*(f(0)+4*f(47.5)+f(95))/6,"Independent compliance")
+    for args in [("M",0,13,60),("P",6,2,91),("Q",3,12,0),("M",3,math.nan,0)]:
+        try:
+            calc["evaluate"](*args)
+        except ValueError:
+            continue
+        raise ValueError("Bad case accepted")
+    print("Chapter 07 CAD references, loops, 901 poses, contact, bending and tolerances OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -393,3 +486,4 @@ if __name__ == "__main__":
     check_handoff()
     check_needs()
     check_structure()
+    check_materials()
