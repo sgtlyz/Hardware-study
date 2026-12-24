@@ -1,0 +1,84 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=7mm]{geometry}
+\usepackage{lmodern,tikz}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{175C79}
+\definecolor{red}{HTML}{AB4527}
+\definecolor{pale}{HTML}{C7D8DF}
+\newcommand{\cross}[2]{\draw[thin] (#1-2,#2)--(#1+2,#2) (#1,#2-2)--(#1,#2+2);}
+\newcommand{\checkbar}{\draw[ink,line width=.65pt](0,0)--(100,0);
+\foreach \x in {0,10,...,100}{\draw (\x,0)--(\x,2);}
+\node[above,font=\sffamily\small] at (50,2.5){100 mm \enspace / \enspace Check before cutting};}
+\begin{document}\sffamily\color{ink}
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm,line width=.6pt,every node/.style={font=\sffamily\small}]
+\begin{scope}[shift={(current page.center)}]
+\node[anchor=west,blue,font=\sffamily\bfseries\large] at (-89,120){01 \quad Sweep guide};
+\node[anchor=east] at (89,120){PROJECT 01 \quad / \quad A4};
+\node[anchor=west] at (-89,109){Print at actual size. Measure both scales. Attach the whole guide to the front panel.};
+\begin{scope}[shift={(-75,-65)}]
+\draw[blue,thick] (0,0)--(155,0) (0,0)--(0,155);
+\draw[blue,thin] (150,0) arc (0:90:150);
+\foreach \a in {0,5,...,90}{\draw[blue] (\a:148)--(\a:153);}
+\foreach \a in {0,10,...,90}{\draw[blue] (\a:146)--(\a:155);\node[blue] at (\a:162){$\a^\circ$};}
+\foreach \a in {10,20,...,80}{\draw[pale,thin] (0,0)--(\a:145);}
+\draw[red,dashed,thin] (0,0)--(47.8514:148) (0,0)--(58.4088:148);
+\draw[red,line width=1.4pt] (47.8514:150) arc (47.8514:58.4088:150);
+\draw[red,thin] (0,0)--(90,120);
+\draw[blue,dashed] (0,100)--(75,100)--(75,0);
+\draw[red,fill=white] (75,100) circle[radius=4mm];\cross{75}{100}
+\node[red,fill=white,align=left,anchor=west] at (81,101){$A$ \quad post\\75 right\\100 up};
+\draw[blue] (0,0) circle[radius=2mm];\cross{0}{0}
+\node[anchor=east,blue] at (-3,0){$O$};
+\foreach \x/\txt in {75/B,112.5/C,150/H}{\cross{\x}{0}\node[below,blue] at (\x,-2){$\txt$};}
+\foreach \y in {-18,18}{\draw[red,line width=1.4pt] (110,\y)--(130,\y);}
+\node[align=center,red] at (120,25){upper stop};
+\node[align=center,red] at (120,-25){lower stop};
+\draw[ink] (-8,25)--(-8,75) (-10,25)--(-6,25) (-10,75)--(-6,75);
+\node[rotate=90,fill=white] at (-8,50){50 mm};
+\node[align=left,anchor=west,font=\sffamily\footnotesize] at (1,-18){Pivot centre $O$\\Keep the left side clear\\for the 90 mm tail.};
+\end{scope}
+\begin{scope}[shift={(-50,-110)}]\checkbar\end{scope}
+\node[align=center,font=\sffamily\small] at (0,-120){Sweep flat with the post. Remove the post before adding stops and coins.};
+\end{scope}
+\end{tikzpicture}
+\newpage
+\null
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm,line width=.6pt,every node/.style={font=\sffamily\small}]
+\begin{scope}[shift={(current page.center)}]
+\begin{scope}[rotate=90]
+\foreach \y in {78,54}{
+\begin{scope}[shift={(-32.5,\y)}]
+\draw[thick] (-90,-7.5) rectangle (155,7.5);
+\draw[blue,dashed,thin] (-89,0)--(154,0);
+\foreach \r in {20,25,...,80}{\draw[ink] (-\r,2.8)--(-\r,7.5) (-\r,-7.5)--(-\r,-5);}
+\foreach \r in {20,30,...,80}{\node[rotate=90,fill=white,inner sep=.45pt,font=\sffamily\scriptsize] at (-\r,0){\r};}
+\foreach \x/\txt in {0/O,75/B,112.5/C,150/H}{\cross{\x}{0}\node[rotate=90,blue,font=\sffamily\scriptsize] at (\x,4.4){$\txt$};}
+\draw (0,0) circle[radius=2mm];
+\node[rotate=90,blue,fill=white,font=\sffamily\scriptsize] at (38,0){245 $\times$ 15 mm};
+\end{scope}}
+\end{scope}
+\node[blue,font=\sffamily\bfseries\large,anchor=west] at (-37,117){02 \quad Moving pieces};
+\node[anchor=west,align=left,text width=116mm] at (-37,94){Use either long strip. The second is a spare. Trace onto flat, stiff card and cut the outline. Open only $O$. Match the pivot to your fastener. The other crosses locate coin centres.};
+\node[anchor=west,blue] at (-37,72){Rear scale \quad distance left of $O$ in mm};
+\node[anchor=west,align=left,text width=116mm] at (-37,56){Hold the strip with the tail to the left. Align the middle of the three-coin packet with a tick. Put the single coin at $B$ (75), $H$ (150) or the reserved $C$ (112.5).};
+\foreach \x in {-29,8}{
+\draw[thick] (\x,1) rectangle (\x+20,31);
+\draw[dashed,blue] (\x,16)--(\x+20,16);
+\node at (\x+10,23.5){fin};
+\node at (\x+10,8.5){foot};}
+\node[align=left,text width=49mm,anchor=west] at (36,16){Two stops. Cut from card. Fold on the dashed line. Tape the foot away from the level arm.};
+\draw[thick] (-29,-31) rectangle (1,-14);
+\draw[dashed,blue] (-29,-26)--(1,-26);
+\draw[thin] (-3.867,-31)--(-3.867,-14);
+\foreach \x in {-24,-19,-14,-9,-4}{\draw (\x,-31)--(\x,-26);}
+\node[font=\sffamily\scriptsize] at (-16,-20){post};
+\node[align=left,text width=76mm,anchor=west] at (7,-23){Roll paper to an 8 mm diameter. Overlap the last 4.9 mm. Splay the 5 mm fringe into feet.};
+\foreach \x in {-22,1}{\draw[thick] (\x,-63) circle[radius=7mm];\draw (\x,-63) circle[radius=2mm];\cross{\x}{-63}}
+\node[align=left,text width=67mm,anchor=west] at (16,-63){Optional thin card washers. Size the centres to the shank. Keep the openings smaller than the head.};
+\node[align=left,text width=118mm,anchor=west] at (-36,-88){Check that $O$ to $H$ is 150 mm and that each bar measures within 1 mm. If printing changed the size, draw the pieces with a ruler.};
+\begin{scope}[shift={(-26,-111)}]\checkbar\end{scope}
+\node[font=\sffamily\footnotesize] at (25,-121){HARDWARE SYSTEMS \quad / \quad 08 \quad / \quad A4};
+\end{scope}\end{tikzpicture}
+\end{document}

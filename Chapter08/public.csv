@@ -1,0 +1,17 @@
+setup,point,r_mm,pass,trials
+demo,B,20,out,DDD
+demo,B,30,out,DDD
+demo,B,35,out,DSS
+demo,B,40,out,UUU
+demo,B,50,out,UUU
+demo,B,40,back,UUU
+demo,B,35,back,SSU
+demo,B,30,back,DDD
+demo,H,50,out,DDD
+demo,H,55,out,DDD
+demo,H,60,out,SSS
+demo,H,65,out,UUU
+demo,H,70,out,UUU
+demo,H,65,back,UUU
+demo,H,60,back,USS
+demo,H,55,back,DDD

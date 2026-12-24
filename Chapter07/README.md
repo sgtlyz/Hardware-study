@@ -52,4 +52,6 @@ The [screening calculation](screen.py) and [profile generator](cad/profiles.py) 
 
 The two [SparkFun Electronics photographs](https://news.sparkfun.com/735) from Chapter 00 show a [bracket kit](https://www.sparkfun.com/pan-tilt-bracket-kit-multi-attachment.html) on slide 1 and a [camera mount](https://learn.sparkfun.com/tutorials/setting-up-the-pi-zero-wireless-pan-tilt-camera/all) on slide 25. Both are reproduced under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The diagrams describe the classroom geometry.
 
+[Next chapter · Trade-offs and Design Decisions](../Chapter08/README.md) · [Build the tabletop arm](../Chapter08/Build.pdf)
+
 [Lecture source](Materials.tex) · [Workshop source](SolidWorks.tex) · [Lab source](Lab.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)

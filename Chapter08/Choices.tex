@@ -1,0 +1,322 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 08 | Trade-offs and Design Decisions}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}08\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\bararm}{\draw[blue,fill=blue!9,thick] (-3.6,-.3) rectangle (6.2,.3);
+\foreach \x in {20,25,...,80}{\draw[ink,thin] (-.04*\x,.12)--(-.04*\x,.30);}
+\foreach \x in {3,4.5,6}{\draw[blue,thin] (\x,-.11)--(\x,.11);}
+\draw[ink,fill=white] (0,0) circle(.1);}
+\newcommand{\coin}[1]{\draw[red,fill=red!15] (#1,0) circle(.37);}
+\begin{document}
+% 01
+\begin{frame}[plain,c]
+\noindent\begin{minipage}[c]{.49\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 08\par}
+\vspace{5mm}
+{\fontsize{22}{27}\selectfont\bfseries Trade-offs and\\Design Decisions\par}
+\vspace{5mm}
+{\large Project 01 \enspace / \enspace A tabletop build\par}
+\vspace{6mm}
+An arm, a pivot and four coins. Move three of them and the fourth one rises.\par
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}\includegraphics[width=\linewidth]{balance.jpg}\par
+{\footnotesize\color{gray}Four-beam balance. Photograph by Glueball, public domain.}\end{minipage}
+\end{frame}
+\topic{A decision before a purchase}
+% 02
+\slide{Mara needs room to turn the page}{
+The last drawing showed a cover with 20 mm of depth. We got that number by proposing a package that looked small enough.\sepv
+At Mara's drawing desk, a curled page can sweep through exactly that space. At the print table the cup sits in a fixed ring. The two work areas give us different ways to help.\sepv
+Take a scrap sheet. Turn it once beside a small box. Mark where your hand, the paper and the box compete for space.
+}{This observation is yours. We still need Mara's judgment about an acceptable interruption.}
+% 03
+\slide{Give the first build a small job}{
+\rowx{Fit}{Can the link pass the post between two apparently clear positions? Use an empty strip and a rolled paper post.}
+\rowx{Assistance}{Can a movable weight reverse the first motion of a loaded arm? Keep the load attached. Move the rear packet.}
+\rowx{Decision}{Would either finding justify buying the original metal parts? State the specific purchase the result might prevent.}
+}{\refx{https://ocw.mit.edu/courses/2-009-product-engineering-process-fall-2021/}{MIT 2.009, Product Engineering Process}. Use a sketch model to answer a question while revisions still cost little.}
+% 04
+\slide{Three proposals for two workspaces}{
+\rowx{Move the cup}{A 230 mm handle mark still fits the narrow page from Chapter 05. Recheck a full page turn. At the print table moving the ring is outside the brief.}
+\rowx{Spring support}{The anchor takes little space behind the pivot. Its lifting moment passes through zero near $53^\circ$. The mounting post can obstruct the sweep.}
+\rowx{Counterweight}{Gravity can lift the long end with a weight on a tail. The tail now sweeps behind the pivot. A neighbour, a wall or a sketchbook might already occupy that space.}
+}{Keep the price of solving a problem separate from the price of learning whether a solution is worth building.}
+% 05
+\slide{One fastener can cost a whole box}{
+\pair{
+A pack of 100 split pins listed at \$5.49 implies about 5.5 cents each. Add a \$1.78 roll of tape. A first-time buyer at those prices would pay
+\eqn{\$5.49+\$1.78=\$7.27.}
+}{
+One borrowed pin changes the immediate decision. With scrap card and tape already available, there is no checkout. A round pencil lets you try the balance without any pin.\sepv
+The coins stay yours. Count consumables, travel, waiting and tools separately.}}
+{US example before tax, delivery and printing. Links in README.md. The price of the full-size assembly remains unknown.}
+\topic{Keep the constraints visible}
+% 06
+\slide{Two candidates survived Chapter 07}{
+{\centering\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}lrr@{}}\toprule
+Stock M, nominal settings & T3, $g=13$ & T6, $g=12.5$\\\midrule
+Link mass (g) & 76.54 & 153.08\\
+Minimum post clearance (mm) & 1.70 & 1.20\\
+Maximum outer extent (mm) & 17.20 & 19.70\\
+Worst strip displacement (mm) & 0.600 & 0.067\\\bottomrule
+\end{tabular}\par}\sepv
+Both fit the original 20 mm cover and clear the post by at least 1 mm. Both deflect less than 1 mm in the 4 N, 120 mm strip test.
+}{T3 and T6 have thicknesses of 3 and 6 mm. The separate strip fixture has a fixed root. The assembly has a pivot.}
+% 07
+\slide{Reject an impossible fit before adding up preferences}{
+Suppose the page sweep leaves 19 mm for the cover. The upper bound for T6 is still 19.70 mm. A high score for stiffness cannot create the missing space.\sepv
+Now change the strip test to 6 N at 130 mm. For each original displacement multiply by
+\eqn{\frac{6}{4}\left(\frac{130}{120}\right)^3\simeq1.907.}
+T3 now reaches 1.144 mm. Under both changes neither option survives. Record that result before negotiating a new constraint.
+}{A design team can reopen an assumption. An implementation that silently changes the limit has lost the record of that decision.}
+% 08
+\slide{There is no single winner on the original numbers}{
+\pair{\fig{
+\draw[gray,->] (0,0)--(5.25,0) node[right]{g};
+\draw[gray,->] (0,0)--(0,3.84) node[above]{mm};
+\foreach \x in {80,160}{\draw[gray,thin](.029*\x,.04)--(.029*\x,-.07) node[below]{\x};}
+\foreach \y in {0.3,0.6}{\draw[faint,dashed](0,\y*5)--(4.91,\y*5);\node[left] at (0,\y*5){\y};}
+\fill[blue] (2.22,3) circle(.078) node[right]{T3};
+\fill[red] (4.44,.337) circle(.078) node[above]{T6};
+\draw[gray,->] (1.7,1.65)--(.55,.57);
+}}{
+We want lower mass and less displacement. A design dominates another if it is at least as good on every selected objective and better on at least one.\sepv
+T3 saves 76.54 g. T6 saves about 0.532 mm of displacement. Each has a reason to stay on the list.}
+}{The lower left of the plot is preferable. A supplier quote or a measured force could change which objectives belong here.}
+% 09
+\slide{Make a preference explicit enough to challenge}{
+For the designs that still fit, compare a mass $m$ in grams and a worst strip displacement $\delta$ in millimetres. Use fixed references of 160 g and 1 mm. Lower is better.
+\eqn{J=w\frac{m}{160}+(1-w)\frac{\delta}{1},\qquad 0\le w\le1.}
+At $w=0.7$, a 16 g saving can offset an increase of about 0.233 mm in predicted displacement. Would that exchange make sense for the task at the print table?
+}{160 g sets a scale for the discussion. It is not a mass limit. Test the implicit exchange rate with the intended user.}
+% 10
+\slide{Locate the disagreement}{
+\pair{\fig{
+\draw[gray,->] (0,0)--(5.19,0) node[right]{$w$};
+\draw[gray,->] (0,0)--(0,3.64) node[above]{$J$};
+\draw[blue,thick] (0,2.10)--(4.8,1.674);
+\draw[red,thick] (0,.236)--(4.8,3.349);
+\draw[gray,dashed] (2.528,0)--(2.528,1.876);
+\node[below] at (2.528,0){0.527};\node[below] at (0,0){0};\node[below] at (4.8,0){1};
+\node[above,blue] at (.75,2.08){T3};\node[above,red] at (4.29,3.05){T6};
+}}{
+Subtract the two scores.
+\eqn{J_3-J_6\simeq0.532-1.011w}
+The ranking changes near $w=0.527$. At 0.35, T6 wins. At 0.70, T3 wins.\sepv
+If credible weights span both values, show both options. More decimal places on the modulus will not settle this dispute.}
+}{\refx{https://www.nasa.gov/reference/6-8-decision-analysis/}{NASA Systems Engineering Handbook, \S6.8}. Check whether plausible assumptions change the recommendation.}
+% 11
+\slide{Counting the same benefit twice}{
+Reducing mass also reduces the force needed to hold the link level. From the previous chapter, with its centre halfway to the hand,
+\eqn{P_{\rm extra}=\frac{m_{\rm kg}\,9.81}{2}.}
+Putting both the link mass and this exact extra force into a weighted score rewards one physical change twice.\sepv
+There may be two genuine concerns here, carrying the device to work and supporting it at the desk. If so, measure each task and ask how much each matters.
+}{A linear score assumes that the proposed exchanges make sense over the range in question. State where you would refuse an exchange.}
+\topic{What will survive a change of scale}
+% 12
+\slide{Paper preserves one useful ratio}{
+\pair{\fig{
+\draw[gray,->,thin] (0,0)--(4.6,0);
+\draw[gray,->,thin] (0,0)--(0,4.1);
+\draw[faint,dashed] (0,2.8)--(2.1,2.8)--(2.1,0);
+\begin{scope}[rotate=53.13]
+\draw[blue,fill=blue!10] (0,-.21) rectangle (4.34,.21);
+\draw[gray,thin] (0,0)--(4.2,0);
+\end{scope}
+\fill[red] (2.1,2.8) circle(.112);
+\node[right,red] at (2.34,2.8){$A$};
+\node[below] at (2.1,0){75 mm};\node[left] at (0,2.8){100};
+\draw[ink,fill=white] (0,0) circle(.065);
+}}{
+At half scale, the pivot-to-post distance is 125 mm, the link half-width 7.5 mm and the post radius 4 mm.
+\eqn{\frac{7.5+4}{125}=\frac{15+8}{250}}
+At first touch the sine of the angular offset from alignment equals this ratio. Scaling all three lengths together leaves the predicted contact angles unchanged.}
+}{The post must reach into the link's depth. We deliberately build a tall post for this first test.}
+% 13
+\slide{Approach the obstruction from both sides}{
+\fig{
+\draw[gray,thick] (0,0)--(11.5,0);
+\draw[red,line width=4pt] (3.01,0)--(7.06,0);
+\foreach \x/\l in {0/40,3.01/47.85,5.03/53.13,7.06/58.41,11.5/70}{
+\draw[gray] (\x,.16)--(\x,-.16) node[below]{$\l^\circ$};}
+\draw[blue,->] (.2,.76)--(2.85,.76);
+\draw[blue,->] (11.35,.76)--(7.25,.76);
+\node[red,above] at (5.03,.5){projected overlap};
+}\sepv
+Start with an empty arm and a blank sweep. Add the post, approach from level and record first contact. Remove the post to get past it. Replace it, then approach from vertical.\sepv
+If your interval is much wider than predicted, inspect the tape feet, the pivot play and the actual post diameter. Record the discrepancy before repairing it.
+}{Build guide, pages 3--4. The angles are predictions for a circular post.}
+% 14
+\slide{A half-size model need not feel half as stiff}{
+For a geometrically similar beam in the same material, scale every length by $s$. Then $I$ scales as $s^4$ while $L^3$ scales as $s^3$.
+\eqn{\delta=\frac{FL^3}{3EI}\quad\Longrightarrow\quad
+\frac{\delta'}{\delta}=\frac{F'}{F}\frac{1}{s}.}
+At half size under the same end force the deflection doubles. To preserve $\delta/L$ the scaled force would need to be one quarter as large.\sepv
+We have changed material and section as well. A cardboard swing provides no measured strength or stiffness for either stock M candidate.
+}{Here the comparison assumes the same elastic modulus, beam boundary conditions and load direction.}
+% 15
+\slide{A string shows why the spring changed sides}{
+\pair{\fig{
+\foreach \angle/\xx in {31/0,73/3.45}{
+\begin{scope}[xshift=\xx cm]
+\draw[gray,dashed] (0,0)--(1.8,2.4);
+\draw[blue,very thick] (0,0)--(\angle:3.25);
+\fill[blue] (\angle:1.65) circle(.055);
+\draw[red,->,thick] (\angle:1.65)--(1.8,2.4);
+\node[above,red] at (1.8,2.49){$A$};\node[below] at (0,0){$O$};
+\end{scope}}
+}}{
+Lay a loose piece of thread between $B$ and $A$ on the drawing. Imagine pulling $B$ along that direction. Rotate the empty beam past alignment and trace the line again.\sepv
+The pull has changed its turning direction. This is a useful check before choosing a spring. We still know nothing about the force it would supply.}
+}{Use the centre marks and a loose thread only. There is no need to stretch a band to see the line of action.}
+\topic{A different source of assistance}
+% 16
+\slide{A short tail buys a second experiment}{
+\fig{
+\bararm\coin{-2.4}\coin{6}
+\draw[red,->] (-2.4,-.41)--(-2.4,-1.77) node[below]{$3mg$};
+\draw[red,->] (6,-.41)--(6,-.87) node[below]{$mg$};
+\draw[blue,<->] (-2.4,.72)--(0,.72) node[midway,above]{$r$};
+\draw[blue,<->] (0,.72)--(6,.72) node[midway,above]{$x$};
+\node[below] at (0,-.44){$O$};
+}\sepv
+Take the post off and stand the panel upright. The three coins on the left tend to lift the long end. The single coin on the right pulls it down. Tape the coins flat against the card.
+}{Build guide, pages 5--7. The tail is a new design proposal. It was absent from the original CAD model.}
+% 17
+\slide{A useful way to divide a moment}{
+Let each coin have mass $m$. Give the bare strip and its fixed tape a clockwise gravitational moment $M_0$ at level. Divide by the weight of one coin to get an equivalent length $K=M_0/(mg)$.
+\eqn{\tau_{\rm lift}=mg(3r-x-K)}
+Positive torque lifts the long end. At the ideal balance point,
+\eqn{r_*(x)=\frac{x+K}{3}.}
+A heavy strip moves the required stack outward. This explains why two builders can find different balance points with correctly cut strips.
+}{\refx{https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium}{OpenStax, College Physics 2e, \S9.2}. Lengths in mm give moments in N\,mm. Here $g$ denotes gravitational acceleration.}
+% 18
+\slide{Move the same coin instead of weighing the strip}{
+\rowx{At $B$}{The single coin sits at 75 mm. Ideal balance gives $3r_B=75+K$.}
+\rowx{At $H$}{Move it to 150 mm. Keep the same tape and rear packet. Then $3r_H=150+K$.}
+\rowx{Subtract}{The unknown strip contribution cancels. We expect $r_H-r_B=(150-75)/3=25$ mm.}
+\sepv
+If the rear packet weighs $q$ times the single packet, the prediction is $75/q$ mm. Tape that seems insignificant on a drawing can matter here.
+}{Use four matching coins. If you change the number in the stack, give the new experiment a different name.}
+% 19
+\slide{The balanced arm has no favourite angle}{
+With all masses on the beam centreline, gravity sees each distance multiplied by the same cosine.
+\eqn{\tau_{\rm lift}(\theta)=mg(3r-x-K)\cos\theta}
+When $3r=x+K$, the ideal torque is zero at every angle. A small displacement produces no returning moment. This is neutral equilibrium.\sepv
+The spring geometry from Chapter 06 can reverse torque near $53^\circ$. Our counterweight retains its direction through the open first quadrant. The two designs would feel different even if they matched at level.
+}{A moving mass, an off-axis attachment or a different payload would change the model. Test near level between the stops.}
+% 20
+\slide{A still arm can be carrying a moment}{
+Suppose the pivot can resist a moment up to $T_f$ in either direction without slipping. The arm can remain at rest whenever
+\eqn{|mg(3r-x-K)|\le T_f.}
+Even perfect angle readings could then show a range of stationary positions. A force measurement would tell a different story.\sepv
+Keep three results in the notebook. D means the long end started down. U means it started up. S means it stayed still or the direction was unclear.
+}{S may also mean rubbing or an inconsistent release. No estimate of friction follows from that letter alone.}
+% 21
+\slide{Bracket the change in direction}{
+At each radius release from level three times. Check the transition again in reverse order. Pool all visits at a radius. Only unanimous D or unanimous U counts toward a bound.
+\sepv
+{\centering\renewcommand{\arraystretch}{1.18}\begin{tabular}{@{}lrrrr@{}}\toprule
+Single coin & Last down & Mixed or still & First up & Band (mm)\\\midrule
+$B$ & 30 & 35 & 40 & $[30,40]$\\
+$H$ & 55 & 60 & 65 & $[55,65]$\\\bottomrule
+\end{tabular}\par}
+\sepv
+These bounds assume the tendency to rise increases with $r$. An up reading below a unanimous down reading challenges that assumption. Keep the conflict.
+}{Synthetic example from public.csv. Without both directions the band remains open.}
+% 22
+\slide{An agreement can be almost uninformative}{
+The smallest possible shift pairs the low end of the $H$ band with the high end of the $B$ band. The largest shift pairs the opposite ends.
+\eqn{r_H-r_B\ \in\ [55-40,\ 65-30]=[15,35]\ \mathrm{mm}}
+The prediction of 25 mm survives. So does a 20 mm shift. The experiment has limited power to distinguish them.\sepv
+Try closer spacing near the transitions, then compare the results from each direction. A sticky pivot can keep the interval wide even on a finer scale.
+}{The calculation treats tick locations as exact. With independent $\pm1$ mm placement bounds at each end, widen the shift interval to $[13,37]$ mm.}
+% 23
+\slide{Reserve a place for the next reviewer}{
+Since $K=3r-x$, the $B$ data imply $K\in[15,45]$ mm. The $H$ data give the same interval. A single unchanged strip must fit the intersection of both intervals.\sepv
+At the unused $C$ mark the single coin is 112.5 mm out. Before running the test, send the reviewer this prediction.
+\eqn{r_C\in\left[\frac{112.5+15}{3},\frac{112.5+45}{3}\right]=[42.5,52.5]\ \mathrm{mm}}
+A band entirely above 52.5 mm would make us investigate the assumptions, even if the first two stations agreed.
+}{If the reviewer already saw this example, choose a fresh location and make a new prediction.}
+\topic{Returning to the design}
+% 24
+\slide{The tail is going somewhere}{
+\pair{\fig{
+\draw[blue,fill=blue!6] (0,0)--(-2.7,0) arc(180:270:2.7)--cycle;
+\draw[red,fill=red!14] (-2.26,-.85) rectangle (-1.18,-2.1);
+\node[red,align=center] at (-1.72,-1.47){desk\\edge};
+\draw[ink,->] (0,0)--(2.31,1.8);
+\draw[ink,thick] (0,0)--(-2.13,-1.66);
+\fill[ink] (0,0) circle(.07) node[above]{$O$};
+\node[blue,above] at (-1.55,.08){tail sweep};
+}}{
+Trace a 90 mm radius behind the pivot on the paper model. Add room for the coin packet, fingers and nearby objects.\sepv
+The tail can run into something the front of the arm never reaches. Removing a spring post does not give us a clear rear workspace.}
+}{The sketch illustrates a possible conflict. The loaded model moves only a few degrees. Draw the wider sweep without weights.}
+% 25
+\slide{Reopen the CAD assembly with a list of missing parts}{
+\rowx{Joint}{Locate a pivot shaft, a bearing or bushing, a spacer and a retaining head. Give every item an outside diameter and an axial extent. Check both sides of the frame.}
+\rowx{Load path}{Model the spring body and end fittings through their range. In a separate configuration show the counterweight and the swept tail. Mark both proposals as provisional.}
+\rowx{Cover}{Add a solid representing the space reserved for the cover. Check the link and hardware against it. Label clearance volumes separately from items to order.}
+}{Use the CAD exercise in Project.md. Keep the original T3 and T6 configurations so the next reviewer can reproduce the comparison.}
+% 26
+\slide{A supplier question can change the drawing}{
+Suppose a retaining head projects another 1.0 mm beyond the moving link. It follows that face into the region reserved for the cover.
+\eqn{z_{\max,3}=17.2+1=18.2\ \mathrm{mm},\quad z_{\max,6}=19.7+1=20.7\ \mathrm{mm}}
+T6 would now cross the proposed 20 mm limit. A recessed head could restore clearance and remove material near the loaded hole.\sepv
+Before ordering, request a dimensioned drawing of the fastener and check where the head actually sits.
+}{A hypothetical stack change. Do not add a head twice if the existing bound already includes it.}
+% 27
+\slide{A bill of materials has two audiences}{
+\rowx{Builder}{List the card, four coins, tape, fastener and tools. Include a substitute for anything that could stop a first attempt. State what needs to be paid today.}
+\rowx{Reviewer}{List every omitted piece in the larger mechanism. Mark unknown cost, vendor dimensions and delivery time as open. A missing price is different from a donated part.}
+\rowx{Decision}{Spend only where a test can change what you build next. A better pivot might narrow the balance band. A stronger motor would not explain why an unpowered arm sticks.}
+}{The cost of a pack, the cost of the piece used and the value of information from the experiment answer different questions.}
+% 28
+\slide{Write a brief another person can disagree with}{
+\emph{Keep the handle where Mara needs it at the print table. Show me where the guide would prevent a correction. Compare the spring proposal with a counterweight. I want to see which parts have to move through the space behind her desk. Ask before changing the cover allowance.}\sepv
+Give the assistant the public records. Keep one release log private. Have it report an unresolved band as readily as an attractive score.
+}{Use Brief.md. Record the original prediction, the observation that could change it and the revision you actually made.}
+% 29
+\slide{A recommendation for each desk}{
+\rowx{Drawing desk}{Try the movable cup first. If the page catches it or someone else must repeatedly clear the work area, reopen the layout.}
+\rowx{Print table}{Keep T3 for a low-mass fit study under the original assumptions. Retain T6 for the stiffer fixture. A change to the fastener or load may remove either choice.}
+\rowx{What we know}{If the counterweight reverses the motion, the fixture has demonstrated a passive moment. Mara still has to tell us whether that kind of persistence is welcome.}
+}{Studio II review. A defensible decision to defer a purchase earns full credit.}
+% 30
+\slide{Leave a trace for Chapter 09}{
+The first motion gives a direction. It hides the speed, joint play and delay before motion begins. A long pause may come from friction, a tilted start or a loose packet.\sepv
+Keep the raw letters, the measured dimensions and a sketch of the pivot. If convenient, take a side-on recording of the unloaded and loaded releases with a scale and time reference in view.\sepv
+In the next chapter we will decide which of those details belong in a model and which observation would expose a bad simplification.
+}{Project 01 \quad / \quad Keep the original geometry, the trial history and the decision to build, revise or wait.}
+\end{document}

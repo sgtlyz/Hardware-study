@@ -1,0 +1,101 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 08 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\begin{document}\color{ink}\raggedright
+
+\head{LAB \quad / \quad 1 of 4}{Two designs and a shopping list}
+\tagg{1 \quad Decide what to buy \quad / \quad 6 points}
+Use your local prices or the US example on page 2 of Build.pdf. For each item write the quantity needed, the smallest quantity you can obtain, today's cash cost and a substitute. Keep a line for delivery or transport. Give one test you can do without buying a pivot.
+\blank\blank
+Name two different decisions that might follow from the tabletop experiment. For each, identify the observation that changes it. Give one reason the cup position might settle the issue at the drawing desk.
+\blank\blank
+
+\tagg{2 \quad Screen and compare \quad / \quad 9 points}
+Use the two links from Chapter 07. Both meet the minimum post clearance of 1 mm. Maximum outer extent is 20 mm. Maximum strip displacement is 1 mm at 4 N and 120 mm span. Lower scores are preferred.
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Design & Mass (g) & Outer (mm) & Worst tip (mm)\\\midrule
+T3 & 76.54 & 17.20 & 0.59975\\
+T6 & 153.08 & 19.70 & 0.06748\\\bottomrule
+\end{tabular}\end{center}
+Use $J=w\,m/160+(1-w)\delta/1$, with grams and mm. At $w=0.35$ and $0.70$, which feasible link do you prefer? Find the switch point. Name the decision that the formula leaves to you.
+\blank\blank
+Reconsider the result for a 19 mm cover, then for a separate 6 N strip test with 130 mm exposed. Displacement scales as $FL^3$. Apply both changes together. Give one acceptable response if no candidate survives.
+\blank\blank
+\run{Write the trade you are willing to make before looking at somebody else's weights.}
+\newpage
+\head{LAB \quad / \quad 2 of 4}{A short swing on the desk}
+\tagg{3 \quad Preserve an angle \quad / \quad 6 points}
+Use Build.pdf pages 3--4 or draw the sweep full size on your paper template. Compute the angles of first contact from the two ends. Use $OA=125$ mm, link half-width 7.5 mm and post radius 4 mm. Explain why a 12 mm paper post height is acceptable for this particular question.
+\blank\blank
+Record the blank sweep, first touch in each direction and the final blank sweep. Label a hand-guided motion as such. If working only on paper, give the predicted heights of $H$ at contact for $OH=150$ mm. Name a real discrepancy you would investigate first.
+\blank\blank
+If a geometrically similar beam uses the same material, how should the tip force change when all lengths are halved to keep the same deflection-to-length ratio? What assumption prevents you from applying that answer to your strip?
+\blank
+
+\tagg{4 \quad Make a prediction \quad / \quad 8 points}
+Use Build.pdf pages 5--8. For the pencil version keep $O$ above the pencil. Use the same packets for all tests. Derive the shift in rear radius when one coin moves from $B$ to $H$. Identify a term you can eliminate by subtraction and one that might still change.
+\blank\blank
+Keep raw releases on your build log. Give the two observed bands and the interval for their difference. If you lack a bound, report which observation is missing. A paper-only route can use the synthetic bands $B=[30,40]$, $H=[55,65]$ mm.
+\blank\blank
+\run{Save the unedited observations before attempting to improve the joint. Never combine readings across changed setups.}
+\newpage
+\head{LAB \quad / \quad 3 of 4}{Give the next reviewer a fair test}
+\tagg{5 \quad Reserve one case \quad / \quad 5 points}
+Write the common interval for $K$ implied by $B$ and $H$ under the equal-coin assumption. Use it to predict the balance radius when $x=112.5$ mm. If the first data cannot constrain it, identify why. Keep the prediction and the timestamp or page of your notes before trying $C$.
+\blank\blank
+Use Brief.md to request a read-only comparison. Write one instruction that preserves the designer's authority and one that makes an implementation error observable. On paper, review this shortcut.
+\begin{quote}\itshape
+I treated the first still release as balance, selected the lightest link, and ignored any trial that disagreed with the first sweep.
+\end{quote}
+\blank\blank
+
+\tagg{6 \quad Prepare a review \quad / \quad 6 points}
+Sketch the rear workspace on the counterweight version. Draw the outline of a nearby object. Draw the cover in section with a spacer, bearing, shaft and retaining head. A head protrudes 1 mm past the outer link face on both candidates. Check the resulting extents against 20 mm.
+\vspace{23mm}
+
+Write a two-sentence recommendation for each desk. Include an inconvenient consequence of your preferred option. State one observation that would reopen your decision.
+\blank\blank
+\run{Stop before page 4. If an assistant has seen the reviewer's file, reserve a different position, draw it and predict its effect.}
+\newpage
+\head{LAB \quad / \quad 4 of 4}{The second set of readings}
+These cases are synthetic. Use your own held-out observation first. All radii are in mm. A repeated visit counts even if it spoils a unanimous result. A slash separates visits at the same radius.
+
+\begin{center}\small\begin{tabular}{@{}llll@{}}\toprule
+Setup & $B$ & $H$ & $C$\\\midrule
+demo & 30 DDD, 40 UUU & 55 DDD, 65 UUU & 45 DDD, 55 UUU\\
+sticky & 30 DDD, 40 UUU & 50 DDD, 65 UUU/SSU & ---\\
+reversed & 35 UUU, 45 DDD & 55 DDD, 65 UUU & ---\\
+changed & 30 DDD, 40 UUU & 55 DDD, 65 UUU & 55 DDD, 65 UUU\\\bottomrule
+\end{tabular}\end{center}
+The table keeps only decisive visits and one disputed repeat. The complete records are in challenge.csv. For each setup give a status and the observation that determines it. Use COMPATIBLE, OPEN, CONFLICT or MISMATCH as defined in Brief.md.
+\blank\blank\blank\blank
+
+For the changed case, give two plausible causes and a single experiment that helps separate them. For the sticky case, decide whether collecting releases at another radius would be more useful than repeating the existing points.
+\blank\blank
+
+\sub{Handoff to Chapter 09}
+Attach the raw log, one dimensioned sketch, the setup identifier and a decision that changed after the experiment. Give a model builder one parameter to estimate and a different observation to test it. Identify what remains unmeasured.
+\blank\blank
+\run{Use Project.md for the Studio II submission and Review.md for the 40-point marking guide.}
+\end{document}

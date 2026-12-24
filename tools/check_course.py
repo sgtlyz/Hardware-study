@@ -475,6 +475,59 @@ def check_materials():
     print("Chapter 07 CAD references, loops, 901 poses, contact, bending and tolerances OK.")
 
 
+
+def check_tradeoffs():
+    import runpy
+    import tempfile
+    folder = ROOT / "Chapter08"
+    mod = runpy.run_path(str(folder / "review.py"))
+    rank, analyze, read = mod["rank"],mod["analyze"],mod["read"]
+    p = read(folder/"public.csv")
+    c = read(folder/"challenge.csv")
+    demo = analyze(p["demo"])
+    require(demo["shift"] == (15,35) and demo["predict_C"] == (42.5,52.5), "B/H prediction")
+    require({n:analyze(r)["status"] for n,r in c.items()} ==
+            {"demo":"COMPATIBLE","sticky":"OPEN","reversed":"CONFLICT","changed":"MISMATCH"},
+            "Independent balance cases")
+    require(analyze(c["demo"])["offset"] == (22.5,45.),"K interval")
+    for k in range(0,64):
+        # Generate signs independently with a moment in N mm, one coin weighing 0.02 N.
+        trials={}
+        for point,x in mod["X"].items():
+            for r in range(20,81,5):
+                torque=.06*r-.02*x-.02*k
+                trials[(point,r,"out")]=("DDD" if torque<-.04 else "UUU" if torque>.04 else "SSS")
+        out=analyze(trials)
+        require(out["status"]=="COMPATIBLE" and out["offset"][0]<=k<=out["offset"][1],
+                "Lost offset at "+str(k))
+    with tempfile.TemporaryDirectory() as tmp:
+        f=Path(tmp)/"test.csv"
+        for bad in ["a,B,30,out,D","a,B,30,out,DDD\na,B,30,out,DDD",
+                    "a,C,31,out,UUU","a,B,30,back,XSD","a,H,30,back,SSS,extra"]:
+            f.write_text(",".join(mod["HEADER"])+"\n"+bad+"\n",encoding="utf-8")
+            try:
+                read(f)
+            except ValueError:
+                continue
+            raise ValueError("Malformed visit accepted")
+    for w,win in [(.35,"T6"),(.526,"T6"),(.527,"T3"),(.70,"T3")]:
+        scores=rank(w)
+        require(min(scores,key=scores.get)==win,"Preference reversal")
+    require(list(rank(.7,cover=19))==["T3"] and list(rank(.7,6,130))==["T6"]
+            and not rank(.7,6,130,19),"Feasibility before preference")
+    center=math.atan2(100,75)
+    half=math.asin(11.5/125)
+    for sign,y in [(-1,111.21),(1,127.77)]:
+        a=center+sign*half
+        require(abs(100*math.cos(a)-75*math.sin(a)+sign*11.5)<1e-8 and
+                abs(150*math.sin(a)-y)<.01,"Post geometry")
+    for paper in ("A4","Letter"):
+        src=(folder/("Pattern"+paper+".tex")).read_text(encoding="utf-8")
+        require("(-90,-7.5) rectangle (155,7.5)" in src and "(75,100)" in src,
+                "Build pattern scale")
+    print("Chapter 08 limits, beam geometry, 64 independent offsets and review cases OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -487,3 +540,4 @@ if __name__ == "__main__":
     check_needs()
     check_structure()
     check_materials()
+    check_tradeoffs()

@@ -1,0 +1,201 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 08 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\begin{document}\color{ink}\raggedright
+
+\newcommand{\hint}[1]{{\color{blue}\sffamily\bfseries #1}}
+\newcommand{\disc}[2]{\draw[red,fill=red!12,line width=.8pt] (#1,#2) circle(.36);}
+\newcommand{\linkbar}{\draw[blue,fill=blue!10,thick] (-3.6,-.30) rectangle (6.2,.30);
+\foreach \x in {0,3,4.5,6}{\draw[blue] (\x,-.15)--(\x,.15);}
+\foreach \x in {20,25,...,80}{\draw[thin,ink] (-.04*\x,.11)--(-.04*\x,.30);}
+\draw[ink,fill=white] (0,0) circle(.10);}
+\newcommand{\rig}{\draw[gray,fill=faint!22] (-4.1,-2.65) rectangle (6.75,4.9);
+\draw[blue,thin,dashed] (0,0)--(6.4,0) (0,0)--(0,4.55);
+\draw[red,thick] (4.4,.72)--(5.2,.72) (4.4,-.72)--(5.2,-.72);}
+\head{PROJECT 01 \quad / \quad 1 of 8}{Build a tabletop arm for pocket change}
+A cardboard arm carries one coin. Three more ride on the short end. Slide those three a few centimetres and they can lift the long end. Move them too far and the arm rises when you want it to stay put.
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small\sffamily]
+\rig\linkbar\disc{6}{0}\disc{-2.4}{0}
+\draw[->,gray] (-2.9,1.65) node[above,ink]{three coins}--(-2.4,.43);
+\draw[->,gray] (5.65,1.67) node[above,ink]{one coin}--(6,.43);
+\draw[->] (-.22,-1.44) node[below]{split pin at $O$}--(-.03,-.16);
+\draw[->] (4,-1.58) node[below]{two folded stops}--(4.74,-.8);
+\draw[gray,dashed] (0,.15)--(3,4);
+\draw[red,dashed] (3,4) circle(.16);
+\node[right,red,align=left] at (3.24,3.94){remove post\\before loading};
+\node[anchor=west,blue] at (-3.85,4.38){FRONT VIEW};
+\end{tikzpicture}\end{center}
+
+\sub{One beam, two experiments}
+\step{First 20--30 minutes}{Lay the panel flat. Fit an empty link and make it hit a removable paper post. This tests the geometry from Chapter 07.}
+\step{Next 30--60 minutes}{Remove the post. Stand the panel up, add two stops and test the coins. Use the same arm to see how much the balance point shifts. Budget another half hour for careful repeats.}
+\step{Only ten minutes today}{Go to page 7 for a balance made with a straight edge. Keep your beam. You can mount it later.}
+\run{A low-energy desktop model for a dummy load. No wear test, motor, stretched spring, metal cutting or suspended weight. The coins stay attached to the card.}
+\newpage
+\head{SUPPLIES \quad / \quad 2 of 8}{Look in the recycling first}
+\begin{center}\begin{tabular}{@{}p{.24\linewidth}p{.35\linewidth}p{.34\linewidth}@{}}
+\toprule
+Item & Amount & What matters\\\midrule
+Flat box panel & About $280\times280$ mm & Stands upright without curling.\\
+Stiff card & One $245\times15$ mm strip & Straight, light and flat. Use a second thin layer if it sags.\\
+Paper and thin card & Scraps for a post, washers and stops & An empty cereal box works well for folded parts.\\
+Split pin & One round-head paper fastener & A 25 mm shaft leaves room to spread the legs behind the panel.\\
+Coins & Four matching small coins & Use the same type and issue. A diameter near 18--20 mm is convenient.\\
+Desk tape & A few short pieces & Reusable tabs for moving each packet.\\
+Tools & Millimetre ruler, pencil, scissors & A small hole punch is handy. Borrow one if available.\\
+Stand & A sturdy box and books & Tape the panel to a box held steady by books inside.\\
+\bottomrule
+\end{tabular}\end{center}
+\sub{Cash to set aside}
+Use scrap first. With tape and a spare fastener on hand, no purchase is necessary. The four coins go back in your pocket. If you need supplies, a US price check found a box of 100 one-inch fasteners at \$5.49 and tape at \$1.78. Buying both amounts to \$7.27 before tax, shipping or printing. These are examples. Skip a delivery charge and use page 7 instead.
+
+\sub{Check the work area}
+Use a clear desk and a scrap pad under the work. Keep small parts away from children and pets. Make the holes on the loose pieces, flat against scrap, with hands clear of the tool path. Cover exposed fastener legs with tape. If a hole is awkward to reach, use the edge method on page 7. No knife or power tool is needed.
+\run{The price references and printable sheets are linked from README.md. A thicker panel may need a longer fastener. Test the stack before buying anything.}
+\newpage
+\head{LAYOUT \quad / \quad 3 of 8}{Put the pivot in the same place twice}
+Choose PatternA4.pdf or PatternLetter.pdf. Print at actual size, with scaling disabled. The horizontal bar should be 100 mm and the vertical bar 50 mm, within 1 mm. Check $OH=150$ mm before attaching paper. If the scale is wrong, draw directly on the card.
+
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small\sffamily]
+\linkbar
+\foreach \x/\lbl in {0/O,3/B,4.5/C,6/H}{\node[above,blue] at (\x,.34){$\lbl$};}
+\foreach \x in {-3.6,0,3,4.5,6,6.2}{\draw[faint] (\x,-.35)--(\x,-1.35);}
+\db{(-3.6,-.8)}{(0,-.8)}{90}
+\db{(0,-.8)}{(3,-.8)}{75}
+\db{(3,-.8)}{(4.5,-.8)}{37.5}
+\db{(4.5,-.8)}{(6,-.8)}{37.5}
+\db{(-3.6,-1.48)}{(6.2,-1.48)}{245 mm}
+\end{tikzpicture}\end{center}
+\step{1 \enspace Panel}{On a $280\times280$ mm panel put $O$ 105 mm from the left edge and 110 mm from the bottom. Tape page 1 over this point, trimming margins as needed. Leave the left side clear for the tail. Without a printout draw a horizontal line through $O$ and a vertical line through it.}
+\step{2 \enspace Post and stops}{Locate $A$ 75 mm to the right and 100 mm above $O$. Check the diagonal is 125 mm. Draw a line from $O$ through $A$. Mark two horizontal lines at $y=+18$ and $-18$ mm, each from $x=110$ to 130 mm relative to $O$. Leave the stops off for now.}
+\step{3 \enspace Beam}{Cut a $245\times15$ mm strip. Mark $O$ on the centreline 90 mm from its left end. From $O$, mark $B$, $C$ and $H$ at 75, 112.5 and 150 mm to the right. Leave 5 mm beyond $H$. Only $O$ needs a hole.}
+\step{4 \enspace Rear ruler}{Mark distances 20 to 80 mm \emph{left} of $O$ in 5 mm steps, on both edges. Larger numbers go farther left. Mark the centre of each coin packet with a line that can align with these ticks.}
+\run{All dimensions above are actual model millimetres. The front half is already at half scale. The 90 mm tail is an addition. Do not halve these numbers again.}
+\newpage
+\head{FLAT TEST \quad / \quad 4 of 8}{Make the post get in the way}
+\begin{center}\begin{tikzpicture}[font=\small\sffamily,>=stealth]
+\draw[blue,fill=blue!10] (0,1.3) rectangle (5,1.65);
+\draw[ink,fill=faint!25] (0,0) rectangle (5,.65);
+\draw[gray,fill=white] (1.98,.65) rectangle (3.02,.91);
+\draw[red,thick] (2.42,1.74)--(2.42,.02)--(1.33,-.20) (2.58,1.74)--(2.58,.02)--(3.67,-.20);
+\draw[red,fill=red!15] (2.5,1.76) ellipse(.56 and .12);
+\node[above] at (2.5,2.08){loose head};
+\node[anchor=west] at (5.2,1.47){beam};
+\node[anchor=west] at (5.2,.40){panel};
+\draw[->] (-.04,1.02) node[left]{washer}--(1.9,.82);
+\node[below] at (2.5,-.42){legs taped behind panel};
+\begin{scope}[xshift=10cm]
+\draw[red,fill=red!8] (-.69,0)--(-.69,2.1) arc (180:360:.69 and .19)--(.69,0) arc (0:-180:.69 and .19);
+\draw[red] (0,2.1) ellipse(.69 and .19);
+\draw[red] (-.69,0)--(-1.39,-.25)--(-.73,-.38)--(-.3,-.18) (.69,0)--(1.39,-.25)--(.73,-.38)--(.3,-.18);
+\node[below,align=center] at (0,-.45){paper post\\8 mm across};
+\end{scope}
+\end{tikzpicture}\end{center}
+\step{1 \enspace Make the joint}{Lay both pieces flat on scrap. Make a hole at each $O$ just large enough for the closed legs of the fastener. A pencil point pressed gently into thin card can start it. If it resists, stop and use thinner card or page 7. Tape around a weak opening and reopen it.}
+\step{2 \enspace Stack}{Pass the fastener through the beam, one small thin washer and then the panel. A washer is a card disk about 14 mm across with a centre hole. Spread the legs loosely at the rear. Use a removable slip of paper below the head while tightening, then slide it out. Keep the beam close to the panel but free to turn.}
+\step{3 \enspace Test the blank}{Before the post goes on, turn the beam from horizontal to vertical and back. If it sticks, check for a tight head, a ragged hole or a bowed strip. Tape the legs flat at the back without pulling the head tight.}
+\step{4 \enspace Add the post}{Roll a $30\times17$ mm paper scrap into an 8 mm diameter tube. Overlap about 5 mm. Fringe the bottom 5 mm, fold out the feet, and tape them around $A$. Aim for 12 mm above the panel. Keep tape flat. Verify that the post stands higher than the beam.}
+\step{5 \enspace Approach twice}{Start level. Advance gently until the first touch. Record the angle. Lift off the post, move the beam past it, then remount the post at $A$ and approach from vertical. Never force the link past it. Remove the post and repeat the blank sweep.}
+\run{No angle scale needed. At first contact record the height of $H$ above $O$. Divide by 150 mm and use inverse sine in degrees.}
+\newpage
+\head{UPRIGHT TEST \quad / \quad 5 of 8}{Give the arm a short, repeatable swing}
+\begin{center}\begin{tikzpicture}[>=stealth,font=\small\sffamily]
+\draw[blue,fill=faint!25] (0,0) rectangle (3.5,2.4);
+\draw[blue,dashed] (0,1.2)--(3.5,1.2);
+\node at (1.75,1.8){foot};\node at (1.75,.6){fin};
+\draw[gray,->] (3.9,1.2)--(4.7,1.2);
+\draw[blue,fill=blue!10] (5,1.2)--(8.5,1.2)--(8.5,2.4)--(5,2.4)--cycle;
+\draw[blue,fill=faint!55] (5,1.2)--(8.5,1.2)--(9,.28)--(5.5,.28)--cycle;
+\node at (6.75,1.8){tape to board};\node at (7,.73){toward you};
+\node[align=left,anchor=west] at (9.4,1.2){upper stop\\side length 15 mm};
+\end{tikzpicture}\end{center}
+\step{1 \enspace Remove the post}{Return the beam to level. Fold two $20\times30$ mm card pieces across the middle of the 30 mm length to make two $20\times15$ mm faces each. Place the folds along the red marks 18 mm above and below the centreline. Tape each foot \emph{away} from the beam. The two fins project toward you.}
+\step{2 \enspace Test the catches}{Guide the unloaded arm up and down a few degrees. Each fin should catch it before either end swings far. If it slips past, extend or stiffen the fin. Keep your hand nearby when testing. Take the weights off if anything comes loose.}
+\step{3 \enspace Stand it up}{Tape the panel upright against a sturdy box with books inside. Keep tape clear of the joint. Check the box cannot tip or slide. The pivot axis points toward you. The long end of the empty arm should drop freely from level if the arm is heavier on that side.}
+\step{4 \enspace Make two packets}{Tape three coins together in a flat stack. Wrap the single coin separately. Mark a centreline on each. Use as little tape as you can. Attach both to the front of the beam using folded tape tabs. Keep the fastener and back face clear.}
+\step{5 \enspace Find the two directions}{With the single coin at $B$, try the rear packet at 20 and 80 mm. Support the beam at level before every move. Let go without a shove. The long end should fall at the small radius and rise at the large one on a light, free-running build. If it does neither, see page 7.}
+\run{The short swing limits travel. The fins must not touch the beam at level. The measurement is which way it starts moving.}
+\newpage
+\head{MEASUREMENT \quad / \quad 6 of 8}{Find a band, then move the load}
+\tagg{Prediction} Move the single coin from $B$ to $H$. Its arm grows by 75 mm. The three-coin packet should need about 25 mm of extra leverage. Write your own estimate before touching the packet.
+
+\begin{center}\begin{tikzpicture}[>=stealth,font=\small\sffamily]
+\begin{scope}[yshift=2.6cm]\linkbar\disc{-1.4}{0}\disc{3}{0}
+\draw[gray,<->] (-1.4,.65)--(0,.65) node[midway,above]{$r_B$};
+\draw[blue,<->] (0,.65)--(3,.65) node[midway,above]{75 mm};\end{scope}
+\linkbar\disc{-2.4}{0}\disc{6}{0}
+\draw[gray,<->] (-2.4,-.65)--(0,-.65) node[midway,below]{$r_H$};
+\draw[blue,<->] (0,-.65)--(6,-.65) node[midway,below]{150 mm};
+\node[right,red] at (6.5,2.6){$B$};\node[right,red] at (6.5,0){$H$};
+\end{tikzpicture}\end{center}
+\step{1 \enspace Sweep}{Put the single coin at $B$. Move the stack from 20 toward 80 mm in 10 mm steps. Release from level three times at each setting. Record the first motion of the long end within two seconds as D (down), U (up) or S (still or unclear). Log all three letters.}
+\step{2 \enspace Narrow}{Mark the largest radius giving DDD and the smallest giving UUU. Try an extra 5 mm step near the transition. Repeat the neighbourhood in reverse order. If visits disagree, pool the letters at each radius. Only unanimous readings count as directional evidence.}
+\step{3 \enspace Move one coin}{Repeat at $H$. Keep the same packets and pivot. For each position write $[d,u]$, where $d$ is the last unanimous down radius and $u$ the first unanimous up radius in numerical order. If a direction is missing or $d\ge u$, leave the result open.}
+\step{4 \enspace Check}{Compute $[d_H-u_B,\ u_H-d_B]$. Check whether it contains 25 mm. Keep any disagreement. Reserve $C$ for a fresh prediction before reading the worked review.}
+\run{Open Bench.html locally to enter the letters and export a CSV. The paper table on page 8 works without a computer.}
+\newpage
+\head{NO FASTENER \quad / \quad 7 of 8}{A balance you can make without a hole}
+\begin{center}\begin{tikzpicture}[>=stealth,font=\small\sffamily]
+\draw[gray,thick] (-4.7,-1.1)--(7.35,-1.1);
+\draw[blue,fill=blue!10] (-3.6,0) rectangle (6.2,.15);
+
+\draw[ink,fill=faint!35] (0,-.55) circle(.55);
+\draw[red,fill=red!10] (-2.75,.15) rectangle (-2.05,.61) (5.65,.15) rectangle (6.35,.30);
+\draw[->] (-.85,1.35) node[above]{mark $O$}--(-.04,.18);
+\draw[->] (2.2,-1.73) node[right]{round pencil taped at both ends}--(.55,-.66);
+\node[above] at (-2.4,.68){three};\node[above] at (6,.43){one};
+\end{tikzpicture}\end{center}
+Tape a round pencil to a level desk at both ends so it cannot roll. Lay the marked strip flat across it, with the marks upward. Line up $O$ with the top of the pencil. Use flat coin packets on top. Centre the beam every time. Catch either end as it starts to tip. Use the same procedure as on page 6.
+
+This version tests the torque prediction near level. The pivot can migrate, and the card now bends through its thin dimension. If both ends touch the desk, laminate another thin layer, use a stiffer strip or raise both pencil supports equally. Record the change. Do not infer a mounted sweep or joint friction from the pencil test.
+
+\sub{When the readings look wrong}
+\step{Everything stays still}{Remove the load. Check whether the beam rubs the board or a stop. Loosen the head slightly. Try a thin smooth paper washer. Check that a light touch in either direction can move it.}
+\step{The long end always falls}{Check for a heavy laminated blank, a misplaced $O$ or a stack slipping toward the pivot. Use a lighter straight strip. If a fourth rear coin is needed, label that as a new experiment. The new ideal shift is 18.75 mm. Do not mix those runs.}
+\step{The long end always rises}{Check that the single coin is on the long side, and that you used the packet centre rather than its edge. Weigh or swap coins if possible.}
+\step{Results change with direction}{Inspect pin slop, tape drag, the centre mark and whether each release really began at level. Report both passes.}
+\run{For a flat geometry check without a pin, hold $O$ over the layout cross with a fingertip and guide the unloaded strip slowly. Mark it as a hand-guided sweep.}
+\newpage
+\head{BUILD LOG \quad / \quad 8 of 8}{Keep the run you were tempted to throw out}
+\tagg{Version} Circle one \quad Mounted arm \qquad Pencil \qquad Paper prediction
+
+Date, strip material, contact method, fastener and any changes\blank
+Measured $OH$ and $OA$, first contact from each side, result with post removed\blank
+Actual cash spent, reused items and any tool you had to borrow\blank
+\sub{Release log}
+Each cell holds three letters. Mark repeated visits separately, then combine them for the decision. A missing observation stays blank. Use a fresh copy for a changed pivot or a new packet.
+\begin{center}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$r$ (mm)&$B$ out&$B$ back&$H$ out&$H$ back&$C$ out&$C$ back\\\midrule
+20 &&&&&&\\25 &&&&&&\\30 &&&&&&\\35 &&&&&&\\40 &&&&&&\\45 &&&&&&\\50 &&&&&&\\55 &&&&&&\\60 &&&&&&\\65 &&&&&&\\70 &&&&&&\\75 &&&&&&\\80 &&&&&&\\\bottomrule
+\end{tabular}
+\end{center}
+$B$ band \rule{23mm}{.3pt} \quad $H$ band \rule{23mm}{.3pt} \quad Shift \rule{27mm}{.3pt}
+
+Before trying $C$, predict its band. Write one observation that could weaken your explanation.\blank
+\run{Save one photo with the ruler in view or draw a measured sketch. Keep the setup with the data. A simulated run belongs on its own sheet.}
+\end{document}
