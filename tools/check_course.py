@@ -254,6 +254,57 @@ def check_handoff():
     print("Studio I controls, independent test, ambiguity and rejection cases OK.")
 
 
+def check_needs():
+    """Reproduce the score reversal, interval boundaries and independent cases."""
+    import runpy
+    folder = ROOT / "Chapter05"
+    replay = runpy.run_path(str(folder / "review.py"))
+    public = replay["read"](folder / "public.csv")
+    challenge = replay["read"](folder / "challenge.csv")
+    require(len(public) == 10 and len(challenge) == 4, "Trial counts")
+    expected = {
+        "Drive": ([299, 302, 300, 300, 299], [160, 120], 5, "FAIL"),
+        "Yield": ([294, 307, 292, 146, 223], [60, 75], 3, "PASS"),
+    }
+    for name, (positions, delays, arrivals, outcome) in expected.items():
+        rows = [(r, v) for r, v in public if r["controller"] == name]
+        require([r["trial"] for r, _ in rows] == list("ABCDE"), name + " scripts")
+        require([int(r["x_mm"]) for r, _ in rows] == positions, name + " coordinates")
+        require(sum(v["old"] for _, v in rows) == arrivals, name + " old score")
+        require([v["R1"] for _, v in rows[:3]] == ["PASS"] * 3, name + " reaches")
+        require([int(r["off_ms"])-int(r["release_ms"]) for r, _ in rows[3:]] == delays,
+                name + " delays")
+        require(all(v["R2"] == outcome and v["R3"] == "PASS" for _, v in rows[3:]),
+                name + " release decisions")
+    observed = {r["trial"]: (v["R1"], v["R2"], v["R3"], v["overall"])
+                for r, v in challenge}
+    require(observed == {"F": ("-", "PASS", "FAIL", "FAIL"),
+                         "G": ("-", "OPEN", "PASS", "OPEN"),
+                         "H": ("OPEN", "-", "-", "OPEN"),
+                         "J": ("-", "PASS", "OPEN", "OPEN")}, "Independent review")
+    probe = dict(public[-1][0], release_ms="600")
+    evaluate = replay["evaluate"]
+    for delay, status in [(75,"PASS"), (76,"OPEN"), (85,"OPEN"), (86,"FAIL")]:
+        require(evaluate(dict(probe, off_ms=str(600+delay)))["R2"] == status,
+                "Deadline at " + str(delay))
+    for end, status in [(682,"OPEN"), (683,"FAIL")]:
+        require(evaluate(dict(probe, off_ms="", logged_to_ms=str(end)))["R2"] == status,
+                "Missing off event")
+    for bad in (dict(probe, off_ms="599"), dict(probe, restart_ms="700"),
+                dict(probe, release_ms=""), dict(probe, logged_to_ms="3000")):
+        try:
+            evaluate(bad)
+        except ValueError:
+            continue
+        raise ValueError("Invalid event record accepted")
+    # Enumerate individual placements instead of reusing the derived inequality.
+    def marks(p):
+        return [h for h in range(0, 301)
+                if all(p+20 <= x-30 and x <= 240 for x in (h-4, h+4))]
+    require(marks(170) == list(range(224, 237)) and not marks(185), "Desk layout")
+    print("Chapter 05 layout, score reversal, coverage, interruption and restart checks OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -263,3 +314,4 @@ if __name__ == "__main__":
     check_signals()
     check_sampling()
     check_handoff()
+    check_needs()

@@ -1,0 +1,433 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 05 | Needs and Specifications}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}05\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\ts}{2{,}000\ms}
+\newcommand{\lab}[1]{\hl{Lab, p.\,#1}\enspace}
+\newcommand{\linkref}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\newcommand{\heading}[1]{{\large\bfseries\color{blue}#1\par}\vspace{1.6mm}}
+\newcommand{\surface}{\draw[ink,thick] (0,0)--(12,0);
+\foreach \v in {0,100,200,300}{\draw[gray]({.037*\v},0)--++(0,-.11)node[below]{$\v$};}
+\node[right,gray]at(12,0){mm};}
+\newcommand{\smalltable}[1]{{\centering\renewcommand{\arraystretch}{1.18}#1\par}}
+\begin{document}
+
+% 01
+\begin{frame}[plain,c]\noindent
+{\small\color{gray}Hardware Systems\qquad / \qquad Chapter 5 \qquad / \qquad Studio II\par}
+\vspace{3.6mm}
+{\fontsize{23}{26}\selectfont\bfseries Needs and Specifications\par}
+\vspace{4mm}
+\pair{{\fontsize{14}{18}\selectfont Mara let go of the switch. The arm kept going. Her hand came to rest exactly where the team had hoped.\par}
+\sepv
+The replay marked the reach a success.
+\sepv
+\emph{I was waiting for you to turn the handle around.}}
+{\centering\includegraphics[height=4.72cm]{mug.jpg}\par}
+\vspace{4mm}
+{\fontsize{8.5}{10}\selectfont\color{gray}Fictional design review. All records are synthetic.\\
+\linkref{https://www.metmuseum.org/art/collection/search/5291}{The Metropolitan Museum of Art, Mug, 20.109.8}, public domain.\par}
+\end{frame}
+
+\topic{A request at the drawing table}
+% 02
+\slide{What the team had promised}{
+Mara illustrates field guides. At her drawing table, one hand often holds a page flat. She would like to reach her tea with the other hand without asking someone to steady her elbow.
+\sepv
+The team adapted the hinge from the first studio into a model of an arm support. Hold a thumb switch to request help. The designers agreed to count how many reaches ended at the cup.
+\sepv
+Their notes say nothing about letting go. When the replay ends, two people at the table discover they expected different things.}
+{Keep a sheet of paper for the words you would put in a build request. Underline the first phrase that somebody on the team might read differently.}
+
+% 03
+\slide{A release can mean two things}{
+\pair{\heading{Finish the reach}
+A designer expected a short press to trigger a complete motion. Some people might prefer that arrangement if holding a switch takes effort.
+\sepv
+The controller keeps driving after release. A separate cancel action would have to be specified.}
+{\heading{Help while I ask}
+Mara expected to decide how far to go at every moment. She can wait, withdraw or finish the last few centimetres herself.
+\sepv
+Sustaining a press costs effort too. Mara gets to judge whether that cost is acceptable.}}
+{Neither interpretation follows from the electrical signal alone. For this desk Mara chooses the second. Record that choice before looking at the logs.}
+
+% 04
+\slide{The part of the cup that matters}{
+\pair{\centering\includegraphics[width=.94\linewidth,height=4.55cm,keepaspectratio]{porcelain.png}\par}
+{The museum catalog calls this object \emph{Cup with handle}. In this view the bowl is easy to locate. Try marking a point where a finger could enter the handle.
+\sepv
+A camera that finds the centre of the bowl could be very accurate and still leave us guessing about the grasp.}}
+{\linkref{https://www.metmuseum.org/art/collection/search/194893}{The Met, Cup with handle, 22.45.20}, public domain. This is a second object. Neither photograph supplies the dimensions used in the model.}
+
+% 05
+\slide{How a sentence becomes a test}{
+\rowx{Observation}{Mara released the switch and watched the arm continue.}
+\rowx{Interpretation}{She wanted the option to interrupt assistance. Confirm this with her. A slipping thumb could send the same signal.}
+\rowx{Requirement}{After a release, the controller shall withdraw its forward command within an agreed time.}
+\rowx{Evidence}{Record the release and the command at the output interface. Check the time between the two on each trial.}
+A test can settle the last line while the interpretation remains wrong.}
+{\linkref{https://ocw.mit.edu/courses/6-811-principles-and-practice-of-assistive-technology-fall-2014/pages/syllabus/}{MIT 6.811} pairs project teams with clients. Here a second note from Mara will force a revision. A fictional note cannot replace a conversation with a user.}
+
+% 06
+\slide{Two places to make a change}{
+\fig{\surface
+\fill[blue!12](0,.12)rectangle(6.29,.87);
+\node[blue]at(3.15,.5){drawing area};
+\draw[blue,thick](6.29,0)--(6.29,1.3)node[above]{$170$};
+\draw[gray,dashed](8.51,0)--(8.51,1.3)node[above]{$230$};
+\draw[red,thick](11.1,0)--(11.1,1.3)node[above]{$300$};
+\draw[->,gray](10.92,.81)--(8.68,.81);
+\node[gray]at(9.8,.36){move cup};}
+\rowx{Keep the cup}{The print table has a fixed cup ring. Model an assisted reach to the handle at $300\mm$.}
+\rowx{Move the cup}{At her own desk Mara can place a coaster closer. The drawing and her working hand still need room.}}
+{\lab{1} This is a plan along one axis. Zero marks the start of the reach. The coordinates belong to the exercise.}
+
+% 07
+\slide{A coaster has a specification too}{
+Let $h$ be the position of the handle target. In the desk model the near edge of the coaster is $30\mm$ closer than $h$. Mara asks for $20\mm$ of clear space beyond the drawing, which ends at $170\mm$.
+\eqn{g=h-30-170\quad\Longrightarrow\quad g\ge20\ \Longleftrightarrow\ h\ge220.}
+The unpowered fixture can reach targets up to $240\mm$. Both requirements hold when
+\eqn{220\le h\le240\quad\text{(millimetres)}.}
+At $h=230\mm$, the gap is $30\mm$. A larger sheet can erase this solution without changing the arm at all.}
+{The reach limit is an input to a tabletop model. It is not a measurement of Mara's body. She may reject the proposed gap or the need to reset the coaster.}
+
+% 08
+\slide{A tolerance from the shape of the task}{
+\pair{\fig{
+\fill[ink!12](.2,.48)rectangle(1.1,3.15);
+\fill[ink!12](4.7,.48)rectangle(5.6,3.15);
+\draw[ink,thick](1.1,.48)--(1.1,3.15);
+\draw[ink,thick](4.7,.48)--(4.7,3.15);
+\draw[<->,gray](1.1,3.55)--node[above]{$36\mm$}(4.7,3.55);
+\draw[gray,dashed](2.9,.92)--(2.9,3.08)node[left]{$h$};
+\fill[blue!17](2.8,1.05)rectangle(4.4,2.12);
+\draw[blue,thick](2.8,1.05)rectangle(4.4,2.12);
+\draw[blue,dashed](3.6,.88)--(3.6,3.08)node[right]{$x$};
+\draw[<->,blue](2.8,.71)--node[below]{$16\mm$}(4.4,.71);
+\draw[<->,red](2.9,2.34)--(3.6,2.34);}}
+{Replace the handle by a slot of width $36\mm$. A rigid marker $16\mm$ wide represents the end of the moving arm.
+\sepv
+The marker fits when the centre error plus its half-width fits inside half the slot.
+\eqn{|x-h|+8\le18}
+The allowed centre error is $10\mm$ on either side.}}
+{Touching the boundary counts as a fit in this model. A real grasp depends on orientation, approach, forces and available clearance.}
+
+% 09
+\slide{Three numbers with different origins}{
+\smalltable{\begin{tabular}{@{}lll@{}}\toprule
+Number & Where it came from & What could change it\\\midrule
+$10\mm$ & Slot and marker geometry & A different handle or margin\\
+$2{,}000\ms$ & End of the scripted trial & A different pace or task\\
+$80\ms$ & Provisional control budget & Timing evidence and user review\\\bottomrule
+\end{tabular}}
+\sepv
+The team proposes $80\ms$ for a simulator comparison. Mara has agreed on the meaning of release. She has yet to judge whether this timing feels acceptable.
+\sepv
+Mark that difference in the brief. A precise number can still be a guess.}
+{All limits in this chapter are classroom choices. None is a human safety limit. Keep the exercise on paper or in the simulator.}
+
+\topic{Writing the agreement}
+% 10
+\slide{One test for each kind of trial}{
+\rowx{R1 \quad Reach}{On each uninterrupted trial, the marker centre shall lie within $10\mm$ of $h=300\mm$ at $T=\ts$.}
+\rowx{R2 \quad Release}{On each interrupted trial, the controller shall switch its forward command off within $80\ms$ of release.}
+\rowx{R3 \quad Restart}{After that first switch-off, the command shall stay off until a new press. The supplied trials have no new press through $T$.}
+The script identifies the trial type before the run. We keep the final position on interrupted trials for diagnosis.}
+{\linkref{https://www.nasa.gov/reference/system-engineering-handbook-appendix/}{NASA Systems Engineering Handbook, Appendix C} \quad Separate the obligations so that a failure points to a specific change.}
+
+
+% 11
+\slide{An endpoint and an event history}{
+\fig{
+\fill[blue!7](4.6,-.22)rectangle(7.8,2.8);
+\draw[gray,->](.4,-.25)--(12.4,-.25)node[right]{ms};
+\foreach \x/\t in {.6/500,4.6/600,7/660,7.8/680,11.8/780}{
+\draw[faint](\x,-.25)node[below,gray]{$\t$}--(\x,2.62);}
+\draw[blue,very thick](.6,2.7)--(4.6,2.7)--(4.6,1.8)--(11.8,1.8);
+\draw[red,very thick](.6,1.14)--(7,1.14)--(7,.25)--(11.8,.25);
+\node[above,blue]at(2.3,2.76){switch pressed};
+\node[above,red]at(2.5,1.14){forward drive};
+\draw[<->,ink](4.6,2.24)--node[above]{$80\ms$}(7.8,2.24);
+\draw[<->,red](4.6,.65)--node[above]{$60\ms$}(7,.65);
+\node[below,blue]at(9.87,1.8){released};
+\node[above,red]at(9.87,.25){off};}
+For this trial the release is at $r=600\ms$ and the first falling edge of the command is at $f=660\ms$. Nominal delay $d=f-r=60\ms$. The shaded band ends at the deadline.}
+{The plot shows one portion of the record. To decide R3 we must still check every subsequent command transition through the end of the trial.}
+
+% 12
+\slide{A short pulse that a status light misses}{
+\fig{
+\foreach \x/\t in {1/720,4.2/740,7.4/760,10.6/780}{
+\draw[faint](\x,-.45)node[below,gray]{$\t$}--(\x,1.97);}
+\draw[red,very thick](.35,0)--(4.84,0)--(4.84,1.47)--(6.76,1.47)--(6.76,0)--(11.4,0);
+\foreach \x in {1,4.2,7.4,10.6}{\fill[blue](\x,0)circle(.11);}
+\node[red,above]at(5.80,1.51){on from 744 to 756 ms};
+\node[blue,above] at (9.27,0){polled values};
+\node[gray,right]at(11.4,-.6){ms};}
+The output was off every time the display checked. In between, the command came back on for $12\ms$. A slower display and a complete transition log disagree about the same run.}
+{Chapter 4 returns. For R3 use a record of every output transition with known coverage. A list of low samples alone leaves the result open.}
+
+% 13
+\slide{Two ways a rule can use time}{
+\rowx{R2}{A release starts a deadline. If no falling edge has occurred when the deadline expires, a complete trace already contains evidence of failure.}
+\rowx{R3}{The first falling edge starts an obligation to stay off. A single unrequested restart breaks it. A clean first second tells us little about the next second.}
+For a complete binary command trace $u(t)$, release at $r$ and first switch-off at $f$, the two tests are
+\eqn{0\le f-r\le80\ms,\qquad u(t)=0\quad\text{for every }t\in[f,T].}}
+{Treat transitions as taking effect at their timestamps. There is no new press in the supplied records. The result covers the finite test window only.}
+
+% 14
+\slide{Where the clock starts changes the answer}{
+\fig{
+\draw[gray,->](0,0)--(12.1,0);
+\foreach \x/\v in {.35/0,2.75/20,4.19/32,5.99/47,8.39/67,9.95/80}{
+\draw[blue](\x,-.11)node[below]{$\v$}--(\x,1.2);
+}
+\foreach \x/\lbl in {.35/release,2.75/read,4.19/decide,5.99/send,8.39/off,9.95/limit}{\node[above,blue]at(\x,1.2){\lbl};}
+\foreach \a/\b/\t in {.35/2.75/20,2.75/4.19/12,4.19/5.99/15,5.99/8.39/20}{
+\draw[<->,gray](\a,.46)--node[above]{$\t$}(\b,.46);}
+\node[gray,right]at(11.1,-.28){ms};}
+A proposed implementation allows up to $20\ms$ to notice release, $12\ms$ to decide, $15\ms$ for delivery and $20\ms$ to update the output. For serial stages these bounds sum to $67\ms$.
+\sepv
+A missed update can add another $20\ms$. The new bound of $87\ms$ no longer establishes compliance. A timer started at the input read would hide the initial wait.}
+{A loose upper bound alone cannot prove a deadline miss. Either tighten it or exhibit a run that exceeds the deadline.}
+
+\topic{Reading evidence}
+% 15
+\slide{The measured delay is an interval}{
+The release timestamp has an error bounded by $3\ms$. The output timestamp has an error bounded by $2\ms$. Let hats denote logged times.
+\eqn{\hat r=r+e_r,\quad\hat f=f+e_f,\quad\hat d-d=e_f-e_r.}
+The triangle inequality gives $|\hat d-d|\le 2+3=5\ms$. For a logged delay of $78\ms$, the actual delay could be anywhere from $73$ to $83\ms$ under these limits.
+\sepv
+If both timestamps contain exactly the same clock offset, that part cancels. The five milliseconds here cover the remaining channel errors.}
+{\lab{2} The bounds include clock alignment and quantization for the teaching record. They are assumed limits, with no probability model.}
+
+% 16
+\slide{When the evidence straddles a limit}{
+\fig{
+\fill[blue!6](0,-.32)rectangle(6,2.45);
+\foreach \x/\t in {1/70,3.5/75,6/80,8.5/85,11/90}{
+\draw[faint](\x,-.39)node[below,gray]{$\t$}--(\x,2.45);}
+\draw[ink,dashed](6,-.39)--(6,2.75)node[above]{deadline};
+\foreach \x/\y/\col/\txt in {3.5/2.12/blue/PASS,5/1.05/gray/OPEN,9/0/red/FAIL}{
+\draw[\col,very thick]({\x-2.5},\y)--({\x+2.5},\y);
+\foreach \d in {-2.5,2.5}{\draw[\col]({\x+\d},{\y-.14})--({\x+\d},{\y+.14});}
+\fill[\col](\x,\y)circle(.077);
+\node[right,\col]at(11.7,\y){\txt};}
+\node[gray,right]at(11.52,-.67){ms};}
+Logged delays of $75$, $78$ and $86\ms$ give the intervals $[70,80]$, $[73,83]$ and $[81,91]$. The requirement allows equality at $80\ms$.}
+{Pass if the entire interval satisfies the requirement. Fail if every value violates it. Otherwise keep the decision open. More evidence could settle an open result.}
+
+% 17
+\slide{The same rule for a position reading}{
+Assume $h=300\mm$ is exact and the marker reading $\hat x$ is accurate to within $2\mm$. Define $a=|\hat x-h|$. The true absolute error lies in
+\eqn{[\max(0,a-2),\ a+2]\quad\text{in millimetres}.}
+\smalltable{\begin{tabular}{@{}rrrl@{}}\toprule
+$\hat x$ & Nominal error & Possible error & R1 at $10\mm$\\\midrule
+$292$ & $8$ & $[6,10]$ & Pass\\
+$309$ & $9$ & $[7,11]$ & Open\\
+$313$ & $13$ & $[11,15]$ & Fail\\\bottomrule
+\end{tabular}}
+\sepv
+A nominal error of nine looks encouraging. It leaves too little room for the instrument error to settle the question.}
+{The lower endpoint follows from the reverse triangle inequality. Truncate at zero because an absolute distance cannot be negative.}
+
+% 18
+\slide{A controller can pass without stopping the hand}{
+\pair{\fig{
+\draw[->,gray](0,0)--(5.85,0)node[below]{time};
+\draw[->,gray](0,0)--(0,3.65)node[right]{position};
+\draw[gray,dashed](1.93,0)--(1.93,3.35);
+\draw[blue,very thick](.15,.41)--(1.93,1.78)--(5.42,1.78);
+\draw[red,very thick,domain=0:3.45,samples=50]plot({1.93+\x},{1.78+.76*\x-.11*\x*\x});
+\node[blue]at(4.17,1.37){stays put};
+\node[red]at(4.33,3.38){coasts};
+\node[gray,below]at(1.93,0){command off};}}
+{Two arms receive the same command history. One stops at switch-off. The other keeps moving through inertia or the person's own effort.
+\sepv
+R2 and R3 give both arms the same result. They say nothing about how far the arm moves after release.}}
+{Illustrative paths. If Mara cares about drift, add an independent position or force test under specified conditions. She might also want the freedom to finish the motion herself.}
+
+\topic{Two controllers}
+% 19
+\slide{A demonstration with five trials}{
+The team runs the same five scripts on two candidate controllers, Drive and Yield. In the last two scripts Mara releases the switch. The old score counts every final position within $10\mm$ of the target, using the displayed value.
+\sepv
+\smalltable{\begin{tabular}{@{}llrr@{}}\toprule
+Script & Request & Drive $\hat x$ (mm) & Yield $\hat x$ (mm)\\\midrule
+A & Reach & 299 & 294\\
+B & Reach & 302 & 307\\
+C & Reach & 300 & 292\\
+D & Release at 600 ms & 300 & 146\\
+E & Release at 1,200 ms & 299 & 223\\\bottomrule
+\end{tabular}}}
+{\lab{2} Cover the next slide. Compute the score for each controller. Decide which of these rows should enter the denominator of a reach score.}
+
+% 20
+\slide{The old score rewards an unwanted finish}{
+\pair{\fig{
+\foreach \x/\lbl in {.7/A,1.81/B,2.92/C,4.03/D,5.14/E}{\node[gray]at(\x,2.85){\lbl};}
+\foreach \x in {.7,1.81,2.92,4.03,5.14}{\fill[blue](\x,2.17)circle(.144);}
+\foreach \x in {.7,1.81,2.92}{\fill[blue](\x,.68)circle(.144);}
+\foreach \x in {4.03,5.14}{\draw[red](\x,.68)circle(.144);}
+\draw[gray,dashed](3.48,.2)--(3.48,3.17);
+\node[blue]at(1.82,1.58){Drive \quad 5/5};
+\node[blue]at(1.82,.06){Yield \quad 3/5};}}
+{Both controllers pass R1 on all three uninterrupted trials, including the $2\mm$ reading bound.
+\sepv
+The entire advantage of Drive under the old score comes from D and E. Those are exactly the trials on which the request changed.}
+\sepv
+A useful reach score conditions on a sustained request. A second test covers releases. A test set with no releases supplies no evidence about interruptions.}
+{Solid circles mark nominal arrivals. A final coordinate by itself cannot tell us whether the controller kept driving. Open the event record next.}
+
+% 21
+\slide{The event record changes the decision}{
+\smalltable{\begin{tabular}{@{}llrrrrl@{}}\toprule
+Controller & Run & Release & First off & Delay & Interval & R2\\\midrule
+Drive & D & 600 & 760 & 160 & $[155,165]$ & Fail\\
+Drive & E & 1200 & 1320 & 120 & $[115,125]$ & Fail\\
+Yield & D & 600 & 660 & 60 & $[55,65]$ & Pass\\
+Yield & E & 1200 & 1275 & 75 & $[70,80]$ & Pass\\\bottomrule
+\end{tabular}}
+\sepv
+All times are in milliseconds. The complete transition records show no restart in these four trials. Yield passes the published suite. Drive misses both deadlines.
+\sepv
+These are four deliberately chosen interruptions. They tell us what happened on those runs. They do not estimate the frequency of a future failure.}
+{\lab{2} Keep the old score beside the new result. The disagreement identifies the consequence of a choice about the meaning of success.}
+
+
+% 22
+\slide{A mean delay can hide a broken promise}{
+Imagine a new controller that responds in $20\ms$ on one interruption and $120\ms$ on another. Its mean delay is $70\ms$.
+\sepv
+\rowx{Mean rule}{$(20+120)/2=70\ms$. Even adding $5\ms$ leaves the mean within $80\ms$.}
+\rowx{Every release}{The slow response took at least $115\ms$. One observed release violates R2.}
+A requirement on a mean lets one trial compensate for another. Mara wanted to retain control on the particular reach she was making.}
+{A maximum over a finite suite covers those trials. Extending the promise to all operating conditions requires a justified model or further evidence.}
+
+% 23
+\slide{The price hidden in a score}{
+A reviewer suggests a compromise. Award one point for each nominal arrival and deduct $\lambda$ points for each missed deadline. On the published suite,
+\eqn{S_{\rm Drive}=5-2\lambda,\qquad S_{\rm Yield}=3.}
+\pair{\fig{
+\draw[gray,->](0,0)--(5,0)node[right]{$\lambda$};
+\draw[gray,->](0,0)--(0,3.1)node[above]{score};
+\draw[faint,dashed](2.15,0)node[below,gray]{1}--(2.15,1.65);
+\draw[red,thick](0,2.75)node[left]{$5$}--(4.3,.55)node[right]{Drive};
+\draw[blue,thick](0,1.65)node[left]{$3$}--(4.3,1.65)node[right]{Yield};
+\fill[ink](2.15,1.65)circle(.07);
+\node[below,gray]at(4.3,0){2};}}
+{Drive wins below $\lambda=1$. Yield wins above it. The devices have stayed exactly the same.
+\sepv
+Choosing $\lambda$ sets an exchange rate between an unwanted finish and a missed deadline. Mara never agreed to that trade.}}
+{For this brief first rule out demonstrated violations and investigate missing evidence. Compare convenience only among candidates that meet the obligations.}
+
+% 24
+\slide{A second note from Mara}{
+\emph{At my desk I can move the cup. At the print table it sits in a ring so it won't spill on the work. I want to stop the push. Sometimes I'll go the rest of the way myself.}
+\sepv
+One engineer had proposed rejecting any run where the hand continued moving after release. That rule would also reject Mara's own motion.
+\sepv
+Keep R2 and R3 on the output command. Add a separate investigation of how much resistance or push she would feel after switch-off. The event log cannot answer that question.}
+{\lab{3} Edit your first sentence from slide 2. Mark what changed because you heard from Mara, and what changed because you did a calculation.}
+
+\topic{An independent review}
+% 25
+\slide{A claim and the evidence behind it}{
+\smalltable{\small\begin{tabular}{@{}lll@{}}\toprule
+Mara's purpose & Available evidence & Still missing\\\midrule
+Get to the handle & R1, coordinate at $T$ & Handle orientation and grasp\\
+Withdraw a request & R2, output delay & Actual force after release\\
+Wait without help & R3, no restart & Behavior beyond the record\\
+Keep drawing space & Gap at the desk & Her experience of the layout\\\bottomrule
+\end{tabular}}
+\sepv
+\hl{Verification.} Run each stated test against the candidate. The reviewer rejects a late command or asks for a better record.
+\sepv
+\hl{Validation.} Revisit the intended use. Mara can reject an apparently successful design if it keeps her from turning a page or finishing a reach herself.}
+{When a new objection arrives, locate the row it challenges. Sometimes the test needs repair. Sometimes the team has chosen the wrong purpose.}
+
+% 26
+\slide{Give an assistant room to disagree}{
+\emph{Compare the two candidates for the print table. I care about reaching the handle when I keep asking, and being left in control when I release. Show the strongest case against your preferred design. Keep enough of the record for me to reproduce each decision.}
+\sepv
+Attach the test rules and the public log. Ask for a small read-only comparison. Keep one release history and your expected verdict out of the exchange.
+\sepv
+Require the assistant to explain one need that the log cannot settle. The desk layout remains a separate option.}
+{\lab{3} If working alone, treat the supplied replay as the delivery. Use the same private trial to challenge it.}
+
+% 27
+\slide{The reviewer controls the next trial}{
+\rowx{State a rule}{If the first switch-off is prompt, I still need evidence about every later transition. I will keep an incomplete record open unless it already proves a violation.}
+\rowx{Write a test}{Choose a release time and a first switch-off time. Hold those fixed. Change just one later observation and predict how your verdict should change.}
+\rowx{Check a boundary}{Construct the largest logged delay that still guarantees compliance. Increase it by one millisecond. Decide what new evidence would settle the result.}
+Run the cases on paper before asking the assistant to explain its answers.}
+{The separate challenge file is for self-study. A reviewer commissioning an actual implementation should invent an additional case that the implementer cannot inspect.}
+
+% 28
+\slide{Open records deserve a name}{
+\pair{\heading{The record ends early}
+Release at $900\ms$. The command falls at $960\ms$. The event recorder stops at $1{,}100\ms$.
+\sepv
+R2 passes. Evidence for R3 ends $900\ms$ before the end of the trial. The overall decision remains open.}
+{\heading{A failure is already visible}
+Keep the release time. The command first falls at $1{,}010\ms$. The recorder again stops at $1{,}100\ms$.
+\sepv
+The earliest possible delay is $105\ms$. Even a perfect rest of the record could not repair R2.}
+\sepv
+Retain both results in the audit. A failure on one clause can coexist with missing evidence on another.}
+{An empty list of violations does not show that every required trial was observed. Count what was tested and identify every gap.}
+
+\topic{From a brief to a mechanism}
+% 29
+\slide{Two briefs for the next design session}{
+\rowx{Fixed ring}{Keep $h=300\mm$. Help the marker reach the handle while a request is held. Withdraw drive on release. Compare a guided joint with a support that permits motion away from the intended path.}
+\rowx{Movable cup}{Keep the drawing area clear and let Mara place the cup within the unpowered reach of the fixture. Start with a coaster. Check whether somebody else must reset it after each use.}
+The fixed ring rules out a convenient desk solution. The desk makes it fair to ask whether an arm mechanism earns its place at all.}
+{Chapter 6 will compare form and function. Where a design has no forward drive, record that fact and identify any stored energy or resistance that the command test overlooks.}
+
+% 30
+\slide{An independent change of scene}{
+A wider drawing ends at $195\mm$. The same $30\mm$ coaster overhang, $20\mm$ gap and $240\mm$ reach limit apply. The print table still has its own fixed ring.
+\sepv
+\rowx{Layout}{Find the feasible interval at the desk. Offer one change that restores feasibility. State who would have to agree to it.}
+\rowx{Timing}{At the print table the switch is released at $850\ms$. The first off event is at $931\ms$. No subsequent drive is recorded through $T$. Classify R2 and R3.}
+\rowx{Interpretation}{The hand finished moving after release. Decide exactly which part of Mara's request this observation can settle.}}
+{Write all three answers before turning the page. Use the same error bounds as in the lecture.}
+
+% 31
+\slide{A missing five millimetres}{
+The desk needs $h\ge195+20+30=245\mm$, yet $h\le240\mm$. The feasible set is empty. A coaster with $25\mm$ of overhang restores just one position, $h=240\mm$, with no margin for placement error.
+\sepv
+I would try a smaller overhang and check the layout with Mara. Reducing the required gap also changes what she agreed to give up.
+\sepv
+The logged delay is $81\ms$. Its interval $[76,86]\ms$ crosses the deadline, so R2 is open. R3 passes on the complete record. The hand's continued motion alone tells us neither who supplied the effort nor whether the result was welcome.}
+{Keep this distinction for Chapter 6. The shape of the mechanism changes which movements remain easy after the command goes quiet.}
+\end{document}

@@ -37,9 +37,18 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - [Michigan Control Tutorials, frequency-response identification of an RC circuit](https://ctms.engin.umich.edu/CTMS/?aux=Activities_RCcircuitB) gives a physical experiment to compare against the ideal first-order filter on slides 19–21. Identify which sampling and component assumptions you would need before transferring that result to our recorder.
 - [Analog Devices, input filtering](https://www.analog.com/en/resources/faqs/faq_antialiasing_filter.html) puts the filter before conversion. Trace the fate of a 42 Hz component at 50 samples per second with and without that filter.
 
-## Books and standards for the later studios
+## 05 · Needs and Specifications
 
-These are starting points for planned chapters. The exercises for those chapters have yet to be released.
+[Lecture slides](Chapter05/Needs.pdf) · [Case and lab](Chapter05/Lab.pdf). Keep Mara’s first request beside the revision you make after slide 24.
+
+- **Slides 1–5.** [MIT 6.811, Principles and Practice of Assistive Technology](https://ocw.mit.edu/courses/6-811-principles-and-practice-of-assistive-technology-fall-2014/pages/syllabus/) has teams work with a client throughout a project. Pick a sentence in your brief that only Mara could confirm. Explain what direct observation you would seek before treating that sentence as a requirement. A fictional second conversation lets us rehearse revision, but leaves validation with a person unresolved.
+- **Slides 6–10.** [MIT 15.783J, assignments 2 and 3](https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/pages/assignments/) connect a needs list to alternative concepts and target specifications. [The course reading list](https://ocw.mit.edu/courses/15-783j-product-design-and-development-spring-2006/pages/readings/) uses Karl Ulrich and Steven Eppinger, *Product Design and Development*, 3rd ed., chapters 4–6. Keep the request fixed and sketch both a change to the arm and a change to the desk. Explain which numbers came from the object, the model or an agreement.
+- **Slides 10–18.** [NASA Systems Engineering Handbook, Appendix C](https://www.nasa.gov/reference/system-engineering-handbook-appendix/) gives a checklist for requirements. Test the sentence “the arm stops promptly” against it. Split the sentence into clauses for timing, continued withdrawal and physical behavior. Identify which clause the event log cannot verify.
+- **Slides 19–29.** Compare the handbook’s discussions of [verification](https://www.nasa.gov/reference/5-3-product-verification/) and [validation](https://www.nasa.gov/reference/5-4-product-validation/). Construct one design that passes the supplied checks and still obstructs a page turn. Decide which test to keep and which part of the brief to reopen.
+
+## Further reading for the remaining chapters
+
+These are starting points for Chapters 06–27.
 
 - **II · Purpose and design.** Revisit the MIT 2.007 milestones with two competing design briefs. Build a separate case for each user's priorities.
 - **III · Modeling.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Choose an experiment that informs the dynamics you care about and hold a second trial out for evaluation.
