@@ -74,9 +74,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 16–22 and 29.** [Frigg and Hartmann, Models in Science](https://plato.stanford.edu/entries/models-science/), on idealized models. Compare replacing a packet by a point mass with ignoring the location of the payload. Explain why one simplification survives the proposed move to H while the other fails. Repeat for the cost of reversing a stroke.
 - **Slides 23–30.** [Tedrake, Underactuated Robotics, The Simple Pendulum](https://underactuated.mit.edu/pend.html). Measure angle from the downward vertical in the reading and from the horizontal on the strip. Recover the cosine from the sine by changing the reference and checking the torque sign. At zero speed, contrast the viscous term with the resting couple used in this chapter.
 
+## 10 · Dynamics and Energy
+
+- **Slides 3–11.** [OpenStax, University Physics Volume 1, §10.8, Work and Power for Rotational Motion](https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion). Reconstruct the torque integral by projecting a force onto a short arc. At the instant of release identify a nonzero torque with zero instantaneous power.
+- **Slides 12–21.** [MIT 8.01SC, Classical Mechanics, Chapter 14, §§14.1–14.2](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/mit8_01scs22_chapter14.pdf). Use the distinction between conservative and nonconservative forces to explain the two signs on the return. Move the energy store inside your boundary and identify which transfer becomes internal. Require the store and the arm to finish in their initial states.
+- **Slides 22–24.** [Russ Tedrake, Underactuated Robotics, Chapter 2, The Simple Pendulum](https://underactuated.mit.edu/pend.html), especially the torque-limited pendulum and energy shaping. Derive the rate of change of mechanical energy for our passive descent. Compare an input that supplies energy with a dry joint that removes it in either direction.
+- **Slides 25–31.** [Kyle Stanford, Underdetermination of Scientific Theory, §2.1](https://plato.stanford.edu/entries/scientific-underdetermination/). At C45 write the entire conjunction tested by one timing bracket, including the centre position and the release assumption. Decide which additional observation would help locate the failing assumption. Keep the original rejection on paper.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 10–27.
+These are starting points for Chapters 11–27.
 
 - **III · Modeling.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Choose an experiment that informs the dynamics you care about and hold a second trial out for evaluation.
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.

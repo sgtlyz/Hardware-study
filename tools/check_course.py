@@ -605,6 +605,102 @@ def check_modeling():
     print("Chapter 09 training, reserved visits, 16770 signs, strict bounds and timing OK.")
 
 
+def check_energy():
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+    folder = ROOT / "Chapter10"
+    code = folder / "energy.py"
+    mod = runpy.run_path(str(code))
+    p, q = (mod["MODELS"][name] for name in ("P", "Q"))
+    read, pred, budget, verdict = (mod[name] for name in ("read", "prediction", "budget", "verdict"))
+    train, reserve = read(folder / "public.csv"), read(folder / "challenge.csv")
+    require(len(train) == 4 and len(reserve) == 2 and not train.keys() & reserve.keys(),
+            "Separate review records")
+    require(all(k[:2] == ("synthetic", "desk") for k in [*train, *reserve]),
+            "Frame source and installation")
+    cases = list(train.values()) + list(reserve.values())
+    outcomes = [[verdict(pred(pt, r, m)["t"], event, bounds) for m in (p,q)]
+                for pt,r,event,bounds in cases]
+    require(outcomes == [["INSIDE"]*2, ["INSIDE"]*2, ["NOT EXCLUDED"]*2,
+                         ["OPEN"]*2, ["INSIDE"]*2, ["INSIDE","FAIL"]], "Frame verdicts")
+    require(cases[0][3]==(5/60,7/60) and cases[1][3]==(8/60,10/60), "Carry Chapter 09 clips")
+    require(verdict(.25,"clear",cases[2][3])=="FAIL" and
+            verdict(None,"hit",cases[1][3])=="FAIL", "No crossing, deadline and equality")
+    require(pred("B",35,p)["motion"]=="hold" and pred("B",35,q)["motion"]=="up",
+            "Two explanations of a non-event")
+    require(pred("C",45.5,q)["motion"]=="hold" and pred("B",34,p)["motion"]=="hold",
+            "Placement changes breakaway")
+    shifted = pred("C",44.5,q)
+    require(abs(shifted["t"]-.209499)<1e-6 and verdict(shifted["t"],"hit",cases[-1][3])=="INSIDE",
+            "Nominal rejection is conditional")
+    # Independent time-domain integration. Use physical torques and SI units.
+    def crossing(pt, r, m, target):
+        mass, g, h = .0025, 9.81, .0001
+        x = {"B":.075,"C":.1125,"H":.150}[pt]
+        R = r/1000
+        inertia = mass*(m.j0_mm2/1e6+x*x+3*R*R)
+        arm = x + m.k_mm/1000 - 3*R
+        acc = lambda s: mass*g*(arm*math.cos(s)-m.sliding_mm/1000)/inertia
+        s = w = 0.
+        for i in range(30000):
+            # Explicit midpoint for angular displacement and angular velocity.
+            sn = s + h*(w+.5*h*acc(s))
+            wn = w + h*acc(s+.5*h*w)
+            if sn >= target:
+                return h*(i + (target-s)/(sn-s))
+            s, w = sn, wn
+        raise ValueError("Reference integration did not cross")
+
+    count = 0
+    for pt,r in [("B",30),("H",55),("C",45),("H",50),("C",44.5),("B",26.4)]:
+        for m in (p,q):
+            for a in (math.asin(.035), .42, math.pi/2):
+                y = pred(pt,r,m,a)
+                require(abs(y["t"]-crossing(pt,r,m,a))<2e-7, "Independent crossing time")
+                require(abs(y["t"]-pred(pt,r,m,a,128)["t"])<2e-7, "Quadrature refinement")
+                for eta in (0,.5,1):
+                    b = budget(pt,r,m,a,recovery=eta)
+                    require(abs(b["drop"]-b["arrival"]-b["drag_each_way"])<1e-16 and
+                            abs(b["fresh"]-2*b["drag_each_way"]-b["catch_loss"])<1e-16,
+                            "Drop and complete energy balances")
+                    count += 1
+    require(count==108,"Energy cases")
+    require(abs(1e6*budget("B",30,p,recovery=.5)["fresh"]-9.01346)<.00001,"Storage")
+    require(abs(1e6*budget("B",30,p,math.pi/2)["arrival"]-290.8274)<.001,"Large angle")
+    require(math.isclose(budget("H",55,p)["arrival"],budget("B",30,p)["arrival"]),
+            "Same arrival energy for both inertias")
+    require(math.isclose(6*.0025*pred("H",55,p)["j"]*1000,.653625),"Mean reversal torque")
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp) / "frames.csv"
+        head = (folder / "record.csv").read_text(encoding="utf-8")
+        def save(body):
+            path.write_text(head+body+"\n", encoding="utf-8")
+        row = "observed,own,id1,C,44.5,120,4,5,hit,29,30"
+        save(row)
+        require(next(iter(read(path).values()))[-1]==(.2,26/120), "New measured centre")
+        for bad in [row+"\n"+row,row.replace("120","0"),row.replace("120","nan"),
+                    row.replace("hit","clear"),row.replace("hit","missing"),row.replace("29,30","3,4"),
+                    row.replace("44.5","NaN"),row.replace("observed",""),row+",extra"]:
+            save(bad)
+            try:
+                read(path)
+            except ValueError:
+                continue
+            raise ValueError("Invalid frame record accepted")
+    for fn,args in [(pred,("B",30,p,0)),(pred,("B",30,p,1,3)),
+                    (budget,("B",35,p)),(budget,("H",55,p,.1,2.5,1.2))]:
+        try:
+            fn(*args)
+        except ValueError:
+            continue
+        raise ValueError("Bad release configuration accepted")
+    replay = lambda *args: subprocess.check_output([sys.executable,str(code),*args], text=True)
+    require("C45 hit" not in replay() and "C45 hit" in replay("--reveal"), "Reveal boundary")
+    print("Chapter 10 independent dynamics, 108 cycle balances, frame bounds and held-out tests OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -619,3 +715,4 @@ if __name__ == "__main__":
     check_materials()
     check_tradeoffs()
     check_modeling()
+    check_energy()

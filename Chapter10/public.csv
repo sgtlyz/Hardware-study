@@ -1,0 +1,5 @@
+source,setup,trial,point,r_mm,fps,release_lo,release_hi,event,frame_lo,frame_hi
+synthetic,desk,one,B,30,60,0,1,hit,6,7
+synthetic,desk,two,H,55,60,0,1,hit,9,10
+synthetic,desk,three,B,35,60,0,1,clear,,16
+synthetic,desk,four,B,25,60,0,1,missing,,
