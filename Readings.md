@@ -67,9 +67,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 12–23.** [OpenStax, College Physics 2e, §9.2](https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium) develops moment balance. Apply it at two positions of the same load. Identify the quantity that cancels and one experimental change that prevents cancellation.
 - **Slides 24–30.** Review [SOLIDWORKS assembly envelopes](https://help.solidworks.com/2025/English/SolidWorks/sldworks/c_Assembly_Envelopes.htm) alongside [inserting a bill of materials](https://help.solidworks.com/2025/english/solidworks/sldworks/t_Inserting_a_Bill_of_Materials_into_a_Drawing.htm). Identify which solids exist to reserve space and which parts need a supplier and a price.
 
+## 09 · Modeling Physical Systems
+
+- **Slides 1–7.** [MIT 2.003SC, Engineering Dynamics, Week 7](https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/finding-equations-of-motion-for-rigid-body-rotation/) develops the choice of a point for angular momentum and torque. Redraw the pin reactions about B. Explain why shifting the origin of a calculation differs from shifting the actual support on the pencil.
+- **Slides 8–15.** [Baker and Haynes, Engineering Statics, Chapter 9, Dry Friction](https://engineeringstatics.org/Chapter_09-dry-friction) and [OpenStax, University Physics Volume 1, §6.2](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) distinguish a static reaction from its limiting magnitude. Apply that distinction to a couple at O. The constant symmetric torque limit in our lab is a hypothesis. A pin has distributed contact and the log supplies no measured coefficient.
+- **Slides 16–22 and 29.** [Frigg and Hartmann, Models in Science](https://plato.stanford.edu/entries/models-science/), on idealized models. Compare replacing a packet by a point mass with ignoring the location of the payload. Explain why one simplification survives the proposed move to H while the other fails. Repeat for the cost of reversing a stroke.
+- **Slides 23–30.** [Tedrake, Underactuated Robotics, The Simple Pendulum](https://underactuated.mit.edu/pend.html). Measure angle from the downward vertical in the reading and from the horizontal on the strip. Recover the cosine from the sine by changing the reference and checking the torque sign. At zero speed, contrast the viscous term with the resting couple used in this chapter.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 09–27.
+These are starting points for Chapters 10–27.
 
 - **III · Modeling.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Choose an experiment that informs the dynamics you care about and hold a second trial out for evaluation.
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.

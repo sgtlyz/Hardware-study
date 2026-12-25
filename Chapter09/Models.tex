@@ -1,0 +1,336 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 09 | Modeling Physical Systems}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}09\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\bararm}{\draw[blue,fill=blue!9,thick] (-3.6,-.3) rectangle (6.2,.3);
+\foreach \x in {20,25,...,80}{\draw[ink,thin] (-.04*\x,.12)--(-.04*\x,.30);}
+\foreach \x in {3,4.5,6}{\draw[blue,thin] (\x,-.11)--(\x,.11);}
+\draw[ink,fill=white] (0,0) circle(.1);}
+\newcommand{\coin}[1]{\draw[red,fill=red!15] (#1,0) circle(.37);}
+
+\newcommand{\rig}[4]{
+\bararm\coin{#1}\coin{#2}
+\draw[blue,<->] (#1,.69)--(0,.69) node[midway,above]{#3};
+\draw[blue,<->] (0,.69)--(#2,.69) node[midway,above]{#4};
+\node[below] at (0,-.34){$O$};
+\node[red,below] at (#1,-.34){$3m$};
+\node[red,below] at (#2,-.34){$m$};}
+\newcommand{\axisline}{\draw[gray,->](-.5,0)--(10.7,0) node[right]{$z$ (mm)};
+\foreach \t in {0,15,30,45,60}{\draw[gray,thin] (\t/6,.1)--(\t/6,-.1) node[below]{\t};}}
+\begin{document}
+% 01
+\begin{frame}[plain,c]
+\begin{minipage}{.42\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 09\par}
+\vspace{6mm}
+{\fontsize{22}{26}\selectfont\bfseries Modeling\\Physical Systems\par}
+\vspace{5mm}
+{\large Studio III \quad / \quad Project 01\par}
+\vspace{7mm}
+A counterweight can make a bridge easier to lift. It also has to move.
+\end{minipage}\hfill
+\begin{minipage}{.546\linewidth}
+\includegraphics[width=\linewidth]{bridge.jpg}\par
+{\scriptsize\color{gray}Big Black River, Mississippi. Overhead counterweight.\\\href{https://commons.wikimedia.org/wiki/File:Big_Black_River_Bascule_Bridge,_1917.jpg}{Strauss Bascule Bridge Company, 1917. Public domain.}}
+\end{minipage}
+\end{frame}
+\topic{The same direction twice}
+% 02
+\slide{A page turn lasts longer than the first instant}{
+Mara wants to draw a line across a sheet, lift the pencil and turn the page. A colleague offers to balance the arm at the start of the stroke.\sepv
+The balance helps while the hand waits. Then Mara changes her mind halfway across the page and brings the pencil back.\sepv
+\hl{I would keep two entries in the design notebook.} One describes what the support does when she lets go. The other describes how hard it is to reverse. A single balance reading leaves the second entry blank.
+}{We can investigate the distinction with an unpowered tabletop arm. Keep the coins on the card and people off the rig.}
+% 03
+\slide{Set the strip back on the desk}{
+\fig{\rig{-1.2}{3}{30}{75}}
+\sepv
+A strip of stiff card turns about $O$. The long end points right. Mark three possible centres for the single coin, measured in mm from $O$.\sepv
+\centering $B=75\qquad C=112.5\qquad H=150$\par
+\raggedright\sepv
+Move the stack of three on the left. Read its radius $r$ from the centre of the stack. The single coin is at $x$. Start level and release without a push.
+}{Chapter 08, Build.pdf, pages 5--7. A pencil balance can test direction near level. A moving contact will spoil a fixed-axis timing test.}
+% 04
+\slide{Two entries from the same log}{
+\pair{\fig{
+\begin{scope}[scale=.59]\bararm\coin{-1.2}\coin{3}\end{scope}
+\node[anchor=west,blue] at (-2.1,.72){First release\quad $B,\ r=30$};
+\begin{scope}[yshift=-20mm,scale=.59]\bararm\coin{-2.2}\coin{6}\end{scope}
+\node[anchor=west,blue] at (-2.1,-1.28){Second release\quad $H,\ r=55$};}}
+{The observer wrote \hl{DDD} on both lines. The long end dropped on every try.\sepv
+The second time, both packets were farther from the pivot. Mark which run you think reached a small angle first. You may also leave it open and give a reason.}
+}{Synthetic record from Chapter 08, public.csv, setup demo. A direction within two seconds is the only observation on each release.}
+\topic{Drawing the boundary}
+% 05
+\slide{Cut through the pin}{
+\fig{
+\draw[gray,densely dashed,rounded corners=6pt] (-3.99,-.63) rectangle (6.61,.63);
+\bararm\coin{-2.2}\coin{6}
+\draw[red,->] (-2.2,-.37)--(-2.2,-1.99) node[below]{$3mg$};
+\draw[red,->] (6,-.37)--(6,-.91) node[below]{$mg$};
+\draw[red,->] (1.65,-.3)--(1.65,-1.43) node[below]{strip weight};
+\draw[blue,->] (0,0)--(0,1.44) node[above]{$R_y$};
+\draw[blue,->] (0,0)--(1.32,0) node[right]{$R_x$};
+\draw[blue,->] (-.62,0) arc (180:270:.62) node[below]{$M_p$};
+\node[gray,anchor=south west] at (2.14,.73){moving system};
+}\sepv
+Keep the strip, tape and both packets inside. Gravity and the pin act across the boundary. Show both pin forces and the resisting couple $M_p$.
+}{The pin force acts at O in the idealization. The arrow on the couple gives a positive sense. Its actual sign depends on the attempted motion.}
+% 06
+\slide{A tighter boundary makes the tape visible}{
+\rowx{Strip alone}{Remove the packets from the drawing. At each tab draw the force and any moment that the packet applies. The strength of the adhesive now matters.}
+\rowx{Strip and coins}{The two sides of each taped joint are inside. Their interaction cancels from the total moment. A slipping coin still changes its lever arm.}
+\rowx{Include the box}{The pin interaction is internal. Now draw the desk reactions. This is a useful cut if the whole rig rocks when the arm tips.}
+}{Circle the boundary you would use to investigate a torn tab. Locate the evidence that became invisible in the middle drawing.}
+% 07
+\slide{Taking moments at O removes a force term}{
+With $O$ fixed in the room, write the out-of-plane moment of a force at $(a,b)$ as
+\eqn{M_{\text{about }O}=aF_y-bF_x.}
+The pin reaction acts at $(0,0)$. Both terms vanish, however large the force. The resisting couple survives. It already has units of torque.\sepv
+Take moments about the end of the card instead. The reaction returns to the calculation. Moving the origin has changed the bookkeeping. The forces on the cardboard are the same.
+}{\refx{https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/finding-equations-of-motion-for-rigid-body-rotation/}{MIT 2.003SC, Week 7}. A moving reference point needs care. We use a stationary axis here.}
+% 08
+\slide{Count the torque in lengths of one coin}{
+Take positive rotation to lift the long end. Let $m$ be one coin's mass and $M_0$ the strip's signed clockwise weight moment at level, including fixed tape.
+\eqn{\tau_g=3mg\,r-mg\,x-M_0,\qquad K=\frac{M_0}{mg}.}
+Divide by one coin's weight. Call the part you can set with the ruler $z$.
+\eqn{z=3r-x,\qquad \frac{\tau_g}{mg}=z-K.}
+If $mg=0.025$ N and $K=30$ mm, the blank contributes $0.75$ N\,mm clockwise. This equivalent length can exceed the distance to the strip's centre of mass.
+}{Keep distances in mm. The ratio 3 assumes equal coins and negligible packet wrapping. A different ratio $q$ gives $z=qr-x$.}
+% 09
+\slide{One number stands for many arrangements}{
+\fig{\axisline
+\foreach \t/\a/\l in {15/1.42/{B30},15/.54/{H55},45/1.42/{B40},45/.54/{H65}}{
+\fill[blue] (\t/6,\a) circle(.068);\node[right] at (\t/6+.07,\a){\l};}
+\foreach \t in {15,45}{\draw[blue,thin,dashed](\t/6,0)--(\t/6,1.42);}
+}\sepv
+For $B30$, $3(30)-75=15$ mm. For $H55$, $3(55)-150=15$ mm. Holding $z$ fixed makes the gravitational torque at level identical on the same rig.\sepv
+Put the ruler away after computing $z$ and you can still compare torques. You can no longer recover the separate coin positions.
+}{Here B30 means station B with the rear centre at 30 mm. We will need the positions again on slide 24.}
+% 10
+\slide{A second release can remove a different unknown}{
+For fixed packets and a stationary pivot, the radius that cancels gravity obeys $3r_*=x+K$. At two stations on the same strip,
+\eqn{3(r_{*H}-r_{*B})=(150+K)-(75+K)=75\ {\rm mm}.}
+The predicted shift is 25 mm. Here a \hl{paired experiment} removes $K$. Replacing the tape between runs can give two different values of $K$ and spoil the cancellation.\sepv
+A coordinate choice removed $R_x,R_y$ on slide 7. Division removed the weight scale on slide 8. Each step has a different justification.
+}{The radius for zero gravitational moment need not coincide with the first radius at which you see upward motion.}
+\topic{A model of release}
+% 11
+\slide{Friction can take up the difference}{
+Let the joint supply any resting couple in $[-M_s,M_s]$. If it can balance gravity, assume the arm remains at rest. Put $f=M_s/(mg)$ in mm.
+\eqn{\begin{array}{rcll}
+z-K&<&-f & \text{down (D)}\\
+|z-K|&\le& f & \text{hold}\\
+z-K&>& f & \text{up (U)}
+\end{array}}
+At $K=30$, $f=3$ and $z=29$, the joint needs only $+1$ mm in these units. Assigning the full $+3$ would predict a spurious lift.
+}{A symmetric threshold is a modelling choice. See \refx{https://engineeringstatics.org/Chapter_09-dry-friction}{Engineering Statics, Ch. 9} on available and mobilized friction.}
+% 12
+\slide{Keep the camera outside the mechanical model}{
+\rowx{Prediction}{Hold means static resistance can balance the weight moment. We assign equality to hold for a reproducible calculation.}
+\rowx{Observation}{S means still \emph{or unclear} in the first two seconds. A slowly moving strip, a blocked view and a stuck pivot can all earn the same letter.}
+\rowx{Decision}{A clean D challenges a prediction of hold. S alone neither confirms hold nor refutes D. Keep the observation and return an unresolved verdict.}
+}{If the distinction matters, add a visible displacement mark and a clock. A better instrument changes what you can test.}
+% 13
+\slide{An honest gap in the record}{
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lcccl}
+\toprule Station & $r$ (mm) & Out & Back & Evidence used\\\midrule
+$B$ & 30 & DDD & DDD & down\\
+$B$ & 35 & DSS & SSU & unresolved\\
+$B$ & 40 & UUU & UUU & up\\
+$H$ & 55 & DDD & DDD & down\\
+$H$ & 60 & SSS & USS & unresolved\\
+$H$ & 65 & UUU & UUU & up\\\bottomrule
+\end{tabular}
+\end{center}
+Pool visits at each setting. Use a direction only if every recorded letter agrees. Retain both strings. Opposite unanimous visits deserve a separate warning and a repeat.
+}{Excerpt from the synthetic demo. Here out and back describe the order of the radius sweep. Each release starts from level.}
+% 14
+\slide{Directions give inequalities}{
+A clear down at $z=15$ requires $15<K-f$. A clear up at $z=45$ requires $45>K+f$. Bring $K$ to the middle.
+\eqn{15+f<K<45-f,\qquad 0\le f<15.}
+H repeats the same bounds as B. We have learned that the collapse onto $z$ survived one intervention. We gained no tighter endpoints.\sepv
+At $f=3$ the interval is $(18,42)$ mm. Chapter 08 kept a conservative closed bracket $[15,45]$. The strict inequalities here follow from a specific rule at breakaway.
+}{A one-sided run gives one bound. If the bounds cross or touch, report the conflict and keep the rows that caused it.}
+% 15
+\slide{The surviving pairs}{
+\pair{\fig{
+\draw[gray,->](-.2,0)--(5.59,0) node[right]{$K$};
+\draw[gray,->](0,-.26)--(0,3.78) node[above]{$f$};
+\fill[blue!10] (0,0)--(2.7,2.7)--(5.4,0)--cycle;
+\draw[blue,dashed] (0,0)--(2.7,2.7)--(5.4,0);
+\draw[blue] (0,0)--(5.4,0);
+\foreach \x/\t in {0/15,2.7/30,5.4/45}{\draw[gray,thin](\x,0)--(\x,-.1) node[below]{\t};}
+\draw[gray,thin,dotted] (0,2.7) node[left]{15}--(2.7,2.7);
+\draw[gray,thin] (0,.54) node[left]{3}--(4.86,.54);
+\foreach \x/\t in {1.62/A,3.78/B}{\fill[red](\x,.54) circle(.07) node[above,red]{\t};}
+}}{
+The dashed edges fail the strict test. The base between its endpoints is allowed. Both axes use mm.\sepv
+Take two points at $f=3$.\sepv
+\hl{A}\quad $K=24$ mm\par
+\hl{B}\quad $K=36$ mm\sepv
+These candidates explain the unanimous directions. The mixed records still need attention.}
+}{Lab page 2. If you report just the midpoint, keep the triangle beside it so a colleague can see what the data allowed.}
+\topic{An experiment worth doing}
+% 16
+\slide{A rule that works at a single station}{
+A builder has only the B records. She puts two pencil marks on the tail. Her rule predicts down below 34 mm, up above 36 mm and hold in between. It agrees with every unanimous B reading.\sepv
+A second builder uses $K=30$, $f=3$. At B the physics gives exactly those marks since $(75+30\pm3)/3=35\pm1$.\sepv
+Both builders predict up at B40. Leave the stack at 40 mm and move only the single coin to H. Write down their two predictions.
+}{The pencil marks are cheap and quite useful on a fixture with a permanent payload location. Changing the job puts that assumption on trial.}
+% 17
+\slide{Leave the stack at 40 mm}{
+\fig{
+\begin{scope}[yshift=11mm,scale=.78]\bararm\coin{-1.6}\coin{3}
+\draw[blue,->,very thick](6.52,0)--(6.52,1.01) node[right]{up};\end{scope}
+\begin{scope}[yshift=-5mm,scale=.78]\bararm\coin{-1.6}\coin{6}
+\draw[red,->,very thick](6.52,0)--(6.52,-1.01) node[right]{down};\end{scope}
+}
+At H40, $3(40)-150-30=-60$ mm. The torque model predicts down. The old pencil marks still predict up.\sepv
+The supplied log has no H40 row. H55 is a useful alternative. It gives $-15$ mm, and the recorded DDD also contradicts the fixed marks.
+}{These are two different comparisons. H40 is a proposed intervention. H55 is a check against the synthetic log.}
+% 18
+\slide{Now make the two torque predictions disagree}{
+\fig{
+\axisline
+\foreach \y/\a/\b/\l in {1.8/21/27/A,.7/33/39/B}{
+\node[left] at (-.24,\y){\l};
+\draw[red,very thick] (0,\y)--(\a/6,\y);
+\draw[blue,very thick] (\b/6,\y)--(10,\y);
+\draw[gray,line width=4pt] (\a/6,\y)--(\b/6,\y);
+\node[above,red] at (1.45,\y){down};\node[above,blue] at (8.7,\y){up};}
+\draw[ink,densely dashed] (3.75,.1)--(3.75,2.55) node[above]{C45};
+\draw[ink,densely dashed] (6.25,.1)--(6.25,2.55) node[above]{C50};}
+\sepv
+Grey marks the hold region. At C45, $z=22.5$ mm. A predicts hold and B predicts down. At C50, $z=37.5$ mm. A predicts up and B predicts hold.
+}{Both use $f=3$ mm. Write what would count against each candidate before looking at the next slide.}
+% 19
+\slide{A clear down earns more than three S letters}{
+The synthetic demo at C45 reads \hl{DDD} in both passes. Under the agreed release conditions, A fails here. At C50 the one visit reads \hl{SSS}. We can keep B in contention without claiming to have seen static balance.\sepv
+Add the new down bound to the old up bound.
+\eqn{22.5+f<K<45-f.}
+At $f=3$ that leaves $(25.5,42)$ mm. A value of 36 works. So do 30 and 40. A successful challenge can leave a whole interval of explanations alive.
+}{This demo appeared in Chapter 08. Lab page 3 supplies a separate installation. Keep its C records away from the builder.}
+% 20
+\slide{Moving the pivot can imitate a heavier strip}{
+Suppose the actual support moves right by $\delta$. Keep the printed ruler fixed. The new stack arm is $r+\delta$, and the single arm is $x-\delta$. Let the fixed strip and tape weigh $\mu$ times one coin.\sepv
+Their clockwise equivalent length becomes $K-\mu\delta$. Hence
+\eqn{3(r+\delta)-(x-\delta)-(K-\mu\delta)=z-K+(4+\mu)\delta.}
+For $\mu=1$, a 2 mm shift \emph{left} imitates an extra 10 mm in $K$. Repeating the old release more precisely cannot separate those causes.
+}{The change of physical contact here differs from merely moving a coordinate origin. Mark the contact against the card or photograph it beside a ruler.}
+% 21
+\slide{One result can defeat an entire family}{
+In a different synthetic installation, the long end rises at B35 and drops at B45. The first asks for $K<30-f$. The second asks for $K>60+f$.\sepv
+No single $K$ and nonnegative $f$ can do both. The contradiction survives even when $f=0$.\sepv
+Before fitting a new curve, mark the actual centre, check which end the observer watched, then repeat B35, B45, B35. Give a remounted pivot its own setup name.
+}{A direction reversal can be real. A label error, slack, a moving axis or a slipping packet all merit inspection. Preserve the original rows.}
+% 22
+\slide{Let the reviewer choose the last release}{
+\rowx{Builder}{Give an assistant the setup sketch, B and H visits, units and the rule for ambiguous observations. Ask for two surviving explanations and the cheapest setting where they disagree.}
+\rowx{Reviewer}{Keep C out of the brief. Save the candidate values, predictions and rejection rules. If the grid has no separating radius, report that limitation.}
+\rowx{Afterwards}{Reveal the rows once. Keep an unresolved result. If you revise the model using C, the next independent test will need new data.}
+}{Try the spare installation in Lab.pdf before reading Review.md. The two files share a setup name so the visits can be joined after prediction.}
+\topic{The missing clock}
+% 23
+\slide{Bring back the distance you threw away}{
+\pair{\includegraphics[width=\linewidth]{../Chapter04/strobe.jpg}}
+{In Chapter 04 the spaces between these images carried information about speed. Collapse each flight to a single letter and most of that information disappears.\sepv
+Return to the two drops on slide 4. An engineer might propose that equal $z$ gives equal time to the first mark. We can test that guess with the very same coins.}
+}{\href{https://commons.wikimedia.org/wiki/File:Bouncing_ball_strobe_edit.jpg}{MichaelMaggs, edited by Richard Bartz, Wikimedia Commons} (\href{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}). The photograph illustrates timing.}
+% 24
+\slide{A distant coin has two jobs to do}{
+At distance $s$ from the fixed pin, a point mass needs tangential acceleration $s\alpha$ to share the beam's angular acceleration $\alpha$. The required tangential force is $ms\alpha$. Multiply by the same arm once more.
+\eqn{M=s(ms\alpha)=ms^2\alpha.}
+So the packets contribute $mx^2+3mr^2$ to the \hl{rotational inertia}. Divide total inertia by one coin's mass and call the result $J$.
+\eqn{J=I_O/m=J_0+x^2+3r^2.}
+Here $J_0$ collects fixed inertia and any constant inertia about the packet centres.
+}{Gravity depends on signed first moments. Inertia adds squared distances from both sides. $J$ has units of length squared.}
+% 25
+\slide{The second drop has more inertia}{
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{lrrr}
+\toprule Run & $3r-x$ (mm) & $x^2+3r^2$ (mm$^2$) & $J$ (mm$^2$)\\\midrule
+B30 & 15 & $5\,625+2\,700$ & $20\,325$\\
+H55 & 15 & $22\,500+9\,075$ & $43\,575$\\\bottomrule
+\end{tabular}
+\end{center}
+Assume $J_0=12\,000$ mm$^2$ for illustration. With the same nonzero net moment at release, $I_O\alpha=\tau_{\rm net}$ gives
+\eqn{\frac{\alpha_H}{\alpha_B}=\frac{20\,325}{43\,575}\simeq0.466.}
+Moving both packets out adds $23\,250$ mm$^2$ whatever common $J_0$ we choose.
+}{A common sliding resistance is an extra assumption. The Chapter 08 records do not measure it or $J_0$.}
+% 26
+\slide{Two forecasts for the same crossing}{
+For a short descent from rest take acceleration as constant. Twice integrating gives $|\theta|\simeq|\alpha|t^2/2$. Compare the times to the same small angle.
+\eqn{\frac{t_H}{t_B}\simeq\sqrt{\frac{J_H}{J_B}}=1.46\quad\text{for our illustrative }J_0.}
+\rowx{First forecast}{A predictor that uses only $z$ gives the same time for both runs, a ratio of 1.}
+\rowx{Second forecast}{Inertia predicts a slower H run for equal net torque. The exact factor depends on the strip. Large $J_0$ brings the ratio close to 1.}
+}{If either run stays put, the crossing ratio is unavailable. A timing comparison needs two observed crossings.}
+% 27
+\slide{A pencil line can define the event}{
+\pair{\fig{
+\draw[gray,thin,dashed] (0,0)--(5.65,0);
+\draw[blue,very thick] (0,0)--(5.45,-.95);
+\draw[gray,thin] (3.7,.27)--(3.7,-1.25);
+\draw[blue,<->] (0,.69)--(3.7,.69) node[midway,above]{100 mm};
+\fill[ink](0,0)circle(.067) node[below]{$O$};
+\fill[red](3.7,-.645)circle(.075);
+\draw[red,thin,->](4.66,-1.7)node[below]{crossing}--(3.79,-.72);
+\draw[red,thin] (3.19,-.645)--(4.17,-.645);
+}}{
+Mark the beam centreline 100 mm from O. On the fixed panel draw a line 3.5 mm below level. Crossing it means about $2^\circ$ down.\sepv
+Use a mounted arm with clear travel, attached packets and both stops. Film side-on if possible. Keep the release and crossing in the same view.}
+}{Diagram exaggerated. Measure the vertical drop of the marked point. Check the mark is visible and the arm reaches it before a stop.}
+% 28
+\slide{The frames put a limit on the verdict}{
+Imagine two clips at 60 frames per second. In each, release was between frames 0 and 1. In B the crossing was between 6 and 7. In H it was between 9 and 10.
+\eqn{t_B\in[5,7]/60\ {\rm s},\qquad t_H\in[8,10]/60\ {\rm s}.}
+The ratio lies between $8/7$ and $10/5$. Equal times fail this particular example. The predicted 1.46 survives, along with many other ratios.\sepv
+Inspect timestamps on a real clip. If the hand hides the release or a stop is hit first, leave the event open. A missed event has no time of zero.
+}{Constructed frame example. The intervals include event bracketing only. They omit parallax, rolling shutter, frame loss and a possible push.}
+% 29
+\slide{What I would tell Mara}{
+I would mark a few settings on the prototype and keep the tail adjustable. The release test can rule out some settings that immediately lift the pencil. It tells me very little about a change of mind halfway through a stroke.\sepv
+A colleague responsible for a fixed display stand could reasonably stop at the pencil marks on slide 16. For a drawing aid, I would first measure how much the counterweight slows a reversal on a fixture.\sepv
+\hl{A design review can change the target.} Being easy to interrupt deserves its own test, even if that makes the balance less impressive.
+}{Read \refx{https://plato.stanford.edu/entries/models-science/}{Frigg and Hartmann, Models in Science} on idealization. Name the omission you would defend for one task and reject for the other.}
+% 30
+\slide{Leave a record for dynamics}{
+\rowx{State}{Angle $\theta$ from level in radians, positive up, and angular velocity $\omega$ in rad/s. Start near $(0,0)$. Keep the measured release bracket.}
+\rowx{Settings}{Record $x,r$, packet ratio, contact mark, setup name and stops. Carry a range for $K,f$. List $J_0$, sliding resistance and damping as unknown unless measured.}
+\rowx{Test}{Save raw times or frame brackets, the two forecasts and a reason to doubt each. A paper solution can use slide 28 with a synthetic label.}
+\sepv
+Next we will track where the energy goes between two positions and what the arm gives back on the return trip.
+}{Chapter 10 \quad / \quad Dynamics and Energy. Keep the time record beside the direction log. Each supports a different claim.}
+\end{document}

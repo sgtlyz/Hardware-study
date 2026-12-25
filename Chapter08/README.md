@@ -52,4 +52,4 @@ python review.py --weight 0.70 --force 6 --span 130 --cover 19
 
 The opening photograph shows a four-beam balance. [Glueball, Cent-o-gram-311](https://commons.wikimedia.org/wiki/File:Cent-o-gram-311.jpg), released into the public domain by the photographer. The build illustrations show the proposed rig. No physical measurements were used to produce the synthetic examples.
 
-[Lecture source](Choices.tex) · [Build source](Build.tex) · [Lab source](Lab.tex) · [A4 source](PatternA4.tex) · [US Letter source](PatternLetter.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)
+[Next chapter · Modeling Physical Systems](../Chapter09/README.md) · [Lecture source](Choices.tex) · [Build source](Build.tex) · [Lab source](Lab.tex) · [A4 source](PatternA4.tex) · [US Letter source](PatternLetter.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)

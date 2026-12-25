@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · Two drops | Hardware Systems</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#152f40;font:17px/1.5 system-ui,sans-serif}
+main{width:min(1080px,94%);margin:0 auto;padding:30px 0 50px}
+h1,h2,p{margin:0 0 14px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-1.3px}h2{font-size:30px}
+small,.cap{font:600 12px/1.6 system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#1a5975}
+.cap{border-bottom:1px solid #91a3a8;padding-bottom:8px;margin:0 0 22px}p{max-width:80ch}button,input{font:inherit;accent-color:#176077}
+button{background:#155573;color:white;border:0;padding:8px 16px;border-radius:3px;cursor:pointer}button:hover{background:#113b4d}
+section{border-top:1px solid #b4c4c8;padding:24px 0 12px;margin-top:20px}
+.grid{display:grid;grid-template-columns:minmax(260px,1fr) 2.2fr;gap:clamp(20px,4vw,56px);align-items:start}
+label{display:block;font-size:15px;font-weight:600}output{float:right;color:#155573;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;margin:9px 0 19px}
+svg{display:block;width:100%;height:auto}text{font:16px system-ui;fill:#152f40}
+.legend{font-size:14px;color:#48616b}#note{padding:12px 0;border-top:1px solid #b4c4c8;font-size:17px}
+#result{font-family:Georgia,serif;font-size:28px;line-height:1.2;color:#a54023}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d6dedd;padding:6px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-size:14px}
+tr.diff{background:#f5e6d8}td:last-child{font-size:15px}a{color:#135777}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:15px}body{font-size:16px}td,th{padding:4px;font-size:14px}}
+@media print{button,input{display:none!important}main{width:100%;padding:0}section{break-inside:avoid}label{margin-bottom:12px}}
+</style></head>
+<body><main>
+<div class="cap">Hardware Systems &nbsp; / &nbsp; Studio III &nbsp; / &nbsp; 09 &emsp; Model predictions only</div>
+<h1>Two drops, one torque</h1>
+<p>Move the single coin from B to H. The stack moves 25 mm farther left with it. Compare the gravitational moment at level, then the time to a small angle.</p>
+<section class="grid">
+<div>
+<label for="r">B radius <output id="rOut"></output></label><input type="range" id="r" min="20" max="55" step="5" value="30">
+<label for="k">Strip offset K <output id="kOut"></output></label><input type="range" id="k" min="-10" max="75" step="1" value="30">
+<label for="f">Static limit f <output id="fOut"></output></label><input type="range" id="f" min="0" max="20" step="0.5" value="3">
+<label for="j">Fixed J₀ <output id="jOut"></output></label><input type="range" id="j" min="1000" max="80000" step="500" value="12000">
+<button id="reset" type="button">Restore the lecture pair</button>
+</div>
+<div>
+<svg id="beam" viewBox="0 0 610 269" role="img" aria-label="Two beam layouts with packet centres and rotational inertia"></svg>
+<div aria-live="polite"><div id="note"></div><p id="result"></p></div>
+<p class="legend">Each orange disc marks a packet centre. The stack contains three coins. J = J₀ + x² + 3r². Only the packet positions change between trials. The two configurations start at rest with the same assumed sliding resistance and a fixed axis.</p>
+</div>
+</section>
+<details><summary>Try to break the timing comparison</summary>
+<p>Set the B radius to 35 mm with K = 30 mm. Both moments vanish. A formula for the inertia ratio still gives a number, but the arm never reaches the line under this model. Then return to B30 and increase J₀. Notice how the time ratio approaches one.</p>
+<p>The comparison assumes nearly constant angular acceleration and equal nonzero net moments over a short travel. It uses the downward line in Lab.pdf. A predicted rise will not cross that line. Changing one model parameter here does not guarantee you could build that exact strip.</p>
+</details>
+<section><h2>A test at the middle station</h2>
+<p>Keep the two candidates separate from the timing example above. Both use the same threshold for this test. Look for a setting where their predictions differ. Write it down before opening the C record.</p>
+<div class="grid"><div>
+<label for="a">First K <output id="aOut"></output></label><input type="range" id="a" min="-10" max="75" step="0.5" value="24">
+<label for="b">Second K <output id="bOut"></output></label><input type="range" id="b" min="-10" max="75" step="0.5" value="36">
+<label for="limit">Shared f <output id="limitOut"></output></label><input type="range" id="limit" min="0" max="20" step="0.5" value="3">
+<button type="button" id="spare">Try the spare strip</button>
+<p id="tests" aria-live="polite"></p>
+<p class="legend">D means down, U means up. A predicted hold allows equality at the static limit. An observed S can also mean an unclear view. Check candidate values against your B and H records separately.</p>
+</div>
+<table><thead><tr><th>C radius</th><th>z (mm)</th><th>First</th><th>Second</th><th>Agree?</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+<p class="legend">This page works offline and stores nothing. Print to keep your settings. Use <a href="Lab.pdf">Lab.pdf</a> for the observation log and <a href="README.md">the guide</a> for CSV replay.</p>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id), val=id=>Number(by(id).value);
+function direction(z,k,f){return z<k-f?"D":z>k+f?"U":"hold"}
+function pair(r,k,f,j){
+  const z=3*r-75, sign=direction(z,k,f), B=j+75**2+3*r*r, H=j+150**2+3*(r+25)**2;
+  return {z,sign,B,H,ratio:sign==="D"?Math.sqrt(H/B):null};
+}
+function rig(name,y,r,x,J) {
+  const at=mm=>215+mm*2.2;
+  let s='<g transform="translate(0 '+y+')"><text x="15" y="20" style="font-weight:bold">'+name+' · r = '+r+' mm</text><text x="594" y="20" text-anchor="end">J = '+J.toLocaleString("en-US")+' mm²</text>';
+  s+='<rect x="17" y="53" width="539" height="33" fill="#dcebef" stroke="#1a5975" stroke-width="2"/>';
+  for(let t=20;t<=80;t+=5)s+='<path d="M'+at(-t)+' 54v'+(t%10?6:12)+'" stroke="#1a5975"/>';
+  for(let t of [75,112.5,150])s+='<path d="M'+at(t)+' 54v32" stroke="#1a5975"/>';
+  for(let t of [-r,x])s+='<circle cx="'+at(t)+'" cy="69.5" r="20" fill="#f7dac1" stroke="#a54023" stroke-width="2"/><text x="'+at(t)+'" y="75" text-anchor="middle">'+(t<0?"3":"1")+'</text>';
+  s+='<path d="M205 103L215 84L225 103Z" fill="#1a5975"/><circle cx="215" cy="69.5" r="5" fill="white" stroke="#152f40"/><text x="215" y="122" text-anchor="middle">O</text><text x="'+at(x)+'" y="119" text-anchor="middle">'+x+' mm</text></g>';
+  return s;
+}
+function render(){
+  for(const id of ["r","k","j","f","a","b","limit"])by(id+"Out").value=val(id).toLocaleString("en-US")+(id==="j"?" mm²":" mm");
+  const r=val("r"),k=val("k"),q=pair(r,k,val("f"),val("j"));
+  by("beam").innerHTML=rig("B",2,r,75,q.B)+rig("H",137,r+25,150,q.H);
+  by("note").textContent="Both runs: z = "+q.z+" mm. Gravity torque / mg = "+(q.z-k)+" mm. Prediction: "+({D:"down",U:"up",hold:"hold"})[q.sign]+".";
+  by("result").textContent=q.ratio===null?"No predicted downward crossing.":"Time to the line: H takes "+q.ratio.toFixed(3)+" × as long as B.";
+  let rows="",different=[];
+  for(let rr=20;rr<=80;rr+=5){
+    const z=3*rr-112.5,a=direction(z,val("a"),val("limit")),b=direction(z,val("b"),val("limit"));
+    if(a!==b)different.push(rr);
+    rows+='<tr class="'+(a!==b?"diff":"")+'"><td>'+rr+' mm</td><td>'+z+'</td><td>'+a+'</td><td>'+b+'</td><td>'+(a===b?"Yes":"No")+'</td></tr>';
+  }
+  by("rows").innerHTML=rows;
+  by("tests").textContent=different.length?"Different at "+different.join(", ")+" mm.":"No difference on this grid.";
+}
+for(let e of document.querySelectorAll("input"))e.addEventListener("input",render);
+by("reset").onclick=()=>{for(let id of ["k","f","r","j"])by(id).value=by(id).defaultValue;render()};
+by("spare").onclick=()=>{by("a").value=39;by("b").value=52;by("limit").value=3;render()};
+render();
+</script></body></html>

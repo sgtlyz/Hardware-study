@@ -8,9 +8,11 @@ This is the first of a series of decisions about a wearable robot. You will foll
 
 **Start with [00 · The Nature of Engineering](Chapter00/Introduction.pdf)**, then open [01 · Measurement and Reality](Chapter01/README.md). The introduction takes about 25 minutes. The first studio can be completed on paper or with the included offline exercises. The examples use synthetic data. Claims about real performance require separate bench evidence.
 
+**Starting next term?** Nothing to buy or install in advance. Keep the folders together and start with the introduction. When you reach Chapter 08, save the sketch and the unedited release log with your rig. Chapter 09 also has a fresh paper case if you come back to the project after a break.
+
 ## Course map
 
-The six studios contain 27 chapters. **Chapters 01–08 and the first two studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+The six studios contain 27 chapters. **Chapters 01–09 and the first two studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 
@@ -42,7 +44,7 @@ Build a physical model and a learned predictor. Reserve a new installation for a
 
 | Chapter | Design task |
 |---|---|
-| 09 · Modeling Physical Systems | Choose a boundary and say which effects disappear outside it. |
+| [09 · Modeling Physical Systems](Chapter09/README.md) | Predict the first motion of a counterweight and test what its direction leaves open. |
 | 10 · Dynamics and Energy | Account for work, stored energy and dissipation over a cycle. |
 | 11 · Identification and Observability | Design a motion that separates two plausible parameter sets. |
 | 12 · Estimation and Prediction | Compare a state estimate with a forecast on a fresh run. |

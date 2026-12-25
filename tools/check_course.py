@@ -528,6 +528,83 @@ def check_tradeoffs():
     print("Chapter 08 limits, beam geometry, 64 independent offsets and review cases OK.")
 
 
+def check_modeling():
+    import runpy
+    import subprocess
+    import sys
+    folder = ROOT / "Chapter09"
+    program = folder / "model.py"
+    mod = runpy.run_path(str(program))
+    read, join, rows = mod["read"], mod["join"], mod["summarize"]
+    bounds, compare, diff = mod["bounds"], mod["compare"], mod["differences"]
+    train = read(folder / "public.csv")
+    extra = read(folder / "challenge.csv")
+    require(list(train) == list(extra) == ["spare"], "Spare setup name")
+    require({k[0] for k in train["spare"]} == {"B", "H"} and
+            {k[0] for k in extra["spare"]} == {"C"}, "Separate the held-out station")
+    data = join(train, extra)["spare"]
+    bh, c = rows(data, "BH"), rows(data, "C")
+    require(rows(train["spare"], "BH") == bh and len(train["spare"]) == 13 and
+            len(extra["spare"]) == 7, "Never edit a training record")
+    require(bounds(bh, 3) == ("BOUNDED", 33, 57) and
+            bounds(bh+c, 3) == ("BOUNDED", 40.5, 57), "Spare bounds")
+    require(compare(c, 39, 3) == "FAIL C50" and compare(c, 52, 3).startswith("consistent")
+            and compare(c, 39, 0).startswith("consistent"), "Conditional rejection")
+    require(diff(39, 52, 3) == [(50, "hold", "D"), (55, "U", "hold")]
+            and not diff(39, 39, 3), "Disagreement grid")
+    require(c[2][3] == {"out":"SSS", "back":"USS"} and c[2][4]=="UNRESOLVED",
+            "Preserve the lone U")
+    old = read(ROOT / "Chapter08" / "challenge.csv")
+    demo = rows(old["demo"], "BH")
+    require(bounds(demo, 3) == ("BOUNDED", 18, 42) and
+            bounds(rows(old["demo"], "BHC"), 3) == ("BOUNDED", 25.5, 42),
+            "Demo release bounds")
+    require(bounds(demo, 15)[0]=="CONFLICT" and bounds(demo, 14.5)[0]=="BOUNDED",
+            "Equality is a predicted hold")
+    for name in ("reversed", "changed"):
+        require(bounds(rows(old[name], "BHC"), 0)[0]=="CONFLICT", "Conflict at f=0")
+    v = {("B",35,"out"):"DDD", ("B",35,"back"):"UUU"}
+    require(bounds(rows(v, "B"), 0)[0]=="DISPUTED", "Opposite visits")
+    v[("B",35,"out")] = "SSS"
+    require(bounds(rows(v, "B"), 0)[0]=="OPEN", "Unresolved settings are inconclusive")
+    require(bounds(rows({("H",50,"out"):"DDD"}, "H"), 3) == ("OPEN",3,math.inf),
+            "One-sided bound")
+    for invalid in ({"wrong": extra["spare"]}, train, {"spare": data}):
+        try:
+            join(train, invalid)
+        except ValueError:
+            continue
+        raise ValueError("Invalid test file joined")
+    for x in (75,112.5,150):
+        for r in range(20,81,5):
+            for k in range(-10,76):
+                for f in (0,1.5,3,7.5,15):
+                    # Compare moments in N mm using an exactly representable weight.
+                    moment = .09375*r - .03125*x - .03125*k
+                    limit = .03125*f
+                    expected = "hold" if abs(moment)<=limit else ("U" if moment>0 else "D")
+                    require(mod["predict"](3*r-x,k,f)==expected, "Release sign or equality")
+    require(150**2-75**2+3*(55**2-30**2)==23250, "Inertia increment")
+    require(abs(mod["ratio"](12000)-1.4642)<.00005, "Timing illustration")
+    time = mod["interval"]
+    b = time((0,1),(6,7),60)
+    h = time((0,1),(9,10),60)
+    require(math.isclose(h[0]/b[1],8/7) and math.isclose(h[1]/b[0],2)
+            and time((0,1),None,60) is None, "Event bracket and missing crossing")
+    for func,args in [(time,((0,1),(2,3),0)),(time,((1,3),(2,4),60)),
+                      (mod["ratio"],(-1,)),(mod["predict"],(20,0,-1)),
+                      (mod["predict"],(20,math.nan,5))]:
+        try:
+            func(*args)
+        except ValueError:
+            continue
+        raise ValueError("Invalid model input accepted")
+    run = lambda *args: subprocess.check_output([sys.executable,str(program),*args], text=True)
+    require("C50  z=" not in run() and "FAIL C50" in run("--reveal"),
+            "CLI reveal boundary")
+    print("Chapter 09 training, reserved visits, 16770 signs, strict bounds and timing OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -541,3 +618,4 @@ if __name__ == "__main__":
     check_structure()
     check_materials()
     check_tradeoffs()
+    check_modeling()

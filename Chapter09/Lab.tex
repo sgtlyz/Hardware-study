@@ -1,0 +1,135 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 09 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 4}{Two drops, one strip}
+\tagg{1 \quad Draw the cut \quad / \quad 8 points}
+A colleague wants to know whether the stack can lift the long end. Another has found a torn tape tab. Put the boundary for the first request on the sketch. Beside it, redraw just the body you would use for the second. Show the forces, a possible resisting couple and the positive direction.
+
+\begin{center}\begin{tikzpicture}[x=.44mm,y=.44mm,>=stealth]
+\draw[blue,fill=blue!5](-90,-7.5) rectangle (155,7.5);
+\draw[ink,fill=white](0,0)circle(2.5);
+\node[below] at (0,-8){$O$};
+\foreach \x/\label in {75/B,112.5/C,150/H}{
+\draw[blue](\x,-4)--(\x,4);\node[below] at (\x,-8){$\label$};}
+\foreach \x in {30,40,50,60,70,80}{\draw[gray](-\x,7.5)--(-\x,1);}
+\foreach \x/\lab in {-30/{3m},75/m}{\draw[red,fill=red!10](\x,0)circle(9);\node[above] at (\x,10){$\lab$};}
+\end{tikzpicture}\end{center}
+\textbf{Setup name} \slot{31}\qquad Paper / pencil / mounted\qquad Date \slot{25}
+
+Use the Chapter 08 sketch or draw from the figure. Measure $r$ leftward and $x$ rightward in mm from $O$. The station centres are 75, 112.5 and 150 mm. The long end rises for positive rotation. State which interaction disappeared from your first drawing.
+\vspace{16mm}\blank
+\sub{Three ways to lose a term}
+Show why the reaction at O drops out of the moment equation. Explain why the joint couple stays. Then divide by the single coin's weight and subtract two zero-moment equations. Label what disappears at each step.
+\linespace
+\sub{A five-minute prediction}
+At B30 and H55 compute $z=3r-x$. Predict the initial directions for $K=30$ mm and $f=3$ mm. Name one quantity you still need before predicting a crossing time.
+\blank
+\run{Start on paper. If you already built the strip, retain its original sketch, raw log and contact mark. Use a new setup name for a different pivot, packet or mount.}
+
+\newpage
+\head{LAB \quad / \quad 2 of 4}{Two explanations for a drop}
+\tagg{2 \quad Turn a log into bounds \quad / \quad 10 points}
+These six settings come from the synthetic demo in Chapter 08. Fill in $z$ and the evidence column. A setting votes D or U only when every letter across its visits agrees. S means still or unclear within two seconds. Keep every letter.
+\begin{center}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{lrrllcc}
+\toprule Station & $x$ & $r$ & Out & Back & $z$ (mm) & Evidence\\\midrule
+B & 75 & 30 & DDD & DDD & \slot{15}&\slot{25}\\
+B & 75 & 35 & DSS & SSU & \slot{15}&\slot{25}\\
+B & 75 & 40 & UUU & UUU & \slot{15}&\slot{25}\\
+H & 150 & 55 & DDD & DDD & \slot{15}&\slot{25}\\
+H & 150 & 60 & SSS & USS & \slot{15}&\slot{25}\\
+H & 150 & 65 & UUU & UUU & \slot{15}&\slot{25}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{Write down the full set}
+A down requires $z<K-f$. An up requires $z>K+f$. The threshold $f$ is nonnegative. Shade the possible pairs and indicate which edges belong. On the right, give the allowable $K$ at $f=3$. Test $K=24$ and $36$ at that threshold.
+\begin{center}\begin{tikzpicture}[x=1.3mm,y=2.1mm,>=stealth]
+\draw[step=5,very thin,faint] (0,0) grid (50,20);
+\draw[->,blue] (0,0)--(54,0) node[right]{$K$};
+\draw[->,blue] (0,0)--(0,22) node[above]{$f$};
+\foreach \x in {0,10,...,50}{\node[below] at (\x,0){\small\x};}
+\foreach \y in {5,10,15,20}{\node[left] at (0,\y){\small\y};}
+\end{tikzpicture}\hfill\begin{minipage}[b]{.42\linewidth}Both axes in mm.\blank\blank\blank\vspace{7mm}\end{minipage}\end{center}
+\sub{Take the marks seriously}
+An engineer uses only the tail marks. She predicts up above 36 mm and down below 34 mm. Compare that rule to $K=30$, $f=3$ at B40, H40 and H55. Mark which comparison is still a proposal. Give an application where her simpler rule would suffice.
+\linespace
+\run{Try slides 16--19 after you have committed to a prediction. In the next case the strip has changed. Leave these fitted numbers here.}
+
+\newpage
+\head{LAB \quad / \quad 3 of 4}{A spare strip and a sealed test}
+\tagg{3 \quad Commission a prediction \quad / \quad 12 points}
+The spare strip has its own $K$. Use the synthetic records below or your own B and H log. Keep the two sources separate. A dash means the visit is missing.
+\begin{center}
+\begin{tabular}{lrll@{\qquad\qquad}lrll}
+\toprule Mark & $r$ & Out & Back & Mark & $r$ & Out & Back\\\midrule
+B & 30 & DDD & --- & H & 60 & DDD & DDD\\
+B & 35 & DDD & DDD & H & 65 & SSS & DSS\\
+B & 40 & DSS & SSU & H & 70 & UUU & UUU\\
+B & 45 & UUU & UUU & & & &\\\bottomrule
+\end{tabular}
+\end{center}
+\step{Before revealing C}{Use $f=3$ mm as a hypothesis. Determine the open interval for $K$. For the spare try 39 and 52 mm. For your rig choose two surviving values, if possible. Check each against all clear directions before using it. If the set is empty, show the two incompatible constraints and propose a repeat.}
+\blank
+\step{Ask for a rival}{Use Brief.md with an assistant, or exchange roles on paper. Let the builder see only B and H. Check one of its predictions by hand. Keep a record of one objection to its model or test.}
+\blank
+\step{Choose the radius}{Set $x=112.5$ mm. Find two radii where the answers differ on the 5 mm grid from 20 to 80. If none exist, change the proposed test. Write a rejection rule now. Cover the last two columns until you open the record.}
+\begin{center}\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{cccccc}\toprule
+$r$ & $z$ & First prediction & Second prediction & Out / back & Verdict\\\midrule
+\slot{10}&\slot{13}&\slot{23}&\slot{23}&\slot{26}&\slot{27}\\
+\slot{10}&\slot{13}&\slot{23}&\slot{23}&\slot{26}&\slot{27}\\\bottomrule
+\end{tabular}\end{center}
+My rejection rule \slot{115}
+\step{Reveal once}{Open Chapter09/challenge.csv or your reserved C record. Score every clear setting, retain mixed strings and revise the interval on a separate line. Give a second surviving value, or explain why none exists.}
+\linespace
+\run{No fresh record available? Use the spare. If you have seen its answers, label it a replay. Ask a reviewer to keep a new installation for the next independent test.}
+
+\newpage
+\head{LAB \quad / \quad 4 of 4}{The first 3.5 millimetres}
+\tagg{4 \quad Send a time record to dynamics \quad / \quad 10 points}
+Use the original demo pair B30 and H55. A predictor using only $z$ gives a time ratio of 1. For the inertia model use $J=J_0+x^2+3r^2$ with illustrative $J_0=12\,000$ mm$^2$. Assume equal nonzero net moments and nearly constant acceleration from rest.
+\[
+J_B=\slot{21}\qquad J_H=\slot{21}\qquad t_H/t_B\simeq\sqrt{J_H/J_B}=\slot{20}
+\]
+\sub{Choose a record}
+\step{Paper}{Use the constructed 60 fps example below. For release between frames $a,b$ and crossing between $c,d$, elapsed seconds lie in $[(c-b)/60,(d-a)/60]$. Compute the interval for the ratio using the two most conservative divisions.}
+\step{Optional physical test}{Use the mounted build from Chapter 08 with the post removed, both stops checked and all packets secure. Mark a point 100 mm to the right of O and a fixed line 3.5 mm below level. Verify a clear view and free travel with the empty arm. Film perpendicular to the panel. Release from level without a push. Stop if the box or pivot moves, anything comes loose or a stop interferes. Use only the dummy load.}
+\step{Record}{Alternate B30 and H55 for three pairs. Keep the clips and use frame timestamps if the rate varies. Record the last supported and first free frames, then the last frame above and the first at or below the line. Keep a missing crossing open. Use a separate sheet for repeats. Skip timing on the pencil balance.}
+\begin{center}\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{llccc}
+\toprule Source & Setting & Release & Crossing & Elapsed (s)\\\midrule
+Synthetic & B30 & $[0,1]$ & $[6,7]$ & \slot{25}\\
+Synthetic & H55 & $[0,1]$ & $[9,10]$ & \slot{25}\\
+Your rig & B30 & \slot{20} & \slot{20} & \slot{25}\\
+Your rig & H55 & \slot{20} & \slot{20} & \slot{25}\\\bottomrule
+\end{tabular}\end{center}
+\sub{Decision note}
+Give both forecasts, the interval you found and a reason to distrust it. Separate the evidence for balancing a stationary arm from the evidence for reversing it. Name a test that would make you change your recommendation to Mara.
+\linespace
+\run{Carry forward the setup sketch, raw visits, time brackets and units, initial $(\theta,\omega)$, settings, unknowns and a competing prediction. Keep synthetic work clearly marked.}
+\end{document}
