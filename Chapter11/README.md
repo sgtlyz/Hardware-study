@@ -57,4 +57,4 @@ For another case use `--folder path/to/case` with the same filenames, units, res
 - Slide 1 shows [Dual Trace Oscilloscope](https://commons.wikimedia.org/wiki/File:Dual_Trace_Oscilloscope.jpg), Santhosh Notagar99, 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The included preview is resized for the lecture. The scope illustrates a bench instrument. It did not supply the data.
 - Slide 10 reuses the [exposed potentiometer](https://commons.wikimedia.org/wiki/File:Single-turn_potentiometer_with_internals_exposed,_oblique_view.jpg) from Chapter 01, Junkyardsparkle, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
-[Lecture source](Identification.tex) · [Lab source](Lab.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)
+[Next chapter · Estimation and Prediction](../Chapter12/README.md) · [Lecture source](Identification.tex) · [Lab source](Lab.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)

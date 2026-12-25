@@ -1,0 +1,64 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 12 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{RESERVED \quad / \quad LAB PAGE 5}{The second stroke}
+\tagg{Open after signing}Use a sheet of paper to cover the reference column until you have written the calls. The first three angle columns are the frozen predictions for the target time. All angles are in degrees and all times are in milliseconds.
+
+\begin{center}
+{\renewcommand{\arraystretch}{1.40}
+\begin{tabular}{@{}rrr|rrr|r@{}}\toprule
+$q$ & Age & Target & Hold & Average & Kalman & Reference\\\midrule
+1 & 1 & 8 & $-0.40000$ & $-0.40000$ & $-0.40000$ & $-0.29000$ \\
+5 & 1 & 12 & $-0.36500$ & $-0.39125$ & $-0.32375$ & $-0.23000$ \\
+9 & 1 & 16 & $-0.27000$ & $-0.36094$ & $-0.16891$ & $-0.17000$ \\
+13 & 5 & 20 & $-0.27000$ & $-0.36094$ & $-0.10993$ & $-0.11000$ \\
+17 & 1 & 24 & $-0.16000$ & $-0.28896$ & $-0.04968$ & $-0.05000$ \\
+21 & 1 & 28 & $-0.12000$ & $-0.24672$ & $-0.00007$ & $-0.05000$ \\
+25 & 1 & 32 & $-0.03500$ & $-0.19379$ & $+0.08042$ & $-0.11000$ \\
+29 & 5 & 36 & $-0.03500$ & $-0.19379$ & $+0.14318$ & $-0.17000$ \\
+33 & 9 & 40 & $-0.03500$ & $-0.19379$ & $+0.20593$ & $-0.23000$ \\
+37 & 1 & 44 & $-0.18000$ & $-0.19034$ & $-0.14712$ & $-0.29000$ \\
+41 & 1 & 48 & $-0.22500$ & $-0.19901$ & $-0.24917$ & $-0.35000$ \\
+45 & 5 & 52 & $-0.22500$ & $-0.19901$ & $-0.27907$ & $-0.41000$ \\
+49 & 1 & 56 & $-0.33500$ & $-0.25288$ & $-0.43022$ & $-0.47000$ \\
+53 & 1 & 60 & $-0.43500$ & $-0.29841$ & $-0.53893$ & $-0.53000$ \\
+57 & 1 & 64 & $-0.46000$ & $-0.33881$ & $-0.58964$ & $-0.59000$ \\
+
+\bottomrule
+\end{tabular}}
+\end{center}
+\sub{What arrived}
+The readings and arrival times match the practice stroke through the 25 ms decision. The readings stamped 28 and 32 ms never arrive. At 37 ms the next reading is $-0.180^\circ$ at stamp 36. At 45 ms the packet stamped 44 is still on its way.
+
+For the display sketch, the Kalman estimates of the present at 25 and 33 ms are $-0.02941^\circ$ and $+0.09611^\circ$. At both deadlines the newest available reading is $-0.035^\circ$ at stamp 24.
+
+\sub{How to score}
+Circle the withheld calls. Sum all fifteen squared errors for each method, divide by fifteen and take the square root. Keep the largest absolute error separately. Compare issued signs against the final column. Printed predictions are rounded to five decimal places. Report errors to three decimals on paper.
+
+\run{Synthetic reference. The first stroke was at $+0.070^\circ$ at 32 ms. Keep this second stroke as a distinct test.}
+\end{document}

@@ -88,9 +88,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 21–23.** [MathWorks, resid](https://www.mathworks.com/help/ident/ref/resid.html). Compare the documentation’s one-step prediction errors with our simulation from a reset. Work out the 220 ms row once with the last displayed value and once with the model’s own prediction. Explain why the two diagnostic plots in the lab cannot establish statistical independence. No MATLAB installation is needed.
 - **Slides 24–27.** [MIT 6.241J, Dynamic Systems and Control, Chapter 24, §24.3](https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/2f03f88e1a714f3ccdb0b7b3f05a2c55_MIT6_241JS11_chap24.pdf). Apply the discrete-time observability test to the angle and velocity pair. Add an unknown constant sensor zero and exhibit a vector in the null space. Return to the two pencil lines and explain why the binary crossing record needs a different observation rule.
 
+## 12 · Estimation and Prediction
+
+- **Slides 4–6 and 22–23.** [Simo Särkkä and Lennart Svensson, Bayesian Filtering and Smoothing, second edition, Chapters 1 and 6, especially §6.3](https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf). Write the conditioning information for the three angles issued at 25 ms. Then write what a retrospective smoother could use to revise the estimate at stamp 24. Identify the extra assumptions needed to interpret an error covariance probabilistically.
+- **Slides 7–10.** [Hyndman and Athanasopoulos, Forecasting: Principles and Practice, Chapter 8, simple exponential smoothing](https://otexts.com/fpp3/exponential-smoothing.html). Relate the flat forecast to a display repeating its last average. Derive the ramp lag and explain why gains that work well on a stationary segment can cost a late call on the final edge.
+- **Slides 12–21.** [MIT 2.160, Identification, Estimation, and Learning, Lectures 5 and 6](https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/pages/lecture-notes/). Trace one innovation through both components of the state. Match the covariance derivation in [Lecture 5](https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/52d79e15e4d3aa1add2641f941241070_lecture_5.pdf) to the 4 ms update. Identify a noise correlation that would invalidate the gain used here.
+- **Slides 27–32.** [Hyndman and Athanasopoulos, Chapter 5, time series cross-validation](https://otexts.com/fpp3/toolbox.html). Compare rolling forecast origins with our fifteen deadlines. Our coefficients stay fixed, and a sample stamped before a deadline can still be unavailable. Use the 12 ms packet to show what a split by timestamp alone would miss.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 12–27.
+These are starting points for Chapters 13–27.
 
 - **III · Modeling.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Choose an experiment that informs the dynamics you care about and hold a second trial out for evaluation.
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.

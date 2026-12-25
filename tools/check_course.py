@@ -822,6 +822,136 @@ def check_identification():
     print("Chapter 11 fixture, recorder predictions, trial separation and timing budget OK.")
 
 
+def check_estimation():
+    """Reconstruct both strokes and test causality, scoring and the printed trial."""
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT / "Chapter12"
+    code = folder / "estimate.py"
+    m = runpy.run_path(str(code))
+    read, replay, score = (m[k] for k in ("read","replay","score"))
+    pkt, forecast, decision = (m[k] for k in ("Packet","forecast","decision"))
+
+    def near(x,y,tol=1e-8):
+        require(abs(x-y) <= tol, f"Estimation mismatch {x} vs {y}")
+
+    def reject(fn,*args):
+        try:
+            fn(*args)
+        except ValueError:
+            return
+        raise ValueError("Invalid estimation input accepted")
+
+    def angle(t,turn):
+        correction = 0.
+        if turn and t>25:
+            correction = .0075*(t-25)**2 if t<27 else .030*(t-26)
+        return -.410+.015*t-correction
+
+    noise = [10,-15,20,-15,10,-10,15,-15,20,-10,5,-15,15,-25,10,-5,15]
+    expected = [
+        [(0.02232,0.02921,0.12625,0.17500,13,1),(.14793,.16182,.26249,.34794,12,4),
+         (.00748,.00928,.03821,.11000,14,0)],
+        [(.03044,.03836,.12933,.19500,12,0),(.10131,.11037,.17951,.25119,14,0),
+         (.05827,.06938,.16272,.43593,13,2)]]
+    bench = (folder/"Bench.html").read_text(encoding="utf-8")
+    data = json.loads(bench.split("const data=",1)[1].split(";",1)[0])
+    require("challenge.csv" not in bench and len(data)==17, "Practice only")
+    logs = []
+    for turn,run in enumerate(["practice","challenge"]):
+        name,packets,ref = read(folder/(run+".csv"))
+        require(name==run and len(ref)==34, "Stroke identity and duration")
+        complete = []
+        for i,e in enumerate(noise):
+            t = 4*i
+            near(ref[t],angle(t,turn))
+            near(ref[t+1],angle(t+1,turn))
+            complete.append(pkt(t,t+(3 if t in (12,44) else 1),round(angle(t,turn)+e/1000,4)))
+            if not turn:
+                require(data[i]==[*complete[-1],ref[t]], "Offline replay data")
+        lost = [v for v in complete if v.stamp not in (28,32)]
+        require(packets==(lost if turn else complete), "Packet generation")
+        log = replay(packets,64)
+        logs.append(log)
+        require(list(log)==list(range(0,60,4)), "Decision count")
+        for model,wanted in zip(("hold","average","kalman"),expected[turn]):
+            for a,b in zip(score(log,ref,model),wanted):
+                near(a,b,.0000051)
+        for drop,source in enumerate((complete,lost)):
+            candidate = replay(source,64)
+            vals = score(candidate,ref,"kalman")
+            near(vals[2],((.03821,.03838),(.12110,.16272))[turn][drop],.0000051)
+            near(vals[3],((.11000,.11000),(.23230,.43593))[turn][drop],.0000051)
+            wrong = [t+1 for t,r in candidate.items() if r["kalman"].call=="past" and ref[t+8]<=0]
+            require(wrong==([25,29] if turn else []), "Wrong-side events")
+        if not turn:
+            practice = packets
+            first = lambda pred: next(t+1 for t,v in log.items() if pred(t,v)>0)
+            require([first(lambda t,v:ref[t+1]),first(lambda t,v:v["hold"].now),
+                     first(lambda t,v:v["average"].now)]==[29,33,41], "Crossing order")
+
+    straight,turn = logs
+    require(all(straight[t]==turn[t] for t in range(0,25,4)), "Common history")
+    near(straight[4]["kalman"].now,-.36492565)
+    near(straight[12]["kalman"].ahead,-.10992717,.000001)
+    near(straight[24]["kalman"].ahead,.080418899)
+    require(turn[32]["kalman"].age==9 and turn[32]["kalman"].call=="wait", "Stale peak")
+    near((angle(32,False)-angle(32,True))/2,.09)
+    near((.25-.06-.04-.05)/20,.005)
+    require(decision(.04,5)=="wait" and decision(-.04,5)=="wait" and
+            decision(.041,5)=="past" and decision(-.041,6)=="wait", "Rule boundaries")
+
+    # Perturb only undelivered data. A new replay must preserve each published prefix.
+    for t in straight:
+        future = [p._replace(y=p.y+1) if p.arrival>t+1 else p for p in practice]
+        require(replay(future,64)[t]==straight[t], "Lookahead")
+    early = replay([p._replace(arrival=p.stamp+1) for p in practice],64)
+    require(early[12]!=straight[12] and early[16]==straight[16], "Late packet correction")
+    near(early[12]["kalman"].ahead,-.13260564)
+    reject(forecast,12,practice[:4])
+    reject(forecast,12,[practice[0]]*2)
+
+    # A new motionless trace with a gap must preserve its level.
+    still = [pkt(t,t+1,.123) for t in range(0,65,4) if t not in (8,12)]
+    fixed = replay(still,64)
+    for decisions in fixed.values():
+        for value in decisions.values():
+            near(value.ahead,.123)
+    require(all(v.call=="wait" for v in fixed[12].values()),"Missing packet expiry")
+    state = m["State"](-.4,0,.0004,0,100)
+    for p in practice[1:7]:
+        state = m["correct"](m["advance"](state),p.y)
+        require(state.p*state.u >= state.c**2 and state.p>0, "Posterior covariance")
+    near(math.sqrt(m["advance"](m["advance"](state)).p),.0317589893)
+    trial = (folder/"Trial.tex").read_text(encoding="utf-8")
+    lines = [l for l in trial.splitlines() if re.match(r"^\d+ & ",l)]
+    require(len(lines)==15, "Printed trial length")
+    for t,line in zip(turn,lines):
+        cols = line.rstrip(" "+chr(92)).replace("$","").split(" & ")
+        values = [t+1,turn[t]["kalman"].age,t+8]+[turn[t][k].ahead for k in m["MODELS"]]+[ref[t+8]]
+        require(len(cols)==len(values),"Printed trial columns")
+        for a,b in zip(cols,values):
+            near(float(a),b,.0000051)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp)/"practice.csv"
+        path.write_bytes((folder/"practice.csv").read_bytes())
+        cmd = [sys.executable,str(code)]
+        out = subprocess.check_output(cmd+["--folder",tmp,"--trace"],text=True)
+        require("practice / 15" in out and "challenge" not in out,"Unopened second file")
+        require("challenge / 15" in subprocess.check_output(cmd+["--reveal"],text=True),"Reveal")
+        rows = path.read_text(encoding="utf-8").splitlines()
+        for bad in [rows[2].replace(",4,",",8,"), rows[2].replace(",5,",",3,"),
+                    rows[2].replace(",5,",",,"),rows[2].replace("practice","other"),
+                    rows[2].replace("-0.3650","nan"),rows[2]+",extra"]:
+            path.write_text("\n".join([rows[0],rows[1],bad,rows[3]]),encoding="utf-8")
+            reject(read,path)
+    print("Chapter 12 Kalman recursion, deadlines, controlled trials and printed scores OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -838,3 +968,4 @@ if __name__ == "__main__":
     check_modeling()
     check_energy()
     check_identification()
+    check_estimation()
