@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One release, two layouts · Hardware Systems 13</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f2;color:#142c3d;margin:0;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1070px,94%);margin:0 auto;padding:24px 0 40px}
+header,section,article,footer{padding:18px 22px}header{padding-left:0}
+h1,h2,p{margin:0 0 .65rem}h1{font:normal clamp(29px,4vw,45px)/1.14 Georgia,serif;margin-top:8px}
+h2{font-size:18px}small,.sub{font-size:14px;color:#445b68}.cap{font-weight:700;letter-spacing:1.6px;font-size:12px;color:#1555bb}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.12fr);gap:16px;align-items:start}
+section,article{background:white;border:1px solid #dce4e7;border-top:3px solid #142c3d}
+article{border-top-color:#1555bb}label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}output{float:right;color:#1555bb;font-variant-numeric:tabular-nums}select,button{font:inherit;color:inherit;background:white;padding:6px 12px;border:1px solid #9dacb4}select{width:100%}button{cursor:pointer;background:#142c3d;color:white;border:none;margin-top:6px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c06919}
+input[type=range]{width:100%;margin:4px 0 0;accent-color:#1555bb}form>div{padding:12px 0;border-top:1px solid #dfebef}form>div:first-child{border:0}
+svg{width:100%;display:block}table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;border-bottom:1px solid #dce4e7}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#435b66}
+tr:last-child{font-weight:bold;background:#f3f8ff}.hot{font-weight:650;color:#a93716}.dry{color:#1555bb}.joint{color:#087560}
+.key{display:flex;flex-wrap:wrap;gap:5px 22px;font-size:14px;font-weight:600}
+.note{padding:13px 0 0;font-size:15px}footer{padding-left:0;max-width:80ch}
+summary{cursor:pointer;color:#1555bb;font-weight:600}details p{margin-top:9px}
+@media(max-width:740px){.grid{display:block}section,article{padding:14px;margin-bottom:12px}header{padding-top:0}form>div{padding:9px 0}table{font-size:13px}th,td{padding:6px 2px}.key{font-size:13px;gap:4px 12px}}
+</style></head>
+<body>
+<main>
+<header><div class="cap">HARDWARE SYSTEMS &nbsp; / &nbsp; 13 &nbsp; · &nbsp; SIMULATION</div>
+<h1>One release, two layouts</h1>
+<p>Start at B30. Double the step count, then move the payload to H. The gravity moment stays the same.</p>
+<div class="sub">Offline experiment for lab page 3 and later. Every value here is calculated. No trial records are loaded.</div></header>
+<div class="grid">
+<section>
+<h2>Release settings</h2>
+<form id="controls">
+<div><label for="station">Payload station</label>
+<select id="station"><option value="B">B · 75 mm</option><option value="H">H · 150 mm</option></select></div>
+<div><label for="arm">Gravity arm d <output id="dval"></output></label>
+<input type="range" id="arm" min="6" max="21" step=".5" value="15">
+<div id="geom" class="sub"></div></div>
+<div><label for="steps">Forward Euler steps</label>
+<select id="steps"><option>4</option><option>8</option><option selected>16</option><option>19</option><option>32</option><option>64</option><option>128</option></select>
+<small>Only the Euler row changes.</small></div>
+<div><label for="drag">Drag β <output id="bval"></output></label>
+<input id="drag" type="range" min="0" max="120000" step="1000" value="0">
+<small>Only the virtual joint changes.</small></div>
+<div><label for="clock">Readout <output id="tval"></output></label>
+<input type="range" id="clock" min="76" max="84" value="80">
+<small>Move the camera mark on P. The scored horizon stays at 80 ms.</small></div>
+<button type="reset">Reset to B30</button>
+</form>
+</section>
+<article>
+<h2 id="name">Drop of the 100 mm dot</h2>
+<div class="key"><span class="dry">— P · dry</span><span class="joint">– – Virtual joint</span><span class="hot">··· 1.90 mm flag</span></div>
+<svg viewBox="0 0 560 284" id="plot" role="img" aria-label="Predicted drop over time in milliseconds"></svg>
+<table aria-label="Predictions at 80 milliseconds"><thead><tr><th>Model at 80 ms</th><th>Drop (mm)</th><th>Flag</th></tr></thead><tbody id="results"></tbody></table>
+<div class="note" id="note" role="status"></div>
+</article>
+</div>
+<footer>
+<h2>Try to separate the errors</h2>
+<p>At B30 set the readout to 76 ms. Write down the early reading. Return to 80 ms and increase the drag until the virtual joint lands near that value. A single dot in a video could support either story. What else would you want in the frame?</p>
+<details><summary>Equations and limits</summary>
+<p>Distances are in mm and time in seconds. Release from rest at level. Take positive angle s in radians, right end down. The left stack follows r = (30 + x − d)/3 so you can change station at fixed d. J = 12000 + x² + 3r² in mm². The range of d keeps this model on its moving branch.</p>
+<p>P(t) = 50 × 9810 (d − 2)t²/J. Forward Euler uses the old speed at every step, giving P(0.08)(1 − 1/N). The line L and gain G use the four training rows and stay fixed throughout.</p>
+<p>The virtual joint follows J s″ = 9810(d cos s − 2) − β s′. Classical RK4 with 256 steps per 80 ms gives the dot height change 100 sin s. Even at zero drag the two curves differ slightly. The graph extends to 84 ms for the clock exercise only.</p>
+<p>This calculation presumes free motion and ignores contact. A flag means inspect the layout. It supplies no command to a device.</p>
+</details>
+</footer></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), fmt=(n,k=4)=>n.toFixed(k);
+const flag=v=>v>=1.90;
+function joint(d,j,b,ms){
+  const n=Math.max(1,Math.ceil(ms*3.2)), h=ms/1000/n;
+  let s=0,v=0;
+  const a=(q,w)=>(9810*(d*Math.cos(q)-2)-b*w)/j;
+  for(let i=0;i<n;i++){
+    const a1=a(s,v),v2=v+h*a1/2,a2=a(s+h*v/2,v2);
+    const v3=v+h*a2/2,a3=a(s+h*v2/2,v3),v4=v+h*a3,a4=a(s+h*v3,v4);
+    s+=h*(v+2*v2+2*v3+v4)/6;
+    v+=h*(a1+2*a2+2*a3+a4)/6;
+  }
+  return 100*Math.sin(s);
+}
+function paint(){
+ const station=el("station").value, x=station==="B"?75:150, d=+el("arm").value;
+ const r=(30+x-d)/3,j=12000+x*x+3*r*r,n=+el("steps").value,b=+el("drag").value,t=+el("clock").value;
+ const dry=ms=>3139.2*(d-2)/j*(ms/80)**2, run=ms=>joint(d,j,b,ms);
+ const p=dry(80),e=p*(1-1/n),q=run(80);
+ el("dval").textContent=fmt(d,1)+" mm";
+ el("geom").textContent="r = "+fmt(r,3)+" mm · J = "+fmt(j,1)+" mm²";
+ el("bval").textContent=b.toLocaleString("en-US")+" mm²/s";
+ el("tval").textContent=t+" ms";
+ el("name").textContent="Station "+station+" · 100 mm dot";
+ const X=m=>49+5.8*m,Y=v=>238-v*60;
+ let svg='<g font-family="system-ui" font-size="15" fill="#445b68"><text x="10" y="18">mm down</text>';
+ for(const v of [0,1,2,3]){
+  svg+='<path stroke="#dbe3ea" d="M49 '+Y(v)+'h487"/><text x="25" y="'+(Y(v)+5)+'">'+v+'</text>';
+ }
+ for(const m of [0,20,40,60,80]){
+  svg+='<text text-anchor="middle" x="'+X(m)+'" y="262">'+m+(m===80?' ms':'')+'</text>';
+ }
+ svg+='<path stroke="#a93716" stroke-width="2" stroke-dasharray="2 4" d="M49 '+Y(1.9)+'h487"/>';
+ svg+='<path stroke="#b1c3cc" d="M'+X(80)+' 28V238"/>';
+ for(const [fun,c,dash] of [[dry,"#1555bb",""],[run,"#087560","8 5"]]){
+  let path="";
+  for(let m=0;m<=84;m++)path+=(m?"L":"M")+X(m)+" "+Y(fun(m));
+  svg+='<path d="'+path+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-dasharray="'+dash+'"/>';
+ }
+ svg+='<path stroke="#142c3d" stroke-dasharray="4 4" d="M'+X(t)+' '+Y(dry(t))+'V238"/><circle cx="'+X(t)+'" cy="'+Y(dry(t))+'" r="5" fill="white" stroke="#1555bb" stroke-width="3"/></g>';
+ el("plot").innerHTML=svg;
+ const rows=[["P · dry",p],["Euler · "+n+" steps",e],["L · fitted line",-.31762372881355927+.14125254237288135*d],["G · fitted gain",.8905789681938622*p],["Virtual joint",q]];
+ el("results").innerHTML=rows.map(([name,val])=>"<tr><td>"+name+"</td><td>"+fmt(val)+"</td>"+(flag(val)?'<td class="hot">Yes</td>':'<td>No</td>')+"</tr>").join("");
+ el("note").textContent="Camera on P at "+t+" ms reads "+fmt(dry(t))+" mm. Euler loses "+fmt(p-e)+" mm at 80 ms. "+(flag(p)!==flag(e)?"The integration step changes the flag.":"Euler and P give the same flag.")+" The virtual joint travels "+fmt(p-q)+" mm less than P.";
+}
+el("controls").addEventListener("input",paint);
+el("controls").addEventListener("change",paint);
+el("controls").addEventListener("reset",()=>setTimeout(paint,0));
+paint();
+</script>
+</body></html>

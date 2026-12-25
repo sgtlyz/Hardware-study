@@ -952,6 +952,156 @@ def check_estimation():
     print("Chapter 12 Kalman recursion, deadlines, controlled trials and printed scores OK.")
 
 
+def check_simulation():
+    """Verify the synthetic release, decision rule, printed trial and a new mount."""
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT / "Chapter13"
+    code = folder / "transfer.py"
+    prior = sys.dont_write_bytecode
+    old_module = sys.modules.pop("transfer", None)
+    sys.path.insert(0, str(folder))
+    try:
+        sys.dont_write_bytecode = True
+        m = runpy.run_path(str(code))
+        lab = runpy.run_path(str(folder / "explain.py"))
+    finally:
+        sys.path.pop(0)
+        sys.modules.pop("transfer", None)
+        if old_module is not None:
+            sys.modules["transfer"] = old_module
+        sys.dont_write_bytecode = prior
+
+    def near(value, expected, tolerance=1e-8):
+        require(abs(value-expected) <= tolerance, f"Release check {value} vs {expected}")
+
+    def reject(fn, *args):
+        try:
+            fn(*args)
+        except ValueError:
+            return
+        raise ValueError("Accepted invalid release input")
+
+    geometry, p, row = (m[k] for k in ("geometry", "physical", "Row"))
+    simulate, factor = lab["simulate"], lab["factor"]
+    near(.0025*9.81*(.015+.003)*1000, .44145)
+    for station, radius, j, torque, drop in [
+            ("B", 30, 20325, -13.3026814, 2.0078524),
+            ("H", 55, 43575, -28.5197708, .93653701)]:
+        require(geometry(station, radius) == (15, j), "Matched gravity moment")
+        near(.0025e-6*j*(-math.pi/6)/.002*1000, torque, 1e-7)
+        near(p(station, radius), drop)
+    dry = p("B", 30)
+    near(dry*(.076/.080)**2, 1.81208679)
+    near(p("B", 30.5), 1.76828184)
+    require(math.ceil(dry/(dry-1.9)) == 19, "Euler decision boundary")
+    for n in (4, 8, 16, 19, 32):
+        h = .08/n
+        a = 9810*13/20325
+        near(100*sum(i*h*a*h for i in range(n)), dry*(1-1/n))
+
+    model, learn, select, winner = m["prepare"](folder)
+    require((len(learn), len(select), winner) == (4, 3, "G"), "Selection")
+    for v, expected in zip(model, [-.3176237288, .1412525424, .8905789682]):
+        near(v, expected)
+    groups = m["reserved"](folder, select)
+    control = groups["A", "layout", "H"]
+    fresh = groups["R", "transfer", "B"] + groups["R", "transfer", "H"]
+    require(len(fresh) == 6 and len(control) == 3, "Keep controls out of R")
+    for records, scores in [
+            (select, [(.22393,.30045,1), (.00700,.01096,0), (.00218,.00306,0)]),
+            (control, [(.05090,.06821,0), (.92767,1.23,1), (.05385,.07130,0)]),
+            (fresh, [(.01766,.03285,0), (.63889,1.16890,2), (.15816,.26679,1)])]:
+        result = m["scores"](model, records)
+        for name, expected in zip(("P", "L", "G"), scores):
+            for actual, goal in zip(result[name], expected):
+                near(actual, goal, .0000051)
+    require(not m["passes"](result[winner]) and m["passes"](result["P"]), "Signed verdict")
+    require(m["passes"]((0, .25, 0)) and not m["passes"]((0, .25, 1)), "Two criteria")
+    line = m["Fit"](1.90, 0, 1)
+    require(m["scores"](line, [row("H", 55, 1.8999)])["L"][2] == 1, "Inclusive line")
+    require(m["scores"](line, [row("H", 55, 1.90)])["L"][2] == 0, "Tie at line")
+
+    def value(rows, station, r):
+        return next(w.target for w in rows if w.station == station and w.radius == r)
+    b, h = value(select, "B", 30), value(control, "H", 55)
+    near((b-h)/2, .4516)
+    near((value(fresh, "B", 30)-b)-(value(fresh, "H", 55)-h), .1496)
+    for records, drag in [(learn+select+control, 90000), (fresh, 9000)]:
+        for w in records:
+            y = simulate(w.station, w.radius, drag)
+            near(y, w.target, .00005001)
+            near(y, simulate(w.station, w.radius, drag, 512), 1e-10)
+    near(factor(0), 1)
+    near(factor(1e-7), 1-1e-7/3)
+    near(factor(7200/20325), .891677, .000001)
+    near(factor(7200/43575), .947125, .000001)
+    near(simulate("B", 30, 90000, 4), 1.7902392583)
+    require(simulate("B", 30, 120000) < 1.90 < simulate("B", 30, 0), "Drag sweep")
+
+    trial = (folder/"Trial.tex").read_text(encoding="utf-8")
+    lines = [s for s in trial.splitlines() if re.match(r"^[AR] & [BH] & ", s)]
+    require(len(lines) == 9, "Reserved print count")
+    for k, (s, w) in enumerate(zip(lines, control+fresh)):
+        cols = s.rstrip(" "+chr(92)).split(" & ")
+        require(len(cols) == 8 and cols[:2] == ["A" if k < 3 else "R", w.station], "Printed setup")
+        pred = m["predict"](model, w.station, w.radius)
+        vals = [w.radius, geometry(w.station,w.radius)[0], pred["P"], pred["L"], pred["G"], w.target]
+        for actual, expected in zip(cols[2:], vals):
+            near(float(actual), expected, .0000051)
+
+    reject(geometry, "C", 45)
+    reject(geometry, "B", 34)
+    reject(geometry, "H", float("nan"))
+    reject(m["fit"], [row("B", 30, 1), row("H", 55, .8)])
+    reject(simulate, "B", 30, -1)
+    reject(simulate, "B", 30, 1, 0)
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        cmd = [sys.executable, "-B", str(code), "--folder", tmp, "--trace"]
+        for filename in ("fit.csv", "select.csv"):
+            (base/filename).write_bytes((folder/filename).read_bytes())
+        out = subprocess.check_output(cmd, text=True)
+        require("Locked by selection RMSE: G" in out and "R both" not in out, "No reveal by default")
+        trialfile = base/"challenge.csv"
+        raw = (folder/"challenge.csv").read_text(encoding="utf-8")
+        trialfile.write_text(raw, encoding="utf-8")
+        out = subprocess.check_output(cmd+["--reveal"], text=True)
+        require("Locked transfer: G FAIL" in out, "Original selection retained")
+        for bad in (raw.replace(",R,", ",A,"), raw.replace(",57.0,", ",56.5,", 1)):
+            trialfile.write_text(bad, encoding="utf-8")
+            reject(m["reserved"], base, select)
+        path = base/"fit.csv"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for bad in (lines[1], lines[2].replace("31.0","33.0"), lines[2]+",extra",
+                    lines[2].replace("synthetic","bench"), lines[2].replace("1.3662","nan"),
+                    lines[2].replace("1.3662","3.5")):
+            path.write_text("\n".join([lines[0], lines[1], bad]), encoding="utf-8")
+            reject(m["read"], path)
+        path.write_text("\n".join(lines).replace("31.0","30.0"), encoding="utf-8")
+        reject(m["prepare"], base)
+
+        # Unseen radii and a different synthetic law with an exact common gain.
+        def block(mount, run, station, radii):
+            return [f"synthetic,{mount},{run},{run}{station}{i},{station},{r},{.8*p(station,r)}"
+                    for i, r in enumerate(radii)]
+        train = block("A", "fit", "B", [32.5, 31.5, 28.5])
+        radii = [32, 30.5, 29.5]
+        other = [r+25 for r in radii]
+        test = block("A", "layout", "H", other) + block("R", "transfer", "B", radii)
+        test += block("R", "transfer", "H", other)
+        for name, records in [("fit", train), ("select", block("A", "select", "B", radii)),
+                              ("challenge", test)]:
+            (base/(name+".csv")).write_text("\n".join([lines[0]]+records), encoding="utf-8")
+        near(m["prepare"](base)[0].gain, .8)
+        out = subprocess.check_output(cmd+["--reveal"], text=True)
+        require("Locked transfer: G PASS" in out, "New release data")
+    print("Chapter 13 impulse, fits, simulation, printed trial and transfer checks OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -969,3 +1119,4 @@ if __name__ == "__main__":
     check_energy()
     check_identification()
     check_estimation()
+    check_simulation()

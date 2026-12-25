@@ -1,0 +1,427 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 13 | Simulation and Reality}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}13\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\begin{document}
+% 01
+\begin{frame}[plain,c]
+\begin{minipage}{.42\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 13\par}
+\vspace{6mm}
+{\fontsize{22}{26}\selectfont\bfseries Simulation\\and Reality\par}
+\vspace{5mm}
+{\large Studio III \quad / \quad Project 01\par}
+\vspace{6mm}
+A model airplane separates from its carrier. A scientist watches the first part of the drop. That brief interval was worth building an entire experiment around.
+\end{minipage}\hfill
+\begin{minipage}{.55\linewidth}
+\includegraphics[width=\linewidth]{release.jpg}\par
+{\scriptsize\color{gray}\href{https://commons.wikimedia.org/wiki/File:North_American_X-15_Model_-_GPN-2000-001882.jpg}{NASA Langley. A 1:20 scale X-15 release test. Image GPN-2000-001882, public domain.} Our tabletop records are synthetic.}
+\end{minipage}
+\end{frame}
+\topic{The motion we put into the computer}
+% 02
+\slide{A pencil turns around in two milliseconds}{
+\pair{
+\includegraphics[width=\linewidth]{../Chapter12/drawing.jpg}
+}{
+In Chapter 12 the second pencil stroke fooled the preview. Its velocity went from $+15\dg/\mathrm{s}$ to $-15\dg/\mathrm{s}$ between 25 and 27 ms.
+\sepv
+We prescribed those velocities in a file. We never asked the four-coin arm to produce them.
+}
+\sepv
+Mara's builder now wants to use that failure as a reason to change the joint. Before accepting the diagnosis I would calculate the torque the motion requires.
+}{\href{https://commons.wikimedia.org/wiki/File:Drafting_board_with_T_Square.jpg}{Drafting board, Michael Holley, public domain.} For this calculation only, identify the angle in the file with the arm angle. No mechanical coupling was demonstrated.}
+% 03
+\slide{What the reversal would cost}{
+Let positive rotation move the right end down. At the compact setting B30, Chapter 10 gave $I=5.08125\times10^{-5}\ \mathrm{kg\,m^2}$, using a 2.5 g coin. Integrate $I\dot\omega=\tau_{\rm net}$.
+\eqn{\bar\tau_{\rm net}=I\frac{\Delta\omega}{\Delta t},\qquad
+\frac{\Delta\omega}{\Delta t}=\frac{-30\pi/180}{0.002}=-261.80\ \mathrm{rad/s^2}.}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Setting & $I$ in $\mathrm{kg\,m^2}$ & Mean net torque in $\mathrm{mN\,m}$\\\midrule
+B30 & $5.08125\times10^{-5}$ & $-13.30$\\
+H55 & $1.089375\times10^{-4}$ & $-28.52$\\\bottomrule
+\end{tabular}
+\end{center}
+The kinetic energy at the two endpoints is the same. The angular impulse is substantial.
+}{The calculation assumes fixed inertia about a fixed pin. Mean net torque is a requirement on the sum of all moments. It does not size a motor.}
+% 04
+\slide{A generous bound still falls short}{
+At both settings the gravity arm is 15 mm. The proposed pin can supply at most 3 mm of resisting moment per coin weight. Even adding their magnitudes gives
+\eqn{|\tau_{\rm passive}|\leq 0.0025(9.81)(0.015+0.003)\ \mathrm{N\,m}
+=0.44145\ \mathrm{mN\,m}.}
+B30 needs about 30 times the bound. Near level the gravitational moment even points the other way.
+\sepv
+The prescribed reversal cannot come from this model in free motion. A hand, a stop or another external interaction would change the torque balance.
+}{The trace remains useful for testing the preview software. It gives no evidence of a faulty pin in a free release. Lab page 1.}
+% 05
+\slide{Choose a claim the tabletop can answer}{
+The builder has two positions for the same four coins. Both require the same torque to hold level. Mara wants a way to screen out layouts that move too far while the pencil is being lined up.
+\sepv
+We can ask a narrower question of the rig. Starting level and at rest, how far will a dot 100 mm from the pin drop in the first 80 ms?
+\sepv
+\hl{The decision for this study}\quad Flag any predicted drop of at least 1.90 mm. A flag buys a closer inspection of that setting.
+}{The projected displacement limit is a classroom choice. We have no evidence of Mara's acceptable drawing error, comfort or response time.}
+\topic{A release at the desk}
+% 06
+\slide{Two ways to get the same moment}{
+\fig{
+\foreach \y/\r/\x/\lab in {1.18/30/75/B30,-.42/55/150/H55}{
+\draw[ink,fill=faint!28] (-3.1,\y-.17) rectangle (6.55,\y+.17);
+\draw[fill=white] (0,\y) circle(.085);
+\draw[red,fill=red!18] (-.04*\r,\y) circle(.26);
+\draw[blue,fill=blue!12] (.04*\x,\y) circle(.26);
+\node[red,above] at (-.04*\r,\y+.27){\r\ mm};
+\node[blue,above] at (.04*\x,\y+.27){\x\ mm};
+\node[ink,left] at (-3.32,\y){\lab};
+\fill[ink] (4,\y) circle(.052);
+}
+\draw[dashed,gray] (4,-.85)--(4,1.65);
+\node[gray,below] at (4,-.84){watch this dot};
+\node[below] at (0,-.66){pin};
+}
+The left packet carries three matching coins at radius $r$. One coin sits at $x$ on the right. Use the Chapter 10 proposal P for the empty beam and pin.
+\eqn{d=30+x-3r\quad(\mathrm{mm}),\qquad J=12000+x^2+3r^2\quad(\mathrm{mm^2}).}
+}{The drawing locates the centres. Coin sizes are schematic. The moment per coin weight is $d$. Inertia per coin mass is $J$. Both layouts give $d=15$ mm.}
+% 07
+\slide{One input contract for every prediction}{
+\rowx{Available}{Give each predictor the station and stack radius. Share the design sheet, time and training rows.}
+\rowx{Hidden}{The reviewer keeps the mount label, actual drag, motion record and test targets.}
+\rowx{Domain}{Use a fixed pin, a level start without a push, $6\leq d\leq21$ mm and a clear path to the mark. This puts us beyond the assumed 3 mm static limit.}
+\rowx{Output}{One number in mm, positive down. A value exactly at 1.90 mm counts as a flag.}
+}{A hidden dot, a disturbed start or contact before 80 ms makes a physical trial unresolved. Never enter zero for a missing observation.}
+% 08
+\slide{P\quad Calculate the drop from the torque}{
+For small angles, take gravity torque as constant. Moving friction opposes descent with an equivalent length of 2 mm. Work throughout in millimetres and seconds.
+\eqn{\ddot s=\frac{9810(d-2)}{J},\qquad s(0)=\dot s(0)=0.}
+Twice integrating and using $100\sin s\simeq100s$ gives
+\eqn{P(x,r)=100\cdot\frac{9810(d-2)}{2J}(0.080)^2
+=3139.2\,\frac{d-2}{J}\quad\mathrm{mm}.}
+This equation commits us to a particular friction law, mass distribution and release. We keep its constants unchanged through the study.
+}{Angles are in radians. In the last expression plug in numerical $d$ in mm and $J$ in mm$^2$. The constant 3139.2 carries mm$^2$.}
+% 09
+\slide{The difference a balance test misses}{
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Layout & $d$ (mm) & $J$ (mm$^2$) & P at 80 ms (mm) & Flag\\\midrule
+B30 & 15 & 20325 & 2.00785 & yes\\
+H55 & 15 & 43575 & 0.93654 & no\\\bottomrule
+\end{tabular}
+\end{center}
+Moving the masses apart more than doubles the inertia. The equal moments produce quite different displacements.
+\sepv
+This gives us a way to challenge a learned model. Preserve the part of the input that explains nearly everything on one arm. Change something else that might matter on another.
+}{This is a calculation under P. We have yet to see a target value. Keep both predictions even if the fitted models later look better.}
+% 10
+\slide{A wrong verdict from the right equation}{
+A builder integrates constant acceleration $a$ using forward Euler with $N$ equal steps of size $h=T/N$. The old velocity advances the position.
+\eqn{v_{i+1}=v_i+ah,\qquad s_{i+1}=s_i+h v_i.}
+Starting from rest gives $v_i=iah$. Sum the position increments.
+\eqn{s_N=ah^2\sum_{i=0}^{N-1}i
+=\frac{aT^2}{2}\left(1-\frac{1}{N}\right).}
+The solver omits a little displacement on every step. On this problem a large step makes an arm appear less mobile than the equation says.
+}{This exact error formula applies to forward Euler on the constant-acceleration problem only. Using the new velocity in the position update changes the sign of the error.}
+% 11
+\slide{The threshold is closer than the plot suggests}{
+\pair{
+\begin{tabular}{@{}rrl@{}}\toprule
+Steps & B30 (mm)& Flag\\\midrule
+4 &1.506& no\\
+8 &1.757& no\\
+16 &1.882& no\\
+32 &1.945& yes\\
+Exact P &2.008& yes\\\bottomrule
+\end{tabular}
+}{
+The 16-step simulation misses the line. Halving its step changes the decision. Neither run changed the arm.
+\sepv
+An error smaller than 0.25 mm can still move a prediction across 1.90 mm. We will keep a separate count for mistakes about the line.
+}
+\sepv
+\hl{Verification}\quad First test whether the computation solves its own equations. Here a closed form gives an unusually convenient check.
+}{For the lab use the exact constant-acceleration prediction P. A converged numerical result can still describe the wrong mechanism.}
+% 12
+\slide{Three ways a prediction can miss}{
+\rowx{Computation}{Change the step size, keeping the equation, initial conditions and observation time fixed. Compare with a known solution when possible.}
+\rowx{Model}{After checking the solver, change one physical assumption. The pin might also resist motion in proportion to angular speed.}
+\rowx{Observation}{Keep the simulated motion fixed. Read the dot four milliseconds early. Would a timing mistake look like extra resistance?}
+\hl{Validation}\quad For a claim about a real joint, compare a specified prediction with independent measurements of that joint under stated conditions.
+}{NASA Glenn, Verification Assessment and Validation Assessment. Our synthetic records permit controlled comparisons. They cannot complete the physical validation.}
+\topic{Learning from four releases}
+% 13
+\slide{The four rows the builder receives}{
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Station & $r$ (mm) & $d$ (mm) & P (mm) & Target $y$ (mm)\\\midrule
+B &33&6 &0.6010 &0.5375\\
+B &31&12&1.5307 &1.3662\\
+B &29&18&2.4929 &2.2205\\
+B &28&21&2.9857 &2.6567\\\bottomrule
+\end{tabular}
+\end{center}
+On mount A, every target is below P. The discrepancy grows with travel. A gain correction looks tempting. An almost straight relation between $d$ and the target invites another approach.
+\sepv
+Keep the remaining settings closed while you fit both proposals.
+}{Synthetic training run. The reviewer knows the generator. The builder sees the geometry and targets for these four rows. Lab page 2.}
+% 14
+\slide{L\quad Learn a line from the moment arm}{
+Compress the two positions into $d$. Fit $L=a+bd$ by minimizing the sum of squared displacement errors. Setting the derivative with respect to $a$ to zero gives $a=\bar y-b\bar d$.
+\eqn{\sum_i\left[(y_i-\bar y)-b(d_i-\bar d)\right]^2\ \longrightarrow\ \min_b.}
+Differentiating once more gives
+\eqn{b=\frac{\sum_i(d_i-\bar d)(y_i-\bar y)}{\sum_i(d_i-\bar d)^2}
+=\frac{18.751275}{132.75}=0.141253.}
+With $\bar d=14.25$ mm and $\bar y=1.695225$ mm, $a=-0.317624$ mm. The slope is dimensionless.
+}{The intercept describes $d=0$, outside the training range. The arm would need a new breakaway check there. A regression intercept need not be a physical parameter.}
+% 15
+\slide{G\quad Learn a correction to the physical model}{
+Keep the dependence on inertia but fit one common scale factor $\gamma$. For each training row let $P_i$ denote the original prediction.
+\eqn{\sum_i(y_i-\gamma P_i)^2\ \longrightarrow\ \min_\gamma,\qquad
+\gamma=\frac{\sum_i P_i y_i}{\sum_i P_i^2}.}
+The four rows give $15.881876/17.833203=0.890579$. We will call this predictor $G=\gamma P$.
+\sepv
+At B30 the corrected estimate is $1.78815$ mm. At H55 the same factor gives $0.83406$ mm. L predicts $1.80116$ mm for both settings.
+}{The gain is dimensionless. A single fitted number is already a learned model. No acceleration measurements or knowledge of the new mount have entered either fit.}
+% 16
+\slide{A feature choice can make two inputs identical}{
+B30 and H55 give the same $d$. Every predictor that receives only $d$ must return one number $z$ for the pair. That includes a large neural network trained on the same feature.
+\eqn{\max(|z-y_B|,|z-y_H|)\geq \tfrac12|y_B-y_H|.}
+If the two targets differ by more than $0.50$ mm, no such predictor can meet a $0.25$ mm error allowance on both.
+\sepv
+We could give the learner $J$ as well. With only four B releases, $J$ follows a fixed curve in $d$. The new feature alone gives little evidence about behavior away from that curve.
+}{The same information bound appeared in Chapter 12. Here our own feature choice discards the distinction. We can change that choice and collect better data.}
+% 17
+\slide{Good interpolation can hide an arbitrary decision}{
+Suppose we fit a predictor using both $d$ and station coordinate $x$. A colleague adds the term
+\eqn{\lambda(x-75)}
+to every prediction, with lengths in mm. All training releases have $x=75$. Every value of $\lambda$ fits those rows equally well.
+\sepv
+At H the change is $75\lambda$ mm. Even $\lambda=0.01$ moves the prediction by $0.75$ mm. More releases at B cannot determine this coefficient.
+\sepv
+A physical law can constrain the extension. An H release can test it. Both are useful if we say which came first.
+}{A fitting routine may choose zero by default or by regularization. That choice would come from the routine or prior, not from observations of H.}
+% 18
+\slide{Choose the model before changing the mount}{
+\rowx{Fit}{Four B releases on mount A. Keep the line and gain fixed from here on. P stays exactly as it was in Chapter 10.}
+\rowx{Select}{Three different radii at B on A. Choose the smallest RMSE on the three rows. Break an exact tie in the order P, L, G.}
+\rowx{Challenge}{After signing, open three H controls on A and six rows on a fresh mount R. Both B and H appear on R. Score the signed choice on R alone.}
+For this screen, require \hl{both} a largest absolute error at most $0.25$ mm and zero wrong flags on the six R releases.
+}{Do not reselect after the controls. We report the other frozen predictions as diagnostics. A revised choice needs another unused mount.}
+% 19
+\slide{Selection on three new radii}{
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$r$ & $d$ & Target & P & L & G\\\midrule
+32 &9&0.9486&1.0617&0.9536&0.9455\\
+30 &15&1.7902&2.0079&1.8012&1.7882\\
+28.5 &19.5&2.4379&2.7383&2.4368&2.4387\\\midrule
+\multicolumn{3}{l}{RMSE (mm)}&0.22393&0.00700&0.00218\\
+\multicolumn{3}{l}{Wrong flags}&1&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+G earns the transfer test. Its worst selection error is about $0.0031$ mm. A paper rig has supplied no evidence of precision at that scale.
+\sepv
+Save the winning equation and both predictions at $d=15$ mm.
+}{Values in mm. Calculations retain full coefficient precision. The table in Trial.pdf stays closed until you finish lab page 3.}
+\topic{Changing one assumption}
+% 20
+\slide{The camera can imitate drag}{
+Under P the drop grows as $T^2$. Keep B30 and the entire motion fixed. Change only the instant at which we read the dot.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Read at & Predicted drop & Flag\\\midrule
+76 ms &1.8121 mm & no\\
+80 ms &2.0079 mm & yes\\
+84 ms &2.2137 mm & yes\\\bottomrule
+\end{tabular}
+\end{center}
+The early value comes within $0.022$ mm of the selection target. A recording taken early could make the dry model look as if it had too little resistance.
+}{These are readouts of the ideal short-angle equation. A clock error changes the comparison without changing the trajectory. Check the release timestamp independently.}
+% 21
+\slide{The packet centre can imitate it too}{
+Move the stack on B by half a millimetre. Keep the 80 ms readout and the same dry model. Both the moment and the inertia change.
+\eqn{P(r)=3139.2\frac{103-3r}{17625+3r^2}.}
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Actual $r$ & Predicted drop & Flag\\\midrule
+29.5 mm&2.2494 mm&yes\\
+30.0 mm&2.0079 mm&yes\\
+30.5 mm&1.7683 mm&no\\\bottomrule
+\end{tabular}
+\end{center}
+A fitted gain might compensate for an error in packet placement. A new technician who centres the stack correctly would inherit that correction.
+}{Keep the intended tick and the measured centre as separate entries. The displacement in this table is a prediction. No radii have been measured on a physical installation.}
+% 22
+\slide{A control worth keeping on the old mount}{
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+& Station B & Station H\\\midrule
+Mount A & Selection, already open & Change layout only\\
+Mount R & Remount at B & Change both\\\bottomrule
+\end{tabular}
+\end{center}
+Within each cell use $d=9,15,19.5$ mm. This gives B radii $32,30,28.5$ mm and H radii $57,55,53.5$ mm.
+\sepv
+Compare R/B with A/B to study remounting at fixed geometry. Compare A/H with A/B to study the layout at fixed mount and matched moment. Changing both at once would blur the explanations.
+}{The control groups were planned before opening the reserved records. A physical comparison would also need replication, a stable reference and attention to order effects.}
+% 23
+\slide{Stop here for the second mounting}{
+\rowx{Before opening}{On lab page 3, sign the selected model, threshold and error test. Predict where the layout change alone could separate the three proposals.}
+\rowx{On paper}{Open Trial.pdf. Cover the reference column until each flag is recorded. Mark the A/H controls separately from the transfer score.}
+\rowx{With Python}{Run the replay with the reveal option only after signing. Verify at least one error and one threshold decision by hand.}
+\hot{The next slide contains the outcome.}\quad Keep the original score even if you can already see how to improve the model.
+}{The disclosure boundary is a self-study convention. For a blind AI commission, give the builder a separate folder with only the permitted rows.}
+\topic{After the reveal}
+% 24
+\slide{One missed flag and one error over the limit}{
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Fresh R & Target & G & G minus target & Decision\\\midrule
+B32 &1.0495&0.9455&$-0.1040$& correct\\
+B30 &1.9842&1.7882&$-0.1960$& \textcolor{red}{miss}\\
+B28.5 &2.7055&2.4387&$-0.2668$& correct\\
+H57 &0.4939&0.4423&$-0.0516$& correct\\
+H55 &0.9314&0.8341&$-0.0973$& correct\\
+H53.5 &1.2679&1.1355&$-0.1324$& correct\\\bottomrule
+\end{tabular}
+\end{center}
+At B30 the displacement error is within the tolerance yet crosses the decision boundary. B28.5 has a larger error and still gives the right flag. G fails both parts of the test on different rows.
+}{All distances in mm. R is a reserved synthetic installation. Only the six entries in this table determine the signed transfer verdict.}
+% 25
+\slide{The ranking changes with the experiment}{
+\widepair{
+\fig{
+\begin{scope}[x=4.7cm,y=.75cm]
+\foreach \t in {0,0.25,0.5,0.75,1}{\draw[thin,faint] (\t,.2)--(\t,4.5);\node[below,gray,font=\scriptsize] at (\t,.18){\t};}
+\foreach \i/\lab/\p/\l/\g in {4/A-B/.22393/.007/.00218,3/A-H/.05090/.92767/.05385,2/R-B/.02441/.19569/.20035,1/R-H/.00530/.88208/.09945}{
+\node[left] at (0,\i){\lab};
+\draw[ink,line width=1.5pt] (0,\i+.203)--(\p,\i+.203);
+\draw[red,line width=1.5pt] (0,\i)--(\l,\i);
+\draw[blue,line width=1.5pt] (0,\i-.203)--(\g,\i-.203);
+\fill[ink] (\p,\i+.203) circle(1.4pt);
+\fill[red] (\l,\i) circle(1.4pt);
+\fill[blue] (\g,\i-.203) circle(1.4pt);
+}
+\node at (.5,-.65){RMSE in mm};
+\end{scope}
+}
+}{
+\textbf{P}\quad dry physics\par
+\hot{L}\quad fitted line\par
+\hl{G}\quad corrected physics
+\sepv
+L struggles at H on either mount. Its input has lost the distinction between B and H.
+\sepv
+G loses much of its advantage even at B when the mount changes. The layout alone cannot explain that loss.
+}
+}{On all six R rows the RMSE values are P 0.01766, L 0.63889 and G 0.15816 mm. P is a candidate for another trial. Calling it the original winner would erase the selection procedure.}
+% 26
+\slide{One pair tells us more than the average}{
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+At $d=15$ mm & A & R & R minus A\\\midrule
+B30 & 1.7902 & 1.9842 & $+0.1940$\\
+H55 & 0.8870 & 0.9314 & $+0.0444$\\\bottomrule
+\end{tabular}
+\end{center}
+The observed change differs by $0.1496$ mm across layouts. A simple additive sensor shift shared by B and H would have produced equal changes.
+\sepv
+On A the gap between layouts is $0.9032$ mm. A predictor seeing only $d$ must miss one by at least $0.4516$ mm. Even with perfect labels and unlimited B data, the feature is too coarse.
+}{This pair rules out a common offset as the sole explanation in the constructed case. It does not uniquely identify a mechanism.}
+% 27
+\slide{Inside the synthetic joint}{
+The generator used the same mass law and a new speed-dependent drag term. We disclose it now so that the proposed explanation can be checked.
+\eqn{J\ddot s=9810(d\cos s-2)-\beta\dot s,\qquad y=100\sin s(T).}
+Here $\beta$ is a viscous coefficient divided by one coin mass. On A it was $90000$ mm$^2$/s. On R it was $9000$ mm$^2$/s. Everything else, including time and the actual radii, stayed fixed for a matched pair across mounts.
+\sepv
+This was an intentional change of the simulated resistance. Neither coefficient came from a measurement of the tabletop pin.
+}{A fourth-order Runge--Kutta calculation with 256 equal steps produces the labels, rounded to four decimal places. No observation noise was added.}
+% 28
+\slide{Why the fitted gain traveled poorly}{
+In the small-angle model set $a_0=9810(d-2)/J$ and $\lambda=\beta/J$. Then $\dot v+\lambda v=a_0$. Starting from rest, solve for velocity and integrate once.
+\eqn{v(t)=\frac{a_0}{\lambda}(1-e^{-\lambda t}),\qquad
+s(T)=\frac{a_0}{\lambda^2}(\lambda T-1+e^{-\lambda T}).}
+Dividing by the undamped angle gives a dimensionless correction
+\eqn{\phi(z)=\frac{2(z-1+e^{-z})}{z^2},\qquad z=\frac{\beta T}{J}.}
+At zero drag use the limit $\phi(0)=1$. For small $z$, $\phi(z)\simeq1-z/3$.
+}{The ratio depends on the mount, the mass distribution and the observation time. Four similar B settings made it easy to mistake a local correction for a constant.}
+% 29
+\slide{The correction changes even on the same pin}{
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Case & $z$ & $\phi(z)$ & Fitted $\gamma$\\\midrule
+A, B30 &0.3542&0.8917&0.8906\\
+A, H55 &0.1652&0.9471&0.8906\\
+R, B30 &0.0354&0.9883&0.8906\\
+R, H55 &0.0165&0.9945&0.8906\\\bottomrule
+\end{tabular}
+\end{center}
+G acts as though every arm spends the same fraction of its motion under drag. H carries more inertia, so the same drag coefficient changes its motion less over 80 ms.
+\sepv
+A new candidate could estimate $\beta$ from more than one elapsed time, then test the predicted dependence on $J$. That would need independent checks of timing and geometry.
+}{Slide 28 describes the linearized equation. The synthetic references retain the sine and cosine. The mismatch between these two calculations is measurable.}
+% 30
+\slide{Do two extra decimal places matter here?}{
+For B30 on A the numerical solution gives 1.791625 mm with one step, 1.790239 with four and 1.790235 with 256. Refinement provides a useful check against large integration errors.
+\sepv
+\rowx{Geometry}{Remove drag. Using the full sine and cosine gives 2.007686 mm. P gives 2.007852 mm. The small-angle shortcut changes this result by about 0.00017 mm.}
+\rowx{Drag}{With full geometry, changing only the drag from zero to the A value reduces the drop by about 0.21745 mm.}
+Further refinement of the dry equation would leave almost the whole selection error intact.
+}{Convergence is evidence about the computation. A separate check is the analytic constant-gravity solution on slide 28. Neither comparison measures the real pin.}
+% 31
+\slide{Randomize what could change}{
+In robotics, one response to a simulation gap is to vary the dynamics across training episodes. For this arm, try $\beta$ between 0 and 120000 mm$^2$/s. At B30 the endpoint predictions are about 2.008 and 1.726 mm.
+\sepv
+The two cases straddle the flag line. A mean prediction could conceal that disagreement. A reviewer could request a short calibration release before relying on the flag.
+\sepv
+Varying drag cannot repair the missing distinction between layouts in L. We must also change the inputs or restrict where L is used.
+}{Peng et al., Sim-to-Real Transfer of Robotic Control with Dynamics Randomization. Our sweep is a sensitivity study. Its endpoints have no measured probability or coverage guarantee.}
+\topic{Returning to the workbench}
+% 32
+\slide{Give the camera a chance to disagree}{
+Use the mounted Chapter 08 beam only if you already have it. Keep both stops, remove the post and check that the dot is visible. Place a scale in the same plane as the dot. Film B30 and H55 from the side without a push.
+\sepv
+If release is bracketed by $[t_0,t_1]$, then 80 ms after release lies in $[t_0+80,t_1+80]$ ms. Use a frame before and one after that entire window. Bound the drop only if the motion is monotone and unobstructed.
+\sepv
+A range from 1.6 to 2.2 mm cannot settle the 1.90 mm decision. Preserve that range. A sharper frame or a better release marker is worth more here than an extra digit from the model.
+}{An example interval, not an observation. At 60 fps one frame takes 16.7 ms. Keep scale uncertainty, timing uncertainty and any contact visible in the review. No powered or human trials.}
+% 33
+\slide{A handoff for the next designer}{
+\rowx{Send}{The mount and geometry, units, release assumptions, target time, predicted drop and the evidence supporting its range of use. Keep the original transfer failure attached.}
+\rowx{Ask}{An AI builder can implement the model and sweep plausible changes. The reviewer keeps the new mount and the authority to reject an unsupported prediction.}
+\rowx{Withhold}{When the assumptions are unverified, report that the setting needs inspection. A simulated flag alone cannot authorize motion on a person.}
+For Mara I would keep the guide while testing the next joint. I would still consider G for interpolation on A at station B.
+}{Finish the Studio III review in Project.md. Chapter 14 asks how to express these limits at an interface so another component cannot quietly lose them.}
+\end{document}

@@ -49,7 +49,7 @@ For a fresh synthetic case copy [practice.csv](practice.csv) into a new director
 
 ## After the second stroke
 
-[Review.md](Review.md) includes the calculations, two extra controlled comparisons and a 40-point marking guide. Keep the record of the original forecasts. In Chapter 13, *Simulation and Reality*, we will examine which assumptions a simulation silently grants us.
+[Review.md](Review.md) includes the calculations, two extra controlled comparisons and a 40-point marking guide. Keep the record of the original forecasts. In [Chapter 13, Simulation and Reality](../Chapter13/README.md), we examine which assumptions a simulation silently grants us.
 
 ## Photograph credits
 
