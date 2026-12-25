@@ -1,0 +1,340 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 11 | Identification and Observability}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}11\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\bararm}{\draw[blue,fill=blue!9,thick] (-3.6,-.3) rectangle (6.2,.3);
+\foreach \x in {20,25,...,80}{\draw[ink,thin] (-.04*\x,.12)--(-.04*\x,.30);}
+\foreach \x in {3,4.5,6}{\draw[blue,thin] (\x,-.11)--(\x,.11);}
+\draw[ink,fill=white] (0,0) circle(.1);}
+\newcommand{\coin}[1]{\draw[red,fill=red!15] (#1,0) circle(.37);}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,{\rm ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\begin{document}
+% 01
+\begin{frame}[plain,c]
+\begin{minipage}{.45\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 11\par}
+\vspace{6mm}
+{\fontsize{21}{25}\selectfont\bfseries Identification\\and Observability\par}
+\vspace{5mm}
+{\large Studio III \quad / \quad Project 01\par}
+\vspace{6mm}
+The arm appears to reverse. An optical mark on the arm stays put. The technician has changed the order of two readings.
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}
+\includegraphics[width=\linewidth]{scope.jpg}\par
+{\scriptsize\color{gray}\href{https://commons.wikimedia.org/wiki/File:Dual_Trace_Oscilloscope.jpg}{Dual trace oscilloscope. Santhosh Notagar99, 2025.} \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The records in this chapter are synthetic.}
+\end{minipage}
+\end{frame}
+\topic{One more line on the panel}
+% 02
+\slide{Half a millimetre saved a model}{
+At the end of Chapter 10, a mark on the strip crossed a line between 183 and 217 ms after release. Two proposed descriptions of the arm gave quite different times.\sepv
+\rowx{At C45}{P predicted 200 ms. Q predicted 266 ms. We had good reason to question Q.}
+\rowx{At C44.5}{With the same Q parameters and the stack only half a millimetre closer to the pin, the prediction became 209 ms.}
+The packet centre was a fact about the experiment. We had treated the printed tick as evidence of that fact.
+}{Revisit the last table in the Chapter 10 review. Retain the earlier verdict, including its condition on the actual radius.}
+% 03
+\slide{Fix the decision before choosing the instrument}{
+Mara wants to know whether the support carried her pencil past a corner. The builder offers a better estimate of the pin friction. The technician offers a second line on the panel.\sepv
+\hl{For the next release I would take the line.} The only event in the log is a downward crossing. If the arm lifts instead, the technician can watch all afternoon and still write the same entry as for a stuck arm.\sepv
+A second decision follows. Can we trust the electronic record when it reports a reversal?
+}{The first experiment observes a tabletop fixture. The second uses a separate simulated recorder. No electronics or person are attached to the arm.}
+% 04
+\slide{A parameter, a state and a setting}{
+\rowx{State}{At this instant the beam has an angle $s$ and velocity $v$. Together with a model and future inputs, they determine the next motion. Here $s$ is positive down.}
+\rowx{Parameter}{A fixed inertia per coin mass $J_0$ belongs to an installation. It can remain the same through many different starts. Estimating a parameter from records is identification.}
+\rowx{Setting}{The rear centre $r$ ought to be known because we set it. If the ruler leaves doubt, keep a range for it or measure it independently.}
+}{Observability asks whether the initial state can be distinguished from alternatives using the available outputs and known inputs under a specified model.}
+% 05
+\slide{The first few degrees hide a difference}{
+During a free descent, with distances in metres and the notation of Chapter 10,
+\eqn{\dot v=g_{\rm grav}\frac{(K-z)\cos s-c}{J_0+x^2+3r^2},\qquad z=3r-x.}
+Near level put $\cos s\simeq1$. The numerator becomes $K-c-z$. Increase both $K$ and the sliding limit $c$ by the same length. Every acceleration in this approximation stays the same.\sepv
+Even a perfect clock cannot separate those two terms from this approximate descent law alone. A rising arm reverses the friction sign.
+}{This equivalence is conditional on sliding downward. Check static breakaway separately. The exact change under a shared increment $\delta$ is proportional to $\delta(\cos s-1)$.}
+% 06
+\slide{Two unknowns become accessible together}{
+Let $R_i=x_i^2+3r_i^2$ and $A_i$ be the initial downward acceleration after breakaway. For B30 and H55, $z$ is the same. Then
+\eqn{A_B(J_0+R_B)=A_H(J_0+R_H)=g_{\rm grav}(K-c-z).}
+Eliminate the common numerator to obtain
+\eqn{J_0=\frac{A_HR_H-A_BR_B}{A_B-A_H}.}
+With $A_B=6.27454$ and $A_H=2.92668$ rad/s$^2$, this gives about $0.012$ m$^2$. Substitution gives $K-c=28$ mm. The two lengths still cannot be read separately.
+}{These accelerations come from model P. The frame intervals alone never gave us six significant digits. A small denominator amplifies error.}
+% 07
+\slide{Put the stack between two ticks}{
+\fig{
+\bararm\coin{-1.42}\coin{3}
+\draw[blue,<->](-1.42,.68)--(0,.68)node[midway,above]{35.5};
+\draw[blue,<->](0,.68)--(3,.68)node[midway,above]{75};
+\draw[gray,dotted](4,-1.12)--(4,1.12);
+\draw[red,thick](3.48,.84)--(4.52,.84)node[right]{upper line};
+\draw[red,thick](3.48,-.84)--(4.52,-.84)node[right]{lower line};
+\fill[ink](4,0)circle(.065);
+\node[below] at (0,-.31){$O$};}
+\sepv
+Use station B. Put the stack centre at 35.5 mm. Accept a measured radius between 35 and 36 mm. Draw a line 3.5 mm above level opposite the existing lower line. Watch the point 100 mm from O.
+}{Vertical gaps exaggerated. First verify that the empty beam clears both lines before the stops. Leave the stops in place.}
+% 08
+\slide{One extra line splits the predictions}{
+For release from level, let $d=K+75-3r$ in mm. Both candidates allow static resistance up to 3 mm. The arm can stay still for $|d|\le3$.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrll}
+\toprule Model & $K$ & Range of $d$ & Lower line & Upper line\\\midrule
+P & 30 & $[-3,0]$ & no hit & no hit\\
+Q & 26 & $[-7,-4]$ & no hit & hit\\\bottomrule
+\end{tabular}\end{center}
+At $r=35.5$ the upward trip under Q takes about 156 ms. Across the band, the short-angle prediction spans roughly 136--191 ms. Film at least 0.30 s after release if you can.
+}{Q uses $J_0=6000$ mm$^2$ and $c=1$ mm. Equality at the static limit counts as hold. P has no margin at 36 mm. A bump matters.}
+% 09
+\slide{A clear view still has conditions}{
+\rowx{Upper hit}{Recheck the centre and release. If the promised start and radius held, challenge P. A loose or moving pivot would change the experiment.}
+\rowx{Neither hit}{Q predicted a visible event. A clear view through the deadline challenges Q. A hidden line, a bowed strip or a blocked start calls for a repeat.}
+\rowx{Lower hit}{Both proposals are in trouble. Keep the clip. Check which packet was placed on the long side before changing the friction law.}
+}{Lab page 1. Treat a blank event field as unknown. Deciding between two named proposals does not identify every parameter in either one.}
+\topic{Two indistinguishable records}
+% 10
+\slide{The recorder returns to the desk}{
+\pair{\includegraphics[width=\linewidth,height=4.1cm,keepaspectratio]{../Chapter01/contact.jpg}}{
+In Chapter 01, a contact followed a rotating shaft. A recorder sampled its voltage. One part of that instrument could retain charge from the previous input.\sepv
+Now a fixture holds the reference angle. We can change the channel order without moving the fixture.}
+}{\href{https://commons.wikimedia.org/wiki/File:Single-turn_potentiometer_with_internals_exposed,_oblique_view.jpg}{Potentiometer internals, Junkyardsparkle, CC0}. The recorder below is a teaching model. Its constants do not describe the pictured component.}
+% 11
+\slide{Decide what a good prediction buys}{
+Our first job is to predict the recorder display $y$ from a known fixture angle $x$. Both use degrees relative to the same zero. We need this prediction to diagnose odd recordings.\sepv
+\hl{Write the rule now.} On a new installation require both
+\eqn{\sqrt{\tfrac1N\sum e_k^2}\le 0.10\dg,\qquad \max_k|e_k|\le 0.15\dg,\quad e_k=y_k-\hat y_k.}
+The first limit rewards consistent tracking. The second prevents a brief large error from hiding in an average. The designer proposed these tolerances for this exercise.
+}{A model that predicts a faulty instrument perfectly can reproduce its fault. Reconstructing the physical angle is a separate decision.}
+% 12
+\slide{Three records have three jobs}{
+\rowx{Fit}{Installation A, first run. Estimate coefficients for every proposed model. The input is a known reference sequence. The initial display state is zero.}
+\rowx{Choose}{Installation A, new run. Change the sampling order. Keep the coefficients fixed and choose the lowest root mean square error. Inspect the residuals.}
+\rowx{Test}{Installation B. Apply only the frozen choice. Report both errors even if you would prefer to revise the thresholds.}
+}{Each run starts from a known reset. Randomly mixing adjacent samples would let nearly identical histories appear in several groups.}
+% 13
+\slide{A clean step on a single channel}{
+\widepair{\fig{
+\begin{scope}[x=.032cm,y=.72cm]
+\draw[gray,->](0,0)--(184,0)node[right]{ms};
+\draw[gray,->](0,-2.45)--(0,2.67)node[above]{degrees};
+\foreach \t in {-2,-1,1,2}{\draw[faint,dotted](0,\t)node[left,gray]{\t}--(160,\t);}
+\foreach \t in {40,80,120,160}{\node[below,gray] at (\t,-2.15){\t};}
+\draw[gray,dashed,thick](0,2)--(80,2)--(80,0)--(120,0)--(120,-2)--(140,-2)--(140,0)--(160,0);
+\draw[blue,thick] plot coordinates{(0,0)(20,.96)(40,1.44)(60,1.68)(80,1.8)(100,.9)(120,.45)(140,-.735)(160,-.3675)};
+\foreach \t/\y in {20/.96,40/1.44,60/1.68,80/1.8,100/.9,120/.45,140/-.735,160/-.3675}{\fill[blue](\t,\y)circle(.062cm);}
+\end{scope}}}{
+The commanded fixture angle is held over each 20 ms interval. Read the display at the end.\sepv
+For the first four intervals $x=2\dg$. The readings are $0.96$, $1.44$, $1.68$ and $1.80$ degrees.\sepv
+At 100 ms the reference is zero. The display still reads $0.90\dg$.}
+}{Dashed steps are the reference. Dots are observations. The sequence is an injected calibration signal, independent of the cardboard drop.}
+% 14
+\slide{Start with a gain}{
+A static gain says $\hat y_k=gx_k$. It has no memory. If the reference returns to zero, the prediction returns to zero immediately.\sepv
+Minimize the sum of squared prediction errors. Set the derivative with respect to $g$ to zero.
+\eqn{-2\sum x_k(y_k-gx_k)=0\quad\Longrightarrow\quad
+\hat g=\frac{\sum x_ky_k}{\sum x_k^2}=\frac{13.23}{20}=0.6615.}
+The fit shrinks the gain to accommodate the low early readings. It still misses the $0.90\dg$ tail when the input returns to zero.
+}{A dimensionless gain. If every reference is zero, the denominator vanishes. Collect a different input before asking for a coefficient.}
+% 15
+\slide{A lag that runs on the display clock}{
+Suppose an internal angle $q$ moves toward $gx$ at a rate proportional to its remaining error. For constant input over one interval,
+\eqn{\tau_L\dot q=gx-q,\qquad q(t)-gx=[q(0)-gx]e^{-t/\tau_L}.}
+Sample after $\Delta=20\ms$. With $a=e^{-\Delta/\tau_L}$,
+\eqn{\hat y_k=(1-a)gx_k+a\hat y_{k-1}.}
+Doubling the interval with $x$ fixed squares the retained fraction. A separate channel read has no place in this model.
+}{The previous value in this free simulation is the model's own prediction. Initialize it at zero for every run.}
+% 16
+\slide{A memory that runs on the acquisition clock}{
+In a second proposal a capacitor has only $T_a=8\,\mu{\rm s}$ to settle toward the new voltage. Write its starting voltage in equivalent display degrees as $p_k$.
+\eqn{\hat y_k=(1-h)gx_k+hp_k,\qquad h=e^{-T_a/\tau_H}.}
+\rowx{Self}{If no channel intervenes, the start is the last predicted display value. Assume it is retained between acquisitions.}
+\rowx{Preload}{If an auxiliary source intervenes, use its recorded level, here $+3\dg$ or $-3\dg$. The fixture stays where it was.}
+}{A simplified sampling model. It assumes known starting voltages, a common time constant and no leakage during the wait. Real converters can reset or precharge.}
+% 17
+\slide{Two clocks give exactly the same sequence}{
+On the first run every row is self. With $a=h$ the two models have identical updates and the same initial condition. Agreement follows by induction for \emph{any} reference sequence at these fixed timings.\sepv
+In the first step, increments are $0.96$, $0.48$, $0.24$, $0.12$. Each is half the previous one. Thus $a=h=0.5$ and $g=0.96/[(1-0.5)2]=0.96$.
+\eqn{\tau_L=\frac{20\ms}{\ln 2}=28.85\ms,\qquad
+\tau_H=\frac{8\,\mu{\rm s}}{\ln 2}=11.54\,\mu{\rm s}.}
+}{A perfect fit and a familiar exponential shape still leave the physical time constant undecided. More self rows at the same clocks will not break the tie.}
+% 18
+\slide{Fit a noisy run without guessing its endpoint}{
+For each candidate memory fraction from 0 to 0.95 in steps of 0.01, run the simulation at $g=0$ and $g=1$. Let $B_k$ be the first prediction and $A_k$ the second minus the first.\sepv
+At fixed memory the prediction is affine in gain. Fit that one number analytically.
+\eqn{\hat y_k=A_kg+B_k,\qquad
+g_*=\frac{\sum A_k(y_k-B_k)}{\sum A_k^2}.}
+Keep the fraction giving the smallest squared error across the entire fit run. For the static model use only zero memory.
+}{The search grid is a numerical choice. A grid winner does not imply two-decimal physical precision. Do not tune it on the last installation.}
+\topic{A change of channel}
+% 19
+\slide{Change one thing while the arm waits}{
+\fig{
+\foreach \x/\t/\q in {0/20/self,2.25/40/self,4.5/60/+3,6.75/80/-3,9/100/+3,11.25/120/-3}{
+\node[blue] at (\x,1.35){$\t$};
+\node[red] at (\x,.44){\q};
+\draw[gray,thin,->](\x,.06)--(\x,-.47);
+\fill[blue] (\x,-.8) circle(.068);}
+\draw[blue,thick] (0,-.8)--(11.25,-.8);
+\node[below] at (5.625,-.98){fixed reference at $+2\dg$};}
+\sepv
+Times are in ms. At 60 ms the starting voltage switches to $+3\dg$. At 80 ms it switches to $-3\dg$. The display interval and acquisition duration stay fixed.\sepv
+Predict both displays at 60 and 80 ms. Record which observation would make you give up the lag hypothesis.
+}{Lab page 3. In this simulated intervention the auxiliary read changes the starting voltage without changing the display schedule.}
+% 20
+\slide{The sign flips without any reversal}{
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{rcrrrr}
+\toprule Time (ms) & Prior & Fixture & Lag & History & Display\\\midrule
+20 & self & 2 & 0.96 & 0.96 & 0.96\\
+40 & self & 2 & 1.44 & 1.44 & 1.44\\
+60 & $+3$ & 2 & 1.68 & 2.46 & 2.47\\
+80 & $-3$ & 2 & 1.80 & $-0.54$ & $-0.55$\\\bottomrule
+\end{tabular}\end{center}
+At 80 ms the history model predicts $0.5(0.96)(2)+0.5(-3)=-0.54\dg$. With the same input the lag continues its approach to $1.92\dg$.\sepv
+A program that triggers a reversal alarm on a change of displayed sign would raise it while the fixture stood still.
+}{Angles in degrees. A change of angle sign is a crossing of zero. Even a faithful angle crossing need not be a reversal of velocity.}
+% 21
+\slide{Residuals keep the order of the mistakes}{
+\fig{
+\begin{scope}[x=.045cm,y=.65cm]
+\foreach \y in {-2,-1,0,1}{\draw[gray,thin,dotted](8,\y)node[left]{\y}--(255,\y);}
+\foreach \t in {20,60,100,140,180,220}{\node[below] at (\t,-2.55){\t};}
+\draw[red,thick]plot coordinates{(20,0)(40,0)(60,.79)(80,-2.35)(100,.60)(120,-2.42)(140,.545)(160,-1.9725)(180,1.26375)(200,-1.128125)(220,-.5790625)(240,-.28453125)};
+\foreach \t/\v in {20/0,40/0,60/.79,80/-2.35,100/.60,120/-2.42,140/.545,160/-1.9725,180/1.26375,200/-1.128125,220/-.5790625,240/-.28453125}{\fill[red](\t,\v)circle(.067cm);}
+\draw[blue,thick]plot coordinates{(20,0)(40,0)(60,.01)(80,-.01)(100,0)(120,.01)(140,-.01)(160,0)(180,0)(200,.01)(220,-.01)(240,0)};
+\node[red] at (44,1.56){lag};
+\node[blue,above] at (225,.03){history};
+\end{scope}}
+\sepv
+From 60 to 200 ms the lag residual alternates sign. Each positive preload leaves the display above the lag prediction. Each negative preload leaves it below. Sorting the errors by size would erase this pattern.
+}{Selection run. Vertical axis is observed minus predicted display in degrees, horizontal axis is time in ms. Blue errors stay within $0.01\dg$.}
+% 22
+\slide{Sort the same residuals by the prior channel}{
+\widepair{\fig{
+\draw[gray,thin] (0,-.4)--(0,3.2);
+\foreach \x/\t in {-2/-2,-1/-1,0/0,1/1}{\draw[gray,thin,dotted](2.02*\x,-.36)--(2.02*\x,2.94);\node[below] at (2.02*\x,-.45){\t};}
+\foreach \y/\a/\lab in {2.45/-.2159/self,1.3/.79969/{+3},.16/-1.96766/{-3}}{
+\node[left] at (-4.16,\y){\lab};
+\draw[red,line width=5pt] (0,\y)--(2.02*\a,\y);}
+\foreach \x/\y in {-.0025/2.45,0/1.3,.0025/.16}{\fill[blue](2.02*\x,\y)circle(.093);}
+}}{
+Mean residual in degrees, four rows per group. Red bars show the lag. Blue dots show the history model.\sepv
+The self group includes the tail after switching. A row with no new preload can still carry evidence of the last one.}
+}{A group difference suggests an experiment. With other inputs changing as well, check the same reference under opposite preloads before attributing a cause.}
+% 23
+\slide{Freeze one model before the next installation}{
+\begin{center}\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lrrr}
+\toprule & Fit RMSE & Selection RMSE & Selection peak\\\midrule
+Gain & 0.4992 & 1.3173 & 1.8730\\
+Lag & 0 & 1.2857 & 2.4200\\
+History & 0 & 0.0071 & 0.0100\\\bottomrule
+\end{tabular}\end{center}
+Take $g=0.96$ and $h=0.50$ to the next installation. Leave the target at $0.10\dg$ RMS and $0.15\dg$ peak. Keep the data that chose this model on installation A.\sepv
+The history effect has survived a test of the two rivals. A wiring or software error tied to the scan order could mimic part of that effect.
+}{Lab page 4. Save the choice and the two limits before opening the separate record. Report the result even if the transfer fails.}
+\topic{What a record can reveal}
+% 24
+\slide{A second angle can reveal velocity}{
+Over a short interval $\Delta$ assume constant velocity. Use the column state $q=[s,v]^T$, with angle in degrees and velocity in degrees per second. A calibrated angle reading gives
+\eqn{q_{k+1}=Fq_k,\qquad F=\begin{bmatrix}1&\Delta\\0&1\end{bmatrix},
+\qquad y_k=Cq_k,\qquad C=\begin{bmatrix}1&0\end{bmatrix}.}
+One reading gives only the angle. Stack two readings and the second row gains a coefficient for velocity.
+\eqn{\begin{bmatrix}y_0\\y_1\end{bmatrix}=
+\begin{bmatrix}C\\CF\end{bmatrix}q_0=
+\begin{bmatrix}1&0\\1&\Delta\end{bmatrix}q_0.}
+}{This local example assumes an independent angle sensor with known zero. Do not feed the uncorrected recorder signal into these equations.}
+% 25
+\slide{The rank test comes from indistinguishable starts}{
+Let two possible initial states differ by $w$. With the same known inputs, their linear output difference after $k$ steps is $CF^kw$. If each difference vanishes, the record cannot tell the starts apart.
+\eqn{\mathcal O_N=\begin{bmatrix}C\\CF\\\vdots\\CF^{N-1}\end{bmatrix},\qquad
+\mathcal O_N w=0.}
+Only the zero difference survives when the matrix has full column rank. In our two-reading example the determinant is $\Delta$. Two distinct instants suffice in exact arithmetic.
+}{\refx{https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/2f03f88e1a714f3ccdb0b7b3f05a2c55_MIT6_241JS11_chap24.pdf}{MIT 6.241J, Chapter 24}. This matrix test applies to the linear model here. The crossing detector has a different output rule.}
+% 26
+\slide{An unknown zero survives every reading}{
+Suppose the sensor carries a constant offset $\beta$. Now $q=[s,v,\beta]^T$. The readings are $y_k=s_0+k\Delta v_0+\beta$. Three rows give
+\eqn{\begin{bmatrix}1&0&1\\1&\Delta&1\\1&2\Delta&1\end{bmatrix}
+\begin{bmatrix}1\\0\\-1\end{bmatrix}=0.}
+Adding one degree to every true angle and subtracting one degree from the offset leaves the entire record unchanged.\sepv
+Velocity survives differencing. Absolute angle needs another fact. A single independently verified level pose can fix the zero if the offset stays constant.
+}{Adding more rows leaves columns one and three identical. A prior belief about the zero may guide an estimate without supplying a new observation.}
+% 27
+\slide{A short interval magnifies reading error}{
+For calibrated angles take $\hat v=(y_1-y_0)/\Delta$. If each reading has error at most $\epsilon=0.10\dg$, the two errors can have opposite signs.
+\eqn{|\hat v-v_0|\le \frac{2\epsilon}{\Delta}+\frac{A\Delta}{2}.}
+The second term applies when acceleration is bounded in magnitude by $A$. Average $|v(t)-v_0|\le At$ over the interval to obtain it.\sepv
+At $\Delta=0.020$ s and $A=100\dg/{\rm s}^2$, the bounds contribute 10 and 1 degrees per second. An inferred $+4\dg/{\rm s}$ is weak evidence for the sign.
+}{Full rank guarantees uniqueness for exact data under the stated model. The size of the uncertainty decides whether the estimate can guide an action.}
+% 28
+\slide{Invert the recorder only with its history}{
+Under the history proposal a single calibrated preload gives
+\eqn{x_k=\frac{y_k-hp_k}{(1-h)g}.}
+For $g=0.96$, $h=0.5$, a reading of $0.96\dg$ fits both $(x,p)=(2,0)$ and $(0,1.92)$ in degrees. With no log of the previous input these possibilities can be indistinguishable.\sepv
+Even if $p$ and both parameters are exact, a $0.15\dg$ display error becomes $0.3125\dg$ after division by 0.48. Unknown preload or parameter errors can add more.
+}{The model selection target measured forward display error. It never guaranteed enough accuracy for angle reconstruction.}
+% 29
+\slide{A separate budget for the next decision}{
+For a proposed live display allow at most $0.25\dg$ absolute angle error. Allocate worst-case contributions without assuming that errors cancel.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lr}
+\toprule Evidence still needed & Allocation\\\midrule
+Independent reference & $0.06\dg$\\
+Mount alignment after resetting zero & $0.04\dg$\\
+Reconstruction at the sample time & $0.05\dg$\\
+Motion while the reading ages & $0.10\dg$\\\bottomrule
+\end{tabular}\end{center}
+That reconstruction allowance alone would require at most $0.024\dg$ of display error if the other terms in the inverse were exact.
+}{Proposed design allowances for Chapter 12. None has been verified. A forward residual can contain several of these contributions. Avoid counting one error twice.}
+% 30
+\slide{A sampling requirement needs a speed limit}{
+For a display that holds its last value, assume $|v|\le20\dg/{\rm s}$. To spend at most $0.10\dg$ on the age of that value,
+\eqn{\Delta_{\rm sample}+L_{\rm worst}\le \frac{0.10\dg}{20\dg/{\rm s}}=5\ms.}
+If processing and delivery take at most 1 ms and the other delays are included, the largest sample gap is 4 ms. Uniform sampling would need at least 250 Hz.\sepv
+Our 50 Hz records support offline diagnosis. Increasing the rate can change acquisition time and the history effect. Repeat the channel test at the intended schedule.
+}{This is a conditional worst-case age bound for continuous display, with no skipped updates. It is separate from a bandwidth or Nyquist requirement.}
+% 31
+\slide{A brief that keeps a test in your hands}{
+\rowx{Builder}{Fit the three proposals on A. List clocks and units. Simulate each from reset. Give me the residuals in order and grouped by the preceding channel.}
+\rowx{Reviewer}{Keep installation B offline. Check the 80 ms arithmetic and ask the builder to name a pair of states their proposed sensor cannot separate.}
+\rowx{Decision}{Score the locked model once. If a changed installation breaks it, preserve the failed prediction. A repair gets a different test.}
+}{Use Brief.md for the commission. A printed table and a second sheet are enough to play both roles yourself.}
+% 32
+\slide{What I would tell Mara}{
+The reversal alarm has a rival explanation. With the reference held still, a change of channel can send the display through zero. I would keep the optical mark and the original channel order in the incident record.\sepv
+For the next fixture test I would ask for a signed displacement with a known zero, its time stamp and a view of the packet centre. Those three details make different doubts answerable.\sepv
+Chapter 12 will ask what we can say about the state now, what we expect next and when to withhold the sign of a correction.
+}{Carry forward the two timing clocks, the unknown offset, the frozen test result and the proposed error budget. Keep human use outside the claims.}
+\end{document}

@@ -1,0 +1,175 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 11 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{A mark above level}
+\tagg{8 points}Use a pencil and the two proposals below. The optional trial uses the unpowered Chapter 08 tabletop arm. Pages 2--4 use a separate simulated recorder.
+
+\sub{1 \quad Predict before the release}
+At B the single coin sits 75 mm to the right of O. Three matching coins sit together on the left at radius $r$. Set $r=35.5$ mm and allow $0.5$ mm either way. Positive rotation takes the right tip down. At level the signed moment per coin weight is $d=K+75-3r$ in mm. The pin can hold when $|d|\leq 3$ mm.
+
+\begin{center}
+\begin{tikzpicture}[x=.066cm,y=.46cm,font=\small\sffamily]
+\filldraw[draw=ink,fill=faint!25] (-60,-.35) rectangle (142,.35);
+\foreach \u in {-35.5,75}{\draw[fill=white,red,thick] (\u,0) circle(3.1mm);}
+\draw[fill=white,ink] (0,0) circle(.9mm) node[below=2mm]{O};
+\db{(-35.5,1.35)}{(0,1.35)}{35.5}
+\db{(0,1.35)}{(75,1.35)}{75}
+\draw[blue,dashed] (100,-1.8)--(100,1.8);
+\fill[ink] (100,0) circle(.8mm);
+\foreach \v/\t in {1.35/upper,-1.35/lower}{\draw[red,thick] (90,\v)--(111,\v) node[right,red]{\t};}
+\node[below] at (45,-.55) {Watch the dot at 100 mm.};
+\end{tikzpicture}
+\end{center}
+Each line is 3.5 mm from level at the dot. The sketch exaggerates the gap. Enter the full range of $d$ and predict crossings. Identify the least forgiving placement.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Model & $K$ (mm)& $d$ (mm) & Lower & Upper\\\midrule
+P & 30 &\slot{28}&\slot{26}&\slot{26}\\
+Q & 26 &\slot{28}&\slot{26}&\slot{26}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{2}{The lower line alone stays clear. Write two stories that would give this record. Name one observation that would challenge each story.}
+\blank\blank
+\step{3}{During a short descent, acceleration depends on $K-c$ with sliding resistance $c$. Give two different $(K,c)$ pairs with equal predictions on this branch, other terms fixed. Explain which sign changes on ascent.}
+\blank
+\sub{Optional field note}
+Check the fixed pivot, both stops and taped packets. Remove the post. Verify both lines are reachable with the empty strip. Record the actual radius. Film a level release without a push, with a clear view for at least 0.30 s. Repeat once. Keep a hidden line or a disturbed start separate from a clear miss.
+
+ID \slot{15} \quad $r$ \slot{13} mm \quad upper / lower / neither / unknown \quad clip \slot{22}
+\run{No fixture needed. On paper, compare a clear upper crossing with a fully visible miss.}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{Calibration on one channel}
+\tagg{8 points}The simulated fixture holds angle $x$ for each 20 ms interval. The recorder samples for $8\,\mu$s and reports $y$ at the end. Reset the initial prediction to zero at the start of every run. All table entries except time are in degrees.
+
+\sub{4 \quad Commit the test rule}
+On a new installation require both RMSE $\leq 0.10^\circ$ and peak absolute error $\leq 0.15^\circ$. Use $e=y-\hat y$ on every row. Write a possible defect each limit would catch. Keep the final file closed.
+\blank
+\sub{5 \quad Fit the record from installation A}
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+ms &20&40&60&80&100&120&140&160\\\midrule
+$x$&2&2&2&2&0&0&$-2$&0\\
+$y$&.96&1.44&1.68&1.80&.90&.45&$-.735$&$-.3675$\\\bottomrule
+\end{tabular}
+\end{center}
+Fit the static model $\hat y=gx$ by minimizing the sum of squared errors. Calculate $g$ and the residual at 100 ms. State what that residual means for the model.
+\blank\blank
+The lag model uses $\hat y_k=(1-a)gx_k+a\hat y_{k-1}$. The history model uses $\hat y_k=(1-h)gx_k+h p_k$. On this run every $p_k$ equals the model's own previous prediction. Look at successive increments over the first four ticks. Recover the common fraction and gain. Check a row after the step ends.
+\blank\blank
+Use $a=\exp(-20\text{ ms}/\tau_L)$ and $h=\exp(-8\,\mu\text{s}/\tau_H)$. Give both time constants with units. Specify one way to make the two predictions disagree.
+\blank
+\step{6}{Your partner proposes another hour on this channel with a richer input. Give a reason why the same ambiguity would survive even that experiment.}
+\blank\blank
+\run{Finish the forecasts at the top of page 3 before looking at slide 20 or the offline experiment.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{Change the preceding channel}
+\tagg{8 points}Start A again at zero. Keep $x=2^\circ$ through 120 ms. At 20 and 40 ms the recorder keeps its own previous value. At 60 and 80 ms an auxiliary source sets the starting voltage to $+3^\circ$ and $-3^\circ$ equivalent. Both clocks stay fixed.
+
+\step{7}{Cover the table below. Predict the next two displays. The lag model ignores the auxiliary source. Freeze all three fits from page 2.}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Time & Static gain & Lag & History\\\midrule
+60 ms &\slot{27}&\slot{27}&\slot{27}\\
+80 ms &\slot{27}&\slot{27}&\slot{27}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{8 \quad Uncover the selection run}
+Use the previous prediction for \emph{self}. Keep full precision between ticks. Complete the last two columns or check them using \texttt{python identify.py --trace}.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+ms & $x$ & Prior & $y$ & $e_{\rm lag}$ & $e_{\rm history}$\\\midrule
+$20$ & $2$ & self & $0.960$ &\slot{22}&\slot{22}\\
+$40$ & $2$ & self & $1.440$ &\slot{22}&\slot{22}\\
+$60$ & $2$ & $+3$ & $2.470$ &\slot{22}&\slot{22}\\
+$80$ & $2$ & $-3$ & $-0.550$ &\slot{22}&\slot{22}\\
+$100$ & $2$ & $+3$ & $2.460$ &\slot{22}&\slot{22}\\
+$120$ & $2$ & $-3$ & $-0.530$ &\slot{22}&\slot{22}\\
+$140$ & $0$ & $+3$ & $1.490$ &\slot{22}&\slot{22}\\
+$160$ & $0$ & $-3$ & $-1.500$ &\slot{22}&\slot{22}\\
+$180$ & $-2$ & $+3$ & $0.540$ &\slot{22}&\slot{22}\\
+$200$ & $-2$ & $-3$ & $-2.450$ &\slot{22}&\slot{22}\\
+$220$ & $0$ & self & $-1.240$ &\slot{22}&\slot{22}\\
+$240$ & $0$ & self & $-0.615$ &\slot{22}&\slot{22}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\step{9}{Sketch the signed errors over time on the back. Plot the mean for each prior separately. Explain the pattern at 60--120 ms and what the last two rows remember. Give a rival explanation to test.}
+\blank\blank
+\run{Select the lowest RMSE on this entire run. Use slide 23 to check all three scores.}
+\newpage
+\head{LAB \quad / \quad 4 of 5}{One test on another installation}
+\tagg{8 points}A builder wants to certify the recorder for a second mount. Decide what the proposed test can establish. Leave the worked review closed.
+
+\sub{10 \quad Sign the prediction}
+Model \slot{34} \quad $g$ \slot{17} \quad memory \slot{17} \quad units \slot{24}
+
+Initial condition \slot{21} \quad RMSE limit \slot{16} \quad peak limit \slot{16}
+
+If the test fails, the claim I will withdraw is
+\blank
+The test could pass and still leave this physical quantity uncertain
+\blank
+Signed \slot{43} \quad date \slot{32}
+
+\sub{11 \quad Open challenge.csv now}
+Apply the frozen choice to all twelve rows from B, starting from zero. Either read the file as text and calculate each prediction or run \texttt{python identify.py --reveal} from Chapter11. The script repeats the fixed procedure on A and tests its winner on B. If you chose a different proposal, keep that separate from the scripted result.
+
+\[
+ \mathrm{RMSE}=\sqrt{\tfrac1{12}\sum_{k=1}^{12}e_k^2},
+ \qquad E_{\max}=\max_k|e_k|.
+\]
+RMSE \slot{24} \quad peak \slot{24} \quad time(s) \slot{30} \quad verdict \slot{18}
+
+Check one of the largest misses by hand. Keep its sign.
+\blank\blank
+\step{12}{Give one explanation consistent with the error pattern. Describe a fresh run that could separate it from another explanation. Keep the first score in your report.}
+\blank\blank
+\step{13}{For $g=.96$ and $h=.50$, find two different $(x,p)$ pairs giving $y=.96^\circ$. If $p$ were known exactly, how much angle error could a $0.15^\circ$ display error cause?}
+\blank\blank
+\run{Opening B spends this trial. If you change the model, give the next test another installation.}
+\newpage
+\head{LAB \quad / \quad 5 of 5}{The sign of the next correction}
+\tagg{8 points}Set the simulated recorder aside. An independent sensor gives angle in degrees. For a short interval $\Delta$ take velocity to be constant.
+\[
+ q_k=(s_k,v_k)^T,\qquad F=\begin{bmatrix}1&\Delta\\0&1\end{bmatrix},\qquad C=\begin{bmatrix}1&0\end{bmatrix}.
+\]
+\step{14}{Stack $C$ and $CF$. When can you recover both state entries from two exact readings? Now add a constant unknown zero $\beta$ to the state, so $y_k=s_k+\beta$. Find a nonzero change to the initial state that leaves every reading intact. Name an independent observation that would help.}
+\blank\blank\blank
+\step{15}{Each calibrated reading can err by $0.10^\circ$. Over $0.020$ s let $|\dot v|\leq100^\circ/\mathrm{s}^2$. Bound the error in using the secant slope for the initial velocity. Decide what to say if the estimate is $+4^\circ/\mathrm{s}$.}
+\blank\blank
+\sub{16 \quad A budget for a different job}
+A display must be within $0.25^\circ$ of the angle now. Allow $0.06^\circ$ for the reference, $0.04^\circ$ for the mount and $0.05^\circ$ for reconstruction at the sample time. Assume the last value remains on screen. Motion is limited to $20^\circ/\mathrm{s}$. Delivery takes at most 1 ms.
+
+Remaining angle \slot{16} \quad maximum age \slot{16} \quad maximum gap \slot{16}
+
+Minimum uniform rate \slot{21} \quad allowed display residual for the inverse on page 4, with other terms exact \slot{18}
+
+\step{17}{Send a short note to the Chapter 12 designer. Include one unavailable state, one assumption behind your timing calculation, a reason to retest at the new rate and a condition for withholding a direction.}
+\blank\blank\blank
+\run{Keep the transfer score with this note. The budget lists proposed allowances, each still to verify.}
+\end{document}

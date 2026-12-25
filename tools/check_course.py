@@ -701,6 +701,127 @@ def check_energy():
     print("Chapter 10 independent dynamics, 108 cycle balances, frame bounds and held-out tests OK.")
 
 
+def check_identification():
+    """Separate fit, intervention and transfer. Check recorder and fixture independently."""
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT / "Chapter11"
+    code = folder / "identify.py"
+    lib = runpy.run_path(str(code))
+    read, fit, predict = (lib[key] for key in ("read", "fit", "predict"))
+    Row, Model = lib["Row"], lib["Model"]
+    training, selection, final = (read(folder/(n+".csv")) for n in ("fit", "select", "challenge"))
+    require([r[0] for r in (training, selection, final)] == [
+        ("synthetic", "A", "fit"), ("synthetic", "A", "select"), ("synthetic", "B", "challenge")
+    ], "Trial identities")
+    require([len(r[1]) for r in (training, selection, final)] == [8, 12, 12], "Trial lengths")
+
+    def near(actual, expected, tol=1e-8):
+        require(math.isclose(actual, expected, abs_tol=tol), f"{actual} disagrees with {expected}")
+
+    def reject(fn, *args):
+        try:
+            fn(*args)
+        except ValueError:
+            return
+        raise ValueError("Invalid recorder case accepted")
+
+    bench = (folder/"Bench.html").read_text(encoding="utf-8")
+    for name, record, h, noise in [
+        ("fitData", training, .50, [0]*8),
+        ("selection", selection, .50, [0,0,1,-1,0,1,-1,0,0,1,-1,0]),
+        ("reserved", final, .56, [0,1,-1,0,1,0,-1,0,1,-1,0,0]),
+    ]:
+        state = 0.
+        for row, perturbation in zip(record[1], noise):
+            start = state if row.prior is None else row.prior
+            state = (.96*row.x)*(1-h)+start*h
+            near(row.y, state+perturbation/100, .000051)
+        if record is not final:
+            values = json.loads(bench.split("const "+name+"=",1)[1].split(";",1)[0])
+            require(values == [[v.x,v.prior,v.y] for v in record[1]], "Browser replay disagrees")
+    require("challenge.csv" not in bench and "-0.8352" not in bench, "Reserved data on bench")
+
+    models, winner = lib["select"](training, selection)
+    require(winner.name == "history", "Selected model")
+    for model, expected in zip(models, [
+        ("gain", .6615, 0., .49922, 1.31727, 1.873),
+        ("lag", .96, .5, 0., 1.28572, 2.42),
+        ("history", .96, .5, 0., .00707, .01),
+    ]):
+        name, g, h, train_rms, select_rms, select_peak = expected
+        require(model.name == name, "Model order")
+        near(model.gain, g)
+        near(model.memory, h)
+        near(lib["scores"](lib["residuals"](model, training[1]))[0], train_rms, .000005)
+        rms, peak = lib["scores"](lib["residuals"](model, selection[1]))
+        near(rms, select_rms, .000005)
+        near(peak, select_peak)
+        corrupted = [r._replace(y=99.) for r in selection[1]]
+        require(list(predict(model, corrupted)) == list(predict(model, selection[1])), "Feedback leak")
+    lag = lib["groups"](models[1], selection[1])
+    for key, val in [(None,-.21590), (3.,.79969), (-3.,-1.96766)]:
+        near(lag[key], val, .000005)
+    near(list(predict(winner, selection[1]))[3], -.54)
+    result = lib["heldout"](winner, training, selection, final)
+    near(result[0], .16985, .000005)
+    near(result[1], .2952)
+    require([r.ms for r,e in zip(final[1],lib["residuals"](winner,final[1]))
+             if math.isclose(abs(e), result[1])] == [80,160], "Peak times")
+    require(lib["meets"]((.10,.15)) and not any(lib["meets"](v) for v in [
+        result, (.101,.13), (.09,.151)]), "Acceptance rule")
+    reject(lib["select"], training, training)
+    reject(lib["select"], training, final)
+    for key in [("observed","B","new"), ("synthetic","A","new"), ("synthetic","B","fit")]:
+        reject(lib["heldout"], winner, training, selection, (key,final[1]))
+
+    # New reference, gain and memory with consecutive preloads and unforced tails.
+    rows, previous = [], 0.
+    for i,(x,p) in enumerate([(4,None),(1,None),(-2,1),(0,1),(3,-2),(-1,None)]):
+        previous = .63*1.2*x + .37*(previous if p is None else p)
+        rows.append(Row(20*(i+1),x,p,previous))
+    alt = fit("history",rows)
+    near(alt.gain,1.2)
+    near(alt.memory,.37)
+    reject(fit, "gain", [Row(20,0,None,2)])
+    reject(lambda: list(predict(Model("lag",1,1),rows)))
+
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp)
+        for name in ["fit.csv", "select.csv"]:
+            (path/name).write_bytes((folder/name).read_bytes())
+        cmd = [sys.executable, str(code)]
+        before = subprocess.check_output(cmd+["--folder",temp,"--trace"],text=True)
+        require("Locked for review: history" in before and "Final" not in before, "Reveal boundary")
+        after = subprocess.check_output(cmd+["--reveal"],text=True)
+        require("Final" in after and "0.29520 FAIL" in after, "Transfer verdict")
+        lines = (path/"fit.csv").read_text(encoding="utf-8").splitlines()
+        for bad in [lines[1].replace(",20,",",40,"), lines[1].replace(",2,",",nan,"),
+                    lines[1]+",extra", lines[1]+"\n"+lines[2].replace(",A,",",B,")]:
+            (path/"bad.csv").write_text(lines[0]+"\n"+bad+"\n", encoding="utf-8")
+            reject(read,path/"bad.csv")
+
+    for r in (35,35.5,36):
+        require(abs(30+75-3*r)<=3 and 26+75-3*r < -3, "B placement interval")
+        j = (6000+75**2+3*r**2)/1e6
+        time = math.sqrt(2*math.asin(.035)*j/(9.81*(3*r-101-1)/1000))
+        require(.135<time<.192, "Upper event timing")
+    a,b = 6.27454,2.92668
+    j0 = (b*.031575-a*.008325)/(a-b)
+    near(j0,.012,.000001)
+    near(a*(j0+.008325)/9.81+.015,.028,.000001)
+    for k in range(10):
+        near(2+.02*k*4,3+.02*k*4-1)
+    near(2*.1/.02+100*.02/2,11)
+    near(.15/.48,.3125)
+    near(.05*.48,.024)
+    near(1/((.25-.06-.04-.05)/20-.001),250)
+    print("Chapter 11 fixture, recorder predictions, trial separation and timing budget OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -716,3 +837,4 @@ if __name__ == "__main__":
     check_tradeoffs()
     check_modeling()
     check_energy()
+    check_identification()
