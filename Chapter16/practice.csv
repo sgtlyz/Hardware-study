@@ -1,0 +1,7 @@
+case,r_mm,up_bytes,down_bytes,offset_us,skip,pause_us
+idle,30,0,0,0,0,-
+edge,28.5,38,30,0,0,-
+extra,28.5,39,30,0,0,-
+bulk,30,120,100,0,0,-
+phase,30,20,20,-2150,0,-
+tap,28.5,0,0,0,0,19000

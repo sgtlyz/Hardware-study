@@ -1342,6 +1342,143 @@ def check_computation():
     print("Chapter 15 scheduling, record capacity, fault intervals and service on both workloads OK.")
 
 
+def check_communication():
+    """Compare a second polling model, printed workloads and clock arithmetic."""
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+    folder = ROOT/"Chapter16"
+    code = folder/"link.py"
+    module = runpy.run_path(str(code))
+    Case, read, score = module["Case"], module["read"], module["score"]
+    plans = ("plain","fast","priority","both")
+    require(tuple(module["PLANS"])==plans, "Link plans")
+    bench = (folder/"Bench.html").read_text(encoding="utf-8")
+    review = (folder/"Review.md").read_text(encoding="utf-8")
+    public = (folder/"practice.csv").read_text(encoding="utf-8")
+    require(bench.split('type="text/plain">')[1].split("</script>")[0].strip()==public.strip(),
+            "Embedded UART cases")
+    require("challenge.csv" not in bench and "challenge.csv" not in
+            (folder/"Brief.md").read_text(encoding="utf-8"), "Keep the independent link trial separate")
+    for q in range(201):
+        b = q
+        while b>20:
+            b -= 20
+        require(module["ahead"](q,True)==b and module["ahead"](q,False)==q, "Committed bytes")
+
+    def verify(c, plan, period=4000):
+        # Independently advance on the grid until the host polls.
+        tau = 50 if plan in ("fast","both") else 100
+        def wait(q):
+            while q>20 and plan in ("priority","both"):
+                q -= 20
+            return q*tau
+        s = 3000+wait(c.up)
+        end = s+12*tau
+        pickup = end
+        while (pickup+c.offset)%period:
+            pickup += 50
+        if c.skip:
+            pickup += period
+        send = pickup+8000+wait(c.down)
+        last = send+20*tau
+        w = last+1000
+        r = score(c,plan,period)
+        require(r.time==(s,end,pickup,pickup+8000,send,last,w), f"Link events {c.name} {plan}")
+        require(r.mixed_age==w-2000+c.offset,"Mixed age at the decision")
+        label = "LOW" if c.radius=="30" else "INSPECT"
+        paths = [[],[]]
+        changes = [[],[]]
+        for t in range(0,max(26050,c.pause or 0,w)+1,50):
+            for mixed in (0,1):
+                m = "HOLD"
+                if t>=w and 82000-(t+mixed*c.offset)>=60000:
+                    m = label
+                if c.pause is not None and t>=c.pause:
+                    m = "PAUSED"
+                if not paths[mixed] or paths[mixed][-1]!=m:
+                    changes[mixed].append((t,m))
+                paths[mixed].append(m)
+        for mixed in (0,1):
+            require(module["spans"](c,w,bool(mixed))==changes[mixed], "Clock transition ledger")
+        false = sum(y==label and x!=label for x,y in zip(*paths))
+        lost = sum(x==label and y!=label for x,y in zip(*paths))
+        require((false,lost)==(r.false_views,r.lost_views), "Mixed clock error counts")
+        served = "-" if paths[0][440]=="PAUSED" else ("yes" if label in paths[0] else "no")
+        require((r.mode,r.service)==(paths[0][w//50],served), "Local pause and service")
+        return r
+
+    for k,(csv_name,sheet) in enumerate([("practice.csv","Lab.tex"),("challenge.csv","Trial.tex")]):
+        runs = read(folder/csv_name)
+        with (folder/csv_name).open(encoding="utf-8",newline="") as f:
+            data = list(csv.reader(f))[1:]
+        require(len(data)==len(runs)==6,"Independent link workload sizes")
+        names = {row[0] for row in data}
+        for source in ([sheet,"Communication.tex"] if k==0 else [sheet]):
+            printed = []
+            for line in (folder/source).read_text(encoding="utf-8").splitlines():
+                fields = [s.strip().replace("---","-") for s in line.split(chr(92)*2)[0].split("&")]
+                if len(fields)==7 and fields[0] in names:
+                    printed.append(fields)
+            require(printed==data, "Printed link data in "+source)
+        tallies = [0]*4
+        for c in runs:
+            results = [verify(c,p) for p in plans]
+            values = [f"{r.time.view/1000:.2f}" for r in results]
+            require("| "+c.name+" | "+" | ".join(values)+" |" in review, "Worked timeline "+c.name)
+            for j,r in enumerate(results):
+                tallies[j] += int(r.service=="yes")
+            require(verify(c,"both",2000).time.view<=19550, "Shorter sampling period")
+            require(verify(c,"priority",1000).time.view<=21150, "Slower bit rate with faster polls")
+        require(tallies==([2,4,4,5] if k==0 else [2,4,3,4]), "Public and private service rates")
+        require(sum(c.pause is None or c.pause>22000 for c in runs)==5,"Service denominator")
+
+    for n,v in [(37,22000),(38,22000),(39,26000),(78,26000),(79,30000)]:
+        require(verify(Case("cliff","30",n,30,0,0,None),"plain").time.view==v,"Poll equality")
+    for p in (2000,21950,22000,22050,60000,None):
+        verify(Case("button","28.5",38,30,0,0,p),"plain")
+    for theta in (-4000,-2150,1850,4000):
+        verify(Case("offset","30",20,20,theta,0,None),"priority")
+    require(verify(Case("driver","30",60,60,1450,0,None),"fast").time.view==23550,
+            "Three committed records on each side")
+    # Every committed length is attainable with that length as the whole queue.
+    # For fixed uplink and phase, a longer reply backlog only increases W.
+    for plan, period, skip, bound in [("both",4000,0,19550),("both",2000,1,19550),
+                                      ("priority",1000,1,21150)]:
+        worst = max(module["timeline"](Case("bound","30",u,20,o,skip,None),plan,period).view
+                    for u in range(21) for o in range(-4000,4001,50))
+        require(worst==bound, f"Tight decision bound for {plan} at {period}")
+    with tempfile.TemporaryDirectory() as tmp:
+        run = Path(tmp)/"link.py"
+        run.write_bytes(code.read_bytes())
+        path = run.with_name("practice.csv")
+        path.write_text(public,encoding="utf-8")
+        cli = [sys.executable,"-B",str(run)]
+        output = subprocess.check_output(cli+["--trace"],text=True)
+        require("practice.csv" in output and "challenge" not in output and "pickup=8000" in output,
+                "Public UART replay without reserved data")
+        custom = run.with_name("copy.csv")
+        header = public.splitlines()[0]+"\n"
+        line = "probe,30,60,60,1450,0,-\n"
+        custom.write_text(header+line,encoding="utf-8")
+        output = subprocess.check_output(cli+["--file",str(custom)],text=True)
+        require("23550" in output and output.count("probe")==4, "Custom link workload")
+        output = subprocess.check_output([sys.executable,"-B",str(code),"--reveal","--period","2000"],
+                                         text=True)
+        require("challenge.csv" in output and output.count("both served 5 of 5")==2, "Revised poll CLI")
+        for bad in ["",line+line,"x,30,0,0,0,0\n","x,30,-1,0,0,0,-\n","x,29,0,0,0,0,-\n",
+                    "x,30,0,201,0,0,-\n","x,30,0,0,51,0,-\n","x,30,0,0,0,2,-\n",
+                    "x,30,0,0,0,0,1999\n","x,30,0,0,0,0,60050\n","x,30,0,0,4050,0,-\n"]:
+            custom.write_text(header+bad,encoding="utf-8")
+            try:
+                read(custom)
+            except ValueError:
+                continue
+            raise ValueError("Invalid link row was accepted")
+    print("Chapter 16 UART queues, poll boundaries, both clocks and independent timing bounds OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -1362,3 +1499,4 @@ if __name__ == "__main__":
     check_simulation()
     check_interfaces()
     check_computation()
+    check_communication()

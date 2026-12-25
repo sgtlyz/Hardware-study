@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16 · A byte before the poll</title>
+<style>
+:root{--ink:#142c3d;--blue:#195978;--red:#ac4125;--green:#087366;--rule:#d1dada;--paper:#f2f4f2}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+main{width:min(1060px,94%);margin:28px auto 56px}
+header{border-top:4px solid var(--ink);padding:17px 0 16px}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+h1{font:normal clamp(1.9rem,4vw,2.9rem)/1.13 Georgia,serif;letter-spacing:-.03em;margin:10px 0}
+h2{margin:0;font-size:1.2rem}
+p{margin:6px 0}
+section{border:1px solid var(--rule);background:white;padding:20px 24px;margin-bottom:15px}
+.flex{display:flex;gap:8px 12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 9px}
+label,small,th,.small{font-size:.86rem;font-weight:500}
+label{display:block}
+button,input,select{font:inherit;color:var(--ink);border-radius:3px;border:1px solid #a9b8be;padding:6px 9px;min-width:0;background:#fff;accent-color:var(--blue)}
+button,select,input[type=range]{cursor:pointer}
+input[type=range]{padding:0;display:block;width:100%;margin:8px 0}
+.controls input,.controls select{display:block;margin-top:4px;width:100%}
+input:invalid{border-color:var(--red);background:#fff5ef}
+button:hover,button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df862a;outline-offset:2px}
+#cases,.jump,.key{display:flex;gap:5px;flex-wrap:wrap;font-size:.85rem}
+.key{gap:7px 16px;margin:15px 0 8px}.swatch{display:inline-block;height:10px;width:15px;margin-right:5px}
+.HOLD{background:#dfe6e8}.LOW{background:#087366}.PAUSED{background:#455571}.INSPECT{background:#da9137}
+.err{background:repeating-linear-gradient(125deg,#b53f21 0 4px,#ffd4c4 4px 7px)}
+em{color:var(--red);font-style:normal;font-weight:600}
+#status{font-size:.89rem;min-height:1.3em}
+.blue{color:var(--blue)}
+#now{font-size:1.4rem;color:var(--blue)}
+.view{display:grid;grid-template-columns:58px 1fr 182px;gap:14px;align-items:center;margin:9px 0;font-size:.91rem}
+.track{position:relative;height:26px;cursor:crosshair}
+.track span{position:absolute;top:0;height:100%}
+.track .err{height:7px;top:auto;bottom:0}
+.track i{position:absolute;top:-3px;bottom:-3px;width:2px;background:#122533;box-shadow:0 0 0 1px white;z-index:1;pointer-events:none}
+.axis{position:relative;height:14px;color:#456171;font-size:.76rem}
+.axis span{position:absolute;transform:translateX(-50%)}
+table{width:100%;border-collapse:collapse;text-align:right;margin-top:12px;font-size:.91rem}
+th:first-child,td:first-child{text-align:left}
+th{color:#485e6c}
+td,th{border-bottom:1px solid #dee5e6;padding:6px 3px}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:15px}
+.line{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+a{color:var(--blue)}
+@media(max-width:800px){.controls{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr;gap:0}.view{grid-template-columns:50px 1fr 125px;gap:7px}}
+@media(max-width:550px){main{margin-top:14px}section{padding:14px 12px}.controls{grid-template-columns:repeat(2,1fr);gap:8px}.view{grid-template-columns:46px 1fr 82px;font-size:.79rem}th,td{font-size:.74rem;padding:5px 1px}.track{height:30px}.tape{font-size:11px}.axis{font-size:.67rem}#now{font-size:1.1rem}}
+
+.view{grid-template-columns:64px minmax(0,1fr) 78px}
+.axis span:last-child{transform:translateX(-100%)}.axis span:first-child{transform:none}.track{background:#edf1ef;height:28px}
+.track b{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--red);z-index:1}
+.track i{z-index:2}
+.key{margin:14px 0}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.readouts div{border-left:4px solid var(--blue);background:#f3f6f6;padding:8px 12px}
+.readouts .bad{border-color:var(--red);background:#fff1e9}
+.readouts strong{display:block;font-size:1.15rem;line-height:1.8}
+#explain{font-size:.94rem;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px}
+.steps div{border-top:2px solid #9db1b6;padding:6px 0;font-size:.84rem}
+.steps b{display:block;font-size:1rem}
+#window{overflow-x:auto}
+#mark{font-weight:700;color:var(--blue)}
+#tracePlan{font-weight:600}
+@media(max-width:670px){.view{grid-template-columns:48px minmax(0,1fr) 53px;gap:7px;font-size:.78rem}
+.steps{grid-template-columns:repeat(4,1fr)}.steps div{font-size:.77rem}.readouts div{padding:6px}.readouts strong{font-size:.86rem}.readouts{font-size:.8rem}.axis{font-size:.72rem}#window table{min-width:280px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Hardware Systems &nbsp; / &nbsp; 16 &nbsp; · &nbsp; Offline experiment</div>
+<h1>A byte before the poll</h1>
+<p>Start with <b>edge</b>. Add one byte ahead of the request. Follow the last bit until the host picks it up.</p>
+</header>
+<section>
+<div class="flex"><h2>01 &nbsp; At the two transmitters</h2><div id="cases"></div></div>
+<div id="params" class="controls">
+<label>Up (bytes)<input type="number" required min="0" max="200" id="up"></label>
+<label>Down (bytes)<input type="number" required min="0" max="200" id="down"></label>
+<label>Host offset (µs)<input type="number" required min="-4000" max="4000" step="50" id="offset"></label>
+<label>Pause (µs)<input type="number" min="2000" max="60000" step="50" placeholder="None" id="pause"></label>
+<label>Poll period (ms)<select id="period"><option value="4000">4</option><option value="2000">2</option><option value="1000">1</option></select></label>
+<label>Miss first read<select id="skip"><option value="0">No</option><option value="1">Yes</option></select></label>
+<label>Radius (mm)<select id="radius"><option>30</option><option>28.5</option></select></label>
+<label>Inspect plan<select id="tracePlan"><option>Plain</option><option>Fast</option><option>Priority</option><option>Both</option></select></label>
+</div>
+<div class="flex"><div id="status" aria-live="polite"></div><div class="jump"><button id="less">−1 byte up</button><button id="more">+1 byte up</button></div></div>
+</section>
+<section>
+<div class="flex"><h2>02 &nbsp; The round trip</h2><span class="small">Desk clock in ms &nbsp; · &nbsp; Deadline at <em>22</em></span></div>
+<div class="key" id="colors"></div>
+<div id="tracks"></div>
+<div class="view"><label for="cursor">Time</label><input type="range" id="cursor" step="50" value="22000" min="0" max="30000"><span id="mark"></span></div>
+<div class="flex"><span class="small">Click a track to inspect its plan and time.</span><div class="jump"><button id="atPoll">Pickup</button><button id="atWrite">Decision</button><button id="atEnd">Last valid</button><button id="atExpiry">Expiry</button></div></div>
+<div id="window"><table aria-label="Run totals"><thead><tr><th>Plan</th><th>Poll wait<br>ms</th><th>Write<br>ms</th><th>Service</th><th>False<br>ticks</th><th>Lost<br>ticks</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="small">The local clock determines service. False and lost ticks compare the mixed clock with the local one over the entire run. Each tick lasts 50 µs.</p>
+</section>
+<section>
+<h2>03 &nbsp; <span id="title"></span></h2>
+<p class="small">The simulation follows the calculation to completion even when a pause revokes the result.</p>
+<div id="steps" class="steps line"></div>
+<p id="explain"></p>
+<div id="readouts" class="readouts" aria-live="polite"></div>
+<p id="compare" class="small"></p>
+</section>
+<footer class="small">Synthetic full-duplex UART · Single release at 2 ms · Independent local pause and expiry<br>
+<a href="Communication.pdf">Lecture</a> &nbsp; / &nbsp; <a href="Lab.pdf">Lab</a> &nbsp; / &nbsp; <a href="practice.csv">Public data</a></footer>
+</main>
+<script id="practice" type="text/plain">case,r_mm,up_bytes,down_bytes,offset_us,skip,pause_us
+idle,30,0,0,0,0,-
+edge,28.5,38,30,0,0,-
+extra,28.5,39,30,0,0,-
+bulk,30,120,100,0,0,-
+phase,30,20,20,-2150,0,-
+tap,28.5,0,0,0,0,19000</script>
+<script>
+"use strict";
+const plans=["Plain","Fast","Priority","Both"];
+function compute(c,p,T){
+  const tau=p%2?50:100;
+  const charge=q=>p>=2&&q>0?1+(q-1)%20:q;
+  const s=3000+tau*charge(c.up),end=s+12*tau;
+  const pickup=(Math.ceil((end+c.offset)/T)+c.skip)*T-c.offset;
+  const result=pickup+8000,send=result+tau*charge(c.down),last=send+20*tau,w=last+1000;
+  const times=[s,end,pickup,result,send,last,w];
+  function mode(t,mixed){
+    if(c.pause!==null && c.pause<=t) return "PAUSED";
+    if(t<w||t+(mixed?c.offset:0)>22000) return "HOLD";
+    return c.radius==="30"?"LOW":"INSPECT";
+  }
+  let added=0,lost=0;
+  for(let t=w;t<=26000;t+=50){
+    if(mode(t,false)!==mode(t,true)){
+      if(mode(t,false)==="HOLD")added++;else lost++;
+    }
+  }
+  const service=c.pause!==null&&c.pause<=22000?"waived":w<=22000?"yes":"no";
+  return {times,w,service,added,lost,mode,tau,wait:pickup-end};
+}
+const el=id=>document.getElementById(id);
+const ms=t=>(t/1000).toFixed(2);
+const samples=el("practice").textContent.trim().split(/\r?\n/).slice(1).map(s=>s.split(","));
+const keys=["radius","up","down","offset","skip","pause"];
+const colors=["#35516c","#ae5735","#1b7e76","#d9a94c","#203756","#ae5735","#1b7e76","#35516c"];
+const phases=["Prepare","Queue","Send","Wait for poll","Compute","Queue","Send","Local check"];
+const labels=["Start S","Arrive C","Pickup P","Result G","Send D","Return E","Write W"];
+el("colors").innerHTML=[0,1,2,3,4].map(i=>'<span><i class="swatch" style="background:'+colors[i]+'"></i>'+(i===0?"Local work":phases[i])+'</span>').join("");
+let c,results,t=22000,horizon=30000;
+function active(){return el("tracePlan").selectedIndex}
+function mark(time){
+  t=Math.max(0,Math.min(horizon,Math.round(time/50)*50));
+  el("cursor").value=t;
+  el("mark").textContent=ms(t);
+  document.querySelectorAll(".track i").forEach(x=>x.style.left=t*100/horizon+"%");
+  const r=results[active()],right=r.mode(t,false),candidate=r.mode(t,true);
+  const format=m=>m==="LOW"?"LOW · 1.78815 mm":m==="INSPECT"?"INSPECT · 2.43871 mm":m;
+  el("readouts").innerHTML=[right,candidate].map((m,i)=>'<div class="'+(i&&m!==right?'bad':'')+'">'+(i?"Mixed clock":"Local clock")+' at '+ms(t)+' ms<strong>'+format(m)+'</strong>'+(t<2000?"Before release":"Age "+ms(t-2000+(i?c.offset:0))+" ms")+'</div>').join("");
+  el("compare").textContent=t<2000?"The ticket starts at 2 ms.":right==="PAUSED"?"Pause wins until the end of the run.":t<r.w?"The controller has no candidate ready at this instant.":right===candidate?"Both reviewers show the same mode at this instant.":right==="HOLD"?"The mixed clock makes an expired number look young.":"The mixed clock withholds a usable number.";
+}
+function inspect(){
+  const p=active(),r=results[p],a=r.times,T=c.period;
+  el("title").textContent=plans[p]+" on the desk clock";
+  el("steps").innerHTML=labels.map((x,i)=>'<div>'+x+'<b>'+ms(a[i])+' ms</b></div>').join("");
+  el("explain").textContent="The complete request arrives at "+ms(a[1])+" ms. The host clock then shows "+ms(a[1]+c.offset)+" ms. "+(c.skip?"It skips the first available poll. ":"")+"Pickup is at "+ms(a[2])+" ms on the desk clock. The candidate is "+ms(r.w-2000)+" ms old at the write.";
+  mark(t);
+}
+function render(){
+  if(!keys.every(id=>el(id).validity.valid)){
+    el("status").innerHTML="<em>Keep queues in 0–200. Use 50 µs steps for offset (±4000) and pause (2000–60000). Plots retain the last valid inputs.</em>";
+    return;
+  }
+  let v=keys.map(id=>el(id).value||"-");
+  c={radius:v[0],up:+v[1],down:+v[2],offset:+v[3],skip:+v[4],pause:v[5]==="-"?null:+v[5],period:+el("period").value};
+  samples.forEach((s,i)=>el("case"+i).setAttribute("aria-pressed",String(c.period===4000&&s.slice(1).join()===v.join())));
+  el("status").textContent=c.pause===null?"Uninterrupted release. A number is due by 22 ms.":"Local pause at "+ms(c.pause)+" ms. Service "+(c.pause<=22000?"waived.":"still required.");
+  el("more").disabled=c.up===200;el("less").disabled=c.up===0;
+  results=plans.map((_,i)=>compute(c,i,c.period));
+  horizon=Math.ceil(Math.max(30000,(c.pause||0)+500,...results.map(r=>r.w+500))/5000)*5000;
+  el("cursor").max=horizon;
+  let ticks=[0,.25,.5,.75,1].map(x=>'<span style="left:'+x*100+'%">'+x*horizon/1000+'</span>').join("");
+  el("tracks").innerHTML='<div class="view"><span></span><div class="axis">'+ticks+'</div><span>Write</span></div>'+results.map((r,i)=>{
+    let starts=[2000,3000,...r.times];
+    let strips=colors.map((col,j)=>{
+      const a=starts[j],b=starts[j+1];
+      return '<span title="'+phases[j]+': '+ms(a)+' to '+ms(b)+' ms" style="left:'+a*100/horizon+'%;width:'+(b-a)*100/horizon+'%;background:'+col+'"></span>';
+    }).join("");
+    return '<div class="view"><b>'+plans[i]+'</b><div class="track">'+strips+'<b style="left:'+2200000/horizon+'%"></b><i></i></div><span>'+ms(r.w)+'</span></div>';
+  }).join("");
+  document.querySelectorAll(".track").forEach((x,i)=>x.onclick=e=>{let b=x.getBoundingClientRect();el("tracePlan").selectedIndex=i;inspect();mark((e.clientX-b.left)*horizon/b.width)});
+  el("totals").innerHTML=results.map((r,i)=>'<tr><td>'+plans[i]+'</td><td>'+ms(r.wait)+'</td><td>'+ms(r.w)+'</td><td>'+(r.service==="no"?"<em>no</em>":r.service)+'</td><td>'+r.added+'</td><td>'+r.lost+'</td></tr>').join("");
+  inspect();
+}
+function loadCase(i){
+  keys.forEach((id,j)=>{const v=samples[i][j+1];el(id).value=v==="-"?"":v});
+  el("period").value=4000;el("tracePlan").selectedIndex=0;t=22000;render();
+}
+samples.forEach((s,i)=>{let b=document.createElement("button");b.textContent=s[0];b.id="case"+i;b.onclick=()=>loadCase(i);el("cases").appendChild(b)});
+el("params").oninput=render;
+el("cursor").oninput=e=>mark(+e.target.value);
+el("atPoll").onclick=()=>mark(results[active()].times[2]);
+el("atWrite").onclick=()=>mark(results[active()].w);
+el("atEnd").onclick=()=>mark(22000);
+el("atExpiry").onclick=()=>mark(22050);
+el("more").onclick=()=>{el("up").stepUp();render()};
+el("less").onclick=()=>{el("up").stepDown();render()};
+loadCase(1);
+</script>
+</body>
+</html>

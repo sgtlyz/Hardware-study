@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 16 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{The byte before the request}
+\tagg{8 points}All inputs are synthetic. Pencil and paper suffice. Keep the independent workload and worked review closed. Try page 4 before slide 28 and stop at slide 30.
+
+Mara releases the arm at 2 ms. The controller needs 1 ms to prepare the request. The laptop takes 8 ms to compute after it reads a complete request. The controller needs 1 ms after receiving a complete reply. The forecast concerns the dot 80 ms after release and needs 60 ms of lead.
+
+\sub{1 \quad Put the deadline on the right event}
+Target time \slot{12} ms \quad Last eligible write \slot{12} ms \quad Link and wait \slot{12} ms
+
+A reply finishes crossing the wire at 21.05 ms. Give the mode at the final write. What happens if the operator pauses at that same instant?
+\blank
+\sub{2 \quad Account for the bits}
+Use 8N1 with the least significant bit first. Label the start, eight data bits for decimal 37 and the stop bit in order.
+\begin{center}\begin{tikzpicture}[x=1.15cm,y=.73cm]
+\foreach \i in {0,...,9}{\draw[faint](\i,0) rectangle ++(1,1);}
+\end{tikzpicture}\end{center}
+Each message carries four envelope bytes. Fill in the total bytes and the time from the first start bit through the final stop bit.
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Message & Body & Total & 100 kbit/s & 200 kbit/s\\\midrule
+Request & 8 &\slot{17}&\slot{21}&\slot{21}\\
+Reply & 16 &\slot{17}&\slot{21}&\slot{21}\\
+Log & 16 &\slot{17}&\slot{21}&\slot{21}\\\bottomrule
+\end{tabular}\end{center}
+\sub{3 \quad Challenge a rate claim}
+One log record arrives every 4 ms on the outgoing link. Determine its mean load at 100 kbit/s. Then allow a burst of six already queued records ahead of the request. Could FIFO meet the deadline even if the host picked up the request immediately? Explain.
+\blank\blank
+\run{Optional transfer. How many Classical CAN frames would the request and reply need at a minimum?}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{The read that got away}
+\tagg{8 points}Work in ms. Use a host clock $H(t)=t+\theta$. A read occurs at each multiple of 4 on that clock. A complete request arriving exactly at a read gets in. Use $\theta=0$ on this page.
+
+\sub{4 \quad Locate the first possible write}
+Up and Down are bytes ahead at the request and reply enqueues. Use Plain, with FIFO in both directions and 0.10 ms per byte. Label $S,C$ as request start and completion, $P,G$ as prediction start and completion, $D,E$ as reply start and completion, and $W$ as the local write decision.
+
+\begin{center}\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Case & Up & Down & $S$ & $C$ & $P$ & $G$ & $D$ & $E$ & $W$\\\midrule
+idle &0&0&\slot{11}&\slot{11}&\slot{11}&\slot{11}&\slot{11}&\slot{11}&\slot{11}\\
+edge &38&30&\slot{11}&\slot{11}&\slot{11}&\slot{11}&\slot{11}&\slot{11}&\slot{11}\\
+extra &39&30&\slot{11}&\slot{11}&\slot{11}&\slot{11}&\slot{11}&\slot{11}&\slot{11}\\\bottomrule
+\end{tabular}\end{center}
+Account for every tenth of a millisecond added by that last byte. With Down still 30, find the largest Up that gives service. Give the first Up that pushes $W$ to 30 ms.
+\blank\blank
+\sub{5 \quad Charge the record in progress}
+A nonempty background queue consists of one committed record with 1 to 20 bytes remaining, followed by whole 20-byte records. Urgent traffic can pass only the waiting records. Find the charged bytes for Priority. Give a formula for $q>0$ that works at multiples of 20.
+\begin{center}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$q$ & 0 & 19 & 20 & 21 & 38 & 120\\\midrule
+Charge &\slot{12}&\slot{12}&\slot{12}&\slot{12}&\slot{12}&\slot{12}\\\bottomrule
+\end{tabular}\end{center}
+\blank
+\sub{6 \quad Try two changes}
+For \emph{extra}, compute $C$, $P$ and $W$ first for Fast (FIFO at 0.05 ms per byte) and then for Priority (urgent first at 0.10). Identify the first stage at which the remedies differ and name who pays for each.
+\blank\blank
+\run{Keep the background bytes fixed at each enqueue while comparing plans. There is no other urgent traffic.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{Two clocks and a queue inside the driver}
+\tagg{8 points}All times on this page are ms. Read at multiples of 0.05. A negative offset puts the host behind the controller. Use an ideal independent pause and expiry path.
+
+\sub{7 \quad Diagnose a convincing timestamp}
+In \emph{phase} the host is 2.15 ms behind. Use Plain with 20 bytes ahead on each side. Compute $C$, the nearest polls either side of $C$, and $W$. Give the display at $W$ for B30 with no pause.
+\blank\blank
+A second reviewer tests $H(t)-2\le20$ at each reading after the candidate is ready. Compare its apparent age at $W$ with the local age. Count the false numeric readings and give the first and last. Now add 4 ms to the offset. What changes about the poll instants and the local decision?
+\blank\blank
+\sub{8 \quad Recover what the log supports}
+A separate timing probe sends at local 3, arrives at host 6, leaves at host 7 and returns at local 12. With equal clock rates and nonnegative directional delays, find the round trip outside the host and an interval for the offset. Supply two different triples of outbound delay, inbound delay and offset that give exactly those stamps.
+\blank\blank
+Which additional assumption picks the midpoint? Give a reason to doubt it at Mara's desk.
+\blank
+\sub{9 \quad Test the priority promise}
+For Both, use 0.05 ms per byte and priority in both queues. Bound the age at the decision assuming no skipped read. Then suppose a driver has irrevocably committed 60 bytes in each direction. Give a particular offset and a timeline that misses the deadline. An upper bound alone cannot demonstrate that a failure occurs.
+\blank\blank\blank
+\run{For the second calculation, charge all 60 bytes each way. Keep the original 12 and 20 message bytes.}
+\newpage
+\begingroup\small\setlength{\parskip}{3pt}
+\head{LAB \quad / \quad 4 of 5}{Choose the link before opening the trial}
+\tagg{8 points}The host polls every 4 ms. Use the four plans on slide 12. Every case starts on the original A fixture at 2 ms. B30 gives LOW, B28.5 gives INSPECT. A pause takes effect at its stamp and persists. There is no resume.
+\begin{center}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Case & $r$ (mm) & Up & Down & Offset ($\mu$s) & Skip & Pause ($\mu$s)\\\midrule
+idle & 30 & 0 & 0 & 0 & 0 & --- \\
+edge & 28.5 & 38 & 30 & 0 & 0 & --- \\
+extra & 28.5 & 39 & 30 & 0 & 0 & --- \\
+bulk & 30 & 120 & 100 & 0 & 0 & --- \\
+phase & 30 & 20 & 20 & -2150 & 0 & --- \\
+tap & 28.5 & 0 & 0 & 0 & 0 & 19000 \\
+\bottomrule\end{tabular}\end{center}
+\sub{10 \quad Compare with the local reviewer}
+Fill in decision time $W$ in ms even if the answer is unusable. Circle any missed service. A correct numeric reading by 22 ms earns service. A pause through 22 ms waives it. Check the visible mode at every reading regardless.
+\begin{center}{\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Case & Plain & Fast & Priority & Both\\\midrule
+idle &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+edge &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+extra &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+bulk &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+phase &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+tap &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+Served / required &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+\bottomrule\end{tabular}}\end{center}
+Give the entire numeric interval, if any, for Fast and Plain in \emph{tap}. Explain why a tie in service counts across the workload can hide different failures.
+\blank\blank
+\sub{11 \quad Sign the design}
+Require correct views and all required service for 0 to 200 bytes ahead each way, offsets from $-4$ through $+4$ ms on the grid and no skipped reads. Pick a plan. Name two assumptions worth testing and a cheaper option if Mara changes the request.
+\blank\blank
+Signature \slot{50}\quad Revision \slot{23}\quad Date \slot{25}
+\run{After signing, open Trial.pdf. Keep the original timings and choice with the revised proposal.}
+\newpage
+\endgroup
+\head{LAB \quad / \quad 5 of 5}{What the second installation changed}
+\tagg{8 points}Complete Trial.pdf first, at the original period. Leave the signed page unchanged. Finish this page before slide 31.
+
+\sub{12 \quad Separate availability from stale advice}
+For Both in \emph{wake}, list the last poll before request completion, the missed poll, actual pickup and final decision. Which original assumption changed? What can the display still guarantee?
+\blank\blank
+For Both in \emph{stamp} and \emph{drain}, count the extra or missing numeric readings made by the mixed clock. Compare \emph{tie} and \emph{after} under the local rule. Explain the service denominator.
+\blank\blank
+\sub{13 \quad Renegotiate the timing budget}
+Mara asks for service even if the first eligible host read is missed. At most one is missed per exchange. Available periods are 4, 2 and 1 ms. With the one-record commitment intact, derive a worst-case wait and the longest available period you can defend for Both.
+\blank\blank
+Offer a second design at the original bit rate. Give its period and worst age. Compare the number of polls per second and identify a cost the timing data cannot settle.
+\blank\blank
+\sub{14 \quad Take a trace into feedback}
+Propose a bench test that could disprove a queue or timing assumption. Name the physical event and the software event you would compare. If a 5 Hz sinusoid is delayed by 12 ms or 20 ms, what is the phase lag in each case? Explain why the fraction of timely responses loses this information.
+\blank\blank\blank
+\run{Continue with slides 31--35 and Review.md. No actuator or wearable is needed.}
+\end{document}

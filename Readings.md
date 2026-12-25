@@ -116,9 +116,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 16–20.** R. I. Davis and A. Burns, [Response Time Upper Bounds for Fixed Priority Real-Time Systems](https://www-users.york.ac.uk/~rd17/papers/ResponseTimeUpperBound3.0.pdf). Use the task model and the response time recurrence for preemptive scheduling. Match the execution, blocking and release jitter terms to the paper exercise. Our synchronous example sets jitter to zero. Identify the assumption you would revisit if an interrupt could be masked.
 - **Slide 21.** Mike Jones, [What Happened on Mars?](https://www.cs.cmu.edu/~rajkumar/mars.html), reporting on David Wilner’s account of Mars Pathfinder. Draw the three priorities in the inversion. Work out who can preempt a lock holder after it inherits the waiting task’s priority. Repeat that exercise for our I and F jobs. The earlier Mars Climate Orbiter case concerned a different mission and failure.
 
+## 16 · Communication and Timing
+
+- **Slides 5–7.** [Analog Devices, UART hardware communication](https://www.analog.com/en/resources/analog-dialogue/articles/uart-a-hardware-communication-protocol.html). Trace one character from the idle level through the stop bit. Separate per-character overhead from the four message bytes added by the designer. Rework the link budget with a parity bit before arguing that a proposed rate is adequate.
+- **Slides 8–9 and 16–18.** Kurose and Ross, [one-hop delay](https://gaia.cs.umass.edu/kurose_ross/interactive/one-hop-delay.php) and [queueing delay](https://gaia.cs.umass.edu/kurose_ross/interactive/qdelay.php). Reproduce one transmission calculation. Then put the receiving application on a periodic schedule. Predict how far the last bit can move before the pickup changes.
+- **Slides 10–13 and 26.** [UC Berkeley CS 168, Congestion Control Principles](https://textbook.cs168.io/transport/cc-principles.html) and [CAN in Automation, Classical CAN](https://www.can-cia.org/can-knowledge/can-cc). Compare a waiting packet at a transmitter with two messages competing for bus access. Identify where priority can still change the order and which bits must finish first. Explain why knowing a CAN identifier alone cannot bound a round trip.
+- **Slides 19–23.** [RFC 5905, section 8, On-Wire Protocol](https://www.rfc-editor.org/rfc/rfc5905.html#section-8). Map T1 through T4 to the four probe stamps. Insert one additional millisecond into the return path alone. Calculate the effect on the offset estimate and the measured round trip separately. Decide which part of Mara’s display contract actually needs synchronized clocks.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 16–27.
+These are starting points for Chapters 17–27.
 
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.
