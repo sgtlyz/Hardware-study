@@ -1,0 +1,76 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 15 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{RESERVED \quad / \quad LAB PAGE 5}{Six independent releases}
+\tagg{Open after signing}Reset the clock and ticket for each case. Release at 2 ms on the attested A fixture. B30 gives LOW and B28.5 gives INSPECT when eligible. The first expired instant is 23 ms. The host recovers before the view at Start + Duration.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Case & $r$ (mm) & Ready & Start & Duration & Pause & $B$\\\midrule
+frost & 28.5 & 6 & 7 & 23 & 14 & 3 \\
+stutter & 30 & 9 & 8 & 15 & --- & 4 \\
+return & 28.5 & 10 & 8 & 14 & 22 & 3 \\
+overlap & 30 & 7 & 12 & 9 & --- & 2 \\
+quiet & 28.5 & 7 & 7 & 200 & 10 & 4 \\
+late & 30 & 24 & 9 & 0 & --- & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Compute the arrival times first}
+All times in this table use the desk clock. Host and Split receive the same reply. An answer can arrive without ever appearing on the display. Mark whether the run requires availability.
+\begin{center}
+{\renewcommand{\arraystretch}{1.48}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Case & Host / Split & Local & Short & Required?\\\midrule
+frost &\slot{23}&\slot{20}&\slot{20}&\slot{24}\\
+stutter &\slot{23}&\slot{20}&\slot{20}&\slot{24}\\
+return &\slot{23}&\slot{20}&\slot{20}&\slot{24}\\
+overlap &\slot{23}&\slot{20}&\slot{20}&\slot{24}\\
+quiet &\slot{23}&\slot{20}&\slot{20}&\slot{24}\\
+late &\slot{23}&\slot{20}&\slot{20}&\slot{24}\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\sub{Now score the views}
+For each plan use its own delivered time in the ideal reviewer. Host alone holds the last visible mode during the outage. At recovery show the current decision including any pause. A pause wins over a simultaneous reply.
+\begin{center}
+{\renewcommand{\arraystretch}{1.46}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Case & Host wrong & Host stale & Missed pause & Plans missing service\\\midrule
+frost &\slot{18}&\slot{18}&\slot{19}&\slot{39}\\
+stutter &\slot{18}&\slot{18}&\slot{19}&\slot{39}\\
+return &\slot{18}&\slot{18}&\slot{19}&\slot{39}\\
+overlap &\slot{18}&\slot{18}&\slot{19}&\slot{39}\\
+quiet &\slot{18}&\slot{18}&\slot{19}&\slot{39}\\
+late &\slot{18}&\slot{18}&\slot{19}&\slot{39}\\
+\bottomrule
+\end{tabular}}
+\end{center}
+First counterexample to a proposal you considered
+\blank
+\run{All inputs are synthetic. Keep the original ledger even if your first design passes every row.}
+\end{document}

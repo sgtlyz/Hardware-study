@@ -1,0 +1,7 @@
+case,r_mm,ready_ms,start_ms,duration_ms,pause_ms,block_ms
+clear,30,7,8,0,-,0
+silent,30,7,8,200,-,1
+interrupt,30,7,8,200,8,1
+waiting,28.5,12,8,200,-,2
+last,28.5,11,8,14,-,3
+busy,30,7,8,0,-,4

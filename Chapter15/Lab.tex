@@ -1,0 +1,175 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 15 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{The last number on the screen}
+\tagg{8 points}All records in this exercise are synthetic. A paper solution can earn full credit. Keep Trial.pdf and the worked review closed. Stop at slide 29 before the independent test.
+
+Mara's desk has a release sensor, a pause button, a local display and a laptop. In the simplest design the laptop is the only display. Every run starts with an attested A fixture and a release at 2 ms. The dot starts level and still. A forecast concerns the drop 80 ms later.
+
+\sub{1 \quad Reconstruct a failure}
+A B30 reply of 1.78815 mm arrives at 7 ms. Show LOW below 1.90 mm and INSPECT at or above that line. Keep at least 60 ms of lead. Otherwise show HOLD. A pause always requires PAUSED. Neither blank mode has a number.
+
+Target time \slot{14} ms \quad Last eligible \slot{14} ms \quad First expired \slot{14} ms
+
+The host stops publishing on $[8,208)$ ms. Its display keeps its last pixels. On recovery it catches up before painting. Record the views at the indicated times.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+View & 8 & 22 & 23 & 208\\\midrule
+Required, no pause &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+Host, no pause &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+Required, pause at 8 &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+Host, pause at 8 &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\\bottomrule
+\end{tabular}
+\end{center}
+Count wrong integer readings in each run. Explain why stale numbers and missed pauses cannot simply be added.
+\blank\blank
+
+\sub{2 \quad Draw the boundary}
+Sketch a design that still withdraws the last answer while the laptop is silent. Place the clock, sensor, pause input, predictor, ticket and final visible output. Name a shared dependency that could break your design. Give a case where the view is correct but no forecast is available.
+\blank\blank\blank
+\run{Measure time from release. In the remaining pages a dash in the pause column means no interruption.}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{Twenty milliseconds on one core}
+\tagg{8 points}Use the Local design. Reset the time axis to zero at release. I takes 1 CPU ms every 4 ms. F takes 1 every 5 ms. Both are ready at zero. P takes 8 every 40 ms. The logger takes 4 every 40 ms. These budgets include the modeled dispatch costs.
+
+\sub{3 \quad Average demand}
+Compute total CPU demand in 40 ms and the average utilization. At 16 MHz how many clock cycles are budgeted for P? Explain why these two numbers cannot guarantee the 20 ms response.
+\blank\blank
+
+\sub{4 \quad Count the competing jobs}
+The logger already holds a lock. It needs $B$ more CPU ms before P can run. Serve ready jobs in the order I, F, the remaining lock holder, P. The rest of the logger runs later. Use one-ms slots, no earlier I or F work, one blocking interval and no other delays.
+
+Explain why a completion at $W$ sees $\lceil W/4\rceil$ input jobs. Write the recurrence starting with $W_0=8+B$. Compute the successive guesses to the first fixed point.
+\blank
+\begin{center}
+\begin{tabular}{@{}rlll@{}}\toprule
+$B$ & Guesses (ms) & Response (ms) & Arrival on desk clock\\\midrule
+1 &\slot{51}&\slot{22}&\slot{35}\\
+3 &\slot{51}&\slot{22}&\slot{35}\\
+4 &\slot{51}&\slot{22}&\slot{35}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{5 \quad Check independently}
+Fill each slot with I, F, L or P. Leave the cells after completion empty.
+\begin{center}
+\begin{tikzpicture}[x=.53cm,y=.67cm,scale=1]
+\foreach \z/\b in {0/4,1/3}{
+\node[left] at (0,\z+.5){$B=\b$};
+\foreach \i in {0,...,22}\draw[faint] (\i,\z) rectangle ++(1,1);}
+\foreach \i in {0,4,8,12,16,20,23}\node[below] at (\i,0){\small\i};
+\draw[red,thick] (20,0)--(20,2);
+\end{tikzpicture}
+\end{center}
+Explain the jump in response from $B=3$ to 4. If all other costs together add 2 ms, which of the three settings still meets the deadline?
+\blank
+\run{Distinguish CPU time under the lock from elapsed time before the lock opens.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{The memory Mara would take home}
+\tagg{8 points}Work with 2048 bytes of SRAM. All figures are proposed budgets. Flash holds the program. Do not count an unused flash byte as an available SRAM byte.
+
+\sub{6 \quad Close the budget}
+Allow 640 bytes for state and drivers, 384 for the stack including interrupts, two 64-byte message buffers and 256 bytes of reserve. Local and Short need another 384 bytes of prediction workspace. It must coexist with the recording.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+After keeping the reserve & Split & Local or Short\\\midrule
+Available recording bytes &\slot{26}&\slot{26}\\
+Maximum whole 16-byte records &\slot{26}&\slot{26}\\
+Bytes left with a 32-record ring &\slot{26}&\slot{26}\\\bottomrule
+\end{tabular}
+\end{center}
+Assume all ring slots are usable. If you keep a separate count, place it within the state budget.
+
+\sub{7 \quad Fill the queue}
+For this separate recording test begin empty. Start one 16-byte record every 4 ms from time zero. No record drains during $[0,200)$ ms. Compute the required bytes and the losses for both maximum rings. Which part of the record survives if you overwrite the oldest entry?
+\blank\blank
+A colleague wants the logger to wait for space while holding the prediction lock. Identify the assumption this breaks. Propose one response if every record must survive and one if the live view matters more.
+\blank\blank
+\sub{8 \quad A small neural model}
+An optional dense network has 12 inputs, 16 hidden units and one output. Give every connection one byte and each hidden and output bias four bytes. How many parameter bytes does that take? Name two costs missing from this count and one claim about G1 you would have to test again.
+\blank\blank
+\run{A smaller log, a smaller model and a different promise to Mara are three different proposals. Keep their costs separate.}
+\newpage
+\head{LAB \quad / \quad 4 of 5}{Choose before the next outage}
+\tagg{8 points}Use the four designs on slide 26. All times are absolute ms except duration and $B$. The host cannot publish during $[s,s+d)$. If ready inside it, the reply waits until $s+d$. A reply ready before the outage has already arrived. B28.5 gives 2.43871 mm.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Case & $r$ (mm) & Ready & Start & Duration & Pause & $B$\\\midrule
+clear & 30 & 7 & 8 & 0 & --- & 0 \\
+silent & 30 & 7 & 8 & 200 & --- & 1 \\
+interrupt & 30 & 7 & 8 & 200 & 8 & 1 \\
+waiting & 28.5 & 12 & 8 & 200 & --- & 2 \\
+last & 28.5 & 11 & 8 & 14 & --- & 3 \\
+busy & 30 & 7 & 8 & 0 & --- & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{9 \quad Compare the four designs}
+Host also freezes its display. Split keeps a local reviewer. Local does the prediction on the MCU. Short further limits blocking to $\min(B,1)$ without changing total log work. The local reviewer always checks age and pause. Assume zero extra publication delay in this replay.
+
+Count each wrong mode once per ms. A run needs a correct numeric view by 22 ms if there is no pause through 22 ms. A pause wins a tie with a reply. There is no resume in these runs.
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Plan & Wrong views & Served & Required & First failure\\\midrule
+Host &\slot{19}&\slot{16}&\slot{16}&\slot{47}\\
+Split &\slot{19}&\slot{16}&\slot{16}&\slot{47}\\
+Local &\slot{19}&\slot{16}&\slot{16}&\slot{47}\\
+Short &\slot{19}&\slot{16}&\slot{16}&\slot{47}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{10 \quad Freeze the decision}
+I require zero wrong views, all required runs served and a budget that fits. Count and disclose telemetry losses. State your plan, ring capacity, overflow policy and one result that would change your mind. Name a task for which the simpler design is sufficient.
+\blank\blank\blank
+Signed \slot{48}\quad Revision \slot{28}\quad Date \slot{23}
+\run{Open Trial.pdf. Retain this sheet unchanged if you later revise your recommendation.}
+\newpage
+\head{LAB \quad / \quad 5 of 5}{The second workload}
+\tagg{8 points}Complete the timing ledger in Trial.pdf first. Keep the signed design and its earliest failure, if any. Finish this page before slide 30 or the worked review.
+
+\sub{11 \quad Explain the reserved cases}
+In \emph{frost} and \emph{quiet}, mark the intervals of wrong host views. Show how a telemetry channel carrying just the presence of a number would miss one of these failures.
+\blank\blank
+Compare \emph{stutter} with \emph{return}. At what times do the host and MCU answers arrive? Give the publication at recovery in each case. Account for a simultaneous pause.
+\blank\blank
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Plan & Wrong & Stale & Missed pause & Served / required\\\midrule
+Host &\slot{15}&\slot{15}&\slot{21}&\slot{27}\\
+Split &\slot{15}&\slot{15}&\slot{21}&\slot{27}\\
+Local &\slot{15}&\slot{15}&\slot{21}&\slot{27}\\
+Short &\slot{15}&\slot{15}&\slot{21}&\slot{27}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{12 \quad A proposed bench test}
+Give your verdict for the signed design. State which promise fails first if you add 3 ms to the local computation path. Specify how you would measure the longest interval from release to a visible update with the host silent. Include one reason a fast run might mislead you.
+\blank\blank\blank
+\sub{13 \quad Hand a budget to Chapter 16}
+Suppose a remote calculation takes 8 ms on the host. Set aside 2 ms for all other local work on that path. How much of the original budget remains for both directions of communication together? Name a delay you cannot estimate from this experiment.
+\blank
+\run{Now continue at slide 30. Compare your paper ledger with Review.md. The reference program uses only the Python standard library.}
+\end{document}
