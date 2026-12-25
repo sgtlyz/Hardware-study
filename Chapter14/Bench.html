@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The washer changed · Hardware Systems 14</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e40;--teal:#12604f;--line:#c8d6da;--blue:#1a5975;--red:#ac3d24;--muted:#456270}
+body{margin:0;color:var(--ink);background:#f5f5f1;font:16px/1.46 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1070px,94%);margin:0 auto;padding:32px 0}
+h1{font:normal clamp(32px,4vw,48px)/1.15 Georgia,serif;margin:8px 0 10px}
+h2{font-size:18px;margin:0 0 12px}
+p{margin:0 0 1em;max-width:80ch}
+header small{font-weight:700;letter-spacing:2px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(265px,1fr);gap:18px;align-items:start}
+section,aside{border-top:3px solid var(--ink);padding:20px;background:white;min-width:0}
+aside{border-color:var(--blue)}label{font-size:15px;display:block;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0}
+input[type=checkbox]{accent-color:var(--blue);height:16px;width:16px;margin:0 6px 0 0;vertical-align:middle}
+button{background:white;color:var(--ink);cursor:pointer;font:inherit;font-size:14px;padding:6px 11px;border:1px solid #9bb0b9}
+button:hover{background:#eaf3f7}
+button:focus-visible,input:focus-visible{outline:3px solid #f39747;outline-offset:2px}
+button:disabled{color:#82919a;cursor:default}
+output{float:right;font-weight:bold;color:var(--blue)}
+small,.muted{font-size:14px;color:var(--muted)}
+.check{margin:17px 0 4px}.action{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#reset{background:var(--ink);color:white;margin:18px 0 0}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.track{display:grid;grid-template-columns:repeat(45,1fr);position:relative;align-items:stretch;height:27px;margin:5px 0 12px}
+.track i{background:var(--c);border-right:1px solid white;position:relative}
+.track i.at{outline:2px solid #101823;outline-offset:1px;z-index:1}
+.LOW{--c:#278c74;color:#0b6650}.INSPECT{--c:#d65b38;color:#a1381a}.HOLD{--c:#cfdde1;color:#385364}.PAUSED{--c:#655490;color:#574282}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.legend{display:flex;gap:7px 16px;flex-wrap:wrap;font-size:13px;margin:12px 0}
+.legend span:before{display:inline-block;content:"";width:11px;height:11px;margin-right:5px;background:var(--c)}
+.tracklabel{font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px}
+#timebig{color:var(--blue);font-weight:bold}
+#news{min-height:82px;border-left:3px solid var(--blue);padding:8px 12px;background:#eff5f7;font-size:15px}
+#readout{font:normal 24px/1.3 Georgia,serif;margin:13px 0 5px}
+.ledger{margin-top:18px;padding:16px 20px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 5px;border-bottom:1px solid #d7e2e5;text-align:left;overflow-wrap:anywhere}
+th{color:var(--muted)}tr.focus{background:#e8f1f4}td:nth-child(1) button{padding:3px 8px}
+footer{padding:15px 0;max-width:90ch}
+@media(max-width:750px){main{padding-top:18px}.grid{grid-template-columns:1fr}section,aside,.ledger{padding:14px}table{font-size:12px}th,td{padding:6px 2px}#readout{font-size:21px}table tr>:nth-child(5), table tr>:nth-child(3){display:none} .legend{gap:7px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>HARDWARE SYSTEMS &nbsp; / &nbsp; 14</small>
+<h1>The washer changed at 34 ms</h1>
+<p>At 35 ms a reply arrives from the old setup. Compare a screen that keeps the last number with one that remembers the release. Both receive the same messages.</p></header>
+<div class="grid">
+<section>
+<h2>Two displays on the same clock</h2>
+<div class="tracklabel">Latest number <span id="v1"></span></div><div id="naive" class="track"></div>
+<div class="tracklabel">Ticket reviewer <span id="v2"></span></div><div id="review" class="track"></div>
+<div class="axis"><span>0</span><span>11</span><span>22</span><span>33</span><span>44 ms</span></div>
+<div class="legend"><span class="HOLD">Hold</span><span class="LOW">Low</span><span class="INSPECT">Inspect</span><span class="PAUSED">Paused</span></div>
+<label for="when">Read at <output id="timebig">35 ms</output></label>
+<input id="when" type="range" min="0" max="44" value="35" step="1">
+<div class="action"><button id="prev">Previous ms</button><button id="next">Next ms</button><button data-jump="22">22 ms</button><button data-jump="23">23 ms</button><button data-jump="35">35 ms</button></div>
+<div role="status"><div id="readout"></div><p id="meta" class="muted"></p><div id="news"></div></div>
+</section>
+<aside>
+<h2>Change the practice record</h2>
+<label for="arrival">First reply arrives <output id="arrval"></output></label>
+<input id="arrival" type="range" min="3" max="24" value="7">
+<small>The release stays at 2 ms. Try 24 ms, then read at 24 ms.</small>
+<label class="check"><input id="wrong" type="checkbox">Send 1.95000 mm for a</label>
+<small>Compare the first reply with the independent B30 calculation on lab page 4.</small>
+<label class="check"><input id="omit" type="checkbox">Omit the mounting report</label>
+<small>The desk still changes from A to S. Check the reviewer at 35 ms.</small>
+<label class="check"><input id="pause" type="checkbox">Pause with reply b at 30 ms</label>
+<small>Both arrive together. The operator resumes one millisecond later.</small>
+<br><button id="reset">Restore practice run</button>
+</aside></div>
+<section class="ledger">
+<h2>What reached the reviewer</h2>
+<p class="muted">Choose a time to read the screen. Each row shows one publication after all events at that time. The strips above also sample every idle millisecond.</p>
+<table><thead><tr><th>ms</th><th>Event and detail</th><th>Setup</th><th>Live ID</th><th>Latest number</th><th>Reviewer</th></tr></thead><tbody id="body"></tbody></table>
+</section>
+<footer class="muted">Synthetic practice only. The first screen keeps the most recent numeric answer until a pause or another reply. Both screens honor pause before reply and clear on resume. Only the reviewer checks the ticket. This page never opens a file or sends a command.</footer>
+</main>
+<script id="practice" type="text/plain">t_ms,event,detail
+0,mount,A
+1,attest,
+2,release,a B 30 level
+7,reply,a 1.78815 mm 80 G1
+22,tick,
+23,tick,
+25,release,b B 28.5 level
+30,reply,b 2.43871 mm 80 G1
+32,release,c B 30 level
+34,mount,S
+35,reply,c 1.78815 mm 80 G1
+36,attest,
+38,release,d B 30 level
+40,reply,d 1.78815 mm 80 G1
+42,pause,
+44,resume,</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const source=$("practice").textContent.trim().split(/\r?\n/).slice(1).map(line=>line.split(","));
+function run(){
+ const arrival=+$("arrival").value, events=Array.from({length:45},()=>[]);
+ for(let [ts,k,v] of source){
+   if(k==="tick" && +ts===arrival)continue;
+   if(ts==="34"&&$("omit").checked)continue;
+   if(ts==="7"){
+     ts=String(arrival);
+     if($("wrong").checked)v="a 1.95000 mm 80 G1";
+   }
+   events[+ts].push([k,v]);
+ }
+ if($("pause").checked){
+   events[30].unshift(["pause",""]);
+   events[31].unshift(["resume",""]);
+ }
+ let gen=0, label="",ok=false,paused=false,req=null,old=null,val=null,why="No request.";
+ const clear=s=>{req=null;val=null;why=s};
+ const mode=v=>paused?"PAUSED":v===null?"HOLD":Number(v)>=1.9?"INSPECT":"LOW";
+ const out=[];
+ for(let t=0;t<45;t++){
+   if(req&&t-req.t>20)clear("The forecast expired. Less than 60 ms of lead remains.");
+   for(const [k,detail] of events[t]){
+     const [id,y,unit,horizon,rev]=detail.split(" ");
+     if(k==="mount"){gen++;label=detail;ok=false;clear("The installation changed. Discard the old ticket and its value.")}
+     else if(k==="pause"){paused=true;old=null;clear("The operator paused. The whole batch has one visible result.")}
+     else if(k==="resume"&&paused){paused=false;clear(ok?"Resume leaves the screen empty. A new release is required.":"The current setup still lacks evidence.")}
+     else if(paused)continue;
+     else if(k==="attest"){ok=label==="A";clear(ok?"The reviewer confirmed the synthetic A setup. Wait for a release.":"The synthetic study does not cover setup S.")}
+     else if(k==="release"){
+       clear("The release is outside the study.");
+       const [ticket,station,r,start]=detail.split(" ");
+       if(ok&&station==="B"&&Number(r)>=28&&Number(r)<=33&&start==="level"){
+         req={id:ticket,t};why="A release retires any previous value. Waiting for "+id+".";
+       }
+     }else if(k==="reply"){
+       old=y;
+       if(!req||req.id!==id||val!==null){why="Reply "+id+" has no matching open ticket. Keep the existing review state.";continue}
+       if(unit!=="mm"||horizon!=="80"||rev!=="G1"||!(Number(y)>=0&&Number(y)<3.5)){clear("The first reply broke the contract.");continue}
+       val=y;
+       why="The first matching reply arrived in time. The ticket stays eligible through "+(req.t+20)+" ms.";
+     }
+   }
+   const e=events[t].map(pair=>pair.join(" ").trim()).join(" + ");
+   let note=why;
+   if(req&&val==="1.95000")note+=" The independent B30 forecast is 1.78815 mm. The receiver cannot detect this arithmetic error.";
+   if(t>=34&&label==="A")note+=" The physical setup is now S. The reviewer never received that report.";
+   out.push({t,e,gen,label,key:req?req.id:"–",age:req?t-req.t:null,old,val,left:mode(old),right:mode(val),note});
+ }
+ return out;
+}
+function move(t){$("when").value=String(t);draw()}
+function draw(){
+ const rows=run(),t=+$("when").value,r=rows[t];
+ $("timebig").textContent=t+" ms";$("arrval").textContent=$("arrival").value+" ms";
+ $("prev").disabled=!t;$("next").disabled=t===44;
+ for(const [id,key,out,n] of [["naive","left","v1","old"],["review","right","v2","val"]]){
+   $(id).innerHTML=rows.map(a=>'<i class="'+a[key]+(a.t===t?' at':'')+'" title="'+a.t+' ms · '+a[key]+'"></i>').join("");
+   $(out).textContent=r[key]+(r[n]!==null?" · "+r[n]+" mm":"");$(out).className=r[key];
+ }
+ $("readout").textContent=t+" ms · "+(r.e||"No new event");
+ $("meta").textContent="Desk "+(t>=34?"S":"A")+" · Recorded "+r.label+" (installation "+r.gen+") · Ticket "+r.key+(r.age!==null?" · Age "+r.age+" ms":"");
+ $("news").textContent=r.note;
+ $("body").innerHTML=rows.filter(a=>a.e).map(a=>'<tr class="'+(a.t===t?'focus':'')+'"><td><button data-jump="'+a.t+'">'+a.t+'</button></td><td>'+a.e+'</td><td>'+a.label+" / "+a.gen+'</td><td>'+a.key+'</td><td>'+a.left+'</td><td class="'+a.right+'">'+a.right+'</td></tr>').join("");
+}
+document.addEventListener("input",draw);
+document.addEventListener("click",e=>{if(e.target.dataset.jump!==undefined)move(+e.target.dataset.jump)});
+$("prev").onclick=()=>move(+$("when").value-1);
+$("next").onclick=()=>move(+$("when").value+1);
+$("reset").onclick=()=>{for(const k of ["pause","wrong","omit"])$(k).checked=false;$("arrival").value="7";move(35)};
+draw();
+</script>
+</body></html>

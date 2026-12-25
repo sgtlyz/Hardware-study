@@ -1102,6 +1102,117 @@ def check_simulation():
     print("Chapter 13 impulse, fits, simulation, printed trial and transfer checks OK.")
 
 
+def check_interfaces():
+    """Compare every publication with the independent ledgers and fresh traces."""
+    from decimal import Decimal
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT/"Chapter14"
+    code = folder/"screen.py"
+    m = runpy.run_path(str(code))
+    review = (folder/"Review.md").read_text(encoding="utf-8")
+    practice = (folder/"practice.csv").read_text(encoding="utf-8")
+    bench = (folder/"Bench.html").read_text(encoding="utf-8")
+    require(practice.strip() == bench.split('type="text/plain">')[1].split("</script>")[0].strip(),
+            "Browser practice data drift")
+    require("challenge.csv" not in bench, "Practice page must stand alone")
+    fit = runpy.run_path(str(ROOT/"Chapter13"/"transfer.py"))
+    g1 = fit["prepare"](ROOT/"Chapter13")[0]
+    for r, y in [(30, "1.78815"), (28.5, "2.43871"), (33, "0.53527")]:
+        require(format(fit["predict"](g1,"B",r)["G"], ".5f") == y, "G1 handoff")
+
+    def ledger(path):
+        return [(v.t_ms, v.generation, v.key, v.mode,
+                 str(v.drop_mm) if v.drop_mm is not None else "-") for v in m["replay"](path)]
+
+    for name, sheet, times, generations, ids, published in [
+        ("practice", "Lab", [0,1,2,7,22,23,25,30,32,34,35,36,38,40,42,44],
+         [1]*9+[2]*7, "--aaa-bbc-------", {7:"1.78815",22:"1.78815",30:"2.43871",42:"pause"}),
+        ("challenge", "Trial", [0,1,2,4,6,7,8,9,11,13,15,16,17,19,21,22,23,43,44],
+         [1]*3+[2]+[3]*15, "--p---qqqr---s--tt-", {11:"2.43871",15:"pause",43:"1.78815"})]:
+        path = folder/(name+".csv")
+        events = m["read"](path)
+        require([t for t, _ in events] == times, "Batch times")
+        actual = ledger(path)
+        require(len(actual) == len(times) == len(ids) == len(generations), "One view per instant")
+        tex = (folder/(sheet+".tex")).read_text(encoding="utf-8")
+        printed = [s.split(" & ")[:3] for s in tex.splitlines() if re.match(r"^\d+ & ",s)]
+        require(len(printed) == len(events), "Printed event count")
+        for (t, batch), values in zip(events, printed):
+            detail = " ".join(x for _, args in batch for x in args)
+            require(values == [str(t), " + ".join(k for k, _ in batch), detail or "---"],
+                    f"Printed event mismatch at {t}")
+        for i, t in enumerate(times):
+            y = published.get(t,"-")
+            mode = {"pause":"PAUSED", "-":"HOLD", "1.78815":"LOW", "2.43871":"INSPECT"}[y]
+            drop = "-" if y == "pause" else y
+            expected = (t,generations[i],ids[i],mode,drop)
+            require(actual[i] == expected, f"Publication {name} at {t}")
+            line = "| " + " | ".join("—" if v == "-" else str(v) for v in expected) + " |"
+            require(line in review, f"Worked solution at {t}")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp)/"practice.csv"
+        path.write_text(practice,encoding="utf-8")
+        runner = path.with_name("screen.py")
+        runner.write_bytes(code.read_bytes())
+        out = subprocess.check_output([sys.executable,"-B",str(runner)],text=True)
+        require("practice.csv" in out and "challenge" not in out, "Unopened challenge")
+        out = subprocess.check_output([sys.executable,"-B",str(code),"--reveal"],text=True)
+        require("challenge.csv" in out, "Reserved reveal")
+
+        def play(data):
+            path.write_text(data,encoding="utf-8")
+            return ledger(path)
+
+        def reject(data):
+            try:
+                play(data)
+            except ValueError:
+                return
+            raise ValueError("Invalid stream was accepted")
+
+        head = "t_ms,event,detail\n0,mount,A\n1,attest,\n2,release,new B 30 level\n"
+        reply = "reply,new 1.78815 mm 80 G1\n"
+        for age in range(1,26):
+            last = play(head+f"{age+2},"+reply)[-1]
+            require(last[3] == ("LOW" if age<=20 else "HOLD"), "Age from release")
+        for y, expected in [("0","LOW"),("1.89999","LOW"),("1.90","INSPECT"),
+                            ("3.49999","INSPECT"),("3.5","HOLD"),("NaN","HOLD"),
+                            ("1.234567","HOLD"),("-1","HOLD")]:
+            last = play(head+f"5,reply,new {y} mm 80 G1\n")[-1]
+            require(last[3] == expected, f"Drop {y}")
+            if expected != "HOLD":
+                require(Decimal(last[4]) == Decimal(y), "Preserve drop")
+        for change in ["H 30 level","B 27.99 level","B 33.1 level","B 30 push","B nan level"]:
+            require(play(head.replace("B 30 level",change)+"6,"+reply)[-1][2:] ==
+                    ("-","HOLD","-"), "Unsupported geometry or release")
+        for bad in ["mm 8 G1","cm 80 G1","mm 80 G2"]:
+            data = head+"4,"+reply.replace("mm 80 G1",bad)+"5,"+reply
+            require(play(data)[-1][2:] == ("-","HOLD","-"), "Retire invalid reply")
+        a = play(head+"6,pause,\n6,"+reply+"7,resume,\n8,"+reply)
+        b = play(head+"6,"+reply+"6,pause,\n7,resume,\n8,"+reply)
+        require(a==b and len(a)==6 and [r[3] for r in a[-3:]]==["PAUSED","HOLD","HOLD"],
+                "Tie order and duplicate after resume")
+        data = head+"4,"+reply+"5,reply,new 2.3 mm 80 G1\n"
+        require(play(data)[-1][3:] == ("LOW","1.78815"), "Duplicate result")
+        data += "6,pause,\n7,mount,A\n8,attest,\n9,resume,\n10,release,x B 28 level\n"
+        require(play(data)[-1][1:] == (2,"-","HOLD","-"), "Remount while paused")
+        data += "11,attest,\n12,release,y B 33 level\n13,reply,y 0.53527 mm 80 G1\n"
+        require(play(data)[-1][2:] == ("y","LOW","0.53527"), "Fresh ticket after restore")
+        require(play(practice.replace("34,mount,S\n",""))[9][3]=="LOW","Unreported remount")
+        for bad in ["1,tick,\n","3,release,new B 30 level\n","3,resume,\n3,tick,\n",
+                    "4,reply,no 1.7 mm 80 G1\n","4,reply,new 1.7 mm 80\n","3,typo,\n",
+                    "3,tick,,\n","-1,tick,\n"]:
+            reject(head+bad)
+        reject("t_ms,event,detail\n")
+        reject(head.replace("t_ms","time"))
+    print("Chapter 14 tickets, timing, remounts, interruption and both printed ledgers OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -1120,3 +1231,4 @@ if __name__ == "__main__":
     check_identification()
     check_estimation()
     check_simulation()
+    check_interfaces()

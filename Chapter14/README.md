@@ -1,0 +1,50 @@
+# 14 · Abstraction and Decomposition
+
+There is a pale ring in the cardboard where the old washer sat. Mara has already put the pin back. On the laptop, a calculation started before the change has just finished.
+
+The number is right for the arm she took apart.
+
+Start with [Interfaces.pdf](Interfaces.pdf) and [Lab.pdf](Lab.pdf). **Stop at slide 27.** Keep the reserved trial, worked review and remaining slides closed until you have signed lab page 4. Allow about 3½ hours. No new purchases, software installation or physical tests are required.
+
+## Back at the drawing board
+
+This chapter opens Studio IV, *Authority and Interfaces*. In the [Studio III review](../Chapter13/Project.md) an old record for A had a forecast. The record for a replacement washer had no supporting observation. This time you decide how to keep a receiver from confusing those records.
+
+A dot sits 100 mm to the right of a fixed pin. B30 means one coin 75 mm right and a packet of three centred 30 mm left. A release starts level and still. G1 is the fitted formula from [Chapter 13](../Chapter13/Review.md). At B30 it predicted a downward drop of 1.78815 mm in 80 ms. The inspection line is 1.90 mm. G1 failed on the earlier remount. Use its original synthetic A setup for a software comparison only.
+
+## Two sittings
+
+| Time | Read and do | Keep |
+|---|---|---|
+| 30 min | Slides 1–9 and lab page 1 | Two histories that reach the same screen but demand different decisions |
+| 40 min | Slides 10–18 and page 2 | A sketch showing the ruler origin, a replacement test and a release ticket |
+| 35 min | Slides 19–24 and page 3 | Every view of the public event log and a calculation with two clocks |
+| 35 min | Slides 25–27, page 4 and the offline experiment | Your first design, three attempts to break it and two signed obligations |
+| 35 min | [Trial.pdf](Trial.pdf) and page 5 | A publication ledger from the reserved installation |
+| 35 min | Slides 28–33 and [Review.md](Review.md) | A score out of 40, a counterexample and an allocation proposal for Chapter 15 |
+
+For a physical reminder, put a prediction on a paper tag beside the pin of your [Chapter 08 arm](../Chapter08/Build.pdf). Have the next installer remove the tag before changing the setup. You can try the same handoff with a sketch. Ask what the reader will see if the installer forgets. The timing exercise is entirely synthetic. The 60 ms lead is a classroom design choice.
+
+## Run the experiment
+
+**Paper.** The [commission](Brief.md) contains the rules. The practice events are printed on page 3. Keep only the latest eligible ticket. Cross it out when it expires, even if there is no new answer.
+
+**Browser.** Extract the archive and open [Bench.html](Bench.html) locally. Read the two displays at 22, 23 and 35 ms. Move the first reply to 24 ms. Restore the original run before trying each fault on page 4. Then put a pause at 30 ms and inspect the very next millisecond. The page includes the public record only. A reply at an existing tick replaces that tick.
+
+**AI commission.** Give a builder a separate folder containing only [Brief.md](Brief.md) and [practice.csv](practice.csv). Keep the second record, program, worked solution and slides to yourself. A hand-written procedure is equally acceptable. Ask the builder for the actual output, including any brief extra publication.
+
+**Python.** The reference [screen.py](screen.py) uses the Python 3 standard library. Run the first line from Chapter14 to check the public log. Use the second only after the trial. The default command leaves [challenge.csv](challenge.csv) unopened.
+
+~~~console
+python screen.py
+python screen.py --reveal
+~~~
+
+For another experiment, make a copy of the practice CSV, change one thing and use `python screen.py --trace copy.csv`. Keep the file sorted. For a delay to 24 ms, move the row past both ticks. The program checks the whole input for structural errors before replay. It reports one view per event time. Add a tick to ask about an idle instant. A real display would need a timer or a fresh check on every read.
+
+## Photographs
+
+- Slide 1 shows [Plain washer1](https://commons.wikimedia.org/wiki/File:Plain_washer1.jpg) by Tiesse, released into the public domain by the photographer. It illustrates the part type.
+- Slide 9 shows [Mars Climate Orbiter during tests](https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_during_tests.jpg), NASA, GPN-2000-000498, public domain. The picture shows an acoustic test. The interface error discussed in class occurred in ground software. The [reading guide](../Readings.md) points to the investigation.
+
+[Lecture source](Interfaces.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)

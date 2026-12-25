@@ -1,0 +1,21 @@
+t_ms,event,detail
+0,mount,A
+1,attest,
+2,release,p B 30 level
+4,mount,S
+6,mount,A
+7,attest,
+8,release,q B 28.5 level
+9,reply,p 1.78815 mm 80 G1
+11,reply,q 2.43871 mm 80 G1
+13,release,r B 30 level
+15,reply,r 1.78815 mm 80 G1
+15,pause,
+16,resume,
+17,reply,r 1.78815 mm 80 G1
+19,release,s B 30 level
+21,reply,s 1.78815 cm 80 G1
+22,reply,s 1.78815 mm 80 G1
+23,release,t B 30 level
+43,reply,t 1.78815 mm 80 G1
+44,tick,

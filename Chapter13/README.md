@@ -49,6 +49,8 @@ python explain.py
 
 To try new synthetic data, use a separate directory and pass its path with the option `--folder` to the first two commands. Follow the header and group names in [fit.csv](fit.csv) and [select.csv](select.csv). Use distinct radii, at least two in the fit and no overlap with selection. The optional reveal also needs [challenge.csv](challenge.csv) with the same three groups as the example and the selection gravity arms in each group. Use half-millimetre radii for exact matching. The script expects free downward releases with gravity arms from 6 to 21 mm and targets below 3.5 mm. Keep real clips and interval readings in a separate notebook.
 
+In [Chapter 14 · Abstraction and Decomposition](../Chapter14/README.md), a new washer goes on the pin while the old prediction is still in transit. Take your two interface records with you.
+
 ## Photographs
 
 - Slide 1 shows a 1:20 X-15 model in a release test at NASA Langley. [NASA, GPN-2000-001882](https://commons.wikimedia.org/wiki/File:North_American_X-15_Model_-_GPN-2000-001882.jpg), public domain. The included copy is a Wikimedia Commons preview.
