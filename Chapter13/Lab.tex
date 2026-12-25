@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 13 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{A motion specified in a file}
+\tagg{8 points}Use a calculator and a second sheet to cover the reserved results. Keep Trial.pdf, the worked review and slides 24 onward closed until page 3 is signed.
+
+\sub{1 \quad An impulse without an energy change}
+The Chapter 12 pencil reversed from $+15^\circ$/s to $-15^\circ$/s in 2 ms. Suppose, for this calculation, that the beam angle followed that trace about a fixed pin. Use B30 inertia $5.08125\times10^{-5}$ kg m$^2$ and H55 inertia $1.089375\times10^{-4}$ kg m$^2$. Positive motion takes the right end down.
+
+Convert the velocity change to radians per second. Compute the mean net torque for each layout. Explain how a nonzero impulse can coexist with equal endpoint kinetic energies.
+\blank\blank
+\step{2}{The common gravity arm is 15 mm. Allow up to 3 mm of pin resistance per coin weight. Use a 2.5 g coin. Bound the magnitude of the passive torque. State precisely which interpretation of the trace you would reject, and which use you would keep.}
+\blank\blank
+\sub{3 \quad Check the calculation before testing the joint}
+From level and rest forecast the downward motion of the 100 mm dot at 80 ms. Use millimetres and seconds. B places one coin at $x=75$ mm and H places it at 150 mm. Three matching coins sit on the other side at radius $r$.
+\[
+ d=30+x-3r,\quad J=12000+x^2+3r^2,\quad P=3139.2(d-2)/J.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Layout & $d$ (mm) & $J$ (mm$^2$) & P (mm) & Flag at 1.90 mm?\\\midrule
+B30 &\slot{16}&\slot{21}&\slot{21}&\slot{23}\\
+H55 &\slot{16}&\slot{21}&\slot{21}&\slot{23}\\\bottomrule
+\end{tabular}
+\end{center}
+On B30 use forward Euler, old velocity first. Find the smallest integer $N$ such that $P(1-1/N)\geq1.90$ mm. Say what passing this check establishes.
+\blank\blank
+\run{The 1.90 mm line is a screening choice for the simulation. It is separate from the 3.5 mm line on the panel.}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{Build two predictors from four rows}
+\tagg{8 points}All supplied data are synthetic. Only the station and measured geometry are available as case inputs. The target is vertical drop at 80 ms from a level release, positive down.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+A at B & $d$ & Target $y$ & Dry P & $y-P$ \\\midrule
+$r=33$ &6 &0.5375 &0.6010 &\slot{22}\\
+$r=31$ &12&1.3662 &1.5307 &\slot{22}\\
+$r=29$ &18&2.2205 &2.4929 &\slot{22}\\
+$r=28$ &21&2.6567 &2.9857 &\slot{22}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{4}{Complete the last column. Name a property shared by the four residuals. Offer two mechanisms that could produce it.}
+\blank\blank
+\step{5}{Fit $L=a+bd$ by least squares. Show why the fitted line passes through the sample means. Keep the numerator and denominator for your slope.}
+\blank\blank
+$\bar d$ \slot{20} \quad $\bar y$ \slot{20}\quad $a$ \slot{25}\quad $b$ \slot{24}
+\step{6}{Fit $G=\gamma P$ using the same rows. Start from $\sum(y_i-\gamma P_i)^2$. Give the gain and its units. Recompute P from the layout if you want to match the full precision replay.}
+\blank\blank
+\step{7}{Predict B30 and H55 with L and G. A colleague gives a network both $d$ and $x$. Exhibit a change to its output that leaves every training error intact but moves the H predictions by 0.75 mm. Identify a useful extra experiment.}
+\blank\blank\blank
+\run{Keep the input features and the three fitted equations. Do not change them on the next page.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{Commit to one transfer test}
+\tagg{8 points}These three new radii still use mount A and station B. Use predicted minus target for the errors here and in the transfer report.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$r$ & $d$ & Target & P & L & G\\\midrule
+32 &9&0.9486&1.0617&0.9536&0.9455\\
+30 &15&1.7902&2.0079&1.8012&1.7882\\
+28.5 &19.5&2.4379&2.7383&2.4368&2.4387\\\bottomrule
+\end{tabular}
+\end{center}
+\step{8}{Choose the smallest $\mathrm{RMSE}=\sqrt{\sum e_i^2/n}$. In an exact tie use P, then L, then G. Record all three scores and one threshold error. Use full precision if available.}
+\blank\blank
+\step{9}{For B30 compare the drop at 76 ms with that at 80 ms under P. Return to 80 ms and move the stack to 30.5 mm. Keep the time change and the placement change separate. Decide what these examples tell you about fitting a friction parameter.}
+\blank\blank
+\step{10}{Keep $d=15$ mm. Name the two cells to compare for a layout change on the original mount. Give a different pair to test mounting alone at B. Explain why all A controls stay outside the final score.}
+\blank\blank
+\sub{11 \quad Sign before opening the independent record}
+On R use all six rows. Require maximum absolute error at most 0.25 mm and zero wrong flags. Both reference and prediction count as flagged at or above 1.90 mm. Preserve the original decision if you later try a repair.
+
+Selected equation \slot{68}\quad Units \slot{24}
+
+Predicted B30 \slot{22}\quad Predicted H55 \slot{22}\quad Flag rule \slot{32}
+
+A result that would change my recommendation
+\blank
+
+Signed \slot{52} \quad Date \slot{32}
+\run{Open Trial.pdf now. The first three rows test layout on A. The remaining six test transfer to R.}
+\newpage
+\head{LAB \quad / \quad 4 of 5}{The control and the remount}
+\tagg{8 points}Use Trial.pdf or run \texttt{python transfer.py --trace --reveal}. Keep A/H separate from R. Do the first comparison before reading slide 24.
+
+\step{12}{Score the selected predictor on mount R by hand. Which row has the largest magnitude error? Which flags are wrong? Then compare all three methods.}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Method & A/H RMSE & R RMSE & R peak & R wrong flags\\\midrule
+P &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+L &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+G &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\\bottomrule
+\end{tabular}
+\end{center}
+Original verdict and one example where the two criteria disagree
+\blank\blank
+\step{13}{At $d=15$ mm compare B30 and H55 on A. Find the smallest possible worst error of any predictor that receives only $d$ on these two rows. Exhibit a value that attains it.}
+\blank\blank
+\step{14}{Compute the change from A to R at B30 and again at H55. Subtract the two changes. Could adding one common sensor offset account for the result? Give another explanation that the comparison alone cannot rule out.}
+\blank\blank
+\step{15}{Read slides 27--30. For A with $\beta=90000$ mm$^2$/s use $z=\beta T/J$ and $\phi=2(z-1+e^{-z})/z^2$. Calculate the B30 and H55 factors. Explain why the same fitted gain behaved differently.}
+\blank\blank
+\run{The model that happens to score best on R can enter a new test. It cannot retroactively win the signed one.}
+\newpage
+\head{LAB \quad / \quad 5 of 5}{A claim worth taking to the table}
+\tagg{8 points}Complete the paper case first. The optional physical check uses the unpowered mounted arm only. A paper answer can earn all 40 points.
+
+\sub{16 \quad Read the video as an interval}
+A hypothetical constant-rate camera records every 10 ms. Release occurred between frames 10 and 11. At frames 18 and 19 the measured drops relative to level are 1.72 and 2.04 mm. Each displacement has an error bound of 0.06 mm, including the zero reference. The motion was visible, downward and monotone throughout.
+
+Bound the time window for the 80 ms target. Give a conservative displacement interval. Can the video settle the 1.90 mm flag? Can it disprove a forecast of 1.30 mm within the 0.25 mm allowance?
+\blank\blank\blank
+\step{17}{The B30 drag sweep spans roughly 1.726 to 2.008 mm. State which decisions the endpoints support. Explain why a uniform draw of the coefficient in the simulator would give no measured probability of passing on a real mount.}
+\blank\blank
+\sub{18 \quad A record for Chapter 14}
+Write a response to the next designer. Include the mount, station, radius, units, release assumptions, prediction time, threshold, evidence status and the action to take on an unsupported input. State one reason you would choose a simpler tool for Mara.
+\blank\blank\blank
+\sub{Optional record for the Studio III review}
+Setup ID \slot{24}\quad Layout \slot{22}\quad Actual centre \slot{18} mm
+
+Clip or sketch \slot{43}\quad Release interval \slot{28} ms
+
+Drop bounds \slot{32} mm \quad Visible / obscured / disturbed / contact
+
+\run{Keep the original clip and your signed sheet. Use Project.md for the complete Studio III handoff.}
+\end{document}

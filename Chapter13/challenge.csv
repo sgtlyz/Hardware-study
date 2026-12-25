@@ -1,0 +1,10 @@
+source,mount,run,trial,station,r_mm,y80_mm
+synthetic,A,layout,layoutH1,H,57.0,0.4708
+synthetic,A,layout,layoutH2,H,55.0,0.8870
+synthetic,A,layout,layoutH3,H,53.5,1.2068
+synthetic,R,transfer,transferB1,B,32.0,1.0495
+synthetic,R,transfer,transferB2,B,30.0,1.9842
+synthetic,R,transfer,transferB3,B,28.5,2.7055
+synthetic,R,transfer,transferH1,H,57.0,0.4939
+synthetic,R,transfer,transferH2,H,55.0,0.9314
+synthetic,R,transfer,transferH3,H,53.5,1.2679

@@ -95,11 +95,17 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 12–21.** [MIT 2.160, Identification, Estimation, and Learning, Lectures 5 and 6](https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/pages/lecture-notes/). Trace one innovation through both components of the state. Match the covariance derivation in [Lecture 5](https://ocw.mit.edu/courses/2-160-identification-estimation-and-learning-spring-2006/52d79e15e4d3aa1add2641f941241070_lecture_5.pdf) to the 4 ms update. Identify a noise correlation that would invalidate the gain used here.
 - **Slides 27–32.** [Hyndman and Athanasopoulos, Chapter 5, time series cross-validation](https://otexts.com/fpp3/toolbox.html). Compare rolling forecast origins with our fifteen deadlines. Our coefficients stay fixed, and a sample stamped before a deadline can still be unavailable. Use the 12 ms packet to show what a split by timestamp alone would miss.
 
+## 13 · Simulation and Reality
+
+- **Slides 3–12.** NASA Glenn's [Verification Assessment](https://www.grc.nasa.gov/WWW/wind/valid/tutorial/verassess.html) and [Validation Assessment](https://www.grc.nasa.gov/WWW/wind/valid/tutorial/valassess.html) describe different checks on a flow calculation. On the arm, classify the analytical Euler error, the 256-step comparison and a filmed drop. Identify which check would still work if the pin had never been built.
+- **Slides 13–17.** James, Witten, Hastie and Tibshirani, [An Introduction to Statistical Learning, Chapter 3](https://www.statlearning.com/s/ISLRSeventhPrinting.pdf). Rework the simple regression with the intercept fixed at zero and P as the input. Then add the station coordinate to the original regression. Locate the coefficient that the four releases cannot determine.
+- **Slides 18–30.** Russ Tedrake, [Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html), especially the discussion of equation error and simulation error. Contrast fitting a torque balance at sampled states with predicting displacement 80 ms from release. Name the additional measurements that a torque residual would require. Decide which error Mara's builder would actually see.
+- **Slides 31–33.** Peng, Andrychowicz, Zaremba and Abbeel, [Sim-to-Real Transfer of Robotic Control with Dynamics Randomization](https://arxiv.org/abs/1710.06537). Compare varying dynamics while training a policy with sweeping drag after fitting a predictor. Explain why randomizing the drag leaves B30 and H55 indistinguishable to a learner that only receives d.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 13–27.
+These are starting points for Chapters 14–27.
 
-- **III · Modeling.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Choose an experiment that informs the dynamics you care about and hold a second trial out for evaluation.
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.
 - **VI · Independent creation.** Use the [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) and the [Agent Skills specification](https://agentskills.io/specification) to separate a repeatable review procedure from the permissions a tool actually receives. Check current versions when implementing.

@@ -1,0 +1,4 @@
+source,mount,run,trial,station,r_mm,y80_mm
+synthetic,A,select,selectB1,B,32.0,0.9486
+synthetic,A,select,selectB2,B,30.0,1.7902
+synthetic,A,select,selectB3,B,28.5,2.4379
