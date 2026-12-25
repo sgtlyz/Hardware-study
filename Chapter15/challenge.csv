@@ -1,0 +1,7 @@
+case,r_mm,ready_ms,start_ms,duration_ms,pause_ms,block_ms
+frost,28.5,6,7,23,14,3
+stutter,30,9,8,15,-,4
+return,28.5,10,8,14,22,3
+overlap,30,7,12,9,-,2
+quiet,28.5,7,7,200,10,4
+late,30,24,9,0,-,4

@@ -109,9 +109,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 10–13.** David L. Parnas, [On the Criteria To Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623), 1972. Compare the two decompositions in the paper. For the pin, list the modules that change when the coordinate origin moves. Then move the inspection line instead. Give the sequence of operations one setting in which it remains the simpler choice.
 - **Slides 14–17.** [MIT 6.031, Reading 7, Designing Specifications](https://web.mit.edu/6.031/www/sp20/classes/07-designing-specs/), especially the comparison of stronger and weaker specifications. Give a legal old call that a more precise replacement can no longer accept. Explain why precision about a numerical formula leaves the physical validity question open.
 
+## 15 · Computation in the Physical World
+
+- **Slides 6 and 22–25.** [Arduino Uno R3, A000066 data sheet](https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf). Find the main ATmega328P and the separate USB interface. Mark the processor that owns the 2 KiB in the exercise. Separate published board limits from the proposed stack and scratch allocations. Name the evidence you would request for each allocation.
+- **Slides 12–15.** Edward A. Lee and Sanjit A. Seshia, [Introduction to Embedded Systems, Chapter 12, especially §12.4](https://ptolemy.berkeley.edu/books/leeseshia/releases/LeeSeshia_DigitalV2_3.pdf#page=338). Mark each slot where P waits for a lock and each slot where a higher-priority job runs. Decide whether those intervals overlap before adding them.
+- **Slides 16–20.** R. I. Davis and A. Burns, [Response Time Upper Bounds for Fixed Priority Real-Time Systems](https://www-users.york.ac.uk/~rd17/papers/ResponseTimeUpperBound3.0.pdf). Use the task model and the response time recurrence for preemptive scheduling. Match the execution, blocking and release jitter terms to the paper exercise. Our synchronous example sets jitter to zero. Identify the assumption you would revisit if an interrupt could be masked.
+- **Slide 21.** Mike Jones, [What Happened on Mars?](https://www.cs.cmu.edu/~rajkumar/mars.html), reporting on David Wilner’s account of Mars Pathfinder. Draw the three priorities in the inversion. Work out who can preempt a lock holder after it inherits the waiting task’s priority. Repeat that exercise for our I and F jobs. The earlier Mars Climate Orbiter case concerned a different mission and failure.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 15–27.
+These are starting points for Chapters 16–27.
 
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.

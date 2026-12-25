@@ -42,6 +42,8 @@ python screen.py --reveal
 
 For another experiment, make a copy of the practice CSV, change one thing and use `python screen.py --trace copy.csv`. Keep the file sorted. For a delay to 24 ms, move the row past both ticks. The program checks the whole input for structural errors before replay. It reports one view per event time. Add a tick to ask about an idle instant. A real display would need a timer or a fresh check on every read.
 
+Take the last test from page 5 into [Chapter 15 · Computation in the Physical World](../Chapter15/README.md). At 7 ms a number appears. At 8 ms the laptop stops updating for 200 ms.
+
 ## Photographs
 
 - Slide 1 shows [Plain washer1](https://commons.wikimedia.org/wiki/File:Plain_washer1.jpg) by Tiesse, released into the public domain by the photographer. It illustrates the part type.

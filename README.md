@@ -12,7 +12,7 @@ This is the first of a series of decisions about a wearable robot. You will foll
 
 ## Course map
 
-The six studios contain 27 chapters. **Chapters 01–14 and the first three studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+The six studios contain 27 chapters. **Chapters 01–15 and the first three studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 
@@ -59,7 +59,7 @@ Simulate a complete sensing and control loop. Demonstrate what happens when the 
 | Chapter | Design task |
 |---|---|
 | [14 · Abstraction and Decomposition](Chapter14/README.md) | Specify what each component promises its neighbors. |
-| 15 · Computation in the Physical World | Allocate sensing and decisions across a controller and a host. |
+| [15 · Computation in the Physical World](Chapter15/README.md) | Allocate sensing and decisions across a controller and a host. |
 | 16 · Communication and Timing | Budget delay from acquisition to command, including stale data. |
 | 17 · Feedback and Control | Find a delay or disturbance that spoils a controller's performance. |
 | 18 · Actuation and Physical Interaction | Compare motor and pneumatic drives under a changing load. |

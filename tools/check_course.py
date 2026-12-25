@@ -1213,6 +1213,135 @@ def check_interfaces():
     print("Chapter 14 tickets, timing, remounts, interruption and both printed ledgers OK.")
 
 
+def check_computation():
+    """Compare the paper exercise, worker model and visible outputs on both workloads."""
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+    folder = ROOT/"Chapter15"
+    m = runpy.run_path(str(folder/"replay.py"))
+    plans, parse, replay = m["PLANS"], m["parse"], m["replay"]
+    require(plans == ("host", "split", "local", "short"), "Computation plans")
+    bench = (folder/"Bench.html").read_text(encoding="utf-8")
+    practice = (folder/"practice.csv").read_text(encoding="utf-8")
+    review = (folder/"Review.md").read_text(encoding="utf-8")
+    slides = (folder/"Computation.tex").read_text(encoding="utf-8")
+    require(bench.split('type="text/plain">')[1].split('</script>')[0].strip() == practice.strip(),
+            "Embedded timing workload")
+    require("challenge.csv" not in bench and "challenge.csv" not in
+            (folder/"Brief.md").read_text(encoding="utf-8"), "Builder input isolation")
+    guesses = [[8,12,14,15], [9,14,16,17,18], [10,15,17,19], [11,17,20], [12,18,21,23]]
+    for b, seq in enumerate(guesses):
+        cpu = m["schedule"](b)
+        w = seq[-1]
+        require(m["iterations"](b) == seq and len(cpu) == w, "Response iteration")
+        require([cpu.count(job) for job in "IFLP"] == [math.ceil(w/4),math.ceil(w/5),b,8],
+                f"Interference and service B={b}")
+        require(all(cpu[i] == "I" for i in range(0,w,4)) and cpu[-1] == "P", "Input priority")
+        if b >= 3:
+            require("{"+",".join(cpu)+"}" in slides, f"Illustrated schedule B={b}")
+        require(f"| {b} | "+", ".join(map(str,seq))+f" | {w} | {w+2} |" in review,
+                "Review timing ledger")
+    for local, capacity, spare in [(False,40,128),(True,16,-256)]:
+        free = m["free_bytes"]
+        require(free(local,capacity)==0 and free(local,capacity+1)==-16 and
+                free(local,32)==spare, "Ring buffer size after reserve")
+        kept = list(range(0,200,4))[-capacity:]
+        require(kept[0] == (136 if local else 40) and kept[-1] == 196, "Oldest retained record")
+
+    # Absolute arrivals are independent of whether a pause cancels publication.
+    expected = [
+        [(7,17,17),(7,20,20),(7,20,20),(208,21,20),(22,22,20),(7,25,20)],
+        [(6,22,20),(23,25,20),(22,22,20),(7,21,20),(207,25,20),(24,25,20)]
+    ]
+    totals = [[(385,385,200,4,5),(0,0,0,4,5),(0,0,0,4,5),(0,0,0,5,5)],
+              [(213,16,213,1,3),(0,0,0,1,3),(0,0,0,1,3),(0,0,0,3,3)]]
+    wrong_windows = {"silent":(23,208),"interrupt":(8,208),"frost":(14,30),"quiet":(10,207)}
+    for k, (file, sheet) in enumerate([("practice.csv","Lab.tex"),("challenge.csv","Trial.tex")]):
+        runs = parse(folder/file)
+        with (folder/file).open(encoding="utf-8",newline="") as f:
+            data = list(csv.reader(f))[1:]
+        require(len(runs)==len(data)==6, "Six timing cases per workload")
+        for source in ([sheet,"Computation.tex"] if k==0 else [sheet]):
+            lines = (folder/source).read_text(encoding="utf-8").splitlines()
+            printed = []
+            for line in lines:
+                parts = [x.strip().replace("---","-") for x in
+                         line.split(chr(92)*2)[0].split("&")]
+                if len(parts)==7 and parts[0] in {r.name for r in runs}:
+                    printed.append(parts)
+            require(printed == data, f"Printed timing cases in {source}")
+        for i, plan in enumerate(plans):
+            results = []
+            for r, (remote,local,short) in zip(runs,expected[k]):
+                result = replay(r,plan)
+                arrival = (remote,remote,local,short)[i]
+                require(result.arrival==arrival, f"Delivery for {r.name} {plan}")
+                require(result.rows[-1].t == max(23, r.start+r.duration, arrival, r.pause or 0)+1,
+                        "Observe through recovery")
+                lo,hi = wrong_windows.get(r.name,(0,0)) if plan=="host" else (0,0)
+                require([x.t for x in result.rows if x.visible!=x.ideal]==list(range(lo,hi)),
+                        f"Visible disagreement in {r.name}")
+                for row in result.rows:
+                    want = "PAUSED" if r.pause and row.t>=r.pause else (
+                        ("LOW" if r.radius=="30" else "INSPECT") if arrival<=row.t<=22 else "HOLD")
+                    require(row.ideal==want, "Chapter 14 timing contract")
+                served = "-" if r.pause and r.pause<=22 else ("yes" if arrival<=22 else "no")
+                require(result.service==served, "Service is distinct from visible correctness")
+                results.append(result)
+            values = tuple(sum(result[j] for result in results) for j in (1,2,3))
+            values += (sum(r.service=="yes" for r in results),sum(r.service!="-" for r in results))
+            require(values==totals[k][i], "Timing totals "+plan)
+            wrong, stale, missed, served, needed = values
+            require(f"| {plan.title()} | {wrong} | {stale} | {missed} | {served}/{needed} |" in review,
+                    "Review scoring table")
+
+    for ready, start, duration, pause, arrival, at22, at23, service in [
+        (8,8,14,None,22,"LOW","HOLD","yes"),
+        (22,8,14,22,22,"PAUSED","PAUSED","-"),
+        (7,8,15,23,7,"LOW","PAUSED","yes"),
+        (22,22,0,None,22,"LOW","HOLD","yes"),
+        (22,22,1,None,23,"HOLD","HOLD","no"),
+        (3,3,500,3,503,"PAUSED","PAUSED","-")]:
+        run = m["Run"]("extra","30",ready,start,duration,pause,4)
+        r = replay(run,"split")
+        require((r.arrival,r.rows[22].visible,r.rows[23].visible,r.service)==
+                (arrival,at22,at23,service), "Publication and outage endpoints")
+    with tempfile.TemporaryDirectory() as tmp:
+        isolated = Path(tmp)/"Chapter15"
+        isolated.mkdir()
+        dest = isolated.parent/"Chapter14"/"screen.py"
+        dest.parent.mkdir()
+        dest.write_bytes((ROOT/"Chapter14"/"screen.py").read_bytes())
+        code = isolated/"replay.py"
+        code.write_bytes((folder/"replay.py").read_bytes())
+        path = isolated/"practice.csv"
+        path.write_bytes((folder/"practice.csv").read_bytes())
+        cli = [sys.executable,"-B",str(code)]
+        out = subprocess.check_output(cli+["--trace"],text=True)
+        require("practice.csv" in out and "challenge" not in out and "slots" in out, "Public timing CLI")
+        second = isolated/"second.csv"
+        header = practice.splitlines()[0]+"\n"
+        case = "probe,30,7,8,200,-,4\n"
+        second.write_text(header+case,encoding="utf-8")
+        out = subprocess.check_output(cli+["--file",str(second)],text=True)
+        require(out.count("probe")==4 and "185" in out and "practice.csv" not in out, "Custom workload")
+        out = subprocess.check_output([sys.executable,"-B",str(folder/"replay.py"),"--reveal"],text=True)
+        require("challenge.csv" in out and "quiet" in out, "Independent workload")
+        for bad in ["", case+case, "x,30,7,8,0,-\n","bad name,30,7,8,0,-,2\n",
+                    "x,29,7,8,0,-,2\n","x,30,2,8,0,-,3\n","x,30,7,501,0,-,0\n",
+                    "x,30,7,8,-1,-,4\n","x,30,7,8,200,,4\n","x,30,7,8,0,0,3\n",
+                    "x,30,7,8,0,-,5\n","x,30,7,8,1.2,-,1\n"]:
+            second.write_text(header+bad,encoding="utf-8")
+            try:
+                parse(second)
+            except ValueError:
+                continue
+            raise ValueError("Accepted invalid timing input")
+    print("Chapter 15 scheduling, record capacity, fault intervals and service on both workloads OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -1232,3 +1361,4 @@ if __name__ == "__main__":
     check_estimation()
     check_simulation()
     check_interfaces()
+    check_computation()

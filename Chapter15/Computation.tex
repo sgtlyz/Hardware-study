@@ -1,0 +1,450 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 15 | Computation in the Physical World}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}15\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\clockline}[1]{\draw[->,gray] (0,0)--(12.7,0) node[below left]{ms};#1}
+\newcommand{\markat}[3]{\draw[ink] (#1,-.09)--(#1,.09);\node[below] at (#1,-.13){#2};\node[above,align=center] at (#1,.13){#3};}
+\newcommand{\device}[4]{\draw[blue,thick] (#1,#2) rectangle ++(#3,1.05);\node[align=center] at (#1+#3/2,#2+.525){#4};}
+\newcommand{\cpu}[2]{\foreach \job [count=\i from 0] in {#2}{
+\def\c{blue}\if\job I\def\c{ink}\fi\if\job F\def\c{gray}\fi\if\job L\def\c{red}\fi
+\fill[\c] (.52*\i,#1) rectangle ++(.5,.54);
+\node[white,font=\footnotesize\bfseries] at (.52*\i+.25,#1+.27){\job};}}
+\newcommand{\ticks}{\foreach \i in {0,4,8,12,16,20,23}{\draw[faint] (.52*\i,0)--++(0,-.12);\node[below] at (.52*\i,-.14){\i};}}
+\begin{document}
+% 01
+\begin{frame}[plain,c]
+\begin{minipage}{.535\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 15\par}
+\vspace{6mm}
+{\fontsize{22}{26}\selectfont\bfseries Computation in\\the Physical World\par}
+\vspace{4mm}
+{\large Studio IV \quad / \quad Project 01\par}
+\vspace{5mm}
+At 7 ms the laptop displays a forecast. At 8 ms the application stops updating for a fifth of a second.
+\sepv
+Mara can still press the pause button.
+\end{minipage}\hfill
+\begin{minipage}{.445\linewidth}\centering
+\includegraphics[width=.98\linewidth]{uno.jpg}\par
+{\scriptsize\color{gray}\href{https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg}{Arduino Uno R3, SparkFun Electronics, CC BY 2.0.}\\The timing figures are a classroom workload.}
+\end{minipage}
+\end{frame}
+\topic{The last frame}
+% 02
+\slide{Pick up the ticket from Chapter 14}{
+The dot on the paper arm starts 100 mm to the right of the pin. For a release at 2 ms, G1 forecasts its downward travel at 82 ms. The builder asks for at least 60 ms of lead.
+\fig{
+\draw[->,ink] (0,0)--(12.6,0) node[below left]{ms};
+\draw[blue,very thick] (.45,0)--(3.25,0);
+\markat{.45}{2}{Release}\markat{3.25}{22}{Last use}\markat{11.65}{82}{Target}
+\draw[<->,blue] (.45,.99)--node[above]{20 ms}(3.25,.99);
+\draw[<->] (3.25,.99)--node[above]{60 ms}(11.65,.99);
+}
+At B30, G1 returns 1.78815 mm. We show LOW below the 1.90 mm inspection line. At B28.5 the result is 2.43871 mm and the display says INSPECT.
+}{Each case starts again with the synthetic A fixture, attested at 1 ms. The dot starts level and still. Neither label authorizes motion.}
+% 03
+\slide{A correct decision can stay visible too long}{
+If nothing interrupts the release, the displayed number must disappear at 23 ms. The application recovers at 208 ms.
+\fig{
+\foreach \y/\lab in {1.26/Required,.3/Laptop}{
+\node[left] at (1.82,\y+.25){\lab};
+\draw[fill=faint!40,draw=none] (1.9,\y) rectangle (12.26,\y+.5);
+\fill[blue] (1.9,\y) rectangle (4.55,\y+.5);
+\node[white] at (3.2,\y+.25){LOW};}
+\fill[red] (4.55,.3) rectangle (11.12,.8);
+\node[white] at (7.82,.55){185 stale readings};
+\node at (7.82,1.51){HOLD};
+\foreach \x/\m in {1.9/7,4.55/23,11.12/208}{
+\draw[gray] (\x,.11)--(\x,1.88);\node[below] at (\x,.1){\m\ ms};}
+}
+The interval $[23,208)$ contains $208-23=185$ integer readings. The number was correct when it first appeared.
+}{Timeline widths are schematic. Read the output every millisecond, including silence. The last value stays on the frozen display until recovery.}
+% 04
+\slide{Put a pause at the first frozen instant}{
+With pause at 8 ms the required view changes to PAUSED immediately. The laptop holds LOW through 207 ms. The operator sees 200 wrong readings.
+\sepv
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Run & Wrong views & Stale numbers & Missed pauses\\\midrule
+Silent, no pause &185&185&0\\
+Silent, pause at 8 &200&200&200\\\bottomrule
+\end{tabular}
+\end{center}
+A stale number and a missed pause can describe the same millisecond. Adding those columns would count the incident twice.
+}{Here a stale number is a numeric view that disagrees with the required mode. A pause can revoke a number well before its age limit. Lab page 1.}
+% 05
+\slide{Two promises with different costs}{
+\rowx{View fidelity}{After each event and at every idle read, the visible mode should match the Chapter 14 reviewer given the replies that actually reached it. A simultaneous pause wins.}
+\rowx{Availability}{For a run with no pause through 22 ms, require at least one correct numeric view by 22 ms. A pause by then waives this extra requirement.}
+Imagine the reply never arrives. HOLD can be the right view at every instant. The builder still has no forecast. Decide whether the task justifies paying for that second promise.
+}{Within one run there is just one ticket and one possible numeric value. This lets us compare modes directly. The full ticket and unit checks still apply.}
+\topic{Where computation lives}
+% 06
+\slide{The local computer is small enough to count}{
+\begin{minipage}{.38\linewidth}\centering
+\includegraphics[width=.94\linewidth]{uno.jpg}
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}\raggedright
+A microcontroller (MCU) combines a processor, memory and peripherals. Its timer can count while the CPU is busy.
+\sepv
+Use the Uno R3 as a scale reference. At 16 MHz, one millisecond contains 16,000 clock cycles. The main chip has 2 KiB of SRAM and 32 KiB of flash.
+\end{minipage}
+\sepv
+Flash holds the program. SRAM holds live data. The laptop, our host, has room for a detailed history.
+}{Arduino Uno R3 datasheet A000066. SparkFun Electronics, CC BY 2.0. Main ATmega328P. Some instructions take several cycles.}
+% 07
+\slide{Host only\quad A cable carries every decision}{
+\fig{
+\device{.2}{.3}{2.6}{Fixture\\release sensor}
+\device{4.47}{.3}{3.88}{Host clock, G1\\ticket and expiry}
+\device{10.16}{.3}{2.5}{Laptop\\display}
+\draw[->] (2.8,.83)--node[above]{sample}(4.47,.83);
+\draw[->] (8.35,.83)--node[above]{view}(10.16,.83);
+\device{.2}{-1.32}{2.6}{Pause button}
+\draw[->,red] (2.8,-.79)--(6.42,-.79)--(6.42,.3);
+\draw[dashed,gray] (4.08,-.17) rectangle (12.92,1.88);
+\node[gray] at (8.5,2.18){One application owns the live view};
+}
+With one working laptop, the designer can inspect every stage in a single trace. During an application stall even a correctly timestamped button press waits to become visible.
+}{We grant this design exact release stamps and prompt delivery outside the outage. These favorable assumptions let us isolate the cost of the frozen display.}
+% 08
+\slide{Split\quad Keep a way to withdraw advice}{
+\fig{
+\device{.18}{.35}{2.7}{Sensor and\\pause button}
+\device{4.18}{.35}{3.8}{MCU clock, ticket\\expiry and pause}
+\device{9.59}{.35}{2.88}{Local display}
+\draw[->] (2.88,.88)--(4.18,.88);
+\draw[->] (7.98,.88)--(9.59,.88);
+\device{4.18}{-1.66}{3.8}{Host runs G1}
+\draw[->] (4.8,.35)--node[left]{request}(4.8,-.61);
+\draw[->] (7.35,-.61)--node[right]{reply}(7.35,.35);
+}
+The MCU can cancel a ticket and blank the local display while the host is silent. It needs its own clock, power during the fault and a working path to the display.
+}{There is one authoritative live view. A laptop still showing an old number beside the local display would leave Mara with two incompatible instructions.}
+% 09
+\slide{Local\quad Bring the calculation over as well}{
+\fig{
+\device{.1}{.35}{2.35}{Sensor\\and pause}
+\device{3.68}{.35}{3.75}{Local clock, ticket\\and expiry}
+\device{9.4}{.35}{2.95}{Local display}
+\draw[->] (2.45,.85)--(3.68,.85);\draw[->] (7.43,.85)--(9.4,.85);
+\device{3.68}{-1.6}{3.75}{MCU worker for G1}
+\draw[<->] (5.55,-.55)--(5.55,.35);
+\device{9.4}{-1.6}{2.95}{Host archive}
+\draw[->,dashed] (7.43,-1.08)--node[above]{log}(9.4,-1.08);
+}
+The host can disappear without taking the predictor with it. The model now shares local CPU time and memory with the recorder. A blocked log write can still spoil the result.
+}{The diagrams place responsibilities. We treat the reviewer as an ideal local event handler first, then budget the work and challenge that idealization.}
+\topic{How much time is available?}
+% 10
+\slide{Define the fault before comparing the designs}{
+In each run, the host output path is unavailable on $[s,e)$, where $e=s+d$. The first lost instant is $s$. At $e$ the host has caught up before the next view.
+\sepv
+If a host answer would normally be available at $a$, the delivered time is
+\eqn{a_{\rm host}=\begin{cases}e & s\le a<e,\\a & \text{otherwise.}\end{cases}}
+This describes an output stall with a buffered result. If the CPU itself stopped halfway through the calculation, we would need to budget the unfinished work too.
+}{A frozen host display retains its previous pixels. Local views can still change. Power loss, clock drift and shared peripheral faults are separate experiments.}
+% 11
+\slide{A fast host can miss the entire useful interval}{
+\begin{center}
+\begin{tabular}{@{}lrrll@{}}\toprule
+Run & Ready & Stall & Delivered & Split display\\\midrule
+Quiet after reply &7&$[8,208)$&7&LOW until 23\\
+Waiting for reply &12&$[8,208)$&208&HOLD throughout\\
+Last possible reply &11&$[8,22)$&22&INSPECT at 22 only\\\bottomrule
+\end{tabular}
+\end{center}
+The last two runs use B28.5. Both receive a correct number eventually. A single millisecond of extra delay at the end of the third run would remove its only useful view.
+\sepv
+A system that prioritizes freshness may have to say less.
+}{All times in ms. The first row uses B30. The availability test asks only for a correct view at an eligible instant. It leaves human readability open.}
+% 12
+\slide{One local CPU, four jobs}{
+Use a single core. Higher rows have higher fixed priority. A ready higher-priority job can interrupt a lower one at a slot boundary.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Job & Work & CPU ms & Period (ms) & Share\\\midrule
+I & Input capture and bookkeeping &1&4&25\%\\
+F & Filter update &1&5&20\%\\
+P & Prepare features and run G1 &8&40&20\%\\
+L & Archive a batch &4&40&10\%\\\bottomrule
+\end{tabular}
+\end{center}
+The prediction job has 128,000 cycles of assumed work at 16 MHz. The release signal opens the ticket independently. We count its 20 ms from that event.
+}{Synthetic budgets, including the modeled dispatch costs. The replay follows one P job. The 40 ms period is a planning assumption for repeated work.}
+% 13
+\slide{The machine is only 75 percent busy}{
+Over 40 ms the four jobs request $10+8+8+4=30$ CPU ms. That leaves ten milliseconds unclaimed.
+\eqn{U=\sum_i C_i/T_i=0.75.}
+A planner using just that figure might promise the prediction within 20 ms. Now put work ahead of P and count how much of that slack arrives too late.
+\sepv
+Processing 25 jobs per second over a long run and finishing each prediction in 20 ms are different promises. A backlog can grow and drain between two throughput measurements.
+}{The load calculation is a demand average. A value below one alone gives no response guarantee for this fixed-priority task with a short deadline.}
+% 14
+\slide{Why a low-priority logger can delay P}{
+A lock gives one job exclusive access. The logger holds it when P needs the shared record. Let $B$ be the logger's remaining CPU work inside that lock, from 0 to 4 ms.
+\sepv
+\fig{
+\cpu{0}{I,F,L,L,I,F,L,L,I,P}
+\foreach \i in {0,2,4,6,8,10}{\node[below] at (.52*\i,-.05){\i};}
+\node[anchor=west,align=left,text width=6.3cm] at (5.95,.18){With $B=4$, the logger finishes\\at 8 ms. P starts at 9 ms.};
+}
+\sepv
+While P waits, the lock holder runs ahead of P but remains interruptible by I and F. Once it releases the record, P runs ahead of all remaining archive work.
+}{B counts CPU service, not elapsed time. The model permits one blocking interval, no nested locks, no carry-in I or F work and no waiting for a device.}
+% 15
+\slide{Count the interruptions in a proposed window}{
+Start the local clock at the release of P. Both I and F are ready at that instant. A periodic job with period $T$ can run at $0,T,2T,\ldots$ before completion.
+\eqn{\#\{k\ge0:kT<W\}=\left\lceil\frac{W}{T}\right\rceil\qquad(W>0).}
+For a 20 ms window, I arrives at 0, 4, 8, 12 and 16. The one at 20 is too late to delay a job that just finished.
+\sepv
+For 21 ms that extra I job counts. F also has an arrival at 20. Crossing this boundary adds two milliseconds of work.
+}{All times on slides 14--20 are offsets from the release. A new job at the completion instant cannot delay the work already completed.}
+% 16
+\slide{Find a window long enough to contain its own work}{
+A first guess ignores interference. Each new guess adds the work released within the preceding window.
+\eqn{W_0=8+B,\qquad W_{n+1}=8+B+\left\lceil W_n/4\right\rceil+\left\lceil W_n/5\right\rceil.}
+The sequence can only grow or stay put. Every fixed point is at least $W_0$. If a guess lies below a fixed point, monotonicity keeps the next guess below or equal to it.
+\sepv
+Here $40$ ms is an upper bound on the iteration. Even at $B=4$, the right side at 40 is only 30. With integer times we reach the least fixed point.
+}{At completion all earlier higher-priority work has run. The first such window is the response time for this synchronous, work-conserving schedule.}
+% 17
+\slide{Three milliseconds of blocking consume all the slack}{
+\begin{center}
+\begin{tabular}{@{}clrr@{}}\toprule
+$B$ & Successive guesses, ms & Response & Absolute arrival\\\midrule
+0&8, 12, 14, 15 &15&17\\
+1&9, 14, 16, 17, 18 &18&20\\
+2&10, 15, 17, 19 &19&21\\
+3&11, 17, 20 &20&22\\
+4&12, 18, 21, 23 &\hot{23}&\hot{25}\\\bottomrule
+\end{tabular}
+\end{center}
+For $B=3$, $11+5+4=20$. The answer appears at the last eligible instant. One more CPU millisecond under the lock adds three elapsed milliseconds.
+}{Add the 2 ms release stamp only after solving for the response time. Lab page 2 asks you to reproduce the result with individual CPU slots.}
+% 18
+\slide{Check the equation against a schedule}{
+\fig{
+\node[anchor=west] at (0,2.35){$B=3$ ms \quad completes at 20};
+\cpu{1.55}{I,F,L,L,I,F,L,P,I,P,F,P,I,P,P,F,I,P,P,P}
+\node[anchor=west] at (0,.89){$B=4$ ms \quad completes at 23};
+\cpu{0}{I,F,L,L,I,F,L,L,I,P,F,P,I,P,P,F,I,P,P,P,I,F,P}
+\ticks
+\draw[red,dashed] (10.4,-.04)--(10.4,2.27);
+\node[red,above] at (10.4,2.27){Deadline};
+}
+The bottom row has executed seven P slots by 20 ms. I and F take the next two slots. P finally gets its eighth at 22--23 ms.
+}{Each cell is one CPU millisecond. I wins a tie with F. Red L cells represent the remaining work under the lock. Blue P cells carry the forecast.}
+% 19
+\slide{A smaller critical section changes the outcome}{
+Copy the small shared record under the lock, then format and archive the private copy outside it. Require the waiting P job to get the record before the logger takes the lock again.
+\sepv
+In our fourth design, \hl{Short}, the remaining blocking becomes $\min(B,1)$ ms. The total logger budget stays at four. The worst response in the table falls to 18 ms.
+\sepv
+Splitting the write into four fragments would accomplish little if the logger could acquire the lock four times in succession while P waited.
+}{The copy and handoff must fit the assumed budgets. We have changed the resource protocol. We have not made the processor faster.}
+% 20
+\slide{Leave time for the last write}{
+So far a finished prediction reaches an ideal reviewer instantly. Suppose capture, handoff and publication instead cost a total of at most 2 ms beyond the worker schedule.
+\eqn{R_{\rm worker}+\delta_{\rm other}\le20\ \mathrm{ms}.}
+A 19 ms response would no longer certify the deadline. Short at 18 ms just fits. If publication sometimes takes 3 ms, even that argument fails.
+\sepv
+A pause issued while the display driver is blocked needs its own analysis. Timing the forecast cannot tell us how long a stale pixel survives.
+}{This is a separate sensitivity calculation. The supplied replay uses zero additional delay and an ideal interruption path. Chapter 16 will budget the path between devices.}
+\topic{What fits on the board}
+% 21
+\slide{A delay on Mars}{
+\begin{minipage}{.43\linewidth}\centering
+\includegraphics[width=\linewidth]{lander.jpg}\par
+{\scriptsize\color{gray}\href{https://commons.wikimedia.org/wiki/File:PIA00903.jpg}{Pathfinder lander seen by Sojourner.\\NASA/JPL, PIA00903, public domain.}}
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}\raggedright
+On Mars Pathfinder, a low-priority task held a resource a high-priority task needed. A medium-priority task could run in between, delaying the holder and eventually triggering a watchdog reset.
+\sepv
+With priority inheritance, the holder could temporarily run at the waiting task's priority.
+\end{minipage}
+\sepv
+I and F outrank P. Raising the logger to P's priority still leaves both interruptions.
+}{Mike Jones, What Happened on Mars? Our four-job workload is synthetic.}
+% 22
+\slide{Start with a memory ledger}{
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+SRAM allocation in bytes & Split & Local or Short\\\midrule
+Persistent state and drivers &640&640\\
+Stack including interrupts &384&384\\
+Two 64-byte message buffers &128&128\\
+Local prediction workspace &0&384\\
+Unallocated reserve &256&256\\\midrule
+Available to the recorder out of 2048 &640&256\\\bottomrule
+\end{tabular}
+\end{center}
+The workspace is transient. It overlaps the live recording, so both have to fit at once. A reserve is a design choice we want to preserve.
+}{These are proposed allocations. A real build needs a linker map, a check of simultaneous stack use and a record of how much buffer space was occupied.}
+% 23
+\slide{A model can fit in flash and still run out of RAM}{
+Consider a small optional network with 12 inputs, 16 hidden units and one output. Store each dense weight in one byte and each bias in four.
+\eqn{12(16)+16(1)=208\ \text{weights},\qquad 208+4(16+1)=276\ \text{bytes}.}
+The 276 bytes cover parameters alone. Firmware, tables and scaling constants also need storage. Activations, temporary sums and the call stack can occupy SRAM during inference.
+\sepv
+Counting weights is a useful first screen. Ask the builder for peak working memory and execution time on the intended target before accepting this replacement.
+}{Optional thought experiment. We have no accuracy or timing measurements for this network. All four designs in the lab use the same two G1 values.}
+% 24
+\slide{A 200 ms outage can fill the recorder first}{
+Assume an empty queue at the start of the outage, no draining during it and a 16-byte sample every 4 ms, beginning at the outage boundary.
+\eqn{N=\lceil200/4\rceil=50,\qquad M=50(16)=800\ \text{bytes}.}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Design & Bytes available & Whole records & Excess records\\\midrule
+Split &640&40&10\\
+Local or Short &256&16&34\\\bottomrule
+\end{tabular}
+\end{center}
+Even Split cannot promise an uninterrupted raw trace. A 32-record allocation would leave 128 bytes after reserve on Split and exceed the Local budget by 256 bytes.
+}{Separate recording stress test. Sampling continues across releases. A buffer that reserves an empty slot or stores extra metadata has lower useful capacity.}
+% 25
+\slide{Someone pays for a full queue}{
+\rowx{Keep the newest}{Overwrite the oldest records and count losses. The recovery survives. The onset of the fault may disappear.}
+\rowx{Keep the first}{Stop recording when the queue fills. Keep the onset and lose the end.}
+\rowx{Wait for space}{If the logger waits while holding the lock, the four-millisecond bound disappears.}
+For Mara's live comparison I would allow counted loss of ordinary telemetry. I would keep interruption handling independent of the logging queue.
+}{A study requiring every raw frame would need a different design or a shorter recording window. Dropping samples silently would change the evidence. Lab page 3.}
+\topic{Commission and review}
+% 26
+\slide{Four implementations of the same calculation}{
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+Plan & Predictor & Owner of view & Arrival time in ms\\\midrule
+Host & Laptop & Laptop & $a_{\rm host}$\\
+Split & Laptop & Local & $a_{\rm host}$\\
+Local & MCU & Local & $2+W(B)$\\
+Short & MCU & Local & $2+W(\min(B,1))$\\\bottomrule
+\end{tabular}
+\end{center}
+A local owner checks the ticket at every read. Host alone holds its previous pixels during the outage. All four use the same label, setup, release and pause report.
+\sepv
+Before opening the test, write down a case that would make you choose Split over Short. Name the promise you would have to change.
+}{W is the response of the worker, measured from release. The reporter can ignore a reply even when the worker finishes.}
+% 27
+\slide{The public workload}{
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Case & $r$ (mm) & Ready & Start & Duration & Pause & $B$\\\midrule
+clear &30&7&8&0&---&0\\
+silent &30&7&8&200&---&1\\
+interrupt &30&7&8&200&8&1\\
+waiting &28.5&12&8&200&---&2\\
+last &28.5&11&8&14&---&3\\
+busy &30&7&8&0&---&4\\\bottomrule
+\end{tabular}
+\end{center}
+Each row begins a new experiment at time zero. The absolute release stamp is 2 ms. With duration zero the host never stalls. There is no resume in a row.
+}{Time columns in ms. B counts logger service still owed when P starts waiting. G1's drop changes with the radius. The CPU budgets stay fixed.}
+% 28
+\slide{Score the first design before trying another}{
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Plan & Wrong views & Served / required & First objection\\\midrule
+Host &385&4/5&Old advice in silent\\
+Split &0&4/5&No number in waiting\\
+Local &0&4/5&Blocking in busy\\
+Short &0&5/5&Check copying cost\\\bottomrule
+\end{tabular}
+\end{center}
+The first three serve the same number of required runs. They fail for different reasons. A single successful publication can coexist with many later wrong views.
+\sepv
+These are counts on selected cases. Reading $4/5$ as an estimate of field reliability would require a sampling argument we do not have.
+}{The interrupt run is exempt from availability. Its visible state is still scored at every read. Use Bench.html to change one assumption at a time.}
+% 29
+\slide{Stop before opening the independent workload}{
+Finish lab pages 1--4. Give the builder Brief.md and practice.csv or carry out the commission yourself. Freeze the design, its record capacity and its policy for a full queue.
+\sepv
+For the live study require zero wrong views and a correct number by 22 ms on every uninterrupted release. In addition, enforce the SRAM budget and account for any missing telemetry.
+\sepv
+Now open Trial.pdf. Fill in the delivery times before computing the modes. Record the first counterexample to each rejected proposal.
+}{Complete page 5 before continuing. The trial is synthetic. No person or powered mechanism is involved.}
+\topic{After the second workload}
+% 30
+\slide{A missing pause with no stale number}{
+In \emph{quiet}, the host answer would appear at 7 ms. The outage starts at exactly 7 ms. The first numeric view never appears. At 10 ms the operator pauses.
+\sepv
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Interval in ms & Laptop view & Required view\\\midrule
+$[0,7)$ & HOLD & HOLD\\
+$[7,10)$ & HOLD & HOLD\\
+$[10,207)$ & HOLD & \hot{PAUSED}\\
+From 207 & PAUSED & PAUSED\\\bottomrule
+\end{tabular}
+\end{center}
+A check that counts only stale numbers would report zero problems. The operator waited through 197 incorrect readings for acknowledgment.
+}{The two blank modes have different meanings. An observer who records only the presence of a number loses the distinction from Chapter 14.}
+% 31
+\slide{A one-millisecond change at recovery}{
+In \emph{stutter}, 8 ms plus a 15 ms outage gives a 23 ms recovery. The host reply arrives one tick too late. Ordinary Local also misses, this time because $B=4$.
+\sepv
+In \emph{return}, recovery is at 22 ms. A pause occurs at that same instant. The reviewer publishes PAUSED once. An on-time reply has no right to override it.
+\sepv
+Short finishes at 20 ms in both cases. In \emph{return} its number lasts for two readings, then disappears at the pause.
+}{Do not count the second case as a missing forecast. Its interruption cancels the availability obligation.}
+% 32
+\slide{The decision after the trial}{
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+Plan & Wrong & Stale & Missed pause & Served / required\\\midrule
+Host &213&16&213&1/3\\
+Split &0&0&0&1/3\\
+Local &0&0&0&1/3\\
+Short &0&0&0&3/3\\\bottomrule
+\end{tabular}
+\end{center}
+I would try Short on a bench with a 16-record ring and explicit loss counts. I would withdraw that proposal if copying adds more than two milliseconds to the worst case or the missing records matter to the review.
+}{The two milliseconds are the entire remaining timing allowance, shared with any unmodeled costs. This is a candidate for a bench test.}
+% 33
+\slide{The experiment I would ask for next}{
+\rowx{Clock}{Mark the physical release, worker start, result and actual change of the display on one timing record. Include the idle interval after the host stops.}
+\rowx{Blocking}{Release during the longest log operation. Keep input and filtering active. Measure how long the record is locked.}
+\rowx{Interruption}{Pause during host silence, during a display write and at recovery. Inspect the pixels and the event log.}
+One slow run can disprove a bound. Repeating a fast run cannot establish it.
+}{These are proposed tests on a display without an actuator. All supplied logs are synthetic.}
+% 34
+\slide{A slower service might suit the drawing better}{
+For a live rehearsal with interruptions I would keep the timing test. For an occasional check of two layouts, Mara could use a static comparison sheet and leave the laptop at the desk. That changes what the builder promises.
+\sepv
+If the display must remain live but a missing forecast is acceptable during an outage, Split avoids a second copy of the model and leaves more room for evidence.
+\sepv
+Take one request and its reply to Chapter 16. The next calculation must account for time in both directions, including any wait before a byte leaves the board.
+}{Keep the release stamp, 20 ms limit and pause rule. Replacing the simulated delivery time with a communication path will spend some of the same budget.}
+\end{document}
