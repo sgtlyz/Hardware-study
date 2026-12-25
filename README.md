@@ -12,7 +12,7 @@ This is the first of a series of decisions about a wearable robot. You will foll
 
 ## Course map
 
-The six studios contain 27 chapters. **Chapters 01–09 and the first two studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+The six studios contain 27 chapters. **Chapters 01–10 and the first two studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 
@@ -42,10 +42,12 @@ Propose two ways to help the same person. Include a simpler alternative and say 
 
 Build a physical model and a learned predictor. Reserve a new installation for a test that could discredit either model.
 
+Keep the four-coin arm for [the timing experiment](Chapter10/Lab.pdf). If you are returning after a break, the constructed frame records let you work through the whole cycle on paper.
+
 | Chapter | Design task |
 |---|---|
 | [09 · Modeling Physical Systems](Chapter09/README.md) | Predict the first motion of a counterweight and test what its direction leaves open. |
-| 10 · Dynamics and Energy | Account for work, stored energy and dissipation over a cycle. |
+| [10 · Dynamics and Energy](Chapter10/README.md) | Account for work, stored energy and dissipation over a cycle. |
 | 11 · Identification and Observability | Design a motion that separates two plausible parameter sets. |
 | 12 · Estimation and Prediction | Compare a state estimate with a forecast on a fresh run. |
 | 13 · Simulation and Reality | Find a simulation success that depends on an idealization. |

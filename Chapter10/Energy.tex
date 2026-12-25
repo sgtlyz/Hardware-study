@@ -1,0 +1,378 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 10 | Dynamics and Energy}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}10\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\bararm}{\draw[blue,fill=blue!9,thick] (-3.6,-.3) rectangle (6.2,.3);
+\foreach \x in {20,25,...,80}{\draw[ink,thin] (-.04*\x,.12)--(-.04*\x,.30);}
+\foreach \x in {3,4.5,6}{\draw[blue,thin] (\x,-.11)--(\x,.11);}
+\draw[ink,fill=white] (0,0) circle(.1);}
+\newcommand{\coin}[1]{\draw[red,fill=red!15] (#1,0) circle(.37);}
+
+\newcommand{\uj}{\,\mu{\rm J}}
+\newcommand{\rate}{\,{\rm rad/s}}
+\newcommand{\parts}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.417\linewidth}\raggedright #2\end{minipage}}
+\begin{document}
+% 01
+\begin{frame}[plain,c]
+\begin{minipage}{.425\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 10\par}
+\vspace{6mm}
+{\fontsize{23}{27}\selectfont\bfseries Dynamics\\and Energy\par}
+\vspace{5mm}
+{\large Studio III \quad / \quad Project 01\par}
+\vspace{7mm}
+A flywheel keeps a shaft turning through a quiet part of the cycle. A pencil sometimes needs to stop halfway through a stroke.
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}
+\includegraphics[width=\linewidth]{flywheel.jpg}\par
+{\scriptsize\color{gray}Stationary steam engine, Deutsches Museum, Munich.\\\href{https://commons.wikimedia.org/wiki/File:Stationary_steam_engine_flywheel,_Deutsches_Museum.jpg}{Wilfredor, 2024. CC0.}}
+\end{minipage}
+\end{frame}
+\topic{A correction in the middle of a line}
+% 02
+\slide{Mara misses the corner}{
+Mara is tracing a window on a drawing. She reaches the corner, overshoots by a few millimetres and brings her pencil back. The stroke takes less than a second.\sepv
+The person setting up the support has spent the morning getting it to stay level. The pencil does stay put when Mara pauses. During the correction the support seems reluctant to turn around.\sepv
+\hl{Keep the balance setting.} Before moving the weights again, decide which part of the correction you want the next test to reproduce.
+}{Design scenario. We study a passive fixture with a dummy load. No trials on a person are needed.}
+% 03
+\slide{The last two clips in the notebook}{
+\parts{\fig{
+\foreach \n in {0,...,10}{\draw[gray,thin] (.57*\n,0)--(.57*\n,-.10) node[below]{\scriptsize\n};}
+\draw[gray,thin] (0,0)--(5.7,0);
+\foreach \y/\x/\lab in {1.1/6/B30,2.15/9/H55}{
+\node[left] at (-.2,\y){\lab};
+\draw[faint] (0,\y)--(5.7,\y);
+\draw[blue,line width=4pt](0,\y)--(.57,\y);
+\draw[red,line width=4pt](.57*\x,\y)--(.57*\x+.57,\y);}
+\node[above,blue] at (.26,2.5){release};
+\node[above,red] at (5.38,2.5){crossing};
+\node[below] at (2.85,-.6){frame at 60 fps};}}
+{The mark is 100 mm from the pin. It travels 3.5 mm down to a line on the panel.\sepv
+We know when two events occurred to within a frame. We have no measurement of the force that would stop the arm.}
+}{Constructed Chapter 09 records. B30 crosses between frames 6 and 7. H55 crosses between 9 and 10. Release falls between 0 and 1 in each clip.}
+% 04
+\slide{Move the packets in opposite directions}{
+\parts{\fig{
+\begin{scope}[yshift=12mm,scale=.66]\bararm\coin{-1.2}\coin{3}\end{scope}
+\begin{scope}[yshift=-9mm,scale=.66]\bararm\coin{-2.2}\coin{6}\end{scope}
+\node[above] at (-.8,1.56){30};\node[above] at (1.98,1.56){75};
+\node[below] at (-1.45,-1.22){55};\node[below] at (3.96,-1.22){150};
+\draw[gray,dashed] (0,1)--(0,-.7);
+\node[right] at (0,.16){$O$};}}
+{Three matching coins at radius $r$ on the left. One coin at distance $x$ on the right.\sepv
+\hl{B30}\quad $3(30)-75=15$\par
+\hl{H55}\quad $3(55)-150=15$\sepv
+The signed setting $z=3r-x$ stays fixed. The packets move farther from $O$.}
+}{Lengths in mm. The same strip and joint are used for both releases. Keep the original stop positions.}
+% 05
+\slide{Three experiments with different endings}{
+\rowx{A free drop}{Start level from rest. Time the first crossing of the line. Both runs must have free travel past the line for this comparison.}
+\rowx{A full cycle}{Imagine an arrest exactly at the line, followed by a lift back to rest at level. Account for the energy that goes into the arrest and for the work of the lift.}
+\rowx{A reversal}{Prescribe the same incoming and outgoing speeds for both layouts. Ask how much net torque the change requires in 0.20 s.}
+}{Only the first experiment uses the cardboard rig. The arrest and the prescribed reversal are calculations with different boundary conditions.}
+\topic{From a release to an equation}
+% 06
+\slide{One angle, two useful signs}{
+\pair{\fig{
+\draw[gray,dashed](-1.5,0)--(4.72,0);
+\begin{scope}[rotate=-22]
+\draw[blue,fill=blue!10] (-1.57,-.12) rectangle (4.6,.12);
+\coin{-1.05}\coin{4.05}
+\end{scope}
+\fill[ink](0,0)circle(.08) node[above]{$O$};
+\draw[blue,->] (2.1,0) arc (0:-22:2.1);
+\node[blue] at (2.45,-.44){$s$};
+\draw[red,->] (3.76,-1.92)--(3.76,-2.8) node[right]{$mg$};
+\draw[gray,thin,dotted](3.76,0)--(3.76,-1.12);
+\draw[gray,<->](0,.88)--(3.76,.88) node[midway,above]{$x\cos s$};
+}}{
+Keep $\theta$ positive up, as in Chapter 09. For a drop write $s=-\theta$. Then $v=\dot s$ is positive when the right end descends.\sepv
+The horizontal lever arm of the single coin is $x\cos s$. Every mass centre on the same straight line acquires the same cosine.}
+}{Use radians in the dynamics. The sketch exaggerates the angle. A packet hanging below the beam centreline would need another term.}
+% 07
+\slide{The first and second moments do different work}{
+Let $m$ denote one coin's mass. Represent the strip's clockwise weight moment at level by $mgK$. The effective downward arm is
+\eqn{d=K+x-3r=K-z,\qquad \tau_g=mgd\cos s.}
+Each packet contributes its mass times its squared distance to the inertia about the stationary pin. Put the fixed terms in $J_0$.
+\eqn{I=mJ,\qquad J=J_0+x^2+3r^2.}
+Moving a coin twice as far doubles its contribution to the gravity moment and quadruples its contribution to the inertia.
+}{Assume a rigid beam, fixed packet centres, an axis normal to the panel and negligible changes in tape. The pin force has zero moment about O.}
+% 08
+\slide{An illustrative strip called P}{
+\begin{center}\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lrr}
+\toprule Quantity & B30 & H55\\\midrule
+$d$ for $K=30$ mm & 15 mm & 15 mm\\
+$J$ for $J_0=12\,000$ mm$^2$ & 20\,325 mm$^2$ & 43\,575 mm$^2$\\
+$J$ in square metres & 0.020325 & 0.043575\\
+$I$ for $m=0.0025$ kg & $5.08125\times10^{-5}$ & $1.089375\times10^{-4}$\\\bottomrule
+\end{tabular}\end{center}
+$I$ is in kg\,m$^2$. Use $g=9.81$ m/s$^2$. Both layouts start with a downward gravity moment of $0.0025(9.81)(0.015)=0.000367875$ N\,m.
+}{These are assumed values, including the coin mass. Convert mm by $10^{-3}$ and mm$^2$ by $10^{-6}$. A scale is unnecessary for this exercise.}
+% 09
+\slide{Before motion, give the pin a choice}{
+At rest, the joint can supply either sign of torque up to $mgf$. For an external torque $u$, positive down, sticking is possible when
+\eqn{|mgd\cos s+u|\le mgf.}
+We choose sticking at equality. On P let $f=3$ mm. At level with $u=0$, both B30 and H55 exceed this threshold. At B35, $d=0$, so the joint needs no torque at all.\sepv
+A camera that never sees a downward crossing cannot tell a stationary arm from one that moved up out of view.
+}{The criterion tests a release from rest. Revisit it when velocity reaches zero. Do not apply it to a beam already passing the same angle.}
+% 10
+\slide{After motion starts, the resistance changes}{
+On a moving branch take the dry friction magnitude as $mgc$, with $0\le c\le f$. Allow a viscous term $bv$ as well. Use $b\ge0$ in N\,m\,s/rad.
+\eqn{I\dot v=mgd\cos s+u-mgc\,{\rm sgn}(v)-bv,\qquad \dot s=v.}
+For a descent $v>0$ the friction term points up. During a lift it points down. One sign change matters twice in a round trip.\sepv
+For the worked example take $c=2$ mm, $b=0$. The initial condition is $(s,v)=(0,0)$, with no release impulse.
+}{The arrow on the resisting couple follows the velocity while sliding. At rest, setting the sign function to zero would delete static friction.}
+% 11
+\slide{Predict a crossing by hand}{
+The target angle is $a=\arcsin(3.5/100)=0.035007$ rad. Across this short drop, $\cos s$ stays within 0.00062 of one. With no external drive and $b=0$,
+\eqn{\alpha_0=\frac{g(d-c)}{J},\quad s(t)\simeq\tfrac12\alpha_0t^2,\quad t_a\simeq\sqrt{\frac{2aJ}{g(d-c)}}.}
+\rowx{B30}{Acceleration just after release is $6.275$ rad/s$^2$. Predicted crossing is 105.6 ms.}
+\rowx{H55}{Acceleration is $2.927$ rad/s$^2$. Predicted crossing is 154.7 ms.}
+}{The mass scale cancelled. The ratio of torques to inertia still depends on the mass distribution. Check breakaway before using the square root.}
+\topic{Work along the path}
+% 12
+\slide{A force can hold the arm without doing work}{
+\pair{\fig{
+\draw[gray,thin,dashed](0,0)--(4.45,0);
+\draw[blue,very thick](0,0)--(24:4.05);
+\draw[gray,dashed](0,0)--(47:4.05);
+\draw[red,->,very thick](24:4.05) arc (24:47:4.05);
+\draw[blue,->,thick](24:4.05)--++(114:1.67) node[right]{$F_t$};
+\fill[ink](0,0)circle(.07) node[below]{$O$};
+\node[blue] at (2.09,.5){$\ell$};
+\node[red] at (4.45,2.44){$\ell\,|ds|$};
+}}{
+At radius $\ell$ a small rotation sweeps an arc of length $\ell\,|ds|$. Only the tangential force contributes work.\sepv
+With signed torque $\tau$, the work is $dW=\tau\,ds$. The instantaneous power is $P=\tau v$.\sepv
+At a pause the pin can carry a couple with $v=0$. Its mechanical power is zero.}
+}{\refx{https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion}{OpenStax, University Physics 1, \S10.8}. Holding effort in a person or current in a motor cannot be inferred from this zero.}
+% 13
+\slide{Gravity pays for the first descent}{
+The single coin drops by $x\sin s$. The stack rises by $r\sin s$. Include the strip's fixed first moment and choose zero potential at level.
+\eqn{U(s)=mg(3r-x-K)\sin s=-mgd\sin s.}
+A quick check on the sign gives $-dU/ds=mgd\cos s$. From level to $a$ the gravitational work is the decrease in potential.
+\eqn{G=U(0)-U(a)=mgd\sin a=12.876\uj.}
+Moving the masses out in the paired experiment leaves this number unchanged.
+}{Count gravity through its work or through the change of potential. Adding both to the same side counts the transfer twice.}
+% 14
+\slide{Multiply the equation by angular velocity}{
+For fixed $I$, $Iv\dot v$ is the rate of change of kinetic energy $T=Iv^2/2$. Gravity contributes $-\dot U$. Dry friction always takes power away since $v\,{\rm sgn}(v)=|v|$.
+\eqn{\frac{d}{dt}(T+U)=uv-mgc|v|-bv^2.}
+Integrate from one instant to the next.
+\eqn{\Delta(T+U)=W_{\rm ext}-D,\qquad D=mgc\int|ds|+b\int v^2\,dt.}
+A slow return reduces viscous losses at fixed travel. The dry friction term still charges for every radian.
+}{Here $W_{\rm ext}$ denotes work by the applied drive $u$. This equation covers smooth motion. We will book a sudden arrest separately.}
+% 15
+\slide{At the line, the numbers close}{
+\fig{
+\fill[blue] (0,0) rectangle (9.532,.68);
+\fill[red] (9.532,0) rectangle (11,.68);
+\node[white] at (4.76,.34){kinetic energy at the line};
+\draw[blue,<->] (0,1.01)--(11,1.01) node[midway,above]{gravity releases $12.876\uj$};
+\node[blue,below] at (4.76,0){$11.159\uj$};
+\draw[red,thin] (10.26,0)--(10.26,-.45) node[below]{pin loss $1.717\uj$};}
+\sepv
+For either layout on P the sliding loss is $L=mgca$. No drive acts on the way down. The arm starts from rest, so
+\eqn{T_a=G-L=mg(d\sin a-ca).}
+The loss at the pin is positive even though the work done by the pin is negative.
+}{One microjoule is $10^{-6}$ J. Rounded display values may differ in the last digit. Keep full precision until the end.}
+% 16
+\slide{The slower arm arrives with the same energy}{
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lrr}
+\toprule At the first crossing & B30 & H55\\\midrule
+Time to the line & 105.6 ms & 154.7 ms\\
+Kinetic energy & $11.159\uj$ & $11.159\uj$\\
+Speed $\sqrt{2T_a/I}$ & 0.663 rad/s & 0.453 rad/s\\\bottomrule
+\end{tabular}\end{center}
+At a given angle the two arms have lost the same potential and travelled through the same dry friction. That fixes $T_a$. More inertia means less speed for the same energy.\sepv
+Add viscous drag and even this equality can break. The faster trajectory has a different history of $v^2$.
+}{A flag that reports only the crossing time misses the energy absorbed by an arrest. Pause here for Lab page 2.}
+\topic{Closing a cycle}
+% 17
+\slide{The camera keeps rolling after the crossing}{
+\fig{
+\foreach \x/\a/\lab in {0/0/{release},3.4/-19/{arrival},6.8/-19/{arrest},10.2/0/{reset}}{
+\begin{scope}[xshift=\x cm]
+\draw[gray,dashed,thin](-.72,0)--(1.83,0);
+\begin{scope}[rotate=\a]
+\draw[blue,line width=2pt](-.72,0)--(1.83,0);\fill[red](-.61,0)circle(.14);\fill[red](1.62,0)circle(.09);\end{scope}
+\fill[ink](0,0)circle(.063);
+\node at (.45,-1.24){\lab};
+\end{scope}}
+\draw[red,->](5.48,-.25)--(5.33,-.92);
+\draw[red,very thick](8.08,-.67)--(8.66,-.67);
+\node[blue] at (10.57,.53){$v=0$};
+}\sepv
+Imagine a catch that stops the arm exactly at the line without rebound. It holds the arm there. A drive then returns it monotonically to level and finishes at rest.\sepv
+The real line is only ink. This imagined catch defines a second experiment. Its loss cannot be read from a video that ends at the line.
+}{An arrest can transfer energy to heat, sound and deformation. Our first calculation treats all arrival energy as unavailable for the lift.}
+% 18
+\slide{Pay for the return stroke}{
+On the return from $a$ to zero, gravity does $-G$ work. The sliding couple has reversed sign and the displacement has reversed sign. Friction again does $-L$ work.\sepv
+Start the lift at rest and finish it at rest. The applied work must satisfy
+\eqn{0=W_{\rm lift}-G-L,\qquad W_{\rm lift}=14.593\uj.}
+Over the full cycle the arm has no net change in kinetic or potential energy. The required work reappears as two sliding losses and an arrest loss.
+\eqn{W_{\rm lift}=2L+T_a.}
+}{The return drive must overcome breakaway to start. The work calculation alone gives no peak torque and no electrical input requirement.}
+% 19
+\slide{The area between the two paths}{
+\parts{\fig{
+\fill[blue!10](.1,.5) rectangle (5.8,2.45);
+\draw[gray,->](0,0)--(6.35,0) node[right]{$s$};
+\draw[gray,->](0,0)--(0,3.6) node[above]{$u/(mg)$};
+\draw[blue,->,thick](.1,2.45)--(5.8,2.45) node[midway,above]{guided descent};
+\draw[red,->,thick](5.8,.5)--(.1,.5);
+\node[red] at (2.95,.91){guided lift};
+\draw[gray,dashed,thin](5.8,0)node[below]{$a$}--(5.8,2.45);
+\node[left] at (0,2.45){$-13$};
+\node[left] at (0,.5){$-17$};
+\node at (2.95,1.63){$2L$};
+}}{
+Now guide both strokes very slowly. With $u$ divided by $mg$, the descent needs about $-15+2=-13$ mm. The lift needs $-15-2=-17$ mm.\sepv
+The guide absorbs work on descent and supplies work on ascent. Their signed sum is $2L$ if the guide returns all it absorbed.}
+}{Vertical scale is $u/(mg)$ in mm, with a displaced horizontal axis. Short-angle approximation. This guided cycle replaces the free drop and catch.}
+% 20
+\slide{A catch that can give something back}{
+Let a hypothetical store return a fraction $\eta$ of the arrival energy during the lift. Require the store to end in the state it started in.
+\eqn{W_{\rm fresh}=G+L-\eta T_a=2L+(1-\eta)T_a.}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrr}
+\toprule Fraction reused & Returned from store & Fresh work\\\midrule
+0 & $0$ & $14.593\uj$\\
+0.5 & $5.579\uj$ & $9.013\uj$\\
+1 & $11.159\uj$ & $3.434\uj$\\\bottomrule
+\end{tabular}\end{center}
+A spring that is still wound at the end changes the accounting. Include its stored energy before calling the motion a cycle.
+}{Ideal work delivered at the shaft. No recovery hardware is present on the cardboard arm.}
+% 21
+\slide{A reversal can have zero change in kinetic energy}{
+Prescribe $v_i=+0.6$ rad/s and $v_f=-0.6$ rad/s over 0.20 s. The speed magnitudes match. Thus $\Delta T=0$, even though the angular momentum has changed sign.
+\eqn{\overline{\tau}_{\rm net}=I\,\frac{v_f-v_i}{\Delta t}=-6I.}
+For P, the mean net torques are $-0.305$ mN\,m at B30 and $-0.654$ mN\,m at H55. The second magnitude is more than double the first.\sepv
+A request for a quick correction needs a time limit and a torque measure. A limit on energy alone would miss this difference.
+}{This is an imposed motion on paper. Net torque includes gravity and the joint. The torque supplied by a person is a different quantity.}
+\topic{Timing as evidence}
+% 22
+\slide{Recover the clock from the energy equation}{
+At any angle $s$ up to the mark, the same free descent gives
+\eqn{v(s)=\sqrt{\frac{2g}{J}\big(d\sin s-cs\big)}.}
+Choose the positive root because this is the descending branch. Since $ds/dt=v$, the time to $a$ is
+\eqn{t_a=\int_0^a \frac{ds}{v(s)}.}
+This expression assumes breakaway, a clear path and positive speed after release. A turning point ends the branch. A new contact changes the equation.
+}{The integral needs a direction and an initial condition. An energy value alone leaves the sign of velocity undecided.}
+% 23
+\slide{The first sample would divide by zero}{
+Near release $d\sin s-cs\simeq(d-c)s$. The integrand grows like $1/\sqrt{s}$. The area stays finite. Substitute $s=ay^2$ with $0\le y\le1$.
+\eqn{t_a=\int_0^1\sqrt{\frac{2aJ}{g[d\,{\rm sinc}(ay^2)-c]}}\,dy,\quad
+{\rm sinc}(q)=\frac{\sin q}{q}.}
+Use $\mathrm{sinc}(0)=1$. The first height is exactly the constant-acceleration estimate on slide 11. Integrate the remaining smooth curve with a composite Simpson rule.\sepv
+Double the number of panels. A stable answer checks the quadrature. It cannot check whether the pin actually sticks.
+}{Optional numerical detail. Try 32 then 64 subintervals. The paper exercise can use the short-angle formula.}
+% 24
+\slide{Give the approximation a job it cannot do}{
+\parts{\fig{
+\begin{scope}[x=.065cm,y=.007cm]
+\draw[gray,->](0,0)--(96,0) node[right]{$s$};
+\draw[gray,->](0,0)--(0,555) node[above]{$T\ (\mu{\rm J})$};
+\foreach \x in {0,30,60,90}{\draw[gray,thin](\x,0)--(\x,-12) node[below]{$\x^\circ$};}
+\foreach \y in {100,300,500}{\draw[gray,dotted,thin](0,\y)node[left]{\y}--(90,\y);}
+\draw[red,densely dashed,thick](0,0)--(90,500.81);
+\draw[blue,very thick,domain=0:90,samples=61]plot(\x,{24.525*(15*sin(\x)-2*\x*pi/180)});
+\node[red,anchor=east] at (75,476){constant torque};
+\node[blue] at (66,184){cosine};
+\end{scope}}}{
+Remove the stops \emph{in the equations only}. For B30 on P, extend the descent to $90^\circ$.\sepv
+The constant model predicts $500.8\uj$. The cosine gives $290.8\uj$. The shortcut overstates kinetic energy by 72\%.\sepv
+Crossing times differ less, 0.708 s versus 0.746 s.}
+}{Virtual test only. Near $82.3^\circ$ gravity just matches sliding resistance. Beyond that point the arm slows while still moving down.}
+% 25
+\slide{Two models fit both clips}{
+\begin{center}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lrrrrrr}
+\toprule Model & $K$ & $f$ & $c$ & $J_0$ & B30 (ms) & H55 (ms)\\\midrule
+P & 30 & 3 & 2 & 12\,000 & 105.6 & 154.7\\
+Q & 26 & 3 & 1 & 6\,000 & 101.1 & 163.8\\\bottomrule
+\end{tabular}\end{center}
+These are rival accounts of the same rig. Q has less imbalance, less moving resistance and less fixed inertia. Its B30 prediction changes by less than one frame at 60 fps.\sepv
+We have two time intervals and several unknowns. Success on both clips still leaves room for a consequential disagreement elsewhere.
+}{Lengths in mm and $J_0$ in mm$^2$. Both models assume the same gravity, fixed axis, release from rest and zero viscous drag.}
+% 26
+\slide{Use the whole interval}{
+\fig{
+\draw[gray,->](0,0)--(10.9,0) node[right]{ms};
+\foreach \t in {80,100,120,140,160,180}{\draw[gray,thin] ({(\t-75)/10},.08)--({(\t-75)/10},-.09) node[below]{\t};}
+\foreach \y/\a/\b/\p/\q/\l in {2/83.333/116.667/105.6/101.1/B30,1/133.333/166.667/154.7/163.8/H55}{
+\node[left] at (0,\y){\l};
+\draw[faint,line width=6pt]({(\a-75)/10},\y)--({(\b-75)/10},\y);
+\fill[blue]({(\p-75)/10},\y)circle(.087)node[above=2pt]{P};
+\fill[red]({(\q-75)/10},\y)circle(.087)node[below=1pt]{Q};}}
+\sepv
+If release lies in frames $[i,j]$ and crossing in $[k,l]$, elapsed time lies in $[(k-j)/F,(l-i)/F]$ at $F$ frames per second.\sepv
+Both candidates fit the intervals. A fit to the midpoints might declare a winner on timing precision the camera never supplied.
+}{Frame bracketing only. Use actual timestamps if the intervals vary. Keep the original clip alongside its event labels.}
+% 27
+\slide{A missing crossing can mean two different things}{
+\rowx{Clear view}{The line stayed visible through frame 16, with release in $[0,1]$. There was no downward crossing. At 60 fps any crossing must take more than 0.250 s.}
+\rowx{Blocked view}{A hand hid the mark at the decisive instant. There is no usable time bound. Record the obstruction and leave the verdict open.}
+\rowx{B35}{P predicts hold. Q predicts upward motion. A detector that reports only downward crossings cannot distinguish them, even with a long clear view.}
+}{A second line above level would give a different observable. Save both the direction and the time if you can see them.}
+% 28
+\slide{Spend one more release}{
+The reviewer can ask for H50 or C45. H places the single coin at 150 mm, C at 112.5 mm. The last two digits give the radius of the stack in mm.\sepv
+\rowx{Predict}{Calculate the timing of each run under both candidates. Use the short-angle formula after checking the resting threshold.}
+\rowx{Choose}{Compare the separation in frames with the uncertainty of two bracketed events. Also check how close each candidate is to sticking.}
+\rowx{Commit}{Write your choice and a possible rejection before reading the reserved record. Keep the other setting as a comparison.}
+}{Lab page 4. The builder gets public.csv. Keep challenge.csv and the worked review out of the builder's folder.}
+% 29
+\slide{An objection to the better prediction}{
+A technician points out that the packet centre can land half a millimetre to either side of a tick. The error enters three times in $d=K+x-3r$.\sepv
+For a model only 0.5 mm above the static limit, the nominal choice of test may be excellent in a calculation and unreliable in the shop.\sepv
+\hl{Keep two conclusions.} Report which candidate the nominal record challenges. Then report whether the conclusion survives that placement error. Write down what you would actually measure on the next release.
+}{A new reading of the actual radius is more useful here than a faster solver. Change one assumption at a time.}
+% 30
+\slide{What the flywheel is good at}{
+\pair{\includegraphics[width=\linewidth,height=4.25cm,keepaspectratio]{flywheel.jpg}}{
+In the engine, inertia smooths the speed as the driving torque varies. At a pencil corner, a fast reversal makes that same resistance to change expensive in torque.\sepv
+I would keep a compact layout for the next reversal test. I would reopen that choice if the task became holding a steady sweep through a brief disturbance.}
+}{\href{https://commons.wikimedia.org/wiki/File:Stationary_steam_engine_flywheel,_Deutsches_Museum.jpg}{Wilfredor, Deutsches Museum, CC0}. A change of purpose changes what evidence counts in favour of the design.}
+% 31
+\slide{Send two explanations to the next engineer}{
+\rowx{Bring}{Initial state, packet centres, axis mark, stop clearance, release and crossing brackets, and the source of each record. Save the clear non-event as well as the blocked view.}
+\rowx{Separate}{Keep P and Q as the original candidates. Mark any revision made after the reserved test. Name the source of return work and the assumed fate of arrival energy.}
+\rowx{Propose}{Pick a motion, an additional observation and the uncertainty that threatens to hide the difference. Say what you can learn even if the arm never crosses the mark.}
+}{Chapter 11 \quad / \quad Identification and Observability. A prediction can fail while several causes for the failure remain possible.}
+\end{document}

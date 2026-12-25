@@ -1,0 +1,133 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 10 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\uj}{\,\mu{\rm J}}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 4}{The line on the panel}
+\tagg{1 \quad Keep the events separate \quad / \quad 8 points}
+A strip carries a stack of three coins on the left and one matching coin on the right. A mark on the beam is 100 mm from the fixed pin. Record the first time that mark travels 3.5 mm down from level. B, C and H put the single coin at $x=75,\ 112.5,\ 150$ mm. In B30, the rear stack centre is $r=30$ mm from the pivot.
+\sub{Paper route}
+All four records below are constructed. Each release falls between frames 0 and 1. Use 60 frames per second. A crossing between frames $k,l$ implies elapsed time in $[(k-1)/60,l/60]$ seconds. With a clear view, a line still uncrossed at frame $n$ gives a strict lower bound. With an obstruction you may have no usable time at all.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{lll}
+\toprule Setting & What the camera resolves & Elapsed time or limit\\\midrule
+B30 & Crosses between 6 and 7 & \slot{32}\\
+H55 & Crosses between 9 and 10 & \slot{32}\\
+B35 & Clear through 16, no downward crossing & \slot{32}\\
+B25 & Hand obscures the mark & \slot{32}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{Optional recording with the mounted arm}
+\step{Prepare}{Use the same packets, mounted pivot and checked stops from Chapter 08. Leave the post off. With the empty beam check free travel past the line. The line is only ink. Keep the stops in place. Use the paper records if you have a pencil pivot or no camera.}
+\step{Observe}{Fix the view normal to the panel. Include the support, ruler, release and line in the same view. Alternate B30 and H55 for three pairs. Release from level without pushing. Stop if the pin shifts, a packet comes loose or anything rubs. Keep the raw clips and any spoiled trials. No human load.}
+\step{Log}{Label each clip. Give the last supported and first free frames, then the last frame above the line and the first at or below it. Use timestamps for variable frame rates. A measurement with a missing release stays in your notes.}
+\sub{Keep a sketch beside the numbers}
+Source and setup \slot{43}\qquad Frame rate or timestamps \slot{36}
+
+Contact mark, measured radii and stop clearance\blank
+\run{Paper work needs no equipment. For physical observations copy record.csv or use a notebook. Record no physical observations unless you made them.}
+
+\newpage
+\head{LAB \quad / \quad 2 of 4}{The slower arm}
+\tagg{2 \quad Predict before comparing \quad / \quad 10 points}
+Take downward rotation $s$ as positive, from level at rest. Hold the axis fixed. Assume $g=9.81$ m/s$^2$, one coin of mass $m=0.0025$ kg and model P. The strip offset is $K=30$ mm. The static limit is $f=3$ mm and the sliding resistance is $c=2$ mm, each expressed as a torque divided by $mg$. Use $J_0=12\,000$ mm$^2$.
+\sub{Write the equation first}
+Draw the sign of the gravity and friction couples on a drop and a return. Explain when the resting joint can balance gravity. Mark the sign that changes when the arm reverses. Ignore air resistance and viscous drag for the numbers.
+\blank\blank
+\sub{Build the two forecasts}
+Use $d=K+x-3r$ and $J=J_0+x^2+3r^2$. Convert lengths to metres and squared lengths to m$^2$ before using the equations below. Verify $d>f$ before calculating a downward crossing.
+\[
+a=\arcsin(0.035),\qquad t_a\simeq\sqrt{\frac{2aJ}{g(d-c)}},\qquad
+T_a=mg(d\sin a-ca),\qquad v_a=\sqrt{\frac{2T_a}{mJ}} .
+\]
+\begin{center}\renewcommand{\arraystretch}{1.48}
+\begin{tabular}{lcc}
+\toprule & B30 & H55\\\midrule
+$d$ in m & \slot{33} & \slot{33}\\
+$J$ in m$^2$ & \slot{33} & \slot{33}\\
+Time to line in ms & \slot{33} & \slot{33}\\
+Arrival energy in $\mu$J & \slot{33} & \slot{33}\\
+Speed in rad/s & \slot{33} & \slot{33}\\\bottomrule
+\end{tabular}\end{center}
+Check both forecasts against the brackets on page 1. Explain how the energies can agree when the speeds differ. State one loss model that could break the agreement.
+\linespace
+\sub{A deliberately bad approximation}
+Only on paper, extend P at B30 to $90^\circ$. Replace $\sin a$ by $a$ in the energy formula and compare with the exact result. Report the percentage error relative to the exact value.
+\blank
+\run{Leave the real stops where they are. Use slide 24 to check your result. Keep all angles in radians during the calculations.}
+
+\newpage
+\head{LAB \quad / \quad 3 of 4}{The cost of getting back}
+\tagg{3 \quad Close the cycle \quad / \quad 10 points}
+Continue with B30 on P. Imagine the beam stops without rebound at the line and then rises monotonically back to rest at level. The catch and return drive exist only in this calculation. Put $G=mgd\sin a$ and $L=mgca$. Use microjoules throughout.
+\sub{Where each transfer goes}
+Fill the table for an absorbing catch. Count gravity through potential energy. Include the catch loss in the last column. Check $\Delta T+\Delta U=W_{\rm drive}-D$ on each row. The drive is absent until the lift.
+\begin{center}\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{lrrrr}\toprule
+Stage & $\Delta T$ & $\Delta U$ & $W_{\rm drive}$ & Loss $D$\\\midrule
+Drop to line & \slot{19} & \slot{19} & \slot{19} & \slot{19}\\
+Arrest & \slot{19} & \slot{19} & \slot{19} & \slot{19}\\
+Lift & \slot{19} & \slot{19} & \slot{19} & \slot{19}\\\midrule
+Cycle & \slot{19} & \slot{19} & \slot{19} & \slot{19}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{Change the catch}
+Imagine that a store returns half of $T_a$ to the shaft on the lift. Then try perfect recovery. Start and finish with an empty store. Give the fresh work in each case. State why neither is zero when $c>0$.
+\blank\blank
+\sub{A change of mind}
+Assume a prescribed change from $+0.6$ to $-0.6$ rad/s in 0.20 s. This is a new paper experiment. Find the change in kinetic energy and mean net torque for both layouts using $I=mJ$. Name one additional measurement you would require before discussing the load on Mara.
+\blank\blank
+\sub{Decision}
+Choose a layout for a fixture that must reverse promptly. Give one different job where you might favour the other layout. Explain which quantity you would measure on that job.
+\linespace
+\run{No real catch, spring, motor or recovery system is required. Do not infer motor power or human effort from shaft work alone.}
+
+\newpage
+\head{LAB \quad / \quad 4 of 4}{One more release}
+\tagg{4 \quad Challenge the explanation \quad / \quad 12 points}
+Model Q has $K=26$ mm, $f=3$ mm, $c=1$ mm and $J_0=6\,000$ mm$^2$. It predicts B30 in 101.1 ms and H55 in 163.8 ms. Compare with page 1. At B35, predict the first direction under P and Q. Explain which evidence you would miss by watching only the lower line.
+\blank
+\sub{Before you open the reserved record}
+Use Brief.md with an assistant or work both roles on paper. Give the builder only the four training records. As reviewer you have one additional setting, H50 or C45. Calculate both forecasts, then choose the more useful test. Use the formula on page 2. At 60 fps a frame spans 16.67 ms.
+\begin{center}\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{lcccc}\toprule
+Setting & P (ms) & Q (ms) & Gap in frames & Smaller $d-f$ (mm)\\\midrule
+H50 & \slot{20} & \slot{20} & \slot{20} & \slot{26}\\
+C45 & \slot{20} & \slot{20} & \slot{20} & \slot{26}\\\bottomrule
+\end{tabular}\end{center}
+My choice and the observation that would count against one candidate\blank
+\sub{Open challenge.csv once}
+Score the chosen setting first. Check the other as a comparison. Save this verdict before changing the geometry. Keep the two original candidate sets even if one fails.
+\blank
+\sub{Inspect the ruler}
+Only for the C45 visit, let the stack centre be 44.5 or 45.5 mm. Recompute \emph{both} $d$ and $J$ for Q and test breakaway again. Decide whether the nominal rejection survives. Name a measurement that could distinguish a placement error from a bad model.
+\blank\blank
+\sub{Handoff}
+Send a colleague the raw brackets, source, initial state, unknowns, both parameter sets, your verdict and a new observation they could make without a purchase.
+\linespace
+\run{Keep the data used for a revision separate from any future independent test. Check Review.md after finishing this page.}
+\end{document}

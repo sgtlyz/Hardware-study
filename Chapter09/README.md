@@ -41,4 +41,4 @@ OPEN means a bound or a usable test is missing. DISPUTED flags opposite unanimou
 - Slide 1 · [Big Black River Bascule Bridge, Mississippi, 1917](https://commons.wikimedia.org/wiki/File:Big_Black_River_Bascule_Bridge,_1917.jpg). Strauss Bascule Bridge Company, reproduced from its 1920 publication, fig. 4. Public domain. The visible overhead counterweight motivates the question. The strip does not reproduce this bridge's linkage.
 - Slide 23 · [Bouncing ball strobe](https://commons.wikimedia.org/wiki/File:Bouncing_ball_strobe_edit.jpg), MichaelMaggs, edited by Richard Bartz, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The lecture uses the existing Chapter 04 photograph.
 
-[Lecture source](Models.tex) · [Lab source](Lab.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)
+[Next chapter · Dynamics and Energy](../Chapter10/README.md) · [Lecture source](Models.tex) · [Lab source](Lab.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)
