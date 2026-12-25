@@ -1,0 +1,385 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 12 | Estimation and Prediction}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}12\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\ks}{K_s}
+\newcommand{\kv}{K_v}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\begin{document}
+% 01
+\begin{frame}[plain,c]
+\begin{minipage}{.425\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 12\par}
+\vspace{6mm}
+{\fontsize{22}{26}\selectfont\bfseries Estimation\\and Prediction\par}
+\vspace{5mm}
+{\large Studio III \quad / \quad Project 01\par}
+\vspace{6mm}
+Mara draws the last side of a window. The pencil is still short of the corner when the display tells her it has gone past.
+\end{minipage}\hfill
+\begin{minipage}{.55\linewidth}
+\includegraphics[width=\linewidth]{drawing.jpg}\par
+{\scriptsize\color{gray}\href{https://commons.wikimedia.org/wiki/File:Drafting_board_with_T_Square.jpg}{Drafting board with T-square. Michael Holley, 2012. Public domain.} The drawing exercise and records are fictional.}
+\end{minipage}
+\end{frame}
+\topic{Seven milliseconds}
+% 02
+\slide{A missing word on the display}{
+At 25 ms, three entries in the log refer to the same pencil.
+\sepv
+\rowx{Last reading}{$-0.035\dg$ \quad sampled at 24 ms}
+\rowx{Estimated now}{$-0.029\dg$ \quad at the decision, 25 ms}
+\rowx{Forecast}{$+0.080\dg$ \quad for 32 ms}
+The display designer put the third number beside a label that said \emph{position}. Mara took it to mean \emph{position now}. Every calculation could be right and the instruction could still be wrong.
+}{Zero is the corner. Positive angles put the pencil beyond it along this edge. A positive position says nothing by itself about the direction of travel.}
+% 03
+\slide{Start again with the zero}{
+The recorder fitted in Chapter 11 missed its target on installation B. Its largest display error was $0.2952\dg$. Carrying the fitted inverse straight into this experiment would give us a questionable angle.
+\sepv
+For today's calculation assume a \hl{separately zeroed angle sensor}. Its readings are synthetic. The evaluator has an exact reference trace. The estimator sees only the packets delivered so far.
+\sepv
+If a constant offset $b$ is unknown, $y=s+b$ still admits $(s+\delta,b-\delta)$. A longer run cannot distinguish those pairs.
+}{For a physical trial, line up a known pose independently, repeat it after the run and keep the alignment error in the budget.}
+% 04
+\slide{The packet has two times}{
+\fig{
+\draw[->,gray] (0,0)--(12.7,0) node[right]{ms};
+\foreach \t in {20,24,25,28,32}{\pgfmathsetmacro{\xx}{(\t-20)*.98}
+\draw[ink] (\xx,-.09)--(\xx,.09) node[below=3mm]{\t};}
+\draw[blue,->] (3.92,1.25)--(3.92,.16);
+\node[blue,anchor=east] at (3.84,1.17) {sample};
+\draw[red,->] (4.90,1.25)--(4.90,.16);
+\node[red,anchor=west] at (4.97,1.17){arrival and decision};
+\draw[blue,->] (11.76,1.25)--(11.76,.16);
+\node[blue,above] at (11.76,1.25){target};
+\draw[<->,red] (4.90,-.9)--(11.76,-.9) node[midway,fill=white]{7 ms ahead};
+}
+The sensor samples every 4 ms. For each nominal sample time $t$ we publish at $q=t+1\ms$. The forecast is for $t+8\ms$. A packet arrives in time if its delivery time is at most $q$.
+\sepv
+At 25 ms the newest reading is already 1 ms old. Projecting it forward by 7 ms would stop 1 ms short.
+}{We use 7 ms to represent a display pipeline in this exercise. It is not a measured human response time.}
+% 05
+\slide{One late packet changes the calculation}{
+\pair{
+\begin{tabular}{@{}rrr@{}}\toprule
+Stamp & Arrival & Angle\\\midrule
+0&1&$-0.400\dg$\\
+4&5&$-0.365\dg$\\
+8&9&$-0.270\dg$\\
+\textcolor{red}{12}&\textcolor{red}{15}&$-0.245\dg$\\
+16&17&$-0.160\dg$\\\bottomrule
+\end{tabular}
+}{
+\hl{At 13 ms} the 12 ms packet is still in transit. The last reading is 5 ms old. Use data through the 8 ms stamp.
+\sepv
+\hl{At 17 ms} the late packet and the new one are available. Apply both in stamp order. Preserve the forecast already published at 13 ms.
+}
+\sepv
+A file sorted by sample time alone invites an accidental look ahead. Replay the arrivals before judging any algorithm.
+}{Times in milliseconds. We allow a short delay within one sample period. The replay does not implement arbitrary packet reordering. Lab page 1.}
+% 06
+\slide{Which facts were available at the deadline?}{
+Write $\mathcal I_q$ for the readings with arrival times no later than $q$, together with the assumptions fixed before the run. Label each answer with its target time.
+\sepv
+\rowx{Filtering}{Estimate $s_t$ using the measurements available for that sample. If its packet is missing, carry the prior forward.}
+\rowx{Prediction}{Estimate $s_q$ or $s_{t+8}$ by advancing from $t$ without another observation. Even the current position requires a small prediction here.}
+\rowx{Smoothing}{Revisit a past position after later observations have arrived. Useful for reconstructing a stroke after the fact.}
+A replay can do all three. Only the first two answers above belong on this live display.
+}{S\"arkk\"a and Svensson, Bayesian Filtering and Smoothing, Chapters 1 and 6. A visually smooth causal trace need not use future data.}
+\topic{The cost of a quiet trace}
+% 07
+\slide{Begin with the simplest two displays}{
+\rowx{Hold}{Repeat the last delivered angle until another arrives. Assume no trend for the seven milliseconds ahead.}
+\rowx{Average}{On each received packet blend the reading $y$ with the last output $m$. Start at the first reading.}
+\eqn{m_{\rm new}=m+\alpha(y-m),\qquad\alpha=0.25.}
+At the second delivery $m=-0.400+0.25(0.035)=-0.39125\dg$. A single change moves the display only a quarter of the way. With no new packet leave the output alone.
+}{For these baselines issue the same number for the sample, the decision and the forecast. Score it separately against each target.}
+% 08
+\slide{An average has a measurable advantage at rest}{
+Suppose the angle is fixed. Each new reading has independent zero-mean noise with variance $R$. The old average depends only on earlier noise. Its error variance evolves as
+\eqn{V_{\rm new}=(1-\alpha)^2 V+\alpha^2 R.}
+At steady state, set $V_{\rm new}=V$ and solve.
+\eqn{V=\frac{\alpha}{2-\alpha}R=\frac{R}{7}\qquad(\alpha=0.25).}
+For a $0.020\dg$ sensor standard deviation, the steady display standard deviation is about $0.0076\dg$. It would be reasonable to prefer this display while lining up the pencil.
+}{A common offset survives averaging. Correlated noise adds a cross term, and a changing angle changes the error calculation.}
+% 09
+\slide{The same average falls behind a moving pencil}{
+On a steady ramp each true angle advances by $u$. Let $L_k=s_k-m_k$ be the amount by which the average trails. Ignore noise and assume every packet arrives on time.
+\eqn{L_k=(1-\alpha)(L_{k-1}+u)\quad\Longrightarrow\quad L_\infty=\frac{1-\alpha}{\alpha}u.}
+At $15\dg/\mathrm{s}$, each 4 ms step advances $0.060\dg$. Our average settles three steps behind, a lag of $0.180\dg$ or 12 ms.
+\sepv
+To predict two steps ahead by repeating this average adds another $0.120\dg$ of error on the same ramp.
+}{The equal-step result is a useful estimate of the cost. The practice record also includes noise, a cold start and two delayed deliveries.}
+% 10
+\slide{A corner at zero}{
+\widepair{
+\fig{
+\begin{scope}[x=.162cm,y=6.6cm]
+\foreach \v in {-.3,-.2,-.1,0,.1,.2,.3}{\draw[faint,thin] (16,\v)--(48,\v) node[left,pos=0,gray,font=\scriptsize]{\v};}
+\draw[gray] (16,0)--(48,0);
+\foreach \t in {16,24,32,40,48}{\node[below,gray,font=\scriptsize] at (\t,-.32){\t};}
+\draw[blue,very thick] (16,-.155)--(48,.325);
+\draw[red,thick] plot coordinates {(16,-.289)(20,-.2467)(24,-.1938)(28,-.1466)(32,-.0874)(36,-.0356)(40,.0221)(44,.0221)(48,.1377)};
+\foreach \x/\y in {16/-.16,20/-.12,24/-.035,28/-.005,32/.09,36/.12,40/.195,44/.195,48/.325}{\fill[ink] (\x,\y) circle(1.35pt);}
+\node[blue,anchor=west] at (16,.225){reference at $q$};
+\node[red,anchor=east] at (48,-.195){average};
+\end{scope}
+}
+}{
+The first positive reference at a decision is at $q=29\ms$. The held reading first becomes positive at 33 ms. The average crosses at 41 ms.
+\sepv
+Mara wants the line to end at the corner. Swapping the display that looks best at rest into this task would cost her 12 ms here.
+}
+}{Practice run. Horizontal axis is nominal stamp $t$ in ms, so add 1 ms to read the decision time. Vertical axis is degrees. Dots are held readings. These are zero crossings, before any abstention rule.}
+% 11
+\slide{Add the missing quantity}{
+Compare two states at $t=24\ms$. Both put the pencil $0.050\dg$ short of the corner. One has stopped. The other moves at $15\dg/\mathrm{s}$.
+\sepv
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Assumed motion & At 24 ms & At 25 ms & At 32 ms\\\midrule
+Stopped & $-0.050$ & $-0.050$ & $-0.050$\\
+Steady & $-0.050$ & $-0.035$ & $+0.070$\\\bottomrule
+\end{tabular}
+\end{center}
+We need a velocity estimate. The sensor supplies angle only. A pair of readings can suggest a velocity, but differencing also amplifies their errors.
+}{Angles in degrees. In Chapter 11 a short difference left the sign of velocity uncertain. We will keep track of that uncertainty as we go.}
+\topic{How an angle can correct a speed}
+% 12
+\slide{A weight we can derive}{
+Our motion model offers a prior angle $s^-$ with error variance $P$. A new measurement $y$ has error variance $R$. For the moment assume unbiased, uncorrelated errors.
+\eqn{s^+=s^-+K(y-s^-)=(1-K)s^-+Ky.}
+The error variance of this blend is
+\eqn{V(K)=(1-K)^2P+K^2R.}
+Differentiate and set $-2(1-K)P+2KR=0$. For $P+R>0$ the minimum occurs at
+\eqn{K=\frac{P}{P+R},\qquad V(K)=\frac{PR}{P+R}.}
+}{Superscripts $-$ and $+$ mean before and after observing the sample. The difference $y-s^-$ is the innovation, the surprise in this reading.}
+% 13
+\slide{Two ways to be too sure}{
+When the prior standard deviation is $0.040\dg$ and the sensor's is $0.020\dg$, the measurement gets weight $0.8$. Standard deviations must be squared before taking the ratio.
+\sepv
+\rowx{Same sample}{Process the very same sensor packet twice. An independence assumption would keep shrinking the reported uncertainty even though the second copy tells us nothing.}
+\rowx{Same zero}{Both sources share a $0.10\dg$ alignment error. Every weighted average above inherits that shift. Agreement between the two sources conceals it.}
+}{For correlated errors with covariance $D$, add $2K(1-K)D$ to the variance on slide 12. Recompute the minimum in lab page 2.}
+% 14
+\slide{A model for one short interval}{
+Let $x=[s,v]^T$, angle in degrees and velocity in degrees per second. During one interval of length $d=0.004$ s, take the unknown acceleration $a_k$ to be constant. Integrating twice gives
+\eqn{x_{k+1}=
+\underbrace{\begin{bmatrix}1&d\\0&1\end{bmatrix}}_{F}x_k+
+\underbrace{\begin{bmatrix}d^2/2\\d\end{bmatrix}}_{G}a_k,\qquad
+y_k=\underbrace{\begin{bmatrix}1&0\end{bmatrix}}_{H}x_k+n_k.}
+We predict zero mean acceleration. Across intervals give the accelerations independent errors with standard deviation $\sigma_a=400\dg/\mathrm{s}^2$. Sensor noise is independent with $R=(0.020\dg)^2$.
+}{These numbers define a working model for the exercise. They are not specifications of a wearable or measurements from a person.}
+% 15
+\slide{What the uncertainty matrix remembers}{
+Let $e=x-\hat x$ and assume its mean is zero. Then
+\eqn{P=E[ee^T]=
+\begin{bmatrix}p&c\\c&u\end{bmatrix}
+=\begin{bmatrix}E[e_s^2]&E[e_s e_v]\\E[e_v e_s]&E[e_v^2]\end{bmatrix}.}
+The diagonal entries measure uncertainty in position and speed. The off-diagonal term $c$ describes how their errors move together.
+\sepv
+Imagine you knew the starting position perfectly but guessed too low a velocity. A moment later you would probably be behind on position as well. That link lets an angle measurement change a velocity estimate.
+}{The units of $p,c,u$ are degrees squared, degrees squared per second, and degrees squared per second squared, respectively. Here $u$ denotes velocity variance.}
+% 16
+\slide{A prediction creates the link}{
+Subtract the predicted motion from the true motion. With zero mean acceleration the predicted state is $F\hat x^+$. The new error is $Fe^++Ga_k$. Independent acceleration makes the cross terms vanish.
+\eqn{P^-=FP^+F^T+Q,\qquad Q=\sigma_a^2 GG^T.}
+\eqn{\begin{aligned}
+p^-&=p+2dc+d^2u+\sigma_a^2d^4/4,\\
+c^-&=c+du+\sigma_a^2d^3/2,\\
+u^-&=u+\sigma_a^2d^2.
+\end{aligned}}
+Even starting from $c=0$, a positive velocity variance creates $c^->0$ on the next step.
+}{One random acceleration acts for an entire step. A continuous white-noise acceleration model would give a different $Q$.}
+% 17
+\slide{The innovation contains part of the velocity error}{
+Write $r=y-H\hat x^-=e_s^-+n$. Its variance is $S=p^-+R$. To update either component $i$, choose a gain $K_i$ that makes the new error small on average.
+\eqn{E[(e_i^--K_i r)^2]=P^-_{ii}-2K_i E[e_i^-r]+K_i^2 S.}
+Minimizing this quadratic gives
+\eqn{K_i=\frac{E[e_i^-r]}{S}\quad\Longrightarrow\quad
+K=\frac{1}{p^-+R}\begin{bmatrix}p^-\\c^-\end{bmatrix}.}
+An unexpectedly large angle raises the speed estimate when $c^->0$. If $c^-=0$, this measurement has no linear correction to offer for velocity.
+}{The first gain is dimensionless. The second converts an angle into a velocity and has units of inverse seconds. It can be much greater than one.}
+% 18
+\slide{Close the Kalman update}{
+Correct the state with the surprise, then account for what that observation resolved.
+\eqn{\hat x^+=\hat x^-+Kr,\qquad
+ P^+=P^--K S K^T.}
+To see the second rule, expand $E[(e^--Kr)(e^--Kr)^T]$. Each cross term subtracts $KSK^T$ because $E[e^-r]=KS$. The last term adds one copy back.
+\sepv
+If the packet is missing, keep the prediction and its uncertainty. A fabricated measurement equal to the prediction would leave the mean alone while falsely shrinking the covariance.
+}{MIT 2.160, Lectures 5--6. The compact covariance update here uses the optimal gain in exact arithmetic. In a numerical implementation check symmetry and nonnegative variance.}
+% 19
+\slide{Work one update by hand}{
+At stamp zero take the first reading once, $\hat s_0=-0.400\dg$. Start $\hat v_0=0$ with standard deviation $10\dg/\mathrm{s}$. Use $p_0=0.0004$, $c_0=0$ and $u_0=100$.
+\sepv
+After one 4 ms step, $\hat s^-=-0.400\dg$. Slide 16 gives
+\eqn{p^-=0.00201024,\quad c^-=0.40512,\quad u^-=102.56.}
+The second reading is $-0.365\dg$. Thus $r=+0.035\dg$, $S=0.00241024$ and
+\eqn{\ks=0.83404,\qquad\kv=168.083\ \mathrm{s}^{-1}.}
+}{For example, $p^-=0.0004+0.004^2(100)+400^2(0.004^4/4)$. Use the prior values throughout the update.}
+% 20
+\slide{A prediction made at 5 ms}{
+\eqn{\hat s^+=-0.400+0.83404(0.035)=-0.37081\dg}
+\eqn{\hat v^+=0+168.083(0.035)=5.8829\dg/\mathrm{s}}
+The state is anchored to the sample at 4 ms. Advance it by 1 ms for the display and by 8 ms for the target.
+\sepv
+\rowx{Now at 5 ms}{$-0.37081+0.001(5.8829)=-0.36493\dg$}
+\rowx{At 12 ms}{$-0.37081+0.008(5.8829)=-0.32375\dg$}
+The evaluator later finds $-0.230\dg$ at 12 ms. The first forecast still bears the cost of starting with a velocity of zero.
+}{The reference at 12 ms is an evaluator's value. The sensor reading stamped 12 ms will arrive at 15 ms. Lab page 3.}
+% 21
+\slide{The late packet gets its proper place}{
+At 9 ms we have estimated the state at stamp 8 as $(-0.28686\dg,\ 14.7446\dg/\mathrm{s})$.
+\sepv
+\rowx{Decision at 13}{Advance that state once. The 12 ms estimate is $-0.22788\dg$. With no update, project another 8 ms to get $-0.10993\dg$ for 20 ms. Seal that forecast.}
+\rowx{Decision at 17}{Return to the state at stamp 8. Advance to 12 and use the packet delivered at 15. Advance to 16 and update again. The estimate at 16 is $-0.16989\dg$.}
+The program replays the short history from zero for each decision. A longer recording could keep a checkpoint before the late reading.
+}{Removing the 12 ms reading should leave the 13 ms decision unchanged. It should generally change the 17 ms decision. This is a useful test for an AI implementation.}
+% 22
+\slide{A forecast carries its own uncertainty}{
+At $q=25\ms$ we have $\hat s_{24}=-0.04510\dg$ and $\hat v_{24}=15.6894\dg/\mathrm{s}$. Two steps forward give $+0.08042\dg$ at stamp 32.
+\sepv
+For the uncertainty, predict twice without a measurement update.
+\eqn{P_{32|25}=F^2P_{24|25}(F^2)^T+FQF^T+Q.}
+The square root of the first diagonal entry is $0.03176\dg$. Two standard deviations either way give roughly $[0.017,0.144]\dg$.
+\sepv
+Here the target is the underlying angle. To forecast an independent noisy reading, add $R$ to the forecast variance before taking the square root.
+}{A model-based interval can be narrow even if the next movement violates the model. The constructed errors in the CSV are not random Gaussian draws.}
+% 23
+\slide{What the word optimal buys us}{
+Under the stated linear model with correct second moments and uncorrelated noise assumptions, the Kalman recursion gives a minimum mean-square linear estimate with the appropriate initialization.
+\sepv
+For a jointly Gaussian model the conditional mean is linear or affine in the observations. It also minimizes expected squared error among all estimators.
+\sepv
+Mara pays a different price for drawing beyond a corner than for pausing early. Squared angle error treats the two signs symmetrically. The display decision still needs a loss or a rule of its own.
+}{The equations use assumed variance values. An unexpected maneuver, a common zero error or a new mounting condition can invalidate the statistical promise.}
+\topic{A decision at the corner}
+% 24
+\slide{An old value can look quite reasonable}{
+Chapter 11 allocated $0.25\dg$ of worst-case display error. The reference, mounting and reconstruction allowances consume $0.06+0.04+0.05=0.15\dg$. This leaves $0.10\dg$ for motion while a displayed sample ages.
+\eqn{\text{maximum age}=\frac{0.10\dg}{20\dg/\mathrm{s}}=5\ms.}
+With 4 ms between samples and 1 ms for delivery, a raw value held until the next arrival just meets the age allocation. One lost sample can extend that age to 9 ms.
+\sepv
+A prediction can move the displayed point. It cannot make its last observation any younger.
+}{This bound applies to a held value under a speed limit. An extrapolated value needs a separate error analysis. The working sensor variance is not a worst-case bound.}
+% 25
+\slide{Check between the decisions too}{
+\fig{
+\begin{scope}[x=.88cm,y=.36cm]
+\foreach \a in {1,5,7}{\draw[thin,faint] (8,\a)--(21,\a) node[pos=0,left,gray]{\a};}
+\draw[thin,gray,->] (8,0)--(21.4,0) node[right]{ms};
+\foreach \t in {9,13,15,17,21}{\draw[gray] (\t,0)--(\t,-.25) node[below]{\t};}
+\draw[blue,very thick] (9,1)--(13,5);
+\draw[red,very thick] (13,5)--(15,7);
+\draw[blue,very thick] (15,3)--(17,5) (17,1)--(21,5);
+\draw[gray,dashed] (15,7)--(15,3) (17,5)--(17,1);
+\foreach \t/\a in {9/1,15/3,17/1}{\fill[blue] (\t,\a) circle(1.6pt);}
+\node[red,above] at (14.5,7.15){late delivery};
+\node[blue,above] at (10,5){age (ms)};
+\end{scope}
+}
+At 13 ms the last delivered stamp is 8, exactly 5 ms old. Just before the 15 ms arrival it is nearly 7 ms old. A continuously held raw display could spend nearly $0.14\dg$ on motion alone.
+}{The curve assumes immediate refresh on arrival. A display refreshed only at decision ticks could keep stamp 8 until 17 ms. A deadline check at 13 ms alone cannot protect either interval.}
+% 26
+\slide{A direction needs a different test}{
+A sign on the forecast locates the pencil relative to the corner. A sign on velocity tells us which way it is moving. The two can differ.
+\sepv
+Assume, for a separate check, a hard angle-error bound $\epsilon$ per reading and an acceleration bound $A$. Over a span $D$ the error of a secant estimate of initial velocity is at most
+\eqn{2\epsilon/D+AD/2.}
+With $0.10\dg$, $0.020$ s and $100\dg/\mathrm{s}^2$ the result is $11\dg/\mathrm{s}$. A slope of $+4\dg/\mathrm{s}$ leaves both signs possible.
+}{Those hard bounds came from a Chapter 11 example. They have not been certified for this run. Do not silently use the acceleration standard deviation as a bound.}
+% 27
+\slide{A decision rule to put on trial}{
+For the lab, issue one forecast at each $q=t+1\ms$ for the angle at $t+8\ms$. Use the same rule for each predictor.
+\sepv
+\rowx{Wait}{The latest received stamp is more than 5 ms old, or the forecast is within $0.040\dg$ of zero, including the boundary.}
+\rowx{Past}{Otherwise the predicted angle is positive.}
+\rowx{Short}{Otherwise the predicted angle is negative.}
+The margin is a proposed tolerance for the exercise. In particular, it does not account for how strongly a person might change direction.
+}{These are decisions at specific instants. A continuous display needs an expiry time as well. Record every forecast, including the ones for which you withheld a label.}
+% 28
+\slide{An error count needs a denominator}{
+\rowx{Accuracy}{At each of the fifteen decisions compare the predicted angle to the reference at its target time. Report RMSE and largest absolute error for the forecast.}
+\rowx{Coverage}{Count issued labels out of fifteen. A method that waits at every opportunity can have zero wrong calls.}
+\rowx{Mistakes}{Among issued labels count each wrong side. Either definite label at exactly zero would count as wrong. Keep the times and signs.}
+Before opening the reserved stroke, write a decision you would defend if a method improves RMSE but issues more wrong labels.
+}{Use exactly the same target times for all methods. Scores overlap in time and share observations. Treat these counts as a record of a stroke, not independent estimates of a population risk.}
+% 29
+\slide{Practice stroke, fifteen decisions}{
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+& RMS now & RMS ahead & Peak ahead & Calls & Wrong\\\midrule
+Hold &0.0292&0.1262&0.1750&13&1\\
+Average &0.1618&0.2625&0.3479&12&4\\
+Kalman &0.0093&0.0382&0.1100&14&0\\\bottomrule
+\end{tabular}
+\end{center}
+The steady stroke rewards extrapolation. At $q=21\ms$ the Kalman forecast is almost zero. At $q=25\ms$ it says \hl{past} for the target at 32 ms. The revealed angle there is $+0.070\dg$.
+\sepv
+Write the 25 ms forecast and the assumptions you used. Choose a reason you might withdraw that label on another stroke.
+}{Errors in degrees. Lab page 4. For the reserved run keep the models, timing, scores and abstention rule fixed. The worked review contains the result.}
+% 30
+\slide{A limit that applies to every predictor}{
+Suppose two possible strokes have exactly the same delivered history through $q$. One ends at $A$ and one at $B$ at the target time. A deterministic rule must publish the same number $z$ for both.
+\eqn{|A-B|\leq |A-z|+|z-B|\leq 2\max(|A-z|,|B-z|).}
+At least one error is at least half the separation. The midpoint attains this worst-case bound for this pair.
+\sepv
+If $A$ and $B$ lie on opposite sides, no definite label can be correct for both. A prior preference for one stroke can guide a bet. It cannot make the histories distinguishable.
+}{After the reveal, apply this inequality to the two 32 ms targets. Specify what would have to change to make the decision easier.}
+% 31
+\slide{A tempting hardware fix}{
+\pair{
+\includegraphics[width=\linewidth,height=4.35cm,keepaspectratio]{../Chapter00/imu.jpg}
+}{
+An angular-rate sensor could help when noisy angle differences spoil the velocity estimate. It would also bring a new clock, bias and mounting alignment.
+\sepv
+If the two possible strokes agree in position and velocity until the decision, even a perfect reading of both at that instant leaves the future choice open.
+}
+}{\href{https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html}{Inertial sensor breakout, SparkFun Electronics.} \href{https://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0.} Reused from the introduction. No purchase is required.}
+% 32
+\slide{Give the builder a clock and keep the judge separate}{
+\rowx{Inputs}{Give an AI builder a deadline and only the packets delivered by then. Let the builder compute estimates, forecasts and ages. Keep reference columns with the reviewer.}
+\rowx{Countercheck}{Change every reading that arrives after 13 ms. The forecast signed at 13 ms must stay unchanged. Move a late packet earlier and look for the first affected decision.}
+\rowx{Review}{Keep a record of what the display would actually have said. A retrospective correction belongs in a second column.}
+}{Use Brief.md for the exact commission. The offline bench is for the practice stroke. The reviewer opens the other file after the rules are signed.}
+% 33
+\slide{The label I would put beside the pencil}{
+I would show the current estimate with its time, and put any preview in a distinct, optional mark. When the newest evidence expires, the preview should disappear. For drawing the corner I would keep the physical guide within reach.
+\sepv
+Mara might instead prefer a quiet display while aligning the first edge and no live preview during the stroke. To choose between designs I would ask her to compare actual corner errors and unnecessary interruptions. Our simulations measured neither.
+\sepv
+For Chapter 13 keep the model, the packet log and a forecast that failed. Change one assumption about motion at a time and see which success depends on it.
+}{Lab page 5. Separating the preview from the estimate is a design proposal. A working display and a study of its use remain open.}
+\end{document}

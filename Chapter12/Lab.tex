@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 12 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{The log on Mara's desk}
+\tagg{8 points}The pencil approaches a corner at $s=0$. Negative angles are short of it. A sensor takes a reading every 4 ms. It reports when the reading was taken. The receiver separately records when it arrived. All supplied records are synthetic.
+
+\sub{1 \quad Cover the future}
+Place a sheet over the rows below the current delivery. Slide it down only as packets arrive. The display publishes at $q=t+1$ ms for nominal stamps $t=0,4,8,\ldots$ and previews the angle at $t+8$ ms. Arrivals exactly at $q$ count.
+\begin{center}
+\begin{tabular}{@{}rrr|rrr@{}}\toprule
+Stamp & Arrival & Reading & Stamp & Arrival & Reading\\\midrule
+0&1&$-0.400$&16&17&$-0.160$\\
+4&5&$-0.365$&20&21&$-0.120$\\
+8&9&$-0.270$&24&25&$-0.035$\\
+12&15&$-0.245$&28&29&$-0.005$\\\bottomrule
+\end{tabular}
+\end{center}
+Times are in ms and angles in degrees. Read down the left block first. Cover the right block until the 17 ms decision. At each deadline record the latest usable stamp and the age of its reading. Fill in the target time and the hold forecast.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Decision & Latest stamp & Age & Target & Hold forecast\\\midrule
+13&\slot{20}&\slot{16}&\slot{20}&\slot{25}\\
+17&\slot{20}&\slot{16}&\slot{20}&\slot{25}\\
+25&\slot{20}&\slot{16}&\slot{20}&\slot{25}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{2}{An engineer sorts the log by stamp and includes every row stamped by 13 ms. Circle the first reading used too soon. Describe a change to one row that would expose the error in a program.}
+\blank\blank
+\step{3}{Give two pairs of true angle and sensor bias that produce $-0.035^\circ$. Explain which independent observation could distinguish them. State why the calibration from Chapter 11 cannot be assumed to transfer.}
+\blank\blank
+\run{You need a pencil and a calculator. Set Trial.pdf and the worked review aside until page 5.}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{A quiet display}
+\tagg{8 points}Start at the first reading. For each packet received in order, use $m_{\rm new}=m+\alpha(y-m)$ with $\alpha=0.25$. Between packets keep the previous value.
+
+\step{4}{Compute the average shown at 5, 9 and 13 ms. At 17 ms include both new arrivals. Explain what would go wrong if a missing packet were counted as another copy of the preceding reading.}
+\blank\blank
+\sub{5 \quad First hold still, then move}
+At rest the reading errors are independent with zero mean and variance $R$. Write the recurrence for the variance of the average. Solve for its steady value as a multiple of $R$. Use $0.020^\circ$ as the noise standard deviation.
+\blank\blank
+Now use noiseless readings that advance by $0.060^\circ$ every 4 ms. Derive the steady distance between the pencil and its average at the sample time. Report both the angle and the equivalent time lag.
+\blank\blank
+\step{6}{The first positive reference at a decision occurs at 29 ms. On slide 10, find the first positive decision time for each baseline. Decide which display you would prefer while aligning a ruler and which you would prefer while drawing.}
+\blank\blank
+\sub{7 \quad Put a price on another reading}
+The prior and measurement errors have variances $P,R$ and covariance $D$. Differentiate
+\[
+ (1-K)^2P+K^2 R+2K(1-K)D
+\]
+to find the minimum-variance gain when $P+R-2D>0$. Explain the singular case $P=R=D$. Compute the gain for independent standard deviations $0.040^\circ$ and $0.020^\circ$ respectively.
+\blank\blank
+\run{Check one assumption behind each result. A quiet trace and a small error at a deadline are separate claims.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{An angle reading changes a velocity}
+\tagg{8 points}Carry at least five significant digits through the calculation. Time in the equations is in seconds. Use $d=.004$, $\sigma_a=400^\circ/\mathrm{s}^2$, $R=.0004$ in degrees squared, and
+\[
+ \hat x_0=(-.400,0)^T,\quad
+ P_0=\begin{bmatrix}.0004&0\\0&100\end{bmatrix},\quad
+ F=\begin{bmatrix}1&d\\0&1\end{bmatrix},\qquad G=\begin{bmatrix}d^2/2\\d\end{bmatrix}.
+\]
+\step{8}{The first reading has already been used. Advance once with $\hat x^-=F\hat x_0$ and $P^-=FP_0 F^T+\sigma_a^2GG^T$. Show how a positive cross covariance appears.}
+\blank
+$p^-$ \slot{26}\quad $c^-$ \slot{26}\quad $u^-$ \slot{26}
+
+\step{9}{Use the 4 ms reading. Compute $r=y-\hat s^-$, $S=p^-+R$, $K_s=p^-/S$ and $K_v=c^-/S$. Include both gain units. Why can $K_v$ exceed one?}
+\blank\blank
+\step{10}{Calculate $\hat x^+=\hat x^-+Kr$ and the three entries of $P^+=P^--KSK^T$. Use this state for three distinct answers at the 5 ms deadline.}
+\blank\blank
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Target & Elapsed from stamp (s) & Angle (degrees)\\\midrule
+Stamp at 4 ms &\slot{26}&\slot{27}\\
+Decision at 5 ms &\slot{26}&\slot{27}\\
+Preview at 12 ms &\slot{26}&\slot{27}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{11}{At 13 ms the 12 ms packet has yet to arrive. Compare skipping the update with supplying a fake reading equal to the prediction. Which quantity can change even if the two means agree?}
+\blank\blank
+\run{Optional check using the practice replay at 5 ms. Compare your numbers before moving the time slider.}
+\newpage
+\head{LAB \quad / \quad 4 of 5}{Sign the rule before the second stroke}
+\tagg{8 points}Use slides 22--29 and the practice stroke. Keep Trial.pdf closed.
+
+\step{12}{The held display has a proposed total error budget of $0.25^\circ$. Reserve $0.06^\circ$ for the reference, $0.04^\circ$ for mounting and $0.05^\circ$ for reconstruction. At $20^\circ/\mathrm{s}$ find the maximum age. Check it at 13 ms, just before delivery at 15 ms and with a single dropped packet on an otherwise punctual schedule.}
+\blank\blank
+\step{13}{At the 25 ms decision, use $\hat s_{24}=-.0450965^\circ$ and $\hat v_{24}=15.6894^\circ/\mathrm{s}$. Predict the current position and the target. The target standard deviation under the model is $.03176^\circ$. Write a two-standard-deviation interval and name one change that could make it misleading.}
+\blank\blank
+\sub{14 \quad Record the fixed comparison}
+Use all 15 decisions $q=1,5,\ldots,57$ ms for each method. Score the forecast seven milliseconds after each decision. Write $e$ as prediction minus reference.
+\[
+ \mathrm{RMSE}=\sqrt{\frac{1}{15}\sum e^2},\qquad E_{\max}=\max |e|.
+\]
+If the newest packet is older than 5 ms or the forecast magnitude is at most $0.040^\circ$, wait. Otherwise issue \emph{past} for a positive forecast or \emph{short} for a negative one. Count the calls and the wrong calls. Either label is wrong at exactly zero. Include withheld forecasts in the numerical scores.
+
+\step{15}{Copy the Kalman forecast and label from the 25 ms practice decision. Decide whether you would keep this preview if its RMSE fell but its count of wrong calls rose. Give a reason tied to Mara's drawing.}
+\blank\blank
+I will keep the model constants, timing, error definition and rule above fixed through the comparison.
+
+Signed \slot{44} \quad Date \slot{30} \quad Target for $q=25$ \slot{14} ms
+\run{Open the separate trial only after signing. Your own alternative policy can be a second, clearly labeled analysis.}
+\newpage
+\head{LAB \quad / \quad 5 of 5}{A different stroke}
+\tagg{8 points}Open Trial.pdf or run \texttt{python estimate.py --trace --reveal}. The paper table gives frozen forecasts. Check two rows yourself even if you used the program.
+
+\step{16}{Use the same rule on every method. Report forecast errors in degrees and count calls out of fifteen. Find the decision with the largest Kalman miss. Did it produce a label?}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Method & RMSE & Peak & Calls & Wrong\\\midrule
+Hold &\slot{21}&\slot{21}&\slot{21}&\slot{21}\\
+Average &\slot{21}&\slot{21}&\slot{21}&\slot{21}\\
+Kalman &\slot{21}&\slot{21}&\slot{21}&\slot{21}\\\bottomrule
+\end{tabular}
+\end{center}
+\blank
+\step{17}{Both runs supplied the same history through 25 ms. Compare the two reference angles at 32 ms. Give a lower bound on the largest error any deterministic forecast must make on this pair. Exhibit a forecast that reaches the bound. Can a more accurate rate sensor resolve this particular choice at 25 ms?}
+\blank\blank\blank
+\step{18}{The challenge includes an unexpected motion and missing packets. Name a wrong decision that happened before any packet was lost. Specify one additional run to isolate the effect of packet loss. State which variables you would hold fixed.}
+\blank\blank
+\step{19}{Sketch or describe what Mara would see at 25 and 33 ms. Separate the latest measurement, an estimate of the present and a proposed preview. Include an expiry rule and one claim about use that the data cannot support.}
+\blank\blank\blank
+\run{Keep one failed forecast and one assumption to challenge in Chapter 13. Read the worked review last.}
+\end{document}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven milliseconds ahead · Hardware Systems 12</title>
+<style>
+:root{--ink:#142c3d;--slate:#4a6474;--sea:#17657a;--rust:#ae452a;--sky:#eaf3f5;--edge:#c6d8df}
+body{margin:auto;max-width:1050px;padding:24px clamp(14px,4vw,45px);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+header{border-top:4px solid var(--sea);padding-top:14px}small,h3{color:var(--sea);text-transform:uppercase;font-size:.78rem;letter-spacing:.11em;font-weight:700}
+h1,h2{font:normal clamp(2rem,4.2vw,3.1rem)/1.12 Georgia,serif;margin:.35em auto}
+h2{font-size:1.7rem;margin:0 0 .5em}
+p{margin:.5em 0 1em;max-width:78ch}
+.grid{display:grid;grid-template-columns:245px minmax(0,1fr);gap:25px;align-items:start}
+aside{background:var(--sky);padding:16px}
+label{display:block;font-size:.93rem;font-weight:600}
+output{float:right;color:var(--sea)}
+input{accent-color:var(--sea)}
+input[type=range]{width:100%;margin:10px 0}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+button{font:inherit;font-weight:600;font-size:.9rem;padding:8px 11px;border:1px solid #819fab;border-radius:4px;background:white;color:var(--ink);cursor:pointer}
+button:hover{background:#e1edf1}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #22848c;outline-offset:2px}
+.actions,.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.primary{color:white;background:var(--sea);border-color:var(--sea)}.primary:hover{background:#0b4456}
+figure{margin:0}.key,.hint,figcaption{font-size:.91rem;color:var(--slate)}
+svg{display:block;width:100%;font:12px system-ui,sans-serif}
+b{color:var(--sea)}.accent{color:var(--rust)}
+#clock{font-size:1.03rem;margin:0 0 6px}#status{min-height:3em;margin-top:6px}
+hr{border:none;border-top:1px solid var(--edge);margin:14px auto}
+section{border-top:1px solid var(--edge);padding:18px 0 8px;margin-top:20px}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:.93rem}
+th,td{padding:6px 9px;border-bottom:1px solid var(--edge);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600}
+#out tr:last-child{color:var(--sea);font-weight:600}
+details{margin-top:14px}
+summary{font-weight:600;cursor:pointer}
+#score{background:var(--sky);padding:12px;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:770px){.grid{grid-template-columns:minmax(0,1fr);gap:14px}aside{padding:12px}body{padding-top:10px}table{font-size:.84rem}td,th{padding:6px 4px}#status{min-height:0}}
+</style>
+</head>
+<body>
+<header>
+<small>Hardware Systems &nbsp; / &nbsp; 12 &nbsp; · &nbsp; Practice stroke</small>
+<h1>Seven milliseconds ahead</h1>
+<p>Mara is drawing toward the corner at zero. The 12 ms reading arrives late. Pause at 13 ms, then step forward to 17 ms and watch the estimate change.</p>
+</header>
+<main>
+<div class="grid">
+<aside>
+<label for="clockSlider">Decision <output id="time" for="clockSlider"></output></label>
+<input id="clockSlider" type="range" min="1" max="57" step="4" value="13">
+<div class="actions"><button id="prev">−4 ms</button><button id="next">+4 ms</button><button id="jump">25 ms</button></div>
+<hr>
+<label for="alpha">Average weight <output id="weight"></output></label>
+<input type="range" id="alpha" min="5" max="100" step="5" value="25">
+<label for="sigma">Acceleration σ <output id="spread"></output></label>
+<input type="range" id="sigma" min="0" max="1600" step="50" value="400">
+<label><input type="checkbox" id="late" checked> Delay 12 and 44 ms</label>
+<label><input type="checkbox" id="drop"> Lose 28 and 32 ms</label>
+<p class="hint">Only the practice motion is used. Changing a model or delivery schedule starts a new replay.</p>
+<button id="reset">Restore defaults</button>
+</aside>
+<div>
+<figure>
+<div id="clock" aria-live="polite"></div>
+<div class="key"><span>● Received</span><b>— Kalman at decision</b><b class="accent">┄ Preview</b></div>
+<div id="plot"></div>
+<figcaption id="status"></figcaption>
+</figure>
+<div class="tablewrap"><table id="out"></table></div>
+<p class="hint">Forecast the side of zero at the target. Wait if age exceeds 5 ms or the preview lies within ±0.040°, including the boundary.</p>
+<div class="actions"><button id="reveal" class="primary" aria-pressed="false">Check this forecast</button></div>
+<div id="score" hidden></div>
+</div>
+</div>
+<section>
+<h2>What the recorder has delivered</h2>
+<p class="hint">Times in milliseconds. Each row below was available at the selected deadline. Readings stay attached to their original stamps.</p>
+<div class="tablewrap"><table id="packets"></table></div>
+<details><summary>Earlier forecasts as issued</summary>
+<p class="hint">Every row uses its own deadline. A packet arriving later cannot change that row.</p>
+<div class="tablewrap"><table id="sealed"></table></div>
+</details>
+</section>
+<section>
+<h2>Try one change at a time</h2>
+<p>At 13 ms, turn off the delay. Compare the preview with the original and then check 17 ms. At 33 ms, drop two readings and inspect the age. Change the acceleration uncertainty. The predicted position can change while the age stays put.</p>
+<p class="hint">All readings are synthetic. The evaluator has the reference for a straight stroke. The predictor uses a zeroed angle, an initial velocity of 0 ± 10°/s (one standard deviation), and sensor noise σ = 0.020°. Acceleration σ is in °/s². No measurements come from hardware.</p>
+</section>
+</main>
+<script>
+"use strict";
+const data=[[0,1,-0.4,-0.41],[4,5,-0.365,-0.35],[8,9,-0.27,-0.29],[12,15,-0.245,-0.23],[16,17,-0.16,-0.17],[20,21,-0.12,-0.11],[24,25,-0.035,-0.05],[28,29,-0.005,0.01],[32,33,0.09,0.07],[36,37,0.12,0.13],[40,41,0.195,0.19],[44,47,0.235,0.25],[48,49,0.325,0.31],[52,53,0.345,0.37],[56,57,0.44,0.43],[60,61,0.485,0.49],[64,65,0.565,0.55]];
+const el=id=>document.getElementById(id);
+const f=x=>(x>0?"+":"")+x.toFixed(5)+"°";
+const blue="#17657a",red="#ae452a",ink="#142c3d",grey="#536878";
+const methods=["Hold","Average","Kalman"];
+function available(q,delay,loss){
+ return data.map(([s,a,y])=>({s,a:delay?a:s+1,y})).filter(p=>p.a<=q&&!(loss&&[28,32].includes(p.s)));
+}
+function estimate(q,packets,alpha,sigma){
+ const t=q-1, d=.004,g=d*d/2,R=.0004,W=sigma*sigma;
+ let m=packets[0].y,s=m,v=0,p=R,c=0,u=100;
+ for(let stamp=4;stamp<=t;stamp+=4){
+  s+=d*v;
+  const P=p+2*d*c+d*d*u+W*g*g, C=c+d*u+W*g*d, U=u+W*d*d;
+  const reading=packets.find(r=>r.s===stamp);
+  if(reading){
+   const ks=P/(P+R),kv=C/(P+R),r=reading.y-s;
+   s+=ks*r;v+=kv*r;p=R*ks;c=R*kv;u=U-kv*C;
+   m+=alpha*(reading.y-m);
+  }else{p=P;c=C;u=U}
+ }
+ const last=packets[packets.length-1],age=q-last.s;
+ const row=(x,w=0)=>{
+  const target=x+.008*w;
+  return {x,now:x+.001*w,target,call:age>5||Math.abs(target)<=.040?"wait":target>0?"past":"short"};
+ };
+ return {q,t,age,last,rows:[row(last.y),row(m),row(s,v)]};
+}
+function table(id,head,rows){
+ el(id).innerHTML="<thead><tr>"+head.map(v=>"<th scope='col'>"+v+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map((v,i)=>i?"<td>"+v+"</td>":"<th scope='row'>"+v+"</th>").join("")+"</tr>").join("")+"</tbody>";
+}
+function plot(log,packets,show){
+ const box=el("plot"),w=Math.max(275,box.clientWidth),h=w<450?245:295,cur=log[log.length-1],z=cur.rows[2],to=cur.q+7;
+ const X=t=>44+t*(w-60)/64,Y=a=>18+(.7-a)*(h-52)/1.2;
+ const line=(x1,y1,x2,y2,c,style="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" '+style+'/>';
+ const label=(x,y,t,c=grey,a="middle")=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'">'+t+'</text>';
+ const dot=(x,y,c,r=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ let parts=['<svg role="img" aria-label="Delivered angles by sample stamp, previous live estimates and a preview for the selected target. Data in the tables below." viewBox="0 0 '+w+' '+h+'">'];
+ for(let n=-4;n<=6;n+=2){
+  const y=Y(n/10);
+  parts.push(line(44,y,w-12,y,n===0?"#6c8693":"#d9e5e8"),label(37,y+4,(n/10).toFixed(1)+"°",grey,"end"));
+ }
+ for(let j=0;j<=64;j+=w<450?16:8)parts.push(label(X(j),h-10,j));
+ parts.push(label(16,h-10,"ms"));
+ parts.push(line(X(cur.q),17,X(cur.q),h-33,blue,'stroke-dasharray="3 3"'),label(X(cur.q),12,"now",blue));
+ parts.push(line(X(to),30,X(to),h-33,red,'stroke-dasharray="3 3"'),label(X(to),26,"goal",red,to>=60?"end":"middle"));
+ for(let i=1;i<log.length;i++){
+  const a=log[i-1],b=log[i];
+  parts.push(line(X(a.q),Y(a.rows[2].now),X(b.q),Y(b.rows[2].now),blue,'stroke-width="2.4"'));
+ }
+ for(const pk of packets)parts.push(dot(X(pk.s),Y(pk.y),ink));
+ parts.push(dot(X(cur.q),Y(z.now),blue,4),line(X(cur.q),Y(z.now),X(to),Y(z.target),red,'stroke-width="2.3" stroke-dasharray="4 3"'),dot(X(to),Y(z.target),red,4));
+ if(show)parts.push('<circle cx="'+X(to)+'" cy="'+Y(data[to/4][3])+'" r="7" fill="none" stroke="'+ink+'" stroke-width="2"/>');
+ box.innerHTML=parts.join("")+"</svg>";
+}
+let show=false;
+function render(){
+ const q=+el("clockSlider").value,alpha=+el("alpha").value/100,sigma=+el("sigma").value;
+ const packetsAt=k=>available(k,el("late").checked,el("drop").checked);
+ const log=[];
+ for(let i=1;i<=q;i+=4)log.push(estimate(i,packetsAt(i),alpha,sigma));
+ const cur=log[log.length-1],pk=packetsAt(q);
+ el("prev").disabled=q===1;el("next").disabled=q===57;
+ el("time").value=q+" ms";el("weight").value=alpha.toFixed(2);el("spread").value=sigma;
+ el("clock").innerHTML="Decision <b>"+q+" ms</b> &nbsp; / &nbsp; Target <b class='accent'>"+(q+7)+" ms</b>";
+ plot(log,pk,show);
+ el("status").textContent="Latest reading "+f(cur.last.y)+" at "+cur.last.s+" ms. Age "+cur.age+" ms. "+(cur.age>5?"Withhold the label. The reading is too old.":cur.age===5?"At the age limit. No fresh reading for this tick.":"The latest sample is available.");
+ table("out",["Method","At "+cur.t,"Now","Preview","Call"],cur.rows.map((r,i)=>[methods[i],f(r.x),f(r.now),f(r.target),r.call]));
+ table("packets",["Stamp","Arrival","Age now","Reading"],pk.map(p=>[p.s,p.a,q-p.s,f(p.y)]));
+ table("sealed",["Decision","Target","Age","KF now","Preview","Call"],log.map(r=>[r.q,r.q+7,r.age,f(r.rows[2].now),f(r.rows[2].target),r.rows[2].call]));
+ el("score").hidden=!show;
+ el("reveal").textContent=show?"Hide reference":"Check this forecast";
+ el("reveal").setAttribute("aria-pressed",String(show));
+ if(show){
+  const truth=data[(q+7)/4][3];
+  el("score").textContent="Reference at "+(q+7)+" ms (open circle) "+f(truth)+". Forecast errors in degrees, prediction minus reference. "+cur.rows.map((r,i)=>methods[i]+" "+f(r.target-truth)).join("  ·  ");
+ }else el("score").textContent="";
+}
+function restart(){show=false;render()}
+function go(t){el("clockSlider").value=t;restart()}
+for(const id of ["clockSlider","alpha","sigma","late","drop"])el(id).oninput=restart;
+el("prev").onclick=()=>go(+el("clockSlider").value-4);
+el("next").onclick=()=>go(+el("clockSlider").value+4);
+el("jump").onclick=()=>go(25);
+el("reset").onclick=()=>{el("alpha").value=25;el("sigma").value=400;el("late").checked=true;el("drop").checked=false;go(13)};
+el("reveal").onclick=()=>{show=!show;render()};
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>
