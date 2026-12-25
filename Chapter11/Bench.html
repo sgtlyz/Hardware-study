@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two clocks in one recorder • Hardware Systems 11</title>
+<style>
+:root{--ink:#142c3d;--dim:#496373;--blue:#1555bb;--red:#ad4022;--edge:#c7d6dd;--wash:#edf4f7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:28px clamp(16px,4vw,52px)}
+header{border-top:4px solid var(--blue);padding:15px 0 7px}
+header small, h3{font-size:.78rem;letter-spacing:.12em;font-weight:bold;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3,p{margin:.35em 0 .65em}
+h1{font:normal clamp(32px,4.4vw,51px)/1.1 Georgia,serif}
+p{max-width:72ch}
+h2{font:normal 1.65rem Georgia,serif}
+.grid{display:grid;grid-template-columns:248px minmax(0,1fr);gap:28px;align-items:start}
+aside{background:var(--wash);padding:16px}
+label{display:block;font-weight:600;font-size:.94rem;margin:10px 0 3px}
+select,button{padding:8px;border:1px solid #819caf;color:var(--ink);font:inherit;background:white;max-width:100%;border-radius:4px}
+button{cursor:pointer;font-size:.94rem}button:hover{background:#d8e8f3}select,input{width:100%}
+output{float:right;color:var(--blue)}
+input{margin:6px 0;accent-color:var(--blue)}input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #088591}
+small,.hint{font-size:.9rem;color:var(--dim)}
+.key{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:.91rem}
+.lag{color:var(--red)}.his{color:var(--blue)}.ref{color:var(--dim)}
+svg{display:block;width:100%;font-family:system-ui,sans-serif;overflow:visible}
+figure{margin:0}figcaption{font-size:.95rem}section,footer{margin-top:26px;border-top:1px solid var(--edge);padding:16px 0 0}
+#message{border-left:3px solid var(--blue);padding-left:12px;min-height:3em}
+.pair{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+table{border-collapse:collapse;width:100%;font-size:.94rem;text-align:right}
+td,th{padding:5px 6px;border-bottom:1px solid var(--edge);white-space:nowrap}
+th{font-weight:600}th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto}summary{cursor:pointer;font-weight:600}details{margin:18px 0}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid,.pair{grid-template-columns:minmax(0,1fr);gap:16px}main{padding-top:10px}aside{padding:12px}aside p{margin:2px 0 8px}label{margin-top:6px}h2{font-size:1.45rem}td,th{font-size:.85rem;padding:5px 4px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>Hardware Systems &nbsp; / &nbsp; 11 &nbsp; · &nbsp; Installation A</small>
+<h1>Two clocks in one recorder</h1>
+<p>Watch the fourth reading. The fixture has been held at +2° since the start. Change which channel the recorder reads just before it samples the fixture.</p>
+</header>
+<div class="grid">
+<aside>
+<h3>Replay from zero</h3>
+<label for="mode">Channel order</label>
+<select id="mode">
+<option value="fit">Fit · one channel</option>
+<option value="self">Selection · self only</option>
+<option value="select">Selection · switch</option>
+</select>
+<label for="dt">Display interval <output id="dout" for="dt"></output></label>
+<input id="dt" type="range" min="4" max="60" step="1" value="20">
+<label for="ta">Acquisition <output id="tout" for="ta"></output></label>
+<input id="ta" type="range" min="2" max="32" step="1" value="8">
+<p id="coef"></p>
+<button type="button" id="reset">Restore both clocks</button>
+<p class="hint" style="margin-top:14px">Use the two selection settings to keep the same input sequence. Each step lasts one display interval.</p>
+</aside>
+<figure>
+<div class="key"><span class="ref">┄ Reference</span><b class="lag">— Lag</b><b class="his">··· History</b><span id="observed">● Synthetic display</span></div>
+<div id="display"></div>
+<figcaption id="message" aria-live="polite"></figcaption>
+</figure>
+</div>
+<section id="diag">
+<h2>Where the errors fall</h2>
+<p class="hint">Display minus prediction, in degrees. Means group the same errors by the prior channel. The ordering within a group disappears.</p>
+<div class="pair">
+<figure><h3>Over time</h3><div id="errors"></div></figure>
+<figure><h3>Mean by prior</h3><div id="groups"></div><div class="scroll"><table id="means"></table></div></figure>
+</div>
+<div class="scroll"><table id="metrics"></table></div>
+</section>
+<details>
+<summary>Check each prediction (degrees)</summary>
+<div class="scroll"><table id="rows"></table></div>
+</details>
+<footer>
+<h2>A second experiment</h2>
+<p>Use the fit run. Double just the display interval. Restore it, then double just the acquisition time. Which clock matters to each model? Try doubling both together.</p>
+<p class="hint">Fixed gains are 0.6615 for the static model and 0.96 for the other two. The retained fractions are a = 2<sup>−Δ/20 ms</sup> and h = 2<sup>−Tₐ/8 μs</sup>. Each model carries its own prediction forward. A numeric prior replaces that value only in the history model. All changed schedules are forecasts. The reserved installation stays outside this page.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const fitData=[[2,null,0.96],[2,null,1.44],[2,null,1.68],[2,null,1.8],[0,null,0.9],[0,null,0.45],[-2,null,-0.735],[0,null,-0.3675]];
+const selection=[[2,null,0.96],[2,null,1.44],[2,3,2.47],[2,-3,-0.55],[2,3,2.46],[2,-3,-0.53],[0,3,1.49],[0,-3,-1.5],[-2,3,0.54],[-2,-3,-2.45],[0,null,-1.24],[0,null,-0.615]];
+const ink="#142c3d",red="#ad4022",blue="#1555bb",grey="#526b79";
+const fmt=(x,d=3)=>Math.abs(x)<.5*10**(-d)?(0).toFixed(d):x.toFixed(d);
+const mean=v=>v.reduce((s,n)=>s+n,0)/v.length;
+function run(mode,dt,ta){
+ const a=2**(-dt/20),h=2**(-ta/8),recorded=mode!=="self"&&dt===20&&ta===8;
+ let l=0,b=0;
+ const rows=(mode==="fit"?fitData:selection).map(([x,p,y],i)=>{
+  if(mode==="self")p=null;
+  l=(1-a)*.96*x+a*l;
+  b=(1-h)*.96*x+h*(p===null?b:p);
+  return {t:(i+1)*dt,x,p,y:recorded?y:null,lag:l,history:b,gain:.6615*x};
+ });
+ return {a,h,rows,recorded};
+}
+function plot(dest,data,series,byTime=true){
+ const div=el(dest),w=Math.max(285,div.clientWidth),height=w>510?295:216;
+ const bottom=height-33,wide=w-52,Y=v=>12+(3-v)*(bottom-12)/6;
+ const X=i=>33+wide*(byTime?(i+1)/data.length:(i+.5)/data.length);
+ let parts=['<svg role="img" aria-label="'+series.map(s=>s[0]).join(', ')+' in degrees by '+(byTime?'time':'prior')+'. Values in table below." viewBox="0 0 '+w+' '+height+'">'];
+ const line=(x,y,x2,y2,c)=>'<path d="M'+x+' '+y+' L'+x2+' '+y2+'" fill="none" stroke="'+c+'"/>';
+ const txt=(x,y,t,anchor="middle")=>'<text text-anchor="'+anchor+'" font-size="12" fill="'+grey+'" x="'+x+'" y="'+y+'">'+t+'</text>';
+ for(let i=-3;i<=3;i++){
+  parts.push(line(33,Y(i),w-12,Y(i),i===0?"#829eaf":"#e0e8ec"),txt(26,Y(i)+4,i+"°","end"));
+ }
+ data.forEach((r,i)=>{
+  if(!byTime||i===data.length-1||(i+1)%(w<410?4:2)===0)parts.push(txt(X(i),bottom+18,byTime?r.t:r.label));
+ });
+ if(byTime)parts.push(txt(31,bottom+18,"ms"));
+ for(const [key,c,dash] of series){
+  if(byTime&&key!=="y"){
+   let d="";
+   data.forEach((r,i)=>d+=key==="x"?((i?" V":"M33 ")+Y(r[key])+" H"+X(i)):((i?" L":"M")+X(i)+" "+Y(r[key])));
+   parts.push('<path d="'+d+'" stroke="'+c+'" stroke-width="'+(key==="lag"?2:1.7)+'" stroke-dasharray="'+dash+'" fill="none"/>');
+  }
+  if(key!=="x") data.forEach((r,i)=>{
+   const x=X(i)+(byTime?0:key==="lag"?-6:6),y=Y(r[key]);
+   if(!byTime)parts.push(line(x,Y(0),x,y,c));
+   const rad=key==="lag"?3.7:key==="y"?2.5:3;
+   parts.push('<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+(key==="y"?ink:"white")+'" stroke="'+c+'" stroke-width="1.8"><title>'+key+' '+fmt(r[key],5)+'°</title></circle>');
+  });
+ }
+ div.innerHTML=parts.join("")+"</svg>";
+}
+function table(id,head,body){
+ el(id).innerHTML="<thead><tr>"+head.map(h=>'<th scope="col">'+h+'</th>').join("")+"</tr></thead><tbody>"+body.map(r=>"<tr>"+r.map((v,i)=>i?"<td>"+v+"</td>":'<th scope="row">'+v+"</th>").join("")+"</tr>").join("")+"</tbody>";
+}
+const label=p=>p===null?"self":p>0?"+"+p:p;
+function refresh(){
+ const mode=el("mode").value,dt=+el("dt").value,ta=+el("ta").value;
+ const {a,h,rows,recorded}=run(mode,dt,ta);
+ el("dout").value=dt+" ms"; el("tout").value=ta+" μs";
+ el("coef").textContent="a = "+fmt(a)+"   /   h = "+fmt(h);
+ el("observed").hidden=el("diag").hidden=!recorded;
+ const series=[["lag",red,"none"],["history",blue,"3 4"]];
+ plot("display",rows,[["x",grey,"6 4"],...series,...(recorded?[["y",ink,"none"]]:[])]);
+ const r=rows[3],tie=rows.every(v=>Math.abs(v.lag-v.history)<1e-10);
+ el("message").textContent="At "+r.t+" ms the lag predicts "+fmt(r.lag)+"° and the history model predicts "+fmt(r.history)+"°. "+
+ (tie?"Their traces coincide. ":"")+(recorded?"The synthetic display reads "+fmt(r.y)+"°.":"Forecast only. There is no record for this schedule.");
+ table("rows",["ms","Input","Prior","Gain","Lag","History",...(recorded?["Display"]:[])],rows.map(r=>[r.t,r.x,label(r.p),fmt(r.gain,5),fmt(r.lag,5),fmt(r.history,5),...(recorded?[fmt(r.y,4)]:[])]));
+ if(!recorded)return;
+ const errors=rows.map(r=>({t:r.t,p:r.p,lag:r.y-r.lag,history:r.y-r.history,gain:r.y-r.gain}));
+ const groups=[...new Set(rows.map(r=>r.p))].map(p=>{
+  const sub=errors.filter(e=>e.p===p);
+  return {label:label(p),n:sub.length,lag:mean(sub.map(e=>e.lag)),history:mean(sub.map(e=>e.history))};
+ });
+ plot("errors",errors,series);
+ plot("groups",groups,series,false);
+ table("means",["Prior","n","Lag","History"],groups.map(g=>[g.label,g.n,fmt(g.lag,5),fmt(g.history,5)]));
+ table("metrics",["Model","RMSE (°)","Peak |error| (°)"],["gain","lag","history"].map(k=>[k,fmt(Math.sqrt(mean(errors.map(e=>e[k]**2))),5),fmt(Math.max(...errors.map(e=>Math.abs(e[k]))),5)]));
+}
+for(const id of ["mode","dt","ta"])el(id).addEventListener("input",refresh);
+el("reset").onclick=()=>{el("dt").value=20;el("ta").value=8;refresh()};
+window.addEventListener("resize",refresh);
+refresh();
+</script>
+</body>
+</html>

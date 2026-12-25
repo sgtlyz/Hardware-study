@@ -1,0 +1,13 @@
+source,installation,run,t_ms,reference_deg,prior_deg,reading_deg
+synthetic,A,select,20,2,self,0.9600
+synthetic,A,select,40,2,self,1.4400
+synthetic,A,select,60,2,3,2.4700
+synthetic,A,select,80,2,-3,-0.5500
+synthetic,A,select,100,2,3,2.4600
+synthetic,A,select,120,2,-3,-0.5300
+synthetic,A,select,140,0,3,1.4900
+synthetic,A,select,160,0,-3,-1.5000
+synthetic,A,select,180,-2,3,0.5400
+synthetic,A,select,200,-2,-3,-2.4500
+synthetic,A,select,220,0,self,-1.2400
+synthetic,A,select,240,0,self,-0.6150

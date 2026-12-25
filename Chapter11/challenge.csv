@@ -1,0 +1,13 @@
+source,installation,run,t_ms,reference_deg,prior_deg,reading_deg
+synthetic,B,challenge,20,0,self,0.0000
+synthetic,B,challenge,40,2,3,2.5348
+synthetic,B,challenge,60,2,self,2.2487
+synthetic,B,challenge,80,2,-3,-0.8352
+synthetic,B,challenge,100,0,self,-0.4577
+synthetic,B,challenge,120,-2,-3,-2.5248
+synthetic,B,challenge,140,-2,self,-2.2687
+synthetic,B,challenge,160,-2,3,0.8352
+synthetic,B,challenge,180,0,self,0.4777
+synthetic,B,challenge,200,0,-3,-1.6900
+synthetic,B,challenge,220,2,3,2.5248
+synthetic,B,challenge,240,0,self,1.4139

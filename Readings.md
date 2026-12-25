@@ -81,9 +81,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 22–24.** [Russ Tedrake, Underactuated Robotics, Chapter 2, The Simple Pendulum](https://underactuated.mit.edu/pend.html), especially the torque-limited pendulum and energy shaping. Derive the rate of change of mechanical energy for our passive descent. Compare an input that supplies energy with a dry joint that removes it in either direction.
 - **Slides 25–31.** [Kyle Stanford, Underdetermination of Scientific Theory, §2.1](https://plato.stanford.edu/entries/scientific-underdetermination/). At C45 write the entire conjunction tested by one timing bracket, including the centre position and the release assumption. Decide which additional observation would help locate the failing assumption. Keep the original rejection on paper.
 
+## 11 · Identification and Observability
+
+- **Slides 4–9 and 12.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Use the discussion of experiment design and parameter estimation to compare B30 and H55 with a repeat at B30. Identify the extra independent equation, then name two terms that the extra equation still leaves coupled. Explain why saving a new installation tests a stronger claim than shuffling rows from one release.
+- **Slides 15–20.** [Analog Devices, AD4693/AD4694 data sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ad4693-ad4694.pdf). Find the discussion of analog input precharge buffers. Draw the path by which a prior channel could influence a conventional switched input. Mark where a precharge stage would intervene. Our assumed starting voltage and 8 μs timing belong to the exercise. Consult the actual converter design before transferring that model.
+- **Slides 21–23.** [MathWorks, resid](https://www.mathworks.com/help/ident/ref/resid.html). Compare the documentation’s one-step prediction errors with our simulation from a reset. Work out the 220 ms row once with the last displayed value and once with the model’s own prediction. Explain why the two diagnostic plots in the lab cannot establish statistical independence. No MATLAB installation is needed.
+- **Slides 24–27.** [MIT 6.241J, Dynamic Systems and Control, Chapter 24, §24.3](https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/2f03f88e1a714f3ccdb0b7b3f05a2c55_MIT6_241JS11_chap24.pdf). Apply the discrete-time observability test to the angle and velocity pair. Add an unknown constant sensor zero and exhibit a vector in the null space. Return to the two pencil lines and explain why the binary crossing record needs a different observation rule.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 11–27.
+These are starting points for Chapters 12–27.
 
 - **III · Modeling.** [Russ Tedrake, Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html). Choose an experiment that informs the dynamics you care about and hold a second trial out for evaluation.
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.
