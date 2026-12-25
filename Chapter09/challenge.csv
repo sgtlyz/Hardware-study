@@ -1,0 +1,8 @@
+setup,point,r_mm,pass,trials
+spare,C,45,out,DDD
+spare,C,50,out,DDD
+spare,C,55,out,SSS
+spare,C,60,out,UUU
+spare,C,60,back,UUU
+spare,C,55,back,USS
+spare,C,50,back,DDD
