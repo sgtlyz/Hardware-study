@@ -1,0 +1,7 @@
+case,r_mm,up_bytes,down_bytes,offset_us,skip,pause_us
+copper,30,0,0,0,1,-
+wake,28.5,20,20,-550,1,-
+stamp,30,18,16,-2500,0,-
+tie,28.5,20,20,-550,1,22000
+drain,28.5,61,41,1200,0,-
+after,30,10,20,-1000,0,22050

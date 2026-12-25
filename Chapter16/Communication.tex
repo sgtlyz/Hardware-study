@@ -1,0 +1,418 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 16 | Communication and Timing}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}16\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\clockline}[1]{\draw[->,gray] (0,0)--(12.7,0) node[below left]{ms};#1}
+\newcommand{\markat}[3]{\draw[ink] (#1,-.09)--(#1,.09);\node[below] at (#1,-.13){#2};\node[above,align=center] at (#1,.13){#3};}
+\newcommand{\device}[4]{\draw[blue,thick] (#1,#2) rectangle ++(#3,1.05);\node[align=center] at (#1+#3/2,#2+.525){#4};}
+
+\newcommand{\pkt}[5]{\fill[#4] (#1,#2) rectangle ++(#3,.59);\node[white,font=\small\bfseries] at (#1+#3/2,#2+.295){#5};}
+\newcommand{\axisx}[2]{\draw[->,gray] (0,#1)--(12.8,#1);\foreach \xx/\lab in {#2}{\draw[gray] (\xx,#1)--++(0,-.08);\node[below] at (\xx,#1-.1){\lab};}}
+\begin{document}
+\begin{frame}[plain,c]
+\begin{minipage}{.57\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 16\par}
+\vspace{6mm}
+{\fontsize{22}{26}\selectfont\bfseries Communication\\and Timing\par}
+\vspace{5mm}
+{\large Studio IV \quad / \quad Project 01\par}
+\vspace{5mm}
+Mara finds one extra byte ahead of her request. The next forecast reaches the screen four milliseconds later.
+\sepv
+The byte took a tenth of a millisecond to send.
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}\centering
+\includegraphics[width=.88\linewidth,trim=60 77 58 76,clip]{serial.png}
+\par\smallskip{\footnotesize\color{gray}USB to serial converter\\SparkFun Electronics, CC BY 2.0\par}
+\end{minipage}
+\end{frame}
+\topic{One byte on the line}
+% 02
+\slide{The paper arm has a deadline}{
+The dot on Mara's cardboard arm starts level and still. At a release the local controller asks a laptop to forecast how far the dot will fall in 80 ms. A second person needs 60 ms of lead to flag a release for inspection.
+\fig{
+\draw[->,ink] (0,0)--(12.6,0) node[below left]{ms};
+\markat{.7}{2}{Release}\markat{3.5}{22}{Last use}\markat{11.9}{82}{Target}
+\draw[<->,blue](.7,1)--(3.5,1) node[midway,above]{20 ms};
+\draw[<->,blue](3.5,1)--(11.9,1) node[midway,above]{60 ms};
+}
+The inspection line is 1.90 mm. On the attested A fixture, G1 gives 1.78815 mm at B30 and 2.43871 mm at B28.5. The local display shows LOW or INSPECT respectively.
+}{The numbers come from Chapter 13. We test their journey through the system. Neither view authorizes physical motion.}
+% 03
+\slide{Ten milliseconds for the whole conversation}{
+Keep the Split design from Chapter 15. The controller stamps the release at 2 ms and spends 1 ms preparing a request. The laptop needs 8 ms once it picks up the request. The controller spends 1 ms checking and preparing the reply for display.
+\fig{
+\pkt{0}{0}{.6}{ink}{1}\pkt{.6}{0}{3.6}{blue}{Out and wait}
+\pkt{4.2}{0}{4.8}{ink}{Predict \quad 8}
+\pkt{9}{0}{2.4}{blue}{Back}\pkt{11.4}{0}{.6}{ink}{1}
+\draw[<->] (0,-.25)--(12,-.25) node[midway,below]{20 ms from release to a visible decision};
+}
+The two blue intervals share $20-1-8-1=10$ ms. They cover time spent waiting as well as sending.
+}{The split between blue intervals is illustrative. Include the wait for the host to read the request. All examples are synthetic.}
+% 04
+\slide{Keep the last write on the controller}{
+\rowx{Pending}{Show HOLD without a number while a reply is missing. A reply for an expired ticket cannot start a new ticket.}
+\rowx{Eligible}{At the final write, check the original release time. With no pause, the forecast may appear through 22 ms inclusive.}
+\rowx{Paused}{Show PAUSED without a number at the pause and thereafter, even at a simultaneous write. The input has an independent local path.}
+We will read the display every $50\,\mu$s. The first expired reading is now at 22.05 ms. The physical deadline has stayed put.
+}{Chapter 15 sampled in whole milliseconds. On that grid the first expired reading was 23 ms. The timing rule is the same on both grids.}
+\topic{What crosses the wire}
+% 05
+\slide{A serial adapter has two sides}{
+\widepair{A UART sends bits in sequence. The two endpoints agree on a bit rate and on how a character begins and ends.
+\sepv
+A USB adapter can collect several characters before the laptop application sees any of them. Its connector tells us little about delivery time.
+}{\centering\includegraphics[width=.7\linewidth,trim=60 77 58 76,clip]{serial.png}\par{\footnotesize CH340T converter. SparkFun Electronics, CC BY 2.0.}}
+\sepv
+For the calculation, use a full-duplex serial link with one direction for requests and the other for replies. We will specify the host wait separately.
+}{UART means universal asynchronous receiver/transmitter. Our chosen polling period models an application. It is not a specification of the pictured adapter.}
+% 06
+\slide{One byte occupies ten bit times}{
+\fig{
+\foreach \i/\n in {0/Start,1/1,2/0,3/1,4/0,5/0,6/1,7/0,8/0,9/Stop}{
+\draw[faint] (1.1*\i,-.2)--(1.1*\i,1.3);
+\node at (1.1*\i+.55,1.58){\n};}
+\draw[faint](11,-.2)--(11,1.3);
+\draw[blue,very thick](-.85,1)--(0,1)--(0,0)--(1.1,0)--(1.1,1)--(2.2,1)--(2.2,0)--(3.3,0)--(3.3,1)--(4.4,1)--(4.4,0)--(6.6,0)--(6.6,1)--(7.7,1)--(7.7,0)--(9.9,0)--(9.9,1)--(11.85,1);
+\draw[<->](1.1,-.42)--(9.9,-.42) node[midway,below]{Eight data bits, least significant first};
+}
+This is the byte 37 in decimal. The high idle line drops for one start bit. Eight data bits follow. With no parity and one stop bit, the setting is called \hl{8N1}.
+\eqn{\tau=\frac{10\ \text{bits per byte}}{100\,000\ \text{bits/s}}=100\,\mu\text{s per byte}.}
+}{The three high data bits contribute $1+4+32$. The start and stop bits do not belong to the value. The faster setting uses 200,000 bits/s.}
+% 07
+\slide{A forecast needs an envelope}{
+Use a four-byte envelope for the message type, length, ticket and a check byte. The body carries the remaining fields. We count bytes as they will actually be sent.
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Message & Body & Total & At 100 kbit/s & At 200 kbit/s\\\midrule
+Request & 8 & 12 & 1.20 ms & 0.60 ms\\
+Reply & 16 & 20 & 2.00 ms & 1.00 ms\\
+Log record & 16 & 20 & 2.00 ms & 1.00 ms\\\bottomrule
+\end{tabular}\end{center}
+The ticket points back to the release stamp in the controller. The laptop echoes the ticket with the forecast. It need not translate the stamp to its own clock.
+}{The byte counts are design assumptions for one release. Repeated use needs rules for wraparound, old replies, framing errors and loss.}
+% 08
+\slide{Three contributions to a packet delay}{
+\rowx{Serialization}{To push $n$ bytes through an 8N1 transmitter at $R$ bits/s takes $10n/R$ seconds. The last bit cannot leave any sooner.}
+\rowx{Propagation}{After leaving, a bit travels a distance $d$ at speed $v$. At an assumed $2\cdot10^8$ m/s, the trip along 2 m takes 10 ns.}
+\rowx{Waiting}{A ready request can sit behind bytes in a driver or wait in memory for the next host read. The cable length gives no bound on either wait.}
+We neglect propagation in the desk model. Doubling the bit rate halves serialization. It can also change which host read picks up the request.
+}{Compare the one-hop delay exercises by Kurose and Ross. Add a scheduling decision at the receiving end before predicting the total change.}
+% 09
+\slide{A faster cable can leave a long queue intact}{
+Each ordinary record carries 16 bytes plus four bytes of envelope. If one arrives every 4 ms, that stream alone consumes 50,000 bits/s on its direction of the link.
+\eqn{\frac{20\ \text{bytes}\cdot10\ \text{bits/byte}}{0.004\ \text{s}}=50\,000\ \text{bits/s}.}
+On the slower link its long-run load is 50 percent. A burst of six records already queued ahead of us still takes 12 ms. The entire round-trip allowance is 10 ms.
+\sepv
+The rate describes a stream. A deadline concerns a particular release.
+}{For the replay we supply the backlog at each enqueue directly. The rates alone do not determine the backlog.}
+\topic{The two queues}
+% 10
+\slide{Count what the transmitter has committed}{
+At the instant we enqueue, 38 bytes remain ahead of us. The first log record has 18 bytes left. A second 20-byte record is waiting. The urgent request needs 12 bytes.
+\fig{
+\node[left] at (1.8,1.12){FIFO};
+\pkt{2}{.84}{3.42}{gray}{18 left}\pkt{5.46}{.84}{3.8}{ink}{20 waiting}\pkt{9.3}{.84}{2.28}{blue}{Request}
+\node[left] at (1.8,.27){Priority};
+\pkt{2}{0}{3.42}{gray}{18 left}\pkt{5.46}{0}{2.28}{blue}{Request}\pkt{7.78}{0}{3.8}{ink}{20 waiting}
+}
+First in, first out (FIFO) serves all 38 bytes first. A priority scheduler can put the request ahead of the waiting record. It still has to finish the record on the line.
+}{A driver that already gave both records to hardware cannot perform this reorder. The location of the queue is part of the design.}
+% 11
+\slide{Count the bytes left in the current record}{
+A backlog of $q>0$ bytes starts with 1 to 20 committed bytes. All later records are 20 bytes long. Charge the first record to the urgent message.
+\eqn{b(0)=0,\qquad b(q)=1+((q-1)\bmod 20)\quad(q>0).}
+\begin{center}\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Backlog $q$ & 0 & 1 & 19 & 20 & 21 & 38 & 120\\\midrule
+FIFO charge & 0 & 1 & 19 & 20 & 21 & 38 & 120\\
+Priority charge & 0 & 1 & 19 & 20 & 1 & 18 & 20\\\bottomrule
+\end{tabular}\end{center}
+At $q=20$, a simple remainder would wrongly charge zero for the full record.
+}{Use the same rule independently on the way back. Enqueues occur at byte boundaries. No competing urgent message is present.}
+% 12
+\slide{Four choices for the same request}{
+\begin{center}\begin{tabular}{@{}llrl@{}}\toprule
+Plan & Queue on both ends & Time per byte & Cost to investigate\\\midrule
+Plain & FIFO & $100\,\mu$s & Existing path\\
+Fast & FIFO & $50\,\mu$s & Link timing margin\\
+Priority & Urgent first & $100\,\mu$s & Control of both queues\\
+Both & Urgent first & $50\,\mu$s & Rate and queue control\\\bottomrule
+\end{tabular}\end{center}
+Hold the bytes ahead fixed at each enqueue for this comparison. We are asking what each design does when presented with those queue states.
+\sepv
+In a running device the new rate would change the queues themselves. To predict that system, replay the original traffic with its arrival times.
+}{Priority transfers some waiting to the recorder. A bound for this single urgent exchange gives no guarantee about repeated low-priority logging.}
+% 13
+\slide{A shared CAN bus changes the calculation}{
+On a Classical CAN bus, several nodes may want the same wire. During arbitration, a transmitter that sends a recessive bit and reads a dominant bit yields. For ordinary data frames with the same identifier format, the lower numerical identifier wins.
+\sepv
+A newly ready message still waits for a frame already in progress. It can then lose arbitration to other traffic. The two independent UART queues have disappeared.
+\sepv
+Classical CAN carries up to eight data bytes per frame. Keeping our 12 and 20 message bytes would require at least two and three frames respectively, before any segmentation overhead.
+}{CAN in Automation, CAN CC. Budget arbitration, bit stuffing, interframe spacing and any retries before promising a bound. An 8N1 byte count does not apply.}
+\topic{When the host looks}
+% 14
+\slide{Write down seven moments}{
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+Event & Desk time in ms & Meaning\\\midrule
+$S$ & $3+\tau U$ & First request bit starts\\
+$C$ & $S+12\tau$ & Complete request is available\\
+$P$ & First eligible host poll & Prediction starts\\
+$G$ & $P+8$ & Prediction finishes\\
+$D$ & $G+\tau V$ & Reply starts\\
+$E$ & $D+20\tau$ & Complete reply reaches the controller\\
+$W$ & $E+1$ & Final local decision\\\bottomrule
+\end{tabular}\end{center}
+$U$ and $V$ are the charged bytes on the way out and back. Use $\tau=0.10$ or $0.05$ ms per byte. A candidate that reaches $E$ in time may still miss at $W$.
+}{The 3 ms comes from release at 2 and preparation for 1. The time from release to a decision is $W-2$, not $W$.}
+% 15
+\slide{A poll is an appointment on another clock}{
+The local clock reads $t$ and the host clock reads $H(t)=t+\theta$. The clocks run at the same rate during a row. The laptop reads at multiples of $T=4$ ms on its own clock.
+\eqn{P=T\left\lceil\frac{C+\theta}{T}\right\rceil-\theta.}
+Add the offset to express request completion on the host clock. Round up to the first allowed read. Subtract the offset to bring the event back to the desk.
+\sepv
+A request complete exactly at the poll is admitted. If the host skips that read, add one full period to $P$.
+}{A negative offset means the host clock is behind. The sign matters twice. The host polls even when no request arrives.}
+% 16
+\slide{An idle cable still makes the request wait}{
+With Plain, empty queues and zero offset, the request starts at 3 ms. The last bit arrives at 4.2 ms. The laptop looked just before it arrived.
+\fig{
+\foreach \x in {2.4,4.8,7.2,9.6}{\draw[gray,dashed](\x,0)--(\x,1.5);}
+\pkt{1.8}{.3}{.72}{blue}{}\pkt{2.52}{.3}{2.28}{red}{Wait}
+\pkt{4.8}{.3}{4.8}{ink}{Predict}\pkt{9.6}{.3}{1.2}{blue}{Reply}\pkt{10.8}{.3}{.6}{gray}{1}
+\node[above] at (2.4,1.46){Poll};\node[above] at (4.8,1.46){Read};
+\axisx{0}{0/0,2.4/4,4.8/8,7.2/12,9.6/16,11.4/19}
+}
+The 3.8 ms wait exceeds the combined 3.2 ms serialization time. The answer becomes visible at 19 ms, with 3 ms left until the deadline.
+}{At the faster rate the request ends at 3.6 ms and catches the 4 ms read. The final decision moves to 14 ms. The last gray segment is local work.}
+% 17
+\slide{The byte that cost four milliseconds}{
+Keep 30 bytes ahead of the reply. Use Plain with $\theta=0$. Change only the request backlog, from 38 bytes to 39.
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Run & $C$ & $P$ & $G$ & $E$ & $W$\\\midrule
+Edge & 8.0 & 8.0 & 16 & 21 & 22\\
+Extra & 8.1 & 12.0 & 20 & 25 & \hot{26}\\\bottomrule
+\end{tabular}\end{center}
+The byte adds 0.1 ms to serialization. It also turns a zero wait into a 3.9 ms wait. The link transmits each byte at its usual rate.
+\sepv
+At 22 ms Mara gets one eligible reading. At 26 ms the local display keeps showing HOLD.
+}{The host, transport and local writer all did their assigned work. A lost opportunity to read the request explains the entire difference.}
+% 18
+\slide{Look for the step in the response curve}{
+\fig{
+\draw[->,gray](.9,.2)--(.9,3.44) node[above right]{Decision time (ms)};
+\draw[->,gray](.9,.2)--(12.2,.2);
+\foreach \i/\x in {0/1.4,20/3.9,38/6.15,60/8.9,78/11.15}{\node[below] at (\x,.16){\i};}
+\foreach \i/\y in {22/.85,26/1.92,30/2.99}{\node[left] at (.9,\y){\i};}
+\draw[gray,dashed](1,.85)--(12,.85);
+\foreach \a/\b/\yy in {0/38/.85,39/78/1.92,79/82/2.99}{
+\draw[blue,very thick](1.4+.125*\a,\yy)--(1.4+.125*\b,\yy);
+\fill[blue](1.4+.125*\a,\yy)circle(1.6pt);\fill[blue](1.4+.125*\b,\yy)circle(1.6pt);}
+\draw[red,->](6.15,1.01)--(6.275,1.76);
+\node[red,above left] at (6.2,1.65){One byte};
+\node at (6.35,-.55){Bytes ahead of request};
+}
+A faster link moves each step. A shorter polling period changes the height of the steps. Either intervention has a cost.
+}{Plain with 30 bytes ahead of the reply, zero offset and no skipped read. Only integer queue sizes are meaningful.}
+\topic{Whose clock decides}
+% 19
+\slide{The laptop is 2.15 ms behind}{
+In \emph{phase}, each queue has 20 bytes ahead and the host clock reads $H(t)=t-2.15$ ms. On Plain the request completes at $3+32(0.1)=6.20$ ms.
+\begin{center}\begin{tabular}{@{}lrr@{}}\toprule
+Event & Local stamp & Host stamp\\\midrule
+Previous read & 6.15 & 4.00\\
+Request complete & 6.20 & 4.05\\
+Pickup & 10.15 & 8.00\\
+Final decision & 23.15 & 21.00\\\bottomrule
+\end{tabular}\end{center}
+The clock offset places the request just beyond a read. Priority makes no difference here. Each entire background record has already been committed.
+}{Both columns refer to the same physical events. A host stamp for the final decision is a hypothetical simultaneous reading, supplied here for diagnosis.}
+% 20
+\slide{A young answer on the wrong clock}{
+Subtracting the local release stamp from a host reading at the write gives $21.00-2=19.00$ ms. The real age is $23.15-2=21.15$ ms. A late forecast would look eligible.
+\eqn{H(W)-t_0=(W-t_0)+\theta.}
+The mixed calculation would keep LOW on screen from 23.15 through 24.15 ms. At $50\,\mu$s per reading that gives 21 incorrect views.
+\sepv
+Keep the original ticket on the controller. Read its own timer at publication and at every subsequent check. This decision needs no estimate of the host offset.
+}{The host clock still affects when the worker runs. Keeping one clock for age removes a comparison error. It cannot recover lost time.}
+% 21
+\slide{What a pair of logs can establish}{
+Suppose the controller sends a probe at local time $a$. The host receives it at host time $b$ and replies at host time $c$. The controller receives that reply at local time $d$.
+\fig{
+\node[left] at (1.8,1.35){Local};\node[left] at (1.8,0){Host};
+\draw[->,gray](2,1.35)--(12,1.35);\draw[->,gray](2,0)--(12,0);
+\draw[->,blue,thick](2.65,1.35)--(5,0);\draw[->,blue,thick](7,0)--(10.7,1.35);
+\node[above] at (2.65,1.35){$a=3$};\node[below] at (5,0){$b=6$};
+\node[below] at (7,0){$c=7$};\node[above] at (10.7,1.35){$d=12$};
+}
+For nonnegative directional delays $x$ and $y$, we have $b-a=x+\theta$ and $d-c=y-\theta$. Each observed difference contains a clock term.
+}{This is a separate probe in milliseconds. The arrows show event order. Constant offset and equal clock rates are assumed over the exchange.}
+% 22
+\slide{Two different trips fit the same four stamps}{
+The round trip outside the host is $(d-a)-(c-b)=8$ ms. The offset cancels. Nonnegative delays alone give $c-d\le\theta\le b-a$, or $-5\le\theta\le3$ ms.
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Explanation & Out $x$ & Back $y$ & Offset $\theta$\\\midrule
+Symmetric trip & 4 & 4 & $-1$\\
+Longer return queue & 1 & 7 & $+2$\\\bottomrule
+\end{tabular}\end{center}
+The midpoint estimate $\hat\theta=((b-a)+(c-d))/2$ equals $\theta+(x-y)/2$. Three milliseconds of error can hide inside a perfectly consistent exchange.
+}{Compare RFC 5905, section 8. This exercise isolates one exchange. A complete synchronization system must also address drift, filtering and uncertain timestamps.}
+% 23
+\slide{A deliberately bad reviewer}{
+Use the local clock for the real decision. Beside it, simulate a reviewer that tests $H(t)-2\le20$ at every reading after a candidate is ready. The second reviewer has access to a simulated host clock.\sepv
+\rowx{False view}{The mixed clock shows a number while the local reviewer requires HOLD. A negative offset can extend the expiry.}
+\rowx{Lost view}{The mixed clock hides an eligible number. A positive offset can shorten its life.}
+Both accept a local pause immediately. Neither can display a number before $W$. Count the incorrect readings over the entire run.
+}{Change the offset by exactly one poll period. The host appointments are identical, while the mixed calculation moves by a full period. Try this in the lab.}
+\topic{Choosing a service}
+% 24
+\slide{A useful forecast and an honest display}{
+\rowx{Eligibility}{A number may appear only when the candidate is ready, the ticket still applies and the local deadline has not passed. A pause always wins.}
+\rowx{Service}{If no pause occurs through 22 ms, Mara asks for at least one correct numeric view by that time. A pause by 22 ms waives service.}
+A run with HOLD throughout may satisfy the first requirement and miss the second. A single eligible reading earns service in this exercise. It lasts only $50\,\mu$s in the limiting case.
+}{The service rule is a timing test at a machine interface. If a person has to read the number, ask for a separate observation and redesign the presentation.}
+% 25
+\slide{A bound for one priority exchange}{
+Each transmitter can owe at most 20 bytes before sending our message. At the faster rate the charged wire time for the entire round trip is at most
+\eqn{(20+12+20+20)\times0.05=3.60\ms.}
+With no skipped poll the wait on our grid is at most $4-0.05=3.95$ ms. Add both local steps and the calculation.
+\eqn{W-2\le 1+3.60+3.95+8+1=17.55\ms.}
+Both has 2.45 ms left. The proof needs a bound on committed bytes at each end and an appointment the application will actually keep.
+}{In continuous time use a wait strictly below 4 ms. The 0.05 ms improvement comes only from our grid. Additional physical costs spend the remaining allowance.}
+% 26
+\slide{The driver can undo a priority decision}{
+A driver accepts three complete log records before our urgent message arrives. If the hardware sends them in order, even a perfect software priority queue must now wait for 60 bytes.
+\sepv
+If \emph{each} direction can commit that much, the wire charge at the faster rate rises to $(60+12+60+20)\times0.05=7.60$ ms. A 3.95 ms wait takes the round trip over budget.
+\sepv
+I would ask for a trace at the driver boundary showing how many bytes become irrevocable at each handoff.
+}{An upper bound above the deadline leaves a proof incomplete. To show failure, also exhibit a phase that realizes enough waiting. Lab page 3 asks you to do this.}
+% 27
+\slide{The public workload}{
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Case & $r$ (mm) & Up & Down & $\theta$ ($\mu$s) & Skip & Pause ($\mu$s)\\\midrule
+idle & 30 & 0 & 0 & 0 & 0 & --- \\
+edge & 28.5 & 38 & 30 & 0 & 0 & --- \\
+extra & 28.5 & 39 & 30 & 0 & 0 & --- \\
+bulk & 30 & 120 & 100 & 0 & 0 & --- \\
+phase & 30 & 20 & 20 & -2150 & 0 & --- \\
+tap & 28.5 & 0 & 0 & 0 & 0 & 19000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Up and Down count background bytes present at the two enqueues. Each row begins with a new release at 2 ms. Skip is the number of eligible reads the host misses.
+}{Use the offline bench after making your own estimates. Complete the table on page 4 before looking at the next slide.}
+% 28
+\slide{Two identical scores hide different failures}{
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Decision time in ms & Plain & Fast & Priority & Both\\\midrule
+idle &19&14&19&14\\
+edge &22&19.50&20&18.50\\
+extra &\hot{26}&19.50&20&18.50\\
+bulk &\hot{41}&\hot{27}&21&19\\
+phase &\hot{23.15}&17.15&\hot{23.15}&17.15\\
+tap &19&14&19&14\\\midrule
+Served &2/5&4/5&4/5&5/5\\\bottomrule
+\end{tabular}\end{center}
+Fast waits behind all the records in \emph{bulk}. Priority cannot shorten the committed records in \emph{phase}. The two corrections address different causes.
+}{The tap row is exempt. Plain and Priority finish at the pause itself. The two faster plans must withdraw INSPECT at that same pause.}
+% 29
+\slide{Freeze the brief before a different workload}{
+My first contract covers all queue lengths in the input range and all listed clock offsets. The host checks every 4 ms and skips no read. We require a local pause, zero false or lost views and service on every uninterrupted release.
+\sepv
+Choose the least complex design you can defend under those assumptions. State exactly which device owns the ticket and which queues a priority policy can reorder.
+\sepv
+Write down one change in Mara's job that would let you keep the existing cable and software.
+}{Give the builder only Brief.md and practice.csv. Keep the independent record, the reference program and the worked review yourself.}
+% 30
+\slide{Stop here for the second workload}{
+Sign page 4. Keep a copy of your timing bound and its assumptions. Now open Trial.pdf. Reconstruct the six rows at the original 4 ms period before changing anything.
+\sepv
+An observed failure may violate a promise, or it may tell you that an assumption deserves a new test. Record which happened. Then propose one revision and compute what it costs.
+\sepv
+Finish page 5 before the next slide.
+}{No physical equipment is required. Keep both the original and revised commitments. A change of purpose is allowed if the customer can see what was lost.}
+\topic{After the trial}
+% 31
+\slide{A read goes missing}{
+In \emph{wake}, Both completes its request at $3+32(0.05)=4.60$ ms. The host is 0.55 ms behind. Its 4.55 ms poll is already past. It skips the next read.
+\fig{
+\draw[gray,->](.2,0)--(12.45,0) node[below left]{ms};
+\foreach \x/\lab/\event in {1/4.55/Early,5.8/8.55/Skipped,10.6/12.55/Pickup}{
+\draw[gray](\x,-.12)--(\x,.12);\node[below] at (\x,-.15){\lab};\node[above] at (\x,.11){\event};}
+\draw[red,->](3.4,1.12)--(1.06,.07);\node[above,red] at (3.4,1.12){Ready at 4.60};
+}
+Pickup at 12.55 ms leaves another $8+2+1=11$ ms. The write at 23.55 ms is too late. HOLD is correct. Mara gets no prediction.
+}{A missed poll falls outside the original service promise. The four-millisecond polling period has become eight milliseconds between successful reads.}
+% 32
+\slide{Keep the original scores}{
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Decision in ms & Plain & Fast & Priority & Both\\\midrule
+copper &\hot{23}&18&\hot{23}&18\\
+wake &\hot{25.55}&\hot{23.55}&\hot{25.55}&\hot{23.55}\\
+stamp &19.10&17.30&19.10&17.30\\
+tie &25.55&23.55&25.55&23.55\\
+drain &\hot{25.90}&18.85&17.90&16.85\\
+after &22&16&22&16\\\midrule
+Served &2/5&4/5&3/5&4/5\\\bottomrule
+\end{tabular}\end{center}
+The pause at 22 ms in \emph{tie} cancels the service obligation. In \emph{after} the pause comes one reading later. The last eligible reading still counts.
+}{In stamp the mixed clock extends the number for 50 readings. In drain it removes 24 readings from the three plans with timely results.}
+% 33
+\slide{A smaller period buys another opportunity}{
+With one skipped read and period $T$, the wait is at most $2T-0.05$ ms on our grid. Both needs
+\eqn{10+3.60+2T-0.05\le20,\qquad T\le3.225\ms.}
+Of the available settings 4, 2 and 1 ms, choose 2 ms. The worst age returns to 17.55 ms. The host now checks 500 times per second instead of 250.
+\sepv
+At the original rate, Priority with a 1 ms period also works. Its bound is $10+7.20+1.95=19.15$ ms. It requires 1,000 checks per second.
+}{The algebraic cutoff precedes rounding to a grid-compatible period. Measure the CPU and energy cost of the extra checks and verify the missed-read assumption again.}
+% 34
+\slide{Measure the boundary you plan to defend}{
+\widepair{Mark the release, final request bit, actual host read, final reply bit and display transition on a common record. Establish what each marker measures.
+\sepv
+Vary the backlog on each side. Sweep the release through a polling period. Test the pause during a display write. Retain the first violation and the queued bytes at that instant.}
+{\centering\includegraphics[width=.96\linewidth,height=3.55cm,keepaspectratio]{../Chapter11/scope.jpg}\par\smallskip{\footnotesize Dual Trace Oscilloscope\\Santhosh Notagar99, CC BY 4.0}}
+\sepv
+Two channels alone cannot capture all those events at once. A shared trigger or a wider acquisition is part of the experiment.
+}{A trace marker in software may precede the first bit by an entire queue. A display command may precede the visible change. Both gaps need evidence.}
+% 35
+\slide{A deadline leaves a question for feedback}{
+Suppose two controllers both meet a 20 ms deadline. One produces an output after 12 ms every time. The other takes anywhere from 12 to 20 ms. A pass count hides the difference.
+\sepv
+For a sinusoid at 5 Hz, a fixed 20 ms delay is one tenth of a cycle, or $36^\circ$. A 12 ms delay costs $21.6^\circ$. A variable delay cannot be replaced by one fixed phase angle without further argument.
+\sepv
+Take the delay trace, the missing updates and the local pause rule to Chapter 17. There the next observation will depend on what the controller did with this one.
+}{These are illustrative delays. We have tested one advisory exchange at a time. Repeated traffic, stability and actuator response remain open.}
+\end{document}

@@ -1,0 +1,68 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 16 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{RESERVED \quad / \quad LAB PAGE 5}{The first read may be skipped}
+\tagg{Open after signing}Use a 4 ms period. Skip 1 means the host misses the first read at or after the entire request arrives. It takes the next one. A pause always wins, independent of the host. All inputs are synthetic.
+\begin{center}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Case & $r$ (mm) & Up & Down & Offset ($\mu$s) & Skip & Pause ($\mu$s)\\\midrule
+copper & 30 & 0 & 0 & 0 & 1 & --- \\
+wake & 28.5 & 20 & 20 & -550 & 1 & --- \\
+stamp & 30 & 18 & 16 & -2500 & 0 & --- \\
+tie & 28.5 & 20 & 20 & -550 & 1 & 22000 \\
+drain & 28.5 & 61 & 41 & 1200 & 0 & --- \\
+after & 30 & 10 & 20 & -1000 & 0 & 22050 \\
+\bottomrule\end{tabular}\end{center}
+\sub{Keep the original commitments}
+Give local decision times in ms. Put a line through any case exempt from service. Circle each required case that a plan misses. Do this before changing the poll period.
+\begin{center}{\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Case & Plain & Fast & Priority & Both\\\midrule
+copper &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+wake &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+stamp &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+tie &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+drain &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+after &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+Served / required &\slot{23}&\slot{23}&\slot{23}&\slot{23}\\
+\bottomrule\end{tabular}}\end{center}
+\sub{Audit the clock used at the display}
+For Both record what the local reviewer displays at $W$ and its first blank instant after showing a number, if any. Score the mixed clock against the local reviewer across all readings. A false reading adds a number. A lost reading removes one. Check the pause before either age test.
+\begin{center}{\renewcommand{\arraystretch}{1.31}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Case & Mode at $W$ & First blank (ms) & False & Lost\\\midrule
+copper &\slot{28}&\slot{27}&\slot{18}&\slot{18}\\
+wake &\slot{28}&\slot{27}&\slot{18}&\slot{18}\\
+stamp &\slot{28}&\slot{27}&\slot{18}&\slot{18}\\
+tie &\slot{28}&\slot{27}&\slot{18}&\slot{18}\\
+drain &\slot{28}&\slot{27}&\slot{18}&\slot{18}\\
+after &\slot{28}&\slot{27}&\slot{18}&\slot{18}\\
+\bottomrule\end{tabular}}\end{center}
+First observation that would make you reconsider the signed design
+\blank
+\run{Return to lab page 5. Preserve this ledger before trying a shorter period.}
+\end{document}
