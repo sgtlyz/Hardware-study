@@ -102,9 +102,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 18–30.** Russ Tedrake, [Underactuated Robotics, System Identification](https://underactuated.mit.edu/sysid.html), especially the discussion of equation error and simulation error. Contrast fitting a torque balance at sampled states with predicting displacement 80 ms from release. Name the additional measurements that a torque residual would require. Decide which error Mara's builder would actually see.
 - **Slides 31–33.** Peng, Andrychowicz, Zaremba and Abbeel, [Sim-to-Real Transfer of Robotic Control with Dynamics Randomization](https://arxiv.org/abs/1710.06537). Compare varying dynamics while training a policy with sweeping drag after fitting a predictor. Explain why randomizing the drag leaves B30 and H55 indistinguishable to a learner that only receives d.
 
+## 14 · Abstraction and Decomposition
+
+- **Slides 3–8.** [MIT 6.033, Computer System Engineering, Lecture 1](https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-1/lecture-1-outline/) introduces modularity and the difference between specifying and enforcing a boundary. Draw the shortest path by which the estimator could overwrite a paused display. Decide which component must own the last write to remove that path.
+- **Slide 9.** [NASA, Mars Climate Orbiter Mishap Investigation Board, Phase I Report, §4](https://discovery.larc.nasa.gov/PDF_FILES/MCO_report_2.pdf#page=16). Follow the impulse data from the ground software into the trajectory estimate. Design a check for a correctly labelled file containing an unconverted number. Repeat it for the left-edge reading on our paper strip.
+- **Slides 10–13.** David L. Parnas, [On the Criteria To Be Used in Decomposing Systems into Modules](https://doi.org/10.1145/361598.361623), 1972. Compare the two decompositions in the paper. For the pin, list the modules that change when the coordinate origin moves. Then move the inspection line instead. Give the sequence of operations one setting in which it remains the simpler choice.
+- **Slides 14–17.** [MIT 6.031, Reading 7, Designing Specifications](https://web.mit.edu/6.031/www/sp20/classes/07-designing-specs/), especially the comparison of stronger and weaker specifications. Give a legal old call that a more precise replacement can no longer accept. Explain why precision about a numerical formula leaves the physical validity question open.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 14–27.
+These are starting points for Chapters 15–27.
 
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.

@@ -1,0 +1,66 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 14 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{RESERVED \quad / \quad LAB PAGE 5}{The replacement washer}
+\tagg{Open after signing}Start with an empty reviewer. Cover the rows below the one you are reading. A reply gives the ID, decimal drop, unit, horizon in ms and revision. A release gives the ID, station, radius in mm and initial condition. All records are synthetic.
+
+The installer logs every mounting. Attestation confirms only the simulated A snapshot for this exercise. Write the current installation number, the live ID or a dash, one visible mode and a drop or a dash. One time can have two events. Keep one answer per time.
+
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.47}
+\begin{tabular}{@{}rllrrrr@{}}
+\toprule
+ms & Event & Detail & No. & ID & Mode & Drop (mm)\\\midrule
+0 & mount & A & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+1 & attest & --- & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+2 & release & p B 30 level & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+4 & mount & S & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+6 & mount & A & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+7 & attest & --- & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+8 & release & q B 28.5 level & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+9 & reply & p 1.78815 mm 80 G1 & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+11 & reply & q 2.43871 mm 80 G1 & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+13 & release & r B 30 level & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+15 & reply + pause & r 1.78815 mm 80 G1 & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+16 & resume & --- & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+17 & reply & r 1.78815 mm 80 G1 & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+19 & release & s B 30 level & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+21 & reply & s 1.78815 cm 80 G1 & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+22 & reply & s 1.78815 mm 80 G1 & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+23 & release & t B 30 level & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+43 & reply & t 1.78815 mm 80 G1 & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+44 & tick & --- & \slot{10} & \slot{10} & \slot{23} & \slot{18} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\sub{Compare before changing the design}
+Count missing, extra and wrong views. Record the earliest disagreement and the rule responsible. A number during HOLD or PAUSED counts as an error. Preserve your first result.
+\blank
+\run{Return to lab page 5. If you are writing code, use challenge.csv from the reviewer folder.}
+\end{document}

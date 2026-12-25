@@ -1,0 +1,431 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 14 | Abstraction and Decomposition}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}14\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\clockline}[1]{\draw[->,gray] (0,0)--(12.7,0) node[below left]{ms};#1}
+\newcommand{\markat}[3]{\draw[ink] (#1,-.09)--(#1,.09);\node[below] at (#1,-.13){#2};\node[above,align=center] at (#1,.13){#3};}
+\begin{document}
+% 01
+\begin{frame}[plain,c]
+\begin{minipage}{.52\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 14\par}
+\vspace{6mm}
+{\fontsize{22}{26}\selectfont\bfseries Abstraction and\\Decomposition\par}
+\vspace{4mm}
+{\large Studio IV \quad / \quad Project 01\par}
+\vspace{5mm}
+The old washer has left a ring in the card. Mara replaces it, puts the pin back and turns to the laptop.
+\sepv
+The screen still says 1.78815 mm.
+\end{minipage}\hfill
+\begin{minipage}{.43\linewidth}
+\centering\includegraphics[width=.91\linewidth]{washer.jpg}\par
+{\scriptsize\color{gray}\href{https://commons.wikimedia.org/wiki/File:Plain_washer1.jpg}{Plain washer, Tiesse, public domain.}\\A photograph of the part type.}
+\end{minipage}
+\end{frame}
+\topic{An old number on a new assembly}
+% 02
+\slide{The answer belonged to a particular pin}{
+In Chapter 13 the virtual arm started level and still. The model G1 predicted how far a dot would fall in 80 ms. At station B, with the stack at 30 mm, the answer was 1.78815 mm.
+\sepv
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Installation & G1 forecast & Synthetic target & Target at least 1.90 mm?\\\midrule
+Original A &1.78815&1.7902&No\\
+Remount R &1.78815&1.9842&Yes\\
+New washer S &\multicolumn{2}{c}{No supporting trial}&Unknown\\\bottomrule
+\end{tabular}
+\end{center}
+The builder wants an inspection list. Mara wants to get back to drawing without checking the same setting six times.
+}{G1 is the fitted gain times the dry prediction. The remount failed the previous review. We keep A as a synthetic comparison only.}
+% 03
+\slide{The arithmetic passes every local check}{
+\fig{
+\foreach \x/\a/\b in {1.95/Estimator/1.78815 mm,6.15/Mailbox/1.78815 mm,10.35/Display/Below 1.90}{
+\draw[blue] (\x-1.62,-.12) rectangle (\x+1.62,1.18);
+\node[blue] at (\x,.84){\textbf{\a}};\node at (\x,.3){\b};}
+\draw[->] (3.57,.53)--(4.53,.53);\draw[->] (7.77,.53)--(8.73,.53);
+\node[align=center] at (1.95,-.73){Correct for A\\when requested};
+\node[align=center] at (6.15,-.73){All digits\\preserved};
+\node[align=center] at (10.35,-.73){Correct\\comparison};
+}
+\sepv
+The estimator was asked about A. The display is now beside S. Nobody agreed who would withdraw the old answer when the washer changed.
+\sepv
+Write a test that each box could pass. Then write a test that requires the whole assembly.
+}{A delayed answer can cause the failure even if the mailbox never corrupts, duplicates or loses a message.}
+% 04
+\slide{A boundary around the laptop}{
+\pair{
+\fig{
+\draw[rounded corners=3pt,blue,dashed] (1.75,-1.33) rectangle (5.8,1.48);
+\node[blue] at (3.7,1.18){Laptop};
+\node[align=center] at (3.72,.35){Last answer\\1.78815 mm};
+\node[align=center] at (3.72,-.86){Inspection list};
+\draw[->] (3.72,-.17)--(3.72,-.54);
+\draw[fill=faint] (.55,.45) circle(.41);\draw[fill=white] (.55,.45) circle(.16);
+\node[align=center] at (.55,-.65){New\\washer};
+\draw[red,dashed] (1.05,.45)--(1.62,.45);
+\node[red] at (1.41,.76){?};
+}
+}{
+Without a way to register a change, two different workbenches produce the same laptop history.
+\sepv
+Give the person changing the washer a paper tag to remove \emph{before} touching the pin. The old advice expires when the tag leaves.
+}
+\sepv
+That design gives someone a new job. If the person fitting the washer never sees the tag, the original problem returns.
+}{An interface can include a physical action. The software exercise assumes every change is reported. We will deliberately break that assumption.}
+\topic{Which distinctions must survive?}
+% 05
+\slide{An abstraction is a choice about what to forget}{
+Let $h$ be a complete history up to the instant of review. Let $a(h)$ be the message or state we preserve. Let $D(h)$ be the answer the reviewer actually needs.
+\sepv
+A display that sees only $a(h)$ can give the right answer on every allowed history exactly when
+\eqn{a(h_1)=a(h_2)\quad\Longrightarrow\quad D(h_1)=D(h_2).}
+A bare drop can answer \emph{Is this number below 1.90?} It cannot always answer \emph{Does this number belong to the assembly in front of me?}
+}{The same representation can be adequate for one decision and inadequate for another. Lab page 1 asks for two concrete histories.}
+% 06
+\slide{Why the test works in both directions}{
+\rowx{Necessary}{Suppose a receiver $g$ always works. Two equal inputs to $g$ give the same output, so $D=g\circ a$ cannot distinguish histories that $a$ has merged.}
+\rowx{Sufficient}{Pick any history that produces a given message. Assign its decision to that message. If all histories in the group agree, the choice of representative makes no difference.}
+\rowx{Limit}{The construction proves a function exists on reachable messages. It says nothing about its cost, response time or behavior on a corrupt input.}
+}{To disprove sufficiency, find just one pair with the same visible information and different required answers.}
+% 07
+\slide{Four answers require four distinguishable cases}{
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Display & Drop visible? & What the builder should do\\\midrule
+\hl{LOW} & Yes & Keep a below-line study result.\\
+\hot{INSPECT} & Yes & Take a closer look at the layout.\\
+HOLD & No & Resolve a problem or wait for evidence.\\
+PAUSED & No & Respect the interruption. Wait for resume.\\\bottomrule
+\end{tabular}
+\end{center}
+If each answer occurs and a receiver has no other state, a fixed-length binary code for the mode needs at least $\lceil\log_2 4\rceil=2$ bits.
+\sepv
+Those two bits do not tell us which release produced the answer, or when to erase it.
+}{LOW carries no permission to move a device. A missing distance has no numeric value.}
+% 08
+\slide{An adequate display can make a poor memory}{
+Imagine two pending requests. The person looking at the screen sees HOLD in both cases. Inside the first machine the current request is $a$. In the second it is $b$.
+\sepv
+The next message in both histories is a valid on-time reply to $a$. The first machine should use it. The second must keep waiting for $b$.
+\eqn{D(h_1)=D(h_2),\qquad D(h_1\,u)\ne D(h_2\,u).}
+To update state tomorrow, check what happens after the same continuation $u$. Preserving today's answer alone can discard a distinction you need later.
+}{Assume both histories issued a before the reply and the second one then issued b. This is a test for sufficient internal state.}
+% 09
+\slide{A real interface had the units written down}{
+\begin{minipage}{.325\linewidth}\centering
+\includegraphics[height=45mm]{orbiter.jpg}
+\end{minipage}\hfill
+\begin{minipage}{.645\linewidth}\raggedright
+NASA's Mars Climate Orbiter investigation found that ground software supplied impulse values in pound-force seconds. Navigation expected newton seconds, as the specification required.
+\sepv
+For a test input of $1\ \mathrm{lbf}\,\mathrm{s}$, an independent calculation should find about $4.45\ \mathrm{N\,s}$ at the receiving end.
+\sepv
+A test that checks only the printed label could pass while the numeric conversion is still missing.
+\end{minipage}
+}{NASA, Mars Climate Orbiter Mishap Investigation Board, Phase I. \href{https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_during_tests.jpg}{NASA photo GPN-2000-000498, acoustic testing, public domain.} The one-unit test is our example.}
+\topic{Where to put the work}
+% 10
+\slide{First design\quad Divide the job by time}{
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Stage & Local rule & What leaves the stage\\\midrule
+Set up & Read B and the packet centre & B, 30 mm\\
+Predict & Apply the gain to the dry model & 1.78815 mm\\
+Report & Use the latest arrival & LOW\\\bottomrule
+\end{tabular}
+\end{center}
+On a paper worksheet, one person can finish all three stages before touching the pin again. The order of the work is also the order of the records.
+\sepv
+Once the predictor can answer later, the report has no way to tell which setup was current at the start. Giving the last stage a faster processor would shorten the window of error.
+}{A fast reply can still arrive after a change. A synchronous design can work if it enforces one uninterrupted transaction and retires the result before the next setup.}
+% 11
+\slide{Second design\quad Give each decision an owner}{
+\fig{
+\node[draw=blue,align=center,text width=29mm,minimum height=10mm] (reg) at (1.9,1.55){Setup record\\and release};
+\node[draw=blue,align=center,text width=29mm,minimum height=10mm] (rule) at (6.65,1.55){Review state\\and clock};
+\node[draw=blue,align=center,text width=29mm,minimum height=10mm] (model) at (1.9,-.55){Predictor};
+\node[draw=blue,align=center,text width=29mm,minimum height=10mm] (disp) at (11.1,1.55){Display};
+\node[draw=red,align=center,text width=29mm,minimum height=10mm] (op) at (11.1,-.55){Operator};
+\draw[->] (reg)--node[above]{ticket}(rule);
+\draw[->] (reg)--node[left]{inputs}(model);
+\draw[->] (model.east)-|(rule.south);
+\node[below] at (5.12,-.55){reply};
+\draw[->] (rule)--node[above]{view}(disp);
+\draw[->,red] (op.west)--(7.8,-.55)--(7.8,1.05);
+\node[below,red] at (8.58,-.55){pause};
+}
+\sepv
+The setup record knows what changed. The predictor knows the dynamics. The reviewer owns the lifetime of a result. The display cannot silently fill a blank from yesterday's cache.
+}{The operator sends pause and resume directly to the reviewer. For this exercise the reviewer can withdraw advice even if the predictor never returns.}
+% 12
+\slide{Information hiding has a physical cost}{
+Parnas proposed organizing modules around decisions that might change. Try changing one part of our design while keeping the others still.
+\sepv
+\rowx{Move a mark}{If a new ruler reads from the left edge, the setup record must convert its reading to a distance from the pin. The predictor should still see $r$ in mm.}
+\rowx{Move the line}{Changing the inspection threshold belongs in the review policy. Sending only a yes or no from the predictor would force a change there too.}
+\rowx{Move the dot}{A dot at 90 mm changes the quantity being predicted. A perfectly stable file format could now hide a broken agreement.}
+}{A module is responsible for a decision. It may occupy a few lines of code, a paper procedure or a physical fixture. Parnas, 1972.}
+% 13
+\slide{One centre, two coordinate systems}{
+\fig{
+\draw[draw=ink,fill=faint!35] (0,0) rectangle (12.25,.56);
+\foreach \x in {0,.5,...,12}\draw[gray,thin] (\x,.56)--(\x,.4);
+\draw[fill=white,blue] (4.5,.28) circle(.18);
+\draw[blue] (4.5,.63)--(4.5,1.43) node[above]{O at 90};
+\draw[fill=blue] (3,.28) circle(.18);
+\draw[blue] (3,.63)--(3,1.43) node[above left]{Stack at 60};
+\draw[fill=red] (8.25,.28) circle(.16);
+\node[above] at (8.25,.78){B at 165};
+\draw[<->] (0,-.36)--node[below]{60 mm}(3,-.36);
+\draw[<->,blue] (3,-.36)--node[below]{30 mm}(4.5,-.36);
+\draw[<->] (4.5,-.36)--node[below]{75 mm}(8.25,-.36);
+}
+\sepv
+The ruler reads 60 mm from the left edge. The model needs $r=90-60=30$ mm to the left of O. Feeding it 60 directly would change $d=105-3r$ from $+15$ to $-75$ mm.
+}{Use the Chapter 08 strip or draw this part of it on paper. The drawing shows centres only. A unit check alone cannot detect the wrong origin.}
+% 14
+\slide{A contract names who owes what}{
+\rowx{Assumption $A$}{The caller gives a release from the synthetic A fixture, station B, $28\le r\le33$ mm, level and still. The dot is 100 mm to the right of the pin.}
+\rowx{Guarantee $G$}{For that input the calculation returns the G1 forecast in mm at $+80$ ms, rounded to five decimal places, with the original request ID.}
+\rowx{Outside $A$}{This calculation owes no accuracy claim there. The public reviewer has a separate obligation to withhold unsupported results.}
+We can calculate G1 at H. Our evidence for using it came from B.
+}{A formula contract can promise numerical conformance without promising agreement with the next physical release. The supplied replay exercises the receiver.}
+% 15
+\slide{Connecting promises across a boundary}{
+Suppose one module promises a radius interval and the next requires a radius in $[28,33]$ mm. For their contracts to compose, every allowed output must meet the next assumption.
+\eqn{A_{\rm system}\land G_{\rm setup}\ \Longrightarrow\ A_{\rm model}.}
+At $30.0\pm0.5$ mm the whole interval lies inside. At $28.2\pm0.5$ mm it reaches 27.7 mm. A check of the centre alone would let the second setting through.
+\sepv
+A reviewer could request a sharper reading, narrow the accepted range or decline the calculation.
+}{The replay uses exact synthetic coordinates. A real ruler would need an uncertainty field and a policy for intervals that reach beyond the model's domain.}
+% 16
+\slide{A smaller error can make a worse replacement}{
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Numerical service & Promised radius range & Maximum rounding error\\\midrule
+Old & $[28,33]$ mm & $0.005$ mm\\
+Candidate X & $[29,33]$ mm & $0.001$ mm\\
+Candidate Y & $[28,34]$ mm & $0.002$ mm\\\bottomrule
+\end{tabular}
+\end{center}
+Y covers every old call and tightens the bound. X loses the call at 28.5 mm.
+\eqn{A_{\rm old}\Rightarrow A_{\rm new},\qquad
+A_{\rm old}\land G_{\rm new}\Rightarrow G_{\rm old}.}
+}{Hypothetical rounding services for the same mathematical function. Extending a numerical service to 34 mm would give us no new physical evidence there. MIT 6.031, Reading 7.}
+% 17
+\slide{A range check cannot certify a forecast}{
+For station B the synthetic reference calculation is
+\eqn{G1(r)=0.8905789682\cdot3139.2\,\frac{103-3r}{17625+3r^2}\quad\mathrm{mm}.}
+At $r=30$ it gives 1.78815 mm. A faulty sender could attach the right ID and units to 1.95 mm. Both values fit the expected range. Their inspection decisions disagree.
+\sepv
+The receiver checks the envelope of the reply. The reviewer also needs a separate test of the payload. A hand calculation on a known geometry is a good start.
+}{In the lab you will inject this fault. Keep the receiver's actual output and your independent verdict side by side.}
+% 18
+\slide{One release gets one ticket}{
+\begin{center}
+\begin{tabular}{@{}lp{84mm}@{}}\toprule
+Owner & Record for the first practice release\\\midrule
+Setup & Installation 1, verified synthetic A. Station B at 75 mm, stack at 30 mm. Level and still.\\
+Reviewer & ID $a$, release time 2 ms on the shared clock, due by 22 ms. Model G1, horizon 80 ms.\\
+Predictor & Reply $a$, drop 1.78815 mm down, horizon 80 ms, revision G1.\\
+Display & LOW for $a$ while eligible. Blank the number as soon as eligibility ends.\\\bottomrule
+\end{tabular}
+\end{center}
+No ID repeats during the run. The reviewer can recover geometry from the ticket.
+}{Keep the ticket immutable. After a restart, old replies may still be in flight. Lab page 2.}
+\topic{The lifetime of a prediction}
+% 19
+\slide{An 80 ms forecast with a 20 ms lifetime}{
+The builder wants at least 60 ms of lead before the instant being forecast. This is an exercise in timing. We have no measured human response time.
+\fig{
+\draw[very thick,blue] (.6,0)--(3.4,0);
+\clockline{\markat{.6}{2}{Release}\markat{3.4}{22}{Last use}\markat{11.8}{82}{Target}}
+\draw[<->,blue] (.6,1.03)--node[above]{20 ms}(3.4,1.03);
+\draw[<->] (3.4,1.03)--node[above]{60 ms}(11.8,1.03);
+}
+\eqn{t_0+80-t_{\rm use}\ge60\quad\Longleftrightarrow\quad 0\le t_{\rm use}-t_0\le20}
+Here we assume use cannot precede release. The first reply arrives at 7 ms. It has 15 ms of eligibility left, including the endpoint at 22 ms.
+}{One clock, integer milliseconds. The lifetime starts at release. A late arrival cannot reset the clock. A live display must recheck at each use, even during silence.}
+% 20
+\slide{Two clocks change the answer}{
+Suppose a host subtracts the release stamp from its local time and gets 19 ms. A separate synchronization check bounds the error in the difference by 2 ms.
+\eqn{t_{\rm use}-t_0\in[17,21]\ \mathrm{ms}.}
+Some allowed histories leave only 59 ms of lead. If the promise must hold in every case, withhold the result.
+\sepv
+For an indicated age $a$ and error bound $e$, require $a-e\ge0$ and $a+e\le20$. At $e=2$ the interval of acceptable indicated ages is $[2,18]$ ms.
+}{An error bound for each clock separately would require a fresh bound on their difference. The replay below returns to one exact clock.}
+% 21
+\slide{The reviewer keeps one live request}{
+\rowx{Mount}{Increment the installation number even if the label repeats. Clear the ticket, the displayed value and the evidence for the previous installation.}
+\rowx{Attest}{A reviewer confirms the simulated A snapshot. No other label qualifies. Clear any ticket. An attestation alone supplies no forecast.}
+\rowx{Release}{Retire the preceding ticket first. Admit a fresh ID only for an attested A, station B, $28\le r\le33$ mm, level and still. Otherwise hold.}
+\rowx{Time}{At every use, erase a ticket and its value if the release is older than 20 ms. A tick reads the display without adding evidence.}
+}{Release IDs never repeat, even after rejection. One installation may have many releases.}
+% 22
+\slide{A reply gets one chance}{
+\rowx{No match}{Ignore a reply to a retired ticket. Preserve any newer ticket and its value. Ignore duplicates after the first accepted reply.}
+\rowx{Match}{Require a decimal drop $0\le y<3.5$ in mm, an 80 ms horizon and revision G1. A bad first reply cancels this ticket. A correction needs a new release.}
+\rowx{Display}{Use INSPECT for $y\ge1.90$ mm, LOW below. Compare the transmitted decimal before formatting. Only these two modes display a drop.}
+At 1.89999 mm the display should say LOW. Showing only 1.90 beside it would give the reader a good reason to distrust the screen.
+}{The upper cutoff limits the study. Missing results stay blank.}
+% 23
+\slide{An interruption goes around the predictor}{
+\fig{
+\node[draw=blue,minimum width=2.45cm,minimum height=.85cm] (a) at (1.45,0){Waiting};
+\node[draw=blue,minimum width=2.45cm,minimum height=.85cm] (b) at (6.25,0){Showing};
+\node[draw=red,minimum width=2.45cm,minimum height=.85cm] (p) at (6.25,-1.95){PAUSED};
+\node[draw=blue,minimum width=2.45cm,minimum height=.85cm] (h) at (1.45,-1.95){Empty};
+\draw[->] (a)--node[above]{reply}(b);
+\draw[->] (h)--node[left]{release}(a);
+\draw[->,red] (b)--node[right]{pause}(p);
+\draw[->,red] (a.south east)--node[sloped,above]{pause}(p.north west);
+\draw[->] (p)--node[below]{resume}(h);
+\node[align=left,text width=41mm] at (10.45,-.94){Empty and Waiting both show HOLD. Resume leaves the screen empty.};
+}
+Pause clears the ticket and value, even from Empty. While paused, keep tracking installations. Ignore new releases, attestations and replies. Only resume clears the interruption.
+}{Selected transitions. A pause and reply at the same instant form one batch. Apply pause first and publish exactly one view. Resume while running does nothing.}
+% 24
+\slide{Read one record without a computer}{
+\begin{center}
+\begin{tabular}{@{}rlll@{}}\toprule
+ms & Event & Live ID after event & Display\\\midrule
+0 & Mount A & --- & HOLD\\
+1 & Attest & --- & HOLD\\
+2 & Release $a$, B30, level & $a$ & HOLD\\
+7 & Reply $a$, 1.78815 mm, 80, G1 & $a$ & LOW\\
+22 & Tick & $a$ & LOW\\
+23 & Tick & --- & HOLD\\\bottomrule
+\end{tabular}
+\end{center}
+A screen that times from arrival would keep the value until 27 ms. A screen that repaints only on replies could leave it up all afternoon.
+}{Continue the practice log on lab page 3. In Bench.html move the arrival time while keeping the release fixed.}
+% 25
+\slide{A claim that survives every event}{
+\hl{Invariant}\quad Whenever a number is visible, an unexpired ticket exists for the current attested installation. Its first matching reply passed the field checks and the operator has not paused.
+\sepv
+It holds at startup because the display is empty. Only a valid reply can add a number. A change of setup, a new release, an attestation, a pause or expiry clears it. An irrelevant reply leaves it alone.
+\sepv
+This argument needs a check at every use. It also needs honest reports of changes and an ID that cannot belong to two releases.
+}{The invariant is about the right to show a result. Use the faulty 1.95 mm example to show what it cannot prove about the value.}
+% 26
+\slide{A blank screen would pass that test}{
+A program that always returns HOLD never shows an ineligible result. It satisfies the implication on the previous slide.
+\sepv
+Add an obligation in the other direction. When the first matching reply is valid and on time for a waiting ticket, with no simultaneous pause, publish its class and drop in that same batch.
+\sepv
+A check at 7 ms now rejects the blank screen. A check at 23 ms rejects a screen that never forgets.
+}{Require both kinds of evidence. A receiver cannot guarantee that an absent sender will eventually answer. It can guarantee what it does when a reply arrives.}
+% 27
+\slide{Pause here before the reserved installation}{
+Finish lab pages 1--4. Give your AI builder only the commission and practice log, or write the rules yourself. Freeze the rules and a test that would make you reject them.
+\sepv
+Open Trial.pdf. Mark the live ticket and display after each distinct time. Keep the table folded below the line you are reading. A simultaneous pair takes a single row of your answer sheet.
+\sepv
+Count an extra flash of advice as an error even if the display is correct at the end of the millisecond.
+}{Finish the trial and lab page 5 before slide 28. The scoring rule includes both missed results and unsupported advice.}
+\topic{After the independent trial}
+% 28
+\slide{The letter A comes back}{
+\fig{
+\foreach \x/\s/\g/\col in {0/A/1/blue,3.4/S/2/red,6.8/A/3/blue}{
+\draw[\col,thick] (\x+.25,1.44)--(\x+3.24,1.44);
+\node[\col] at (\x+1.74,1.84){Label \s\quad No.\ \g};}
+\node at (1.68,.91){Issue $p$};
+\node at (8.42,.91){Issue $q$};
+\draw[->,red,thick] (1.67,.62)--(1.67,.14)--(10.72,.14)--(10.72,.68);
+\node[red,above,align=center] at (10.94,.66){Old $p$\\arrives};
+\node[below,red] at (6.05,.08){Seven milliseconds in transit};
+}
+At 9 ms the reply to $p$ is young. The station matches and the mounting label reads A again. But $q$ now asks about a different packet centre. Keep waiting.
+\sepv
+This shape of error is often called the ABA problem. A label that returns to its old value can hide an intervening change.
+}{A unique ticket ID is enough here if the reviewer cancels on every change. The installation counter also lets a reviewer audit the sequence afterward.}
+% 29
+\slide{A correct last frame can conceal a bad flash}{
+At 15 ms the file lists a reply to $r$ before a pause. Both share a timestamp. If the receiver publishes after every line it can show LOW and then PAUSED.
+\sepv
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Implementation & Published views at 15 ms & Final view\\\midrule
+One line at a time & \hot{LOW}, then PAUSED & PAUSED\\
+One batch & PAUSED & PAUSED\\\bottomrule
+\end{tabular}
+\end{center}
+Record every publication, including intermediate ones. Resume at 16 ms leaves no ticket. The duplicate at 17 ms has nothing to complete.
+}{One clock and complete batches are assumptions. A real device that cannot know whether another event is coming needs an explicit arbitration rule.}
+% 30
+\slide{The new installation, scored}{
+\begin{center}
+\begin{tabular}{@{}llp{75mm}@{}}\toprule
+ms & Mode & Reason\\\midrule
+0 through 9 & HOLD & A new ticket survives the old reply.\\
+11 & INSPECT & The current ticket $q$ gets 2.43871 mm.\\
+13 & HOLD & Release $r$ replaces the result.\\
+15 & PAUSED & Interruption wins the batch.\\
+16 through 19 & HOLD & Resume leaves a blank. Ticket $s$ opens at 19.\\
+21 and 22 & HOLD & Wrong unit retires $s$. Ignore the correction.\\
+23 & HOLD & Ticket $t$ starts.\\
+43 & LOW & Age exactly 20 ms. Drop 1.78815 mm.\\
+44 & HOLD & The same ticket has expired.\\\bottomrule
+\end{tabular}
+\end{center}
+}{20 events produce 19 views. Only two show a drop. Check every publication.}
+% 31
+\slide{Take one event out of the log}{
+In the practice run, erase only the report at 34 ms that someone mounted S. The washer still changed on the desk. At 35 ms, what can the program possibly see?
+\sepv
+Without that report the recorded history through 35 ms is identical to one in which the old assembly stayed in place. The reviewer shows LOW for $c$ in both worlds.
+\sepv
+More elaborate logic downstream cannot recover a distinction missing from every input. A physical tag, a captive cover or a second observer might create evidence. Each can also fail.
+}{Write how you would test whether the change is reported. An operator acknowledgment records an action. It need not establish what is fitted to the pin.}
+% 32
+\slide{Would a paper tag do the job better?}{
+\rowx{One bench}{A removable sheet clipped to the pin can travel with the fixture. It works without a clock for a static comparison. It cannot enforce a 20 ms live forecast.}
+\rowx{Several benches}{Tickets let a reviewer keep delayed calculations apart. Someone must handle resets, missed reports and the cost of another display.}
+\rowx{Mara's choice}{If checking the live preview interrupts the drawing, I would offer the guide and an inspection sheet before paying for a faster computer.}
+}{Changing to a static comparison changes the promise. Get agreement about that change before counting the paper version as a successful design.}
+% 33
+\slide{Which job stays beside the pin?}{
+The model may run on a laptop. Now imagine the laptop takes 200 ms to return a result, or its cable comes out while a value is visible.
+\sepv
+For the next design, place the release clock, ticket, display expiry and pause handling on a sketch of the devices. Name the part that can retire an old result while the other machine is silent.
+\sepv
+Keep the 20 ms budget, the first counterexample that broke your design and one event trace that a replacement must handle.
+}{Chapter 15, Computation in the Physical World, asks where each job should run. No controller or powered device is connected to this exercise.}
+\end{document}
