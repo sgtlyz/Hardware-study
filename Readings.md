@@ -137,11 +137,18 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 15–18.** [Modern Robotics, §5.2, Statics of Open Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/). Reduce the Jacobian transpose relation to a single pin and a vertical force. Check its sign with a small positive virtual rotation. Identify a pose in which the slot moves almost imperceptibly even as the hinge rotates.
 - **Slides 13–14 and 19–25.** Durbha, [University of Minnesota, Chapter 3, Pneumatic Actuator Dynamics and Energy](https://conservancy.umn.edu/bitstream/handle/11299/170118/Durbha_umn_0130E_15558.pdf?isAllowed=y&sequence=1#page=42). Starting with equation 3.1, convert the absolute pressures to gauge pressures. Show where atmospheric force cancels, then hold one side at atmospheric pressure. List the changing volumes and flows hidden in our assumed 50 ms half-time. Use that list to design a way to disprove the approximation.
 
+## 19 · Human–Machine Agency
+
+- **Slides 1–6.** [MIT 16.422, Human Supervisory Control of Automated Systems, lectures 3, 12 and 17](https://ocw.mit.edu/courses/16-422-human-supervisory-control-of-automated-systems-spring-2004/pages/lecture-notes/). Allocate sensing, granting permission, applying effort and confirming release to specific participants. Sketch the display that would let Mara notice a disagreement between the gate and the output.
+- **Slides 3–5 and 21.** Nadine B. Sarter and David D. Woods, [How in the World Did We Ever Get into That Mode?](https://doi.org/10.1518/001872095779049516), *Human Factors*, 1995. Decide what an operator must remember to predict the next action. Show a colleague only the word “Paused” and list the incompatible physical states that could produce that message. A proposed interview is sufficient for the paper route.
+- **Slides 13–17 and 22–23.** Leslie Lamport, [PlusCal Tutorial, Session 9, Safety versus Liveness](https://lamport.azurewebsites.net/tla/tutorial/session9.html). Construct an implementation that never writes after a pause. Describe the promise it satisfies and the one it defeats. Separate a bounded deadline with a finite counterexample from an eventual response that needs a delivery assumption.
+- **Slides 24 and 30–34.** Nancy Leveson and John Thomas, [STPA Handbook, identifying unsafe control actions](https://psas.mit.edu/get_file.php?name=STPA_handbook.pdf#page=36). Keep the context of a control action beside its value. Compare providing assistance during a pause, withholding it after a new grant, applying it too early and continuing it too long. Give one situation in which withdrawing assistance creates a different problem.
+- **Studio IV review.** Kevin Lynch and Frank Park, [Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion and force objectives. Return to the fixture in Chapter 18 and decide which objective would let you identify the transfer of load, then state what an angle-only test could miss.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 19–27.
+These are starting points for Chapters 20–27.
 
-- **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.
 - **VI · Independent creation.** Use the [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) and the [Agent Skills specification](https://agentskills.io/specification) to separate a repeatable review procedure from the permissions a tool actually receives. Check current versions when implementing.
 

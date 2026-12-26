@@ -1,0 +1,7 @@
+case,load_mNm,bias_mrad,half_ms,pause,resume,missing
+clear,10,0,50,4,10,-
+short,10,0,50,4,7,-
+edge,10,0,50,4,9,10
+slow,20,0,100,4,-,-
+late,10,0,50,17,-,-
+echo,10,-1,50,3+12,8+12+18,9

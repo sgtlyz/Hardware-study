@@ -1,0 +1,7 @@
+case,load_mNm,bias_mrad,half_ms,pause,resume,missing
+nominal,10,0,50,-,-,-
+hold,10,0,50,4,-,-
+motor,10,0,0,4,-,-
+return,10,0,50,4,10,10
+tie,10,0,50,4,4,-
+twice,16,0,50,2+6,11,11

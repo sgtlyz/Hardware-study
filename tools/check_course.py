@@ -1762,6 +1762,138 @@ def check_actuation():
     print("Chapter 18 motor limits, pneumatic work, printed trials and all 31 gear ratios OK.")
 
 
+def check_agency():
+    """Check each gate against a history-based oracle and an impulse balance."""
+    import itertools
+    import runpy
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+
+    root = ROOT / "Chapter19"
+    source = root / "agency.py"
+    module = runpy.run_path(str(source))
+    read, run = module["read"], module["simulate"]
+    plans = ("tap", "lock", "latch", "fresh")
+    public, trial = [read(root / n) for n in ("practice.csv", "challenge.csv")]
+    text = lambda n: (root / n).read_text(encoding="utf-8")
+    bench = text("Bench.html")
+    require(text("practice.csv").strip() in bench and "challenge.csv" not in bench, "Bench inputs")
+    require([c.name for c in public+trial] ==
+            "nominal hold motor return tie twice clear short edge slow late echo".split(), "Agency cases")
+    require("11.01327" in text("Project.md") and "7.01952" in text("Incident.md"), "Studio IV record")
+
+    def close(a, b):
+        return math.isclose(a, b, rel_tol=1e-10, abs_tol=1e-10)
+
+    def audit(c):
+        # Collapse presses into episodes independently of the candidate state machines.
+        pauses, resumes = set(c.pause), set(c.resume)-set(c.pause)
+        episodes = []
+        for p in sorted(pauses):
+            if not episodes or p > episodes[-1][1]:
+                episodes.append((p, min((i for i in resumes if i>p), default=21)))
+        for plan in plans:
+            z = run(c, plan)
+            x, a, packet = c.load/8, c.load, c.load
+            amounts, endpoints = [a], []
+            counts = [0, 0, 0]
+            require(len(z.rows)==20, "Agency duration")
+            for k,r in enumerate(z.rows):
+                paused = any(p<=k<g for p,g in episodes)
+                grant = max((g for p,g in episodes if g<=k), default=-1)
+                here = k not in c.missing
+                shut = {"tap":k in pauses, "lock":k>=min(pauses,default=20),
+                        "latch":paused, "fresh":paused}[plan]
+                # This link always has a one-tick delay. Only the grant tick can be stale.
+                act = "hold" if shut else "miss" if not here else (
+                    "wait" if plan=="fresh" and k==grant else "write")
+                write = act=="write"
+                violations = [write and paused, write and not paused and grant==k,
+                              not write and here and not paused and grant<k]
+                counts = [n+bad for n,bad in zip(counts,violations)]
+                err = next((name for name,bad in zip(("blocked","old","lost"),violations) if bad),"-")
+                event = ("P" if k in pauses else "")+("R" if k in c.resume else "")
+                require((r.tick,r.event,r.paused,r.grant,r.available,r.decision,r.accepted,r.error)==
+                        (k,event or "-",paused,grant,here,act,write,err), f"{c.name} {plan} event {k}")
+                u = packet if write else 0
+                y = x+c.bias
+                proposal = max(0,min(8*y,40))
+                a1 = u+(a-u)*2**(-20/c.half) if c.half else u
+                impulse = 20*u+(a-a1)*c.half/math.log(2)
+                x1 = x+(20*c.load-impulse)/200
+                actual = r.x,r.reading,r.sample,r.incoming,r.command,r.before,r.after,r.average,r.end_x
+                expect = x,y,proposal,packet,u,a,a1,impulse/20,x1
+                require(all(close(i,j) for i,j in zip(actual,expect)), f"{c.name} {plan} response {k}")
+                x,a,packet = x1,a1,proposal
+                endpoints.append(abs(x))
+                amounts.append(a)
+            require(tuple(counts)==z[:3] and close(z.mean,sum(endpoints)/20)
+                    and close(z.final,x), "Decision and tracking metrics")
+            require(len(z.checks)==len(episodes), "Missing effort observation")
+            for (p,g),(start,status,value) in zip(episodes,z.checks):
+                due = p+5
+                if g<due and g<20:
+                    expected = "short"
+                elif due>20:
+                    expected = "open"
+                else:
+                    expected = "ok" if amounts[due]<=5+1e-10 else "high"
+                require((p,expected)==(start,status), "Pause interval classification")
+                require(value is None if expected in ("open","short") else close(value,amounts[due]),
+                        "Left-limit effort reading")
+
+    for c in public+trial:
+        audit(c)
+    # All combinations of pause, resume and arrival loss at three consecutive ticks.
+    for mask in itertools.product(range(8), repeat=3):
+        fields = [tuple(k for k,v in enumerate(mask,14) if v&bit) for bit in (1,2,4)]
+        audit(module["Run"]("probe",40,-2,1+mask[0]*19,*fields))
+    for c in (public[1]._replace(load=0),public[1]._replace(half=100),
+              module["Run"]("ends",40,5,0,(0,15,16),(5,9),(6,7)),
+              module["Run"]("tail",22,1,200,(0,17),(1,19),(1,2,3,19))):
+        audit(c)
+    require(run(public[1]._replace(load=0),"tap").blocked==15, "Zero writes are decisions")
+    require(run(public[1]._replace(half=100),"fresh").checks[0][1]=="ok", "Effort equality")
+    for file,cases,shown in (("Lab.tex",public,("tap","fresh")),("Trial.tex",trial,("latch","fresh"))):
+        sheet = text(file).replace(" ","")
+        for c in cases:
+            outcomes = {p:run(c,p) for p in plans}
+            row = [c.name]+["/".join(map(str,z[:3])) for z in outcomes.values()]
+            row += [f"{outcomes[p].mean:.4f}" for p in shown]
+            require("&".join(row) in sheet, "Printed gate table "+c.name)
+    require([sum(run(c,p)[j] for c in public) for p,j in (("tap",0),("lock",2))]==[57,17],
+            "Public gate totals")
+    require([s for c in trial for _,s,_ in run(c,"fresh").checks]==
+            ["ok","short","ok","high","open","ok","ok"], "Review effort outcomes")
+    before = run(public[1],"fresh").rows[6]
+    fault = module["advance"](before.x,before.before,before.incoming,10,50)
+    require([round(v,5) for v in fault]==[2.07369,7.01952,6.41095], "Gate restart")
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = Path(folder)
+        shutil.copy(source,tmp)
+        shutil.copy(root/"practice.csv",tmp)
+        cli = [sys.executable, "-B", str(tmp/"agency.py")]
+        out = subprocess.check_output(cli+["--policy","fresh","--trace"],text=True)
+        require(out.count("fresh")==6 and "challenge" not in out and "5.7223" in out, "Public-only CLI")
+        samples = text("practice.csv").splitlines(keepends=True)
+        path = tmp/"test.csv"
+        path.write_text(samples[0]+"probe,40,5,200,0+16,16+19,1+2\n",encoding="utf-8")
+        require(subprocess.check_output(cli+["--file",str(path)],text=True).count("probe")==4,
+                "Custom event replay")
+        for bad in ("",samples[1]*2,"1,1,0,5,-,-,-","x,41,1,5,4,4,-","x,0,0,201,-,-,-",
+                    "x,0,6,5,4,4,-","x,10,0,50,20,-,-","x,0,0,5,-,-,0","x,1,0,0,1+1,-,-",
+                    "x,1,0,0,2+1,-,-","x,1,0,0,-,-","x,1.2,0,0,-,-,-"):
+            path.write_text(samples[0]+bad,encoding="utf-8")
+            try:
+                read(path)
+            except ValueError:
+                continue
+            raise ValueError("Invalid agency case accepted")
+    print("Chapter 19 gate histories, torque integrals, printed trials and Studio IV incident OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -1785,3 +1917,4 @@ if __name__ == "__main__":
     check_communication()
     check_feedback()
     check_actuation()
+    check_agency()
