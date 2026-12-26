@@ -1479,6 +1479,145 @@ def check_communication():
     print("Chapter 16 UART queues, poll boundaries, both clocks and independent timing bounds OK.")
 
 
+def check_feedback():
+    """Cross-check the event replay with an independent 1 ms sample-and-hold loop."""
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT/"Chapter17"
+    code = folder/"loop.py"
+    module = runpy.run_path(str(code))
+    Run, read, simulate = module["Run"], module["read"], module["simulate"]
+    public = (folder/"practice.csv").read_text(encoding="utf-8")
+    bench = (folder/"Bench.html").read_text(encoding="utf-8")
+    brief = (folder/"Brief.md").read_text(encoding="utf-8")
+    require(bench.split('type="text/plain">')[1].split("</script>")[0].strip()==public.strip(),
+            "Embedded hinge rehearsals")
+    require("challenge.csv" not in bench+brief, "Keep held-out hinge trials separate")
+    practice, trial = [read(folder/name) for name in ("practice.csv","challenge.csv")]
+    require([c.name for c in practice]==["early","edge","weave","block","reverse","stop"] and
+            [c.name for c in trial]==["late","missing","zero","quiet","heavy","tie"],"Hinge workload")
+    delay = runpy.run_path(str(ROOT/"Chapter16"/"link.py"))
+    link = {r.name:r for r in delay["read"](ROOT/"Chapter16"/"practice.csv")}
+    for token,case,plan,ms in (("A","idle","fast",12),("B","edge","plain",20),("L","extra","plain",24)):
+        age = delay["timeline"](link[case],plan).view - delay["RELEASE"]
+        require(age==ms*1000 and module["DELAY"][token]==ms,"Inherited delay "+token)
+
+    def near(a,b):
+        return math.isclose(a,b,rel_tol=1e-9,abs_tol=1e-8)
+
+    def verify(c,gain):
+        # At a boundary first retire the prior sample, then sample the continuous angle.
+        out = simulate(c,gain)
+        x, u, pos, commands, pending = 0., 0., [0.], [], {}
+        for ms in range(401):
+            if ms in pending:
+                u = pending[ms]
+            if c.pause is not None and ms>=c.pause:
+                u = 0.
+            if ms==400:
+                require(near(u,out.rows[-1].next_held),"Last gate value")
+                break
+            if ms%20==0:
+                k = ms//20
+                token = c.delays[k%len(c.delays)]
+                request = min(40,max(-40,-gain*(x+c.bias)))
+                pending[ms+(12 if token=="A" else 20)] = request if token in "AB" else 0.
+                row = out.rows[k]
+                require(row.k==k and row.token==token and near(row.x,x) and near(row.y,x+c.bias)
+                        and near(row.held,u) and near(row.request,request), "Sample and request")
+            commands.append(u)
+            x += (u+c.load)/200
+            pos.append(x)
+        peak = max(map(abs,pos))
+        grid = [abs(v) for v in pos[20::20]]
+        mean = sum(grid)/20
+        first = next(i for i,v in enumerate(pos) if abs(v)>=peak-1e-10)
+        verdict = (peak<=3+1e-10 and mean<=1.6+1e-10) if c.pause is None else not any(commands[c.pause:])
+        require(near(peak,out.peak) and near(max(grid),out.sampled_peak) and near(mean,out.mean)
+                and near(x,out.final) and first==out.peak_ms and verdict==out.passed,
+                "Independent score "+c.name+" K="+str(gain))
+        prev = 0
+        for s in out.segments:
+            require(s.start==prev and s.end>s.start and near(s.x0,pos[s.start]) and near(s.x1,pos[s.end])
+                    and all(near(s.command,q) for q in commands[s.start:s.end]),"Applied segment")
+            prev = s.end
+        require(prev==400 and len(out.rows)==20,"Full 400 ms history")
+        for row in out.rows:
+            require(near(row.switch_x,pos[row.split_ms]) and near(row.next_x,pos[(row.k+1)*20]),
+                    "Position at scheduled cut and right edge")
+        return out
+
+    gains = (0,4,8,14)
+    require(module["GAINS"]==gains,"Public gains")
+    lab, sheet = [(folder/(name+".tex")).read_text(encoding="utf-8") for name in ("Lab","Trial")]
+    for workload, counts in [(practice,[0,0,5,3]),(trial,[1,0,0,0])]:
+        for k,total in zip(gains,counts):
+            results = [verify(c,k) for c in workload]
+            require(sum(r.passed for r in results[:-1])==total and results[-1].passed,
+                    "Hinge tracking totals and independent pause")
+            if workload is practice:
+                for c,r in zip(workload[:-1],results):
+                    if k==0:
+                        continue
+                    entry = (f"{r.sampled_peak:.3f}^*" if k==14 and c.name=="weave" else f"{r.peak:.3f}")
+                    record = next(line for line in lab.splitlines() if line.startswith(c.name+" ("))
+                    require(entry+f"/{r.mean:.3f}" in record,"Draft lab report "+c.name)
+            elif k==8:
+                for c,r in zip(workload,results):
+                    line = next(s for s in sheet.splitlines() if s.startswith(c.name+" &") and s.count(".")>=2)
+                    require(f"&{r.peak:.4f}&{r.peak_ms}&{r.mean:.4f}&{r.final:.4f}&" in line.replace("$",""),
+                            "Printed trial row "+c.name)
+    for pause in (None,0,1,12,19,20,21,31,32,60,64,79,80,91,92,93,399,400):
+        for k in (0,7,14,20):
+            verify(Run("changes",-13,3,"ABLXBA",pause),k)
+    for d in (-60,0,10,60):
+        for k in range(21):
+            verify(Run("edge",d,-5,"XLBAB",None),k)
+    w = simulate(practice[2],14)
+    require(w.sampled_peak<3<w.peak and w.peak_ms==332 and near(w.peak,3.6895125979136)
+            and near(w.rows[16].next_x,2.568644009984),"Hidden excursion")
+    require(near(simulate(practice[-1],8).final,16.52608) and near(simulate(trial[-1],8).final,17.6),
+            "Pause at early and boundary arrival")
+    require(simulate(trial[0],8).segments==simulate(trial[1],8).segments, "Expiry equals absence")
+    for k in range(1,21):
+        for ms in (12,20):
+            poles = module["roots"](k,ms)
+            require(near(abs(poles[0]),math.sqrt(k*ms/200)) if poles[0].imag else True,"Complex radius")
+            require((max(map(abs,poles))<1-1e-9)==(k*ms<200),"Fixed delay stability")
+    # Q - A.T Q A for Q = ((1,-.5),(-.5,.8)), A = ((a,-c),(1,0)).
+    for alpha in (.6,1):
+        a,c = .2+.8*alpha,.8*alpha
+        m11,m12,m22 = 1-(a*a-a+.8),-.5+c*(a-.5),.8-c*c
+        require(m11>0 and near(m11*m22-m12*m12,.0668 if alpha==.6 else .022),"Common quadratic proof")
+    with tempfile.TemporaryDirectory() as tmp:
+        script = Path(tmp)/"loop.py"
+        script.write_bytes(code.read_bytes())
+        script.with_name("practice.csv").write_text(public,encoding="utf-8")
+        cli = [sys.executable,"-B",str(script)]
+        text = subprocess.check_output(cli+["--gain","14","--trace"],text=True)
+        require("challenge" not in text and "3.6895" in text and "332" in text,"Isolated public replay")
+        new = script.with_name("copy.csv")
+        header = public.splitlines()[0]+"\n"
+        line = "fresh,4,0,LXAB,81\n"
+        new.write_text(header+line,encoding="utf-8")
+        text = subprocess.check_output(cli+["--file",str(new)],text=True)
+        require(text.count("fresh")==4 and text.count("pause")==4,"Custom hinge input")
+        text = subprocess.check_output([sys.executable,"-B",str(code),"--gain","8","--reveal"],text=True)
+        require("challenge.csv" in text and "26.4000" in text and "17.6000" in text,"Reviewer command")
+        for bad in ("",line+line,"n,1,1,A\n","n,1,1,A,-,e\n","n,1,1,C,-\n","n,61,0,A,-\n",
+                    "n,0,-6,B,-\n","n,0,0,A,401\n","n,0,0,A,-1\n","n,0,0,,0\n","n,1.5,0,A,1\n"):
+            new.write_text(header+bad,encoding="utf-8")
+            try:
+                read(new)
+            except ValueError:
+                continue
+            raise ValueError("Invalid feedback case accepted")
+    print("Chapter 17 timing, gate priority, full peaks, scores and stability calculations OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -1500,3 +1639,4 @@ if __name__ == "__main__":
     check_interfaces()
     check_computation()
     check_communication()
+    check_feedback()

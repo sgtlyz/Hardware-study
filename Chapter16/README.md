@@ -53,4 +53,6 @@ The [reading guide](../Readings.md#16--communication-and-timing) connects the ex
 - Slides 1 and 5 use [USB to Serial Converter With CH340T IC](https://commons.wikimedia.org/wiki/File:15938_-_USBtoSerial_1.jpg) by SparkFun Electronics, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The included preview is in PNG format, with the margins trimmed on the slides.
 - Slide 34 reuses [Dual Trace Oscilloscope](https://commons.wikimedia.org/wiki/File:Dual_Trace_Oscilloscope.jpg) by Santhosh Notagar99 from [Chapter 11](../Chapter11/README.md), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neither photograph documents a measurement for this exercise.
 
+Take the 12 ms and 20 ms delays to [Chapter 17 · Feedback and Control](../Chapter17/README.md). Each command now changes the next measurement.
+
 [Chapter 15](../Chapter15/README.md) · [Lecture source](Communication.tex) · [Lab source](Lab.tex) · [Course map](../README.md)

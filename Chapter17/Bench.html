@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 · The delayed hinge | Hardware Systems</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142c3d;background:#f4f6f5;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,94%);margin:25px auto}header,.row,.bar,.line{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:space-between}
+header{margin-bottom:20px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;font-weight:650}
+h2{font-size:19px;font-weight:650}small,p,summary,caption{font-size:14px;color:#435d6c}
+.tag,.good,.bad{font-size:13px;color:#195978;font-weight:700;letter-spacing:.08em}
+.good{color:#087366}.bad{color:#ac4125}.layout{display:grid;grid-template-columns:284px 1fr;gap:22px;align-items:start}
+section,aside{background:white;border:1px solid #d4e0df;padding:20px;border-radius:8px;min-width:0}
+article{min-width:0}aside>*+*{margin-top:14px}.line{justify-content:flex-start;gap:14px}.rule,details{border-top:1px solid #cbd9d9;padding-top:13px}
+article>*+*{margin-top:16px}label,output{font-size:14px;font-weight:600}output{color:#195978}
+button,select,input{font:inherit;color:inherit;max-width:100%;accent-color:#087366}button,select,#pattern{border-radius:4px;border:1px solid #a8bdc4;padding:8px 11px;background:white}
+button,select,summary{cursor:pointer}button{font-size:14px;font-weight:600}button:hover{background:#e6f2ef}button.primary{background:#175974;color:white;border-color:#175974}
+button.primary:hover{background:#123f51}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d68820}
+select,#pattern,input[type=range]{width:100%;margin:5px 0 0}#pattern{font:16px ui-monospace,monospace;text-transform:uppercase}
+#pattern:invalid{border-color:#ac4125}#message{color:#ac4125;margin:6px 0}aside small{display:block;margin-top:5px}
+#chart{width:100%;display:block;margin:4px 0}#chart text{font:12px system-ui,sans-serif;fill:#435d6c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:12px}
+.stats b{font-size:23px;display:block;line-height:1.2}#cursor{border-left:3px solid #087366;padding:7px 12px;background:#eef6f3;margin-top:10px;font-size:15px}
+#note{margin:10px 0 14px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:8px 6px;border-bottom:1px solid #d7e2e2}
+th{font-weight:600}th:first-child,td:first-child{text-align:left}tr.chosen{background:#e7f4ef}
+caption{text-align:left;padding:6px 0}.bar{gap:8px}.line label{font-weight:400}summary{font-weight:600}
+details p{margin-top:.5rem}#trace{overflow:auto;max-height:315px}#trace table{white-space:nowrap}#trace th{position:sticky;top:0;background:white}
+@media(max-width:840px){.layout{grid-template-columns:1fr;gap:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside>*{margin:0;min-width:0}.wide{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}section,aside{padding:13px}td,th{padding:6px 3px}main{margin:14px auto}header{gap:4px;margin-bottom:12px}.stats b{font-size:20px}.line{gap:6px}table,td .good,td .bad{font-size:12px}}
+@media(max-width:390px){td,th{padding:5px 2px}button{padding:7px 8px}.bar{gap:5px}.stats{gap:7px}aside{gap:8px 15px}}
+</style>
+<body>
+<main>
+<header><div><div class="tag">HARDWARE SYSTEMS &nbsp; / &nbsp; STUDIO IV &nbsp; / &nbsp; 17</div><h1>The delayed hinge</h1></div>
+<p>One mark, twenty corrections, 400 ms.<br>Offline simulation · no hardware connection</p></header>
+<div class="layout">
+<aside>
+<div class="wide"><div class="row"><label for="preset">Rehearsal</label><button id="reset">Reset case</button></div><select id="preset"></select></div>
+<div><div class="row"><label for="gain">Gain K</label><output id="kg" for="gain"></output></div><input type="range" id="gain" min="0" max="20" value="14"></div>
+<div><div class="row"><label for="load">Load</label><output id="ld" for="load"></output></div><input type="range" id="load" min="-60" max="60" value="10"></div>
+<div><div class="row"><label for="bias">Sensor bias</label><output id="bs" for="bias"></output></div><input type="range" id="bias" min="-5" max="5" value="0"></div>
+<div class="wide"><label for="pattern">Reply order</label><input id="pattern" required maxlength="20" pattern="[ABLXablx]{1,20}" spellcheck="false" autocomplete="off" aria-describedby="message">
+<p id="message" role="alert"></p><small>A arrives at 12 ms, B at 20 ms. L expires at 20 ms and arrives at 24 ms. X never arrives. Repeat the sequence to fill twenty intervals.</small></div>
+<div class="wide rule"><div class="line"><label><input type="checkbox" id="sensor"> Show sensor samples</label><label><input type="checkbox" id="baseline"> Compare K = 0</label></div></div>
+<p class="wide">Start on <b>weave</b> at gain 14. Follow the mark from 320 to 340 ms. Try <b>block</b> without changing the gain. What did the two runs have in common?</p>
+</aside>
+<article id="work">
+<section>
+<div class="row"><h2>Hinge angle · mrad</h2><span id="result" role="status"></span></div>
+<p id="legend"></p>
+<svg id="chart" role="img" aria-label="Hinge trajectory, sample points and limits"></svg>
+<div class="row"><label for="time">Inspect the motion</label><output id="ms" for="time"></output></div>
+<input type="range" id="time" min="0" max="400" value="332">
+<div class="bar"><button id="peak">Find peak</button><button id="drop">Drop this reply</button><button id="pause" class="primary">Pause here</button><button id="clear">Clear pause</button></div>
+<div id="cursor" aria-live="polite"></div>
+<p id="note"></p>
+<div class="stats rule" id="summary"></div>
+<p id="verdict"></p>
+</section>
+<section><h2>Same inputs, four gains</h2>
+<table><caption>Absolute peaks and mean absolute sample error in mrad</caption>
+<thead><tr><th>K</th><th>Peak</th><th>Time</th><th>Sample</th><th>Mean</th><th>Test</th></tr></thead><tbody id="scores"></tbody></table>
+<p style="margin:10px 0">Use both limits on uninterrupted runs. Peak ≤ 3 mrad and mean ≤ 1.60 mrad. With a pause, check that the applied torque stays zero from that instant. The load keeps acting.</p>
+<details><summary>Inspect the twenty requests</summary><p>Requests are hypothetical after pause. Hold is the torque at the start. Cut is the scheduled switch or deadline. Carry is the torque at the next boundary, including any pause. All times in ms, angles in mrad and torques in mN m.</p>
+<div id="trace" tabindex="0"></div></details>
+</section>
+</article>
+</div>
+</main>
+<script id="practice" type="text/plain">case,load_mNm,bias_mrad,delays,pause_ms
+early,10,0,A,-
+edge,10,0,B,-
+weave,10,0,AB,-
+block,10,0,AAAAAAAAAABBBBBBBBBB,-
+reverse,-10,0,A,-
+stop,10,0,A,92</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), n=id=>Number(el(id).value), fmt=x=>(Math.abs(x)<.00005?0:x).toFixed(4);
+const cases=el("practice").textContent.trim().split(/\r?\n/).slice(1).map(line=>{
+ const [name,a,b,delays,p]=line.split(",");
+ return {name,load:+a,bias:+b,delays,pause:p==="-"?null:+p};
+});
+for(const r of cases) el("preset").add(new Option(r.name+" / "+r.delays.slice(0,6)+(r.delays.length>6?"…":""),r.name));
+el("preset").value="weave";
+let pause=null;
+function simulate(r,k){
+ let x=0,u=0,peak=0,when=0,sampled=0,sum=0;
+ const stop=r.pause??Infinity, rows=[], seg=[], pts=[[0,0]];
+ function advance(a,b,command){
+   if(b<=a)return;
+   if(a<stop && stop<b){advance(a,stop,command);advance(stop,b,0);return}
+   if(a>=stop)command=0;
+   seg.push({a,b,u:command,x});
+   x+=(b-a)*(command+r.load)/200;
+   pts.push([b,x]);
+   if(Math.abs(x)>peak+1e-10)when=b;
+   peak=Math.max(peak,Math.abs(x));
+ }
+ for(let j=0;j<20;j++){
+   const a=20*j,b=a+20,code=r.delays[j%r.delays.length],delay={A:12,B:20,L:24,X:Infinity}[code],
+   cut=Math.min(b,a+delay),y=x+r.bias,q=Math.max(-40,Math.min(40,-k*y)),start=x;
+   const next=b<stop && delay<=20?q:0;
+   advance(a,cut,u);
+   advance(cut,b,q);
+   rows.push({a,code,start,y,q,u,cut,x,next});
+   u=next;
+   sampled=Math.max(sampled,Math.abs(x)); sum+=Math.abs(x);
+ }
+ const mean=sum/20,pass=r.pause===null?peak<=3+1e-10 && mean<=1.6+1e-10:seg.every(s=>s.a<stop||s.u===0)&&u===0;
+ return {peak,when,sampled,mean,final:x,pass,rows,seg,pts};
+}
+function draw(z,r,t,x){
+ const svg=el("chart"),W=Math.max(290,Math.round(svg.getBoundingClientRect().width)),H=W<460?218:265;
+ const start=37,end=W-20,bottom=H-29,top=15, sensor=el("sensor").checked,base=el("baseline").checked;
+ const readings=z.rows.map(a=>[a.a,a.y]), values=z.pts.map(p=>p[1]);
+ if(base)values.push(2*r.load);
+ if(sensor)values.push(...readings.map(p=>p[1]));
+ const step=[1,2,3,5,10,20,25,50,100].find(d=>d*6>=Math.max(3,...values)-Math.min(-3,...values));
+ const lo=Math.floor(Math.min(-3,...values)/step)*step,hi=Math.ceil(Math.max(3,...values)/step)*step,
+ X=a=>start+a*(end-start)/400,Y=b=>bottom-6-(b-lo)*(bottom-top-12)/(hi-lo);
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ let s="";
+ const line=(x1,y1,x2,y2,col,w=1,dash="")=>s+='<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ const label=(a,b,c,align="middle")=>s+='<text x="'+a+'" y="'+b+'" text-anchor="'+align+'">'+c+'</text>';
+ const circle=(a,b,c,size,fill)=>s+='<circle cx="'+X(a)+'" cy="'+Y(b)+'" r="'+size+'" stroke="'+c+'" stroke-width="1.7" fill="'+fill+'"/>';
+ for(let i=0;i<=400;i+=100){line(X(i),top,X(i),bottom,"#dbe4e7");label(X(i),H-9,i)}
+ for(let j=lo;j<=hi;j+=step){line(start,Y(j),end,Y(j),j===0?"#90a7af":"#e0e8eb");label(start-7,Y(j)+4,j,"end")}
+ for(const v of [-3,3])line(start,Y(v),end,Y(v),"#ac4125",1.3,"5 4");
+ if(base)line(start,Y(0),end,Y(2*r.load),"#647383",2,"6 3");
+ if(pause!==null)line(X(pause),top,X(pause),bottom,"#ac4125",2,"3 3");
+ s+='<polyline fill="none" stroke="#195978" stroke-width="2.4" stroke-linejoin="round" points="'+z.pts.map(([a,b])=>X(a)+","+Y(b)).join(" ")+'"/>';
+ for(const a of z.rows)circle(a.a,a.start,"#195978",2.6,"white");
+ circle(400,z.final,"#195978",2.6,"white");
+ if(sensor)for(const [a,b] of readings)circle(a,b,"#975716",3.8,"none");
+ line(X(t),top,X(t),bottom,"#087366",1.5);
+ circle(t,x,"#087366",5,"white");
+ el("legend").textContent="Line = true angle · dots = 20 ms grid · dashes = ±3 mrad"+(base?" · gray = no correction":"")+(sensor?" · gold = readings":"")+(pause!==null?" · red marker = pause":"")+" · time in ms";
+ svg.innerHTML=s;
+}
+function inputs(){
+ return {load:n("load"),bias:n("bias"),delays:el("pattern").value.toUpperCase(),pause};
+}
+function refresh(){
+ const r=inputs(),k=n("gain"),t=n("time"),j=Math.min(19,Math.floor(t/20));
+ el("kg").value=k;el("ld").value=r.load+" mN m";el("bs").value=r.bias+" mrad";
+ const valid=/^[ABLX]{1,20}$/.test(r.delays);
+ el("message").textContent=valid?"":"Enter 1 to 20 letters from A, B, L and X.";
+ el("work").hidden=!valid;
+ if(!valid)return;
+ const z=simulate(r,k),a=z.rows[j],s=z.seg.find(p=>p.a<=t && t<p.b),u=s?s.u:a.next,
+ x=s?s.x+(t-s.a)*(r.load+u)/200:z.final;
+ const mark=b=>b.pass?(pause===null?"Pass":"Pause OK"):"Fail";
+ const badge=b=>'<span class="'+(b.pass?"good":"bad")+'">'+mark(b)+'</span>';
+ el("ms").value=t+" ms";el("clear").disabled=pause===null;el("drop").disabled=t===400;
+ el("result").innerHTML=badge(z);draw(z,r,t,x);
+ el("cursor").textContent="At "+t+" ms, x = "+fmt(x)+" mrad and applied torque = "+fmt(u)+" mN m. "+
+ (t===400?"End of run.":"Sample "+j+" at "+a.a+" ms read "+fmt(a.y)+" mrad. "+(pause!==null&&a.a>=pause?"Hypothetical request ":"Request ")+fmt(a.q)+" mN m.");
+ el("note").textContent=(t===400?"":a.code+" • "+({A:"Switch at "+a.cut+" ms.",B:"Arrives on the boundary at "+a.cut+" ms.",L:"Expires at "+a.cut+" ms. Discard at "+(a.cut+4)+" ms.",X:"No reply. Clear at "+a.cut+" ms."})[a.code])+(pause===null?"":" Pause overrides all replies from "+pause+" ms.");
+ el("summary").innerHTML=[["True peak",z.peak],["Sample peak",z.sampled],["Mean |x|",z.mean],["Final x",z.final]].map(([label,v])=>'<div><small>'+label+'</small><b>'+fmt(v)+'</b></div>').join("");
+ el("verdict").textContent="Peak at "+z.when+" ms. "+(pause!==null?"Tracking is diagnostic while testing the pause.":(z.peak>3+1e-10&&z.sampled<=3+1e-10?"The dots miss a crossing. Inspect the peak before signing.":(z.peak>3+1e-10?"Peak exceeds 3 mrad. ":"Peak within 3 mrad. ")+(z.mean>1.6+1e-10?"Mean exceeds 1.60 mrad.":"Mean within 1.60 mrad.")));
+ el("scores").innerHTML=[0,4,8,14].map(g=>{
+  const b=simulate(r,g);
+  return '<tr class="'+(g===k?"chosen":"")+'"><th scope="row">'+g+'</th><td>'+fmt(b.peak)+'</td><td>'+b.when+' ms</td><td>'+fmt(b.sampled)+'</td><td>'+fmt(b.mean)+'</td><td>'+badge(b)+'</td></tr>';
+ }).join("");
+ el("trace").innerHTML='<table><thead><tr>'+["ms","Link","x","y","Request","Hold","Cut","Next x","Carry"].map(c=>"<th>"+c+"</th>").join("")+'</tr></thead><tbody>'+z.rows.map(b=>'<tr class="'+(a===b?"chosen":"")+'">'+[b.a,b.code,fmt(b.start),fmt(b.y),fmt(b.q),fmt(b.u),b.cut,fmt(b.x),fmt(b.next)].map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+}
+function reset(){
+ const r=cases.find(c=>c.name===el("preset").value);
+ el("load").value=r.load;el("bias").value=r.bias;el("pattern").value=r.delays;
+ pause=r.pause;el("time").value=pause??(r.name==="weave"?332:40);refresh();
+}
+el("preset").onchange=reset;el("reset").onclick=reset;
+for(const id of ["time","gain","load","bias","sensor","baseline","pattern"])el(id).oninput=refresh;
+el("peak").onclick=()=>{el("time").value=simulate(inputs(),n("gain")).when;refresh()};
+el("drop").onclick=()=>{
+ const p=inputs().delays.repeat(20).slice(0,20).split("");
+ p[Math.floor(n("time")/20)]="X";el("pattern").value=p.join("");refresh();
+};
+el("pause").onclick=()=>{pause=n("time");refresh()};
+el("clear").onclick=()=>{pause=null;refresh()};
+window.addEventListener("resize",refresh);
+reset();
+</script>
+</body>
+</html>

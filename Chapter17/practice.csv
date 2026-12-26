@@ -1,0 +1,7 @@
+case,load_mNm,bias_mrad,delays,pause_ms
+early,10,0,A,-
+edge,10,0,B,-
+weave,10,0,AB,-
+block,10,0,AAAAAAAAAABBBBBBBBBB,-
+reverse,-10,0,A,-
+stop,10,0,A,92

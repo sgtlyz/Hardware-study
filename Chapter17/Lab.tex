@@ -1,0 +1,151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 17 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\begin{document}
+\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{A moment before the mug touches down}
+\tagg{8 points}Mara wants the mark on a simulated hinge to stay close to zero for 400 ms. A steady load can pull in either direction. She also wants to withdraw the correction at any instant. Work on paper or offline. Nothing in this lab connects to a device.
+\sub{1 \quad Put the operator in the drawing}
+Draw the path from the hinge to the sensor, the computation, the delayed reply and the applied torque. Close the loop. Add the load and a separate path for pause. Mark the last place a late reply can still be refused.
+\vspace{29mm}
+{\color{faint}\hrule}
+If Mara asks the support to stop pushing, which quantity has she specified? Write one thing her instruction leaves undecided.
+\blank
+\sub{2 \quad How far does the mark travel?}
+Positive rotation is down. The nominal weight has been balanced. Start from $J\ddot x+b\dot x=u+d$ with $b=0.20$ N\,m\,s/rad. Name the time scale you discard and an event during which neglecting it could matter.
+\blank
+Use the remaining equation to find the change in milliradians for $+10$ mN\,m net torque lasting 20 ms. Show how the factor 200 enters $\Delta x=\Delta t\,(u+d)/200$.
+\blank\blank
+\sub{3 \quad Give the fixed design its best chance}
+Start at zero. Complete the table for constant commands applied from the first instant. Circle the assumption that makes a fixed correction attractive.
+\begin{center}\begin{tabular}{@{}lcc@{}}\toprule
+400 ms run & $x(400)$ for $d=+10$ & $x(400)$ for $d=-10$\\\midrule
+No correction, $u=0$ &\slot{26}&\slot{26}\\
+Preset $u=-10$ &\slot{26}&\slot{26}\\\bottomrule
+\end{tabular}\end{center}
+The load is \quad known and repeatable \qquad / \qquad unknown in sign.
+\run{17 \quad Feedback and Control \hfill Read slides 1--14. Try page 2 before slides 15 and 16.}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{One sample, two commands}
+\tagg{8 points}Start with $x_0=v_0=0$. Every 20 ms read $y_k=x_k+\beta$. Limit $q_k=-K y_k$ to $[-40,40]$ mN\,m. The old command $v_k$ acts for the first $\ell$ ms, then $q_k$ acts for $20-\ell$ ms and carries over. Use $d=10$ and $\beta=0$ throughout this page.
+\sub{4 \quad The first sixty milliseconds}
+Use $K=8$. A arrives after 12 ms, B after 20 ms. Fill the remaining cells. A switch at the deadline counts as on time. Mark when the positions start to diverge and the first sample that shows it.
+\begin{center}
+\begin{tabular}{@{}lcrrrrr@{}}\toprule
+Run & $k$ & $x_k$ & $v_k$ & $q_k$ & $x$ at switch & $x_{k+1}$\\\midrule
+A &0&0&0&0&0.6000&1.0000\\
+A &1&\slot{16}&\slot{16}&\slot{16}&\slot{21}&\slot{19}\\
+A &2&\slot{16}&\slot{16}&\slot{16}&\slot{21}&\slot{19}\\\midrule
+B &0&0&0&0&1.0000&1.0000\\
+B &1&\slot{16}&\slot{16}&\slot{16}&\slot{21}&\slot{19}\\
+B &2&\slot{16}&\slot{16}&\slot{16}&\slot{21}&\slot{19}\\\bottomrule
+\end{tabular}
+\end{center}
+First divergence just after \slot{15} ms.\quad First different sample at \slot{15} ms.
+\sub{5 \quad A missing line in the report}
+For alternating AB at $K=14$, the largest sampled magnitude is 2.71584 mrad. At 320 ms, $x=2.71584$, $v=+6.22793$ and $q=-38.02171$. This is an A interval. Compute the two missing angles. Does the entire path stay within $\pm3$ mrad?
+\blank
+$x(332)=$ \slot{24}\quad $x(340)=$ \slot{24}\quad Verdict \slot{39}
+\sub{6 \quad Three events compete for the gate}
+With no pause, what carries into the next interval for B, a reply at 24 ms (L), and a missing reply (X)? A missed deadline expires the old hold. A late reply stays invalid.
+\blank
+On an all-A run at $K=8$, pause at 92 ms coincides with the arrival of $q_4=-10.592256$. The old hold is $-13.2992$ and $x(92)=1.12608$. Give $u(92)$ and $x(400)$. The load stays on.
+\blank
+\run{17 \quad Feedback and Control \hfill Check the first rows against slides 15 and 16.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{How much can one trace establish?}
+\tagg{8 points}Use slides 17--26. Work near equilibrium with a constant load and sensor offset, successful replies and no clipping. Take $K>0$, $g=0.1K$, $\alpha=\ell/20$.
+\sub{7 \quad A price for pushing back}
+Solve for the true angle $x_*$ at rest. For $K=8$, $d=10$, compare $\beta=0$ and $\beta=-1$. What steady reading does each give?
+\blank\blank
+An engineer wants to accumulate measured error and make it vanish. Predict the resulting true angle if this succeeds. Describe what could happen to the stored error during a sustained torque limit.
+\blank
+\sub{8 \quad Predict a failure before running the model}
+Write $z_k=x_k-x_*$. For $k\ge1$, use the two segments on page 2 to express $z_{k+1}$ in terms of $z_k,z_{k-1}$. Substitute $\lambda^k$ to get a polynomial.
+\blank\blank
+For $K=14$ calculate the magnitude of each conjugate pair. State what the magnitudes predict locally and what changes when a request hits the limit.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Delay & $a$ in $\lambda^2-a\lambda+c$ & $c$ & $|\lambda|$ & Local motion\\\midrule
+12 ms & \slot{24}&\slot{18}&\slot{18}&\slot{37}\\
+20 ms & \slot{24}&\slot{18}&\slot{18}&\slot{37}\\\bottomrule
+\end{tabular}
+\end{center}
+Give the strict upper bound on $K$ for a fixed $\alpha\in[0.6,1]$. Justify it using $p(1),p(-1)$ and the product of roots.
+\blank\blank
+\sub{9 \quad Let the timing vary}
+Both \emph{block} and \emph{weave} have ten A and ten B replies. Explain why swapping delays can change the peak. Describe the extra argument needed to establish convergence for every ordering. Slides 27--29 give one optional proof.
+\blank\blank
+\run{17 \quad Feedback and Control \hfill Retain the assumptions for each conclusion. The matrix proof is optional.}
+\newpage
+\head{LAB \quad / \quad 4 of 5}{Sign a decision before seeing the trial}
+\tagg{8 points}Read slide 30 and the builder's brief. Use the report below or reproduce it on the bench. Try both questions before slide 31. Then read slides 31--32 and sign.
+\sub{10 \quad Inspect the builder's report}
+Each entry is $P/M$ in mrad, rounded to three decimals. For a 400 ms uninterrupted run require $P=\max_t|x(t)|\le3$ and $M=\sum_{j=1}^{20}|x(20j)|/20\le1.60$. The starred entry uses the sampled peak by mistake. Replace it with your result from page 2.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Case & $K=0$ & $K=4$ & $K=8$ & $K=14$\\\midrule
+early (A)&20/10.5 &2.544/2.388 &1.800/1.272 &1.600/0.743\\
+edge (B)&20/10.5 &2.800/2.437 &2.200/1.290 &5.958/2.359\\
+weave (AB)&20/10.5 &2.654/2.415 &2.120/1.287 &$2.716^*/1.170$\\
+block (ten A, ten B)&20/10.5 &2.544/2.387 &1.800/1.270 &2.284/0.921\\
+reverse (A)&20/10.5 &2.544/2.388 &1.800/1.272 &1.600/0.743\\\midrule
+Both limits met &\slot{10}/5 &\slot{10}/5 &\slot{10}/5 &\slot{10}/5\\\bottomrule
+\end{tabular}
+\end{center}
+All rows use $\beta=0$ and $d=10$ except \emph{reverse}, which has $d=-10$. Explain the repeat in the table. Identify a case where checking the peak alone would change your verdict.
+\blank\blank
+In \emph{stop}, all four plans produce $u=0$ from 92 ms onward. Decide how to record this result alongside the five scores. Explain your choice.
+\blank
+\sub{11 \quad Commit to a claim you could withdraw}
+Choose one gain for all runs, or decline the job. Record its cost against the best early result, a circumstance favoring a simpler design, and one observation that would change your mind. Name a measurement you want the reviewer to make independently.
+\blank\blank\blank
+\textbf{Plan} \slot{18}\hfill\textbf{Signed} \slot{41}\hfill\textbf{Date} \slot{28}
+\run{17 \quad Feedback and Control \hfill Stop at slide 32. Keep this page intact. Open Trial.pdf now.}
+\newpage
+\head{LAB \quad / \quad 5 of 5}{A report to the next designer}
+\tagg{8 points}Use the independent trial. Keep the signed gain for any replay. Review $K=8$ as a common case even if your own recommendation differs. Preserve the first failed record.
+\sub{12 \quad Locate the first broken assumption}
+For the B reference and the two faulty runs, show the command in force on $[40,60)$, the command in force on $[60,80)$ and the two resulting endpoint angles. Which criterion fails? Which record distinguishes a late reply from an absent one?
+\begin{center}\begin{tabular}{@{}lcccc@{}}\toprule
+Case & $u$ before 60 & $x(60)$ & $u$ after 60 & $x(80)$\\\midrule
+Reference &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+late &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\
+missing &\slot{22}&\slot{22}&\slot{22}&\slot{22}\\\bottomrule
+\end{tabular}\end{center}
+\blank
+\sub{13 \quad Separate the sensor from the drive}
+For \emph{quiet}, calculate the first request and $x(20)$. Compare doing nothing. For \emph{zero}, decide which direction the sensor error hides and give the expected equilibrium. Propose a test for the sensor.
+\blank\blank
+For \emph{heavy}, give the strongest opposing torque available. Bound the final angle for \emph{any} controller with that limit. Name a design change that could help.
+\blank\blank
+\sub{14 \quad Write the handoff}
+For \emph{tie}, find the request arriving at 80 ms and the final angle. Decide whether to honor the pause. Explain what would go wrong if the team optimized final angle alone.
+\blank\blank
+Write two sentences. State exactly what you will keep or withdraw. Then name an assumption about the actuator that Chapter 18 should test and the signals to compare.
+\blank\blank
+\run{17 \quad Feedback and Control \hfill Finish with slides 33--37 and Review.md. Record your score out of 40.}
+\end{document}
