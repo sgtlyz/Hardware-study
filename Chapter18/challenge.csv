@@ -1,0 +1,7 @@
+case,start_deg,step_deg,moves,first_mNm,last_mNm,pause_k
+dash,0,10,2,48,48,-
+rush,0,10,4,36,36,-
+high,60,0,0,48,48,-
+unload,0,5,8,48,12,-
+early,0,5,8,40,40,0
+quiet,0,0,0,0,0,-

@@ -1,0 +1,135 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 18 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{The fixture that did all the work}
+\tagg{8 points}The virtual fixture turns a hinge through the same prescribed path with every drive. It can support a load or push back. Use paper, or open the offline bench. This exercise needs no physical mechanism.
+\sub{1 \quad Account for the missing effort}
+Draw a hinge with a lifting drive torque $\tau$, opposing load of magnitude $D$ and fixture contribution $\tau_f$. Mark the positive direction. Ignore inertia and friction. Write the balance and circle the signal you would record beside angle.
+\vspace{27mm}{\color{faint}\hrule}
+Two teams return the same angle history. Describe one way the fixture can hide a failure. Give one effect that would complicate inferring drive torque on a physical rig.
+\blank\blank
+\sub{2 \quad Reconstruct the lift}
+Each interval is 50 ms. In \emph{lift}, start at $0\dg$ and move $5\dg$ per interval for eight intervals. The load is 28 mN\,m for the first four and 36 for the last four. Fill the table for the disconnected drive. Convert degrees before calculating work.
+\begin{center}\begin{tabular}{@{}lccc@{}}\toprule
+Time & Angle change (rad) & Fixture torque (mN\,m) & Fixture work (mJ)\\\midrule
+0--200 ms &\slot{25}&\slot{28}&\slot{25}\\
+200--400 ms &\slot{25}&\slot{28}&\slot{25}\\\bottomrule
+\end{tabular}\end{center}
+Total work against the load \slot{22} mJ.\quad Speed while moving \slot{21} rad/s.
+\sub{3 \quad Decide what a pause means}
+At 200 ms Mara asks for the assistance to end. Keep the prescribed trajectory. Name a command, a physical quantity and the part of the system that takes over the load. Which of these could you verify with a software log alone?
+\blank\blank
+\run{18 \quad Actuation and Physical Interaction \hfill Slides 1--6. Keep the sign convention for page 5.}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{An electric drive gets two gearboxes}
+\tagg{8 points}Use slides 7--12. The two motors share $K_t=0.010$ N\,m/A, $K_e=0.010$ V\,s/rad, $R=4\,\Omega$, a 1.6 V ceiling and a 0.20 A current limit. Neglect inductance and losses in the gearbox. $G$ is motor turns per joint turn.
+\sub{4 \quad Find which limit acts first}
+Derive the current needed to deliver $r$ in mN\,m, and the current available at joint speed $\omega$ in rad/s. Explain where $G$ enters each expression.
+\blank\blank
+On \emph{full}, request 52 mN\,m at $5\dg$ per 50 ms. Complete the table. The accepted current is the least of the requested, current-limited and voltage-limited values.
+\begin{center}\small\begin{tabular}{@{}lccccc@{}}\toprule
+Plan & Back emf (V) & Requested A & Voltage cap A & Accepted A & Output (mN\,m)\\\midrule
+M20 &\slot{18}&\slot{18}&\slot{18}&\slot{18}&\slot{20}\\
+M40 &\slot{18}&\slot{18}&\slot{18}&\slot{18}&\slot{20}\\\bottomrule
+\end{tabular}\end{center}
+\sub{5 \quad Draw the two ceilings}
+On the same axes, draw the maximum torque available from each gearbox. Mark where M40 first becomes voltage-limited and where the drives have equal capacity.
+\begin{center}\begin{tikzpicture}[x=2.5cm,y=.037cm]
+\foreach \x in {0,1,...,4}{\draw[faint](\x,0)--(\x,80);\node[below]at(\x,0){\x};}
+\foreach \y in {0,20,...,80}{\draw[faint](0,\y)--(4,\y);\node[left]at(0,\y){\y};}
+\node[above right] at(0,82){\small mN\,m};\node[right] at(4,0){\small rad/s};
+\end{tikzpicture}\end{center}
+\sub{6 \quad Charge the hold to the right account}
+Hold 40 mN\,m for 200 ms at rest. Compute joint work and copper heat for both drives. Then compare the rotor inertia felt at the joint. Give one reason to hesitate before selecting the cooler drive.
+\blank\blank
+\run{18 \quad Actuation and Physical Interaction \hfill Keep the speed range on your graph.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{Air pressure and leverage}
+\tagg{8 points}Read slides 13--25. A 20 mm pin radius and horizontal slot give height $y=20\sin\theta$ mm. A single effective chamber has area 20 mm$^2$. Use gauge pressure in kPa. Its target is capped at 160 kPa. Every 50 ms the gap to the target halves.
+\sub{7 \quad Obtain the moment arm two ways}
+Sketch the force line. Derive the effective moment arm from virtual work. Check it against the slope between the heights 9.6962 and 10.3008 mm at $29\dg$ and $31\dg$.
+\blank\blank
+Optional SOLIDWORKS check. In a new part, sketch a construction line from the origin, dimension its length to 20 mm and set the angle to a horizontal reference. Add a driven vertical dimension to its tip. Change the angle twice and record both heights. A paper sketch or the printed heights suffice.
+\par
+Find the maximum settled rod force, then the torque ceilings at $0\dg$ and $60\dg$. What extra quantity would you need if the other chamber were pressurized?
+\blank
+\sub{8 \quad Trace the fifth interval}
+For \emph{lift} at 200 ms, $p_0=71.538$ kPa. The angle moves from $20\dg$ to $25\dg$. Demand rises to 36 mN\,m. Find the target from the starting pose. Use the final pose to get the delivered torque.
+\begin{center}\small\begin{tabular}{@{}ccccc@{}}\toprule
+Target (kPa)& End (kPa)& Start torque& End torque& End fixture torque\\\midrule
+\slot{18}&\slot{18}&\slot{19}&\slot{19}&\slot{24}\\\bottomrule
+\end{tabular}\end{center}
+Does an endpoint shortfall of at most 6 mN\,m imply the same bound throughout this interval? Give a number that settles it.
+\blank
+\sub{9 \quad A release with no visible movement}
+At $0\dg$, settle at 40 mN\,m and pause at 200 ms. Record air torque just after pause, then 50, 100 and 150 ms later. When does it first reach 5 mN\,m? Explain why a work measurement misses this behavior.
+\blank\blank
+\run{18 \quad Actuation and Physical Interaction \hfill No pressure equipment or powered trial is needed.}
+\newpage\head{LAB \quad / \quad 4 of 5}{Which comparison would you sign?}
+\tagg{8 points}Use slides 26--28. Compare the printed report or the public bench runs before slide 29. Keep the reviewer's cases closed.
+\sub{10 \quad Audit the report}
+The entries below give the largest active endpoint error $E$ in mN\,m. On a pause row the second number is $R_{100}$, the torque 100 ms after pause. A passing row needs $E\le6$ and, where applicable, a zero request throughout interruption with $R_{100}\le5$. All gates here obey pause.
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Run & Disconnected & M20 & M40 & Air\\\midrule
+shelf &40&0&0&10.000\\
+lift &36&0&0&5.672\\
+full &52&12&0&2.062\\
+reach &38&0&0&9.621\\
+release &40 / 0&0 / 0&0 / 0&0 / 10.000\\
+handoff &28 / 0&0 / 0&0 / 0&1.110 / 6.195\\\midrule
+Passes &\slot{11}/6&\slot{11}/6&\slot{11}/6&\slot{11}/6\\\bottomrule
+\end{tabular}\end{center}
+In \emph{reach}, demand is 38 at the $60\dg$ endpoint. Pressure there is 141.8935 kPa. Separate the shortfall into the part that waiting could remove and the part that remains at full pressure.
+\blank
+In \emph{handoff}, pause at 200 ms cuts the request during the lift on page 1. M40 does 9.774 mJ and air does 12.658 mJ over the complete motion. Compute both fixture contributions. Which plan would a reviewer minimizing fixture work select? Check its pause result.
+\blank\blank
+\sub{11 \quad Make a narrow claim}
+Pick one plan or decline the task. Record the largest speed tested, one cost of your choice, someone or something that must carry the load after interruption and a test that could reverse your choice. Name a task that could use a simpler solution.
+\blank\blank\blank
+\textbf{Plan} \slot{17}\hfill\textbf{Signed} \slot{46}\hfill\textbf{Date} \slot{26}
+\run{18 \quad Actuation and Physical Interaction \hfill Read slides 29--30. Sign here before opening Trial.pdf.}
+\newpage
+\head{LAB \quad / \quad 5 of 5}{A quick lift and an unexpected push}
+\tagg{8 points}Audit the original decision on all six trial rows. Keep any redesign on a separate line. Use the reviewer's observations in Trial.pdf. Stop before slide 31 until you have written your answers.
+\sub{12 \quad Explain the reversal}
+In \emph{dash}, speed is $10\dg$ per 50 ms. Compute M40's back emf, maximum current and shortfall from 48 mN\,m. Compare M20 and air. Explain why M40's rating at rest gave the wrong ranking.
+\blank\blank
+For a redesign derive the maximum voltage-limited torque as a function of $G$. Can it ever reach 48 at this speed? Allow the specified error of 6. Intersect the voltage bound with the current requirement for the public 52 mN\,m load. Find the allowed integer ratios from 10 to 40. Use your graph or the gear slider to check one.
+\blank\blank
+\sub{13 \quad Locate two different limits}
+In \emph{high}, calculate the force and pressure required at $60\dg$. Would more settling time help? In \emph{unload}, use $p_0=122.637$ kPa, a new target of 31.925 kPa and an end angle of $25\dg$. Find the end torque and the signed fixture effort against a 12 mN\,m load.
+\blank\blank
+For \emph{unload}, the drive delivers 24.303 mJ against 20.944 mJ of load work. State which component absorbs the difference. Identify a measurement that could confirm it.
+\blank
+\sub{14 \quad Hand the decision to the next reviewer}
+In \emph{early}, the chamber starts at 100 kPa. Compute air torque at 100 ms. Explain why no new command is needed for this effect. In \emph{quiet}, identify the simplest passing plan.
+\blank
+Keep or withdraw your original claim. Record one fresh test for the redesigned ratio and one decision Mara still needs to make about support after pause.
+\blank\blank
+\run{18 \quad Actuation and Physical Interaction \hfill Finish with slides 31--37 and Review.md. Score out of 40.}
+\end{document}

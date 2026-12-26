@@ -1,0 +1,7 @@
+case,start_deg,step_deg,moves,first_mNm,last_mNm,pause_k
+shelf,0,0,0,20,40,-
+lift,0,5,8,28,36,-
+full,0,5,4,52,52,-
+reach,30,5,6,30,38,-
+release,0,0,0,40,40,4
+handoff,0,5,8,28,36,4

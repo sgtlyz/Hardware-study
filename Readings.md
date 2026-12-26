@@ -130,9 +130,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 17–22.** Dahleh, Dahleh and Verghese, [MIT 6.241J, Lectures on Dynamic Systems and Control, §13.3](https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/996025f6db0d90b00f11c44fc49b85f9_MIT6_241JS11_textbook.pdf#page=124). Recast the delayed update as a two-state system. Check the determinant and trace against the polynomial. Explain why moving a pole onto the unit circle costs you a convergence claim.
 - **Slides 26–29, optional.** Stephen Boyd, [Stanford EE363, Linear quadratic Lyapunov theory](https://web.stanford.edu/class/ee363/notes/lq-lyap-notes.pdf). Use the discrete-time difference of a quadratic form. Show why the same matrix must work at both endpoints for our interpolation proof. Keep the change of center under sensor bias separate from the contraction calculation.
 
+## 18 · Actuation and Physical Interaction
+
+- **Slides 7–12.** In the University of Michigan and Carnegie Mellon [Control Tutorials, DC Motor Speed, System Modeling](https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling), trace the current through the circuit and the torque into the shaft. Retain the inductance term for the first instant of a pause. Which simplifying assumption in the public comparison favors the motor?
+- **Slides 7 and 12.** Kevin Lynch and Frank Park, [Modern Robotics, §8.9, Actuation, Gearing, and Friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-9-actuation-gearing-and-friction/). Derive the apparent rotor inertia at the joint using kinetic energy. Compare the same pair of ratios first for a static hold and then for an acceleration imposed from outside.
+- **Slides 15–18.** [Modern Robotics, §5.2, Statics of Open Chains](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-2-statics-of-open-chains/). Reduce the Jacobian transpose relation to a single pin and a vertical force. Check its sign with a small positive virtual rotation. Identify a pose in which the slot moves almost imperceptibly even as the hinge rotates.
+- **Slides 13–14 and 19–25.** Durbha, [University of Minnesota, Chapter 3, Pneumatic Actuator Dynamics and Energy](https://conservancy.umn.edu/bitstream/handle/11299/170118/Durbha_umn_0130E_15558.pdf?isAllowed=y&sequence=1#page=42). Starting with equation 3.1, convert the absolute pressures to gauge pressures. Show where atmospheric force cancels, then hold one side at atmospheric pressure. List the changing volumes and flows hidden in our assumed 50 ms half-time. Use that list to design a way to disprove the approximation.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 18–27.
+These are starting points for Chapters 19–27.
 
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.

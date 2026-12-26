@@ -1,0 +1,407 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 18 | Actuation and Physical Interaction}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}18\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+\newcommand{\plotgrid}[1]{
+\foreach \a in {0,1,...,4}{\draw[faint] (2.8*\a,0)--++(0,3.2);\node[below] at (2.8*\a,0){\the\numexpr100*\a\relax};}
+\foreach \b in {0,10,...,40}{\draw[faint](0,.08*\b)--++(11.2,0);\node[left] at (0,.08*\b){\b};}
+\node[right] at (11.35,0){ms};\node[above right] at (0,3.25){#1};}
+\begin{document}
+\begin{frame}[plain]
+{\color{blue}\small HARDWARE SYSTEMS \quad / \quad 18}\par\vspace{4mm}
+\widepair{{\fontsize{22}{25}\selectfont\bfseries Actuation and\\Physical Interaction\par}
+\vspace{4mm}Studio IV \qquad / \qquad Project 01\par\vspace{5mm}
+Mara sets the mug on a shelf. As its weight leaves her hand, the support is still lifting.\par\medskip
+On the replay, the arm follows the prescribed path perfectly. So does the arm with the drive disconnected.}
+{\photo{../Chapter05/mug.jpg}\vspace{1mm}{\footnotesize\color{gray}American mug, 1800--1830\\The Metropolitan Museum of Art\\Public domain\par}}
+\end{frame}
+
+\topic{A bench that can hide a failure}
+% 2
+\slide{The missing measurement}{
+\fig{\plotgrid{Angle in degrees}
+\draw[blue,line width=1.7pt](0,0)--(11.2,3.2);
+\foreach \x in {0,...,8}{\fill[blue](1.4*\x,.4*\x)circle(2pt);}
+\node[blue,align=left] at (3.0,2.55){Motor, cylinder and\\disconnected drive};\draw[blue,->](4.7,2.36)--(5.8,1.7);
+\node[gray] at (8.6,.65){Same imposed motion};}
+A virtual fixture turns the hinge through $40\dg$ in $400\ms$. It can add torque or absorb it. All three angle histories lie on the same line.
+}{Record the effort supplied by the fixture. An angle trace alone tells us how well the fixture did its job.}
+% 3
+\slide{Choose the boundary before choosing a drive}{
+\fig{
+\draw[ink,very thick] (0,0)--(4.6,1.8);\draw[ink,fill=white](0,0)circle(.15);
+\draw[gray,dashed](0,0)--(3,0);\draw[blue,->](2,0)arc(0:21.37:2);\node[blue]at(2.35,.4){$\theta$};
+\draw[red,->,very thick](4.6,1.8)--(4.6,-.45)node[right]{load};
+\draw[blue,->,very thick] (.55,-.42)arc(-37:117:.69);\node[blue,left] at (-.42,.68){drive};
+\draw[gray,<->,thick] (.92,-.82)arc(-42:-138:1.23);\node[below]at(0,-1.24){fixture};
+\node[right,align=left]at(6.4,.6){Positive rotation lifts.\\The load opposes lifting.\\The fixture can act either way.};}
+We prescribe motion and neglect inertia and joint friction. Let $D$ be the positive magnitude of the resisting torque. The drive contributes $\tau$. Balance requires
+\eqn{\tau+\tau_f-D=0,\qquad \tau_f=D-\tau.}
+}{Chapter 17 used positive downward displacement from a mark. Here $\theta$ is a lifting angle from horizontal. Keep the sign change visible.}
+% 4
+\slide{Eight intervals in one rehearsal}{
+For the run called \emph{lift}, the fixture advances $5\dg$ in each $50\ms$ interval. At $200\ms$ the resisting torque steps from 28 to $36\tq$.
+\fig{\foreach \i in {0,...,7}{\draw[faint](1.4*\i,0)rectangle ++(1.4,.8);\node at(1.4*\i+.7,.4){\i};}
+\draw[blue,line width=1.6pt](0,1.35)--(5.6,1.35)--(5.6,1.85)--(11.2,1.85);
+\node[blue,above]at(2.8,1.35){28};\node[blue,above]at(8.4,1.85){36};
+\foreach \x/\v in {0/0,2.8/100,5.6/200,8.4/300,11.2/400}{\node[below]at(\x,0){\v};}
+\node[left]at(0,.4){$k$};\node[right]at(11.35,0){ms};}
+This time we give the controller the exact load at each boundary. It requests that much assistance. A local pause changes this and all future requests to zero.
+}{The 50 ms interval belongs to this new drive experiment. We have removed the network delay and given the controller perfect information to isolate the drive.}
+% 5
+\slide{A useful distinction at the joint}{
+\rowx{Requested}{After the local gate, the desired torque is $r_k=D_k$ or zero. A pause leaves the external load in place.}
+\rowx{Accepted}{The motor driver chooses a feasible current. The pressure regulator accepts a feasible target. Keep their units separate.}
+\rowx{Delivered}{The force or torque at the joint depends on the physical state. We will compute it at both ends of each interval.}
+\rowx{Measured}{A reviewer with an independent fixture torque reading could infer $\tau=D-\tau_f$ under our balance assumptions.}
+}{A real fixture with inertia or drag would need a separate calibration. Here every measurement is synthetic.}
+% 6
+\slide{Give the disconnected drive its own row}{
+We use radians in work calculations. One millinewton metre acting through one radian transfers one millijoule.
+\eqn{W_D=\int D\,d\theta,\qquad W_a=\int\tau\,d\theta,\qquad W_f=W_D-W_a.}
+In \emph{lift}, each load acts over $20\dg$. The total work against the load is
+\eqn{W_D=(28+36)\frac{20\pi}{180}=22.3402\mj.}
+With the drive disconnected the fixture supplies all of it. If a drive pushes too hard the fixture can absorb work. Keep the sign.
+}{These are mechanical quantities at the joint. The work at the joint gives no direct reading of battery drain or compressor energy.}
+
+\topic{The motor and its gearbox}
+% 7
+\slide{The gearbox trades speed for torque}{
+\pair{\photo{../Chapter00/motor.png}}{A reduction of $G$ turns at the motor for one turn at the joint gives $\omega_m=G\omega$.
+\par\medskip
+Assume an ideal gear. Equal power on the two shafts gives
+\eqn{\tau_m\omega_m=\tau\omega,\quad \tau=G\tau_m.}
+The same ratio applies in static torque balance by virtual work.}
+}{Metal gearmotor with encoder, SparkFun Electronics, CC BY-NC-SA 3.0. The image shows the assembly. All numbers in this chapter describe invented drives.}
+% 8
+\slide{A spinning motor spends part of its voltage}{
+For a permanent magnet motor, current produces torque and shaft motion induces a voltage opposing the supply.
+\eqn{\tau_m=K_t i,\qquad V=Ri+L\dot i+K_e\omega_m.}
+The two constants have the same numerical value in coherent SI units here. We choose $K_t=0.010$ N\,m/A and $K_e=0.010$ V\,s/rad.
+\sepv
+Let $R=4\,\Omega$. Give the current loop enough time to settle inside each interval, neglect $L\dot i$ and take the resulting current as constant. The supply ceiling is 1.6 V and the current limit is 0.20 A.
+}{This optimistic approximation gives the motor an instant response to pause. It also omits rotor inertia, losses in the gear and the dynamics of the source.}
+% 9
+\slide{Three ceilings on the accepted current}{
+Write $r_k$ in mN\,m. Multiplying $0.010$ N\,m/A by 1000 gives $10$ mN\,m/A. At joint speed $\omega\ge0$ the three candidates are
+\eqn{i_r=\frac{r_k}{10G},\quad i_{\max}=0.20,\quad i_V=\frac{1.6-0.010G\omega}{4}.}
+\eqn{i=\min\{i_r,i_{\max},\max(0,i_V)\},\qquad \tau=10Gi.}
+A request for $52\tq$ at rest needs 0.26 A at $G=20$ and 0.13 A at $G=40$. The first drive stops at $40\tq$. The second has room to spare.
+}{Only positive assistance and nonnegative speed are modeled. All cases stay below the motor's no-load speed. Reverse drive and regeneration need a different electrical model.}
+% 10
+\slide{Two gearboxes at different speeds}{
+\fig{
+\foreach \j in {0,20,...,80}{\draw[faint](0,.04*\j)--++(11,0);\node[left]at(0,.04*\j){\j};}
+\foreach \j in {0,1,...,4}{\draw[faint](2.75*\j,0)--++(0,3.2);\node[below]at(2.75*\j,0){\j};}
+\draw[blue,line width=1.6pt](0,3.2)--(5.5,3.2)--(11,0);
+\draw[red,line width=1.6pt](0,1.6)--(11,1.6);
+\node[blue,above]at(3.3,3.2){M40};\node[red,above]at(3.3,1.6){M20};
+\node[above left]at(0,3.3){mN\,m};\node[below left]at(10.5,-.36){Joint speed (rad/s)};
+\draw[dashed,gray](8.25,0)--(8.25,1.6);\fill[ink](8.25,1.6)circle(2pt);}
+M40 can supply $80\tq$ until the joint reaches 2 rad/s. It then loses $40\tq$ for each additional rad/s. At 3 rad/s both drives can supply 40.
+}{These are upper envelopes. The drive delivers less if the request is smaller. M20 reaches its own voltage corner at 4 rad/s.}
+% 11
+\slide{A motionless motor can still get warm}{
+Hold $40\tq$ for 200 ms. At zero speed both shafts do zero mechanical work. Multiplying the electrical equation by current gives, with inductance neglected,
+\eqn{Vi=Ri^2+\tau_m\omega_m.}
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Drive & Current & Copper loss & Heat in 0.20 s\\\midrule
+M20 &0.20 A&0.16 W&32 mJ\\
+M40 &0.10 A&0.04 W&8 mJ\\\bottomrule
+\end{tabular}\end{center}
+Neither temperature nor a continuous operating rating follows from this short energy calculation. We would need the thermal path and the duty cycle.
+}{In the release case a pause follows this hold. We count copper heating within the 400 ms window only.}
+% 12
+\slide{The price a moving person might notice}{
+A rotor with inertia $J_m$ spinning at $G\omega$ stores kinetic energy
+\eqn{\tfrac12 J_m(G\omega)^2=\tfrac12(G^2J_m)\omega^2.}
+Viewed at the joint, doubling the reduction multiplies the rotor's apparent inertia by four. A drive that helps at rest may resist an abrupt change of direction.
+\sepv
+Our fixture ignores this term. Its prescribed starts and stops have discontinuous velocities. Including rotor inertia would require a motion with resolved acceleration or an impulse model.
+}{A zero-current command in our table removes electromagnetic torque. Reflected inertia and gear friction can still matter when a person moves a physical mechanism.}
+\topic{Pressure, posture and moment arm}
+% 13
+\slide{Air has a state of its own}{
+\begin{minipage}[c]{.34\linewidth}\photo{cylinder.jpg}\end{minipage}\hfill
+\begin{minipage}[c]{.60\linewidth}
+The two ports on this double-acting cylinder lead to opposite sides of a piston. Follow one hose back to its valve. Between that valve and the piston sits a volume of gas.
+\sepv
+Changing a valve command can start a flow. How quickly the pressure changes depends on that volume, the flow and the motion of the piston.
+\sepv
+We will replace this complicated process with a measured quantity one could ask for in a test, the time to close half a pressure gap.
+\end{minipage}
+}{Type DV double-acting cylinder. Photo by Festo (Unternehmen), CC BY-SA 4.0. We model a single effective chamber with the opposite side at atmospheric pressure.}
+% 14
+\slide{Convert chamber pressure to rod force}{
+Pressure is force per area. Take $p$ relative to the surrounding atmosphere. The effective area is $A=20$ mm$^2$ and the ideal rod force is
+\eqn{F=pA=\frac{p_{\rm kPa} A_{\rm mm^2}}{1000}\ \mathrm{N}.}
+At 100 kPa gauge the force is 2 N. The model caps the pressure target at 160 kPa, so the largest settled force is 3.2 N.
+\sepv
+With two active chambers we would need both gauge pressures and both areas. On the rod side the rod occupies part of the piston face. Seal friction would also enter the force balance.
+}{One kPa is 1000 N/m$^2$. One square millimetre is $10^{-6}$ m$^2$. The pressure ceiling belongs to this simulation only.}
+% 15
+\slide{A sliding pin changes the leverage}{
+\fig{
+\foreach \a/\z in {15/0,65/6.6}{
+\begin{scope}[shift={(\z,0)},scale=.86]
+\pgfmathsetmacro{\xx}{3.35*cos(\a)}\pgfmathsetmacro{\yy}{3.35*sin(\a)}
+\draw[gray,dashed](0,0)--(4.5,0);\draw[faint](.35,\yy-.15)rectangle(4.2,\yy+.15);
+\draw[blue,line width=2pt](0,0)--(\xx,\yy);
+\draw[ink,fill=white](0,0)circle(.12);
+\draw[gray,dashed](\xx,\yy)--(\xx,-.55);
+\fill[ink](\xx,\yy)circle(.09);
+\draw[red,->,very thick](\xx,\yy)--++(0,1.03)node[right]{$F$};
+\draw[blue,<->](0,-.43)--(\xx,-.43)node[midway,below]{$r$};
+\node[gray,right]at(4.25,\yy){slot};
+\node[blue,left]at(.1,.65){$\a\dg$};
+\end{scope}}
+}
+The pin slides freely in a horizontal slot on a vertically guided carriage. The force is vertical. The horizontal reach $r$ shrinks as the arm rises.
+}{Both pins are 20 mm from the hinge. The ideal slot exerts no horizontal force on the pin.}
+% 16
+\slide{Why a derivative is a moment arm}{
+Let $y$ be vertical travel of the carriage. In an ideal transmission the work through a small compatible displacement is the same at both ends.
+\eqn{F\,dy=\tau\,d\theta,\qquad \tau=F\,\frac{dy}{d\theta}.}
+For our pin, $y=20\sin\theta$ mm. Differentiate with respect to \hl{radians} to get
+\eqn{r_{\rm eff}=20\cos\theta\ \mathrm{mm},\qquad
+\tau=0.4p_{\rm kPa}\cos\theta\ \mathrm{mN\,m}.}
+The derivative agrees with the perpendicular distance in the drawing. It also gives the speed relation $\dot y=r_{\rm eff}\dot\theta$.
+}{If you measure a length that decreases as the joint rises, keep its sign and define the associated force direction consistently.}
+% 17
+\slide{A measurement you could ask a CAD model for}{
+In a sketch, put the pin at radius 20 mm. Measure the slot height at $29\dg$ and $31\dg$. A ruler drawing at five times scale or the values below will do.
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Angle & $29\dg$ & $30\dg$ & $31\dg$\\\midrule
+Height (mm) &9.6962&10.0000&10.3008\\\bottomrule
+\end{tabular}\end{center}
+\eqn{r_{\rm eff}(30\dg)\simeq\frac{10.3008-9.6962}{2\pi/180}=17.32\ \mathrm{mm}.}
+Check the sketch against $20\cos30\dg$. A value near 0.3023 means you have a slope in millimetres per degree.
+}{A CAD measurement can check this kinematic relation. If a strap slides or an anchor deforms under load, the measured path can change.}
+% 18
+\slide{A constant force can lose its leverage}{
+\fig{
+\foreach \a in {0,15,...,90}{\draw[faint](.12*\a,0)--++(0,3.2);\node[below]at(.12*\a,0){$\a\dg$};}
+\foreach \v in {0,16,...,64}{\draw[faint](0,.05*\v)--++(10.8,0);\node[left]at(0,.05*\v){\v};}
+\draw[blue,very thick,domain=0:90,samples=60] plot ({.12*\x},{3.2*cos(\x)});
+\draw[red,dashed](0,2.4)--(10.8,2.4);\node[red,above]at(9,2.4){48 requested};
+\fill[blue](7.2,1.6)circle(2.2pt);\node[blue,right,fill=white,inner sep=1pt]at(7.65,1.78){32 available};
+\node[above right]at(0,3.3){Torque ceiling (mN\,m)};}
+The ceiling is $64\cos\theta$. At vertical the force passes through the hinge. No finite pressure can produce lifting torque there.
+}{The replay stops at $80\dg$. We assume enough carriage stroke. The graph continues to the limiting pose.}
+
+\topic{From a target to an output}
+% 19
+\slide{Make a target at the start of each interval}{
+At the start of interval $k$, read angle $\theta_k$ and the gated request $r_k$. Solve the static equation for a pressure target $p_c$ in kPa.
+\eqn{p_c=\min\left(160,\frac{r_k}{0.4\cos\theta_k}\right).}
+Keep this target for 50 ms even as the hinge moves. At $0\dg$, a request of $40\tq$ asks for 100 kPa. At $60\dg$ it asks for 200 kPa. The regulator accepts 160.
+\sepv
+Before the run, let the chamber settle to the capped target for the first load at the starting pose. Even a pause at time zero leaves that initial pressure in place.
+}{This gives air an initial preload and gives the motor an ideal current loop. Neither the energy nor the time to prepare the test is included.}
+% 20
+\slide{A pressure gap halves every 50 milliseconds}{
+Suppose pressure approaches a fixed target at a rate proportional to the remaining gap. With $h=50\ms$ let $s$ be elapsed time divided by $h$.
+\eqn{\frac{dp}{ds}=(\ln2)(p_c-p),\qquad
+p(s)=p_c+(p_0-p_c)2^{-s}.}
+At the end of the interval,
+\eqn{p_1=\tfrac12(p_0+p_c),\qquad \tau_1=0.4p_1\cos\theta_{k+1}.}
+Carry $p_1$ forward. The endpoint uses the new pose and the existing chamber state. It is evaluated just before the next request.
+}{A fixed half-time is a teaching assumption. Test it at several strokes and in both directions of flow before trusting it.}
+% 21
+\slide{The load changes at a fixed angle}{
+\fig{\plotgrid{Torque (mN\,m)}
+\draw[red,thick](0,1.6)--(5.6,1.6)--(5.6,3.2)--(11.2,3.2);
+\draw[blue,very thick](0,1.6)--(5.6,1.6);
+\draw[blue,very thick,domain=0:4,samples=45]plot({5.6+1.4*\x},{3.2-1.6*pow(2,-\x)});
+\foreach \i in {1,2,3,4}{\fill[blue]({5.6+1.4*\i},{3.2-1.6*pow(2,-\i)})circle(2pt);}
+\node[red,above]at(8.4,3.2){Request};\node[blue,fill=white,inner sep=1pt]at(8.6,1.37){Air output};}
+At $0\dg$ the pressure starts at 50 kPa and the new target is 100. The next four pressures are 75, 87.5, 93.75 and 96.875. The fixture still supplies $10\tq$ at 250 ms.
+}{The angle is fixed throughout. Mechanical work at the hinge is zero for every plan. A work-only report misses the entire event.}
+% 22
+\slide{During a lift the moment arm changes too}{
+Use interval 4 of \emph{lift}. At 200 ms the arm is at $20\dg$, pressure is 71.538 kPa and demand rises to $36\tq$. The arm will reach $25\dg$.
+\eqn{p_c=\frac{36}{0.4\cos20\dg}=95.776,\qquad
+p_1=(71.538+95.776)/2=83.657.}
+\eqn{\tau_1=0.4(83.657)\cos25\dg=30.328\tq.}
+The fixture supplies the remaining $5.672\tq$ at the endpoint. At the start of the very same interval the drive gave only 26.890, leaving a gap of 9.110.
+}{One endpoint test can pass a drive whose instantaneous error was larger. A continuous requirement would need its own check.}
+% 23
+\slide{A pause changes the command first}{
+At the horizontal pose, hold $40\tq$ until 200 ms. Pause there and leave the fixture responsible for the pose. This is the \emph{release} run.
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Time (ms) &200$^+$&250&300&350&400\\\midrule
+Gate request &0&0&0&0&0\\
+Ideal motor torque &0&0&0&0&0\\
+Air torque &40&20&10&5&2.5\\
+Fixture with air &0&20&30&35&37.5\\\bottomrule
+\end{tabular}\end{center}
+Mara could ask for an end to new commands, a reduction in contact force or continued support at the same height. Each requires a different observation.
+}{Here all torques are in mN\,m. Pressure is continuous. The ideal motor current can jump. Both statements describe this model.}
+% 24
+\slide{A work balance during the handoff}{
+The \emph{handoff} run follows the same path and load as \emph{lift}. At $200\ms$ the request goes to zero. The fixture continues moving.
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+Drive & $W_a$ (mJ) & $W_f$ (mJ) & Sum (mJ)\\\midrule
+Disconnected &0&22.340&22.340\\
+M40 &9.774&12.566&22.340\\
+Air &12.658&9.682&22.340\\\bottomrule
+\end{tabular}\end{center}
+M40 supplies $28(20\pi/180)$ mJ before the pause. Air continues to lift afterward. A score that rewards less work by the fixture would favor the drive that kept pushing.
+}{The next slide gives the optional integration behind the air column. Keep the work balance and the interruption test on different lines of your report.}
+% 25
+\slide{Optional \quad Integrating a changing force}{
+For one interval set $\delta=\theta_{k+1}-\theta_k$ in radians, $a(s)=\theta_k+s\delta$ and $b=\ln 2$. Substitute the pressure response into $W_a=\int\tau\,d\theta$.
+\eqn{W_a=0.4\delta\int_0^1[p_c+(p_0-p_c)e^{-bs}]\cos a(s)\,ds.}
+The constant part contributes $0.4p_c[\sin a(1)-\sin a(0)]$. For the varying part multiply $0.4\delta(p_0-p_c)$ by $J(1)-J(0)$, where
+\eqn{J(s)=\frac{e^{-bs}[-b\cos a(s)+\delta\sin a(s)]}{b^2+\delta^2}.}
+Differentiate $J$ to check it. If $\delta=0$, the interval does zero mechanical work.
+}{A numerical integral with smaller and smaller steps provides an independent check. Multiplying the final torque by the angle change misses the history.}
+\topic{A public decision}
+% 26
+\slide{Choose an observation for each promise}{
+\rowx{Assistance}{For each active interval compare the load with the delivered torque at the end, just before the next boundary. Require the largest absolute gap $E$ to be at most $6\tq$.}
+\rowx{Interruption}{After a pause allow no further positive request. Check delivered torque 100 ms later. Require $R_{100}\le5\tq$. Keep the external load in the model.}
+\rowx{Accounting}{Report drive and fixture work over the full run, including any interval after interruption. Report motor copper heat separately.}
+If pause occurs at the start, there are no active intervals. Leave $E$ blank. A missing observation is different from a measured zero.
+}{These are classroom criteria. They do not bound every instant of interaction, temperature or the consequences of losing support.}
+% 27
+\slide{Six rehearsals for the builder}{
+\begin{center}\begin{tabular}{@{}lrrrrrl@{}}\toprule
+Run & Start & Step & Moves & First load & Last load & Pause\\\midrule
+shelf &$0\dg$&0&0&20&40&---\\
+lift &$0\dg$&5&8&28&36&---\\
+full &$0\dg$&5&4&52&52&---\\
+reach &$30\dg$&5&6&30&38&---\\
+release &$0\dg$&0&0&40&40&4\\
+handoff &$0\dg$&5&8&28&36&4\\\bottomrule
+\end{tabular}\end{center}
+Move through the listed number of steps first, then hold position. Each step is in degrees per 50 ms. The load changes at the start of interval 4. A pause index names the first interval with a zero request.
+}{Give the builder Brief.md and practice.csv. On paper, use the report on lab page 4. Predict which drive will pass before opening the replay.}
+% 28
+\slide{Two measurements for the same pressure log}{
+In \emph{reach}, interval 5 starts with $123.787\kp$ at $55\dg$. The target for $38\tq$ would be about $165.6\kp$. The accepted target is 160.
+\eqn{p_1=141.8935\kp,\qquad \tau_1=0.4(141.8935)\cos60\dg=28.379\tq.}
+At that last pose the limiting output after a long wait is $32\tq$. Part of the shortfall comes from geometry, the rest from a pressure transient.
+\sepv
+A pressure measurement can tell those explanations apart if we also keep the joint angle and know the force law.
+}{Finish the public comparison on page 4 now. Then read the next two slides and sign before opening the second workload.}
+% 29
+\slide{One plan survives all six rehearsals}{
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Run & Disconnected & M20 & M40 & Air\\\midrule
+shelf &40&0&0&\hot{10}\\
+lift &36&0&0&5.672\\
+full &52&\hot{12}&0&2.062\\
+reach &38&0&0&\hot{9.621}\\
+release &40 / 0&0 / 0&0 / 0&0 / \hot{10}\\
+handoff &28 / 0&0 / 0&0 / 0&1.110 / \hot{6.195}\\\midrule
+Passes &0/6&5/6&6/6&2/6\\\bottomrule
+\end{tabular}\end{center}
+Entries give $E$ or $E/R_{100}$ in mN\,m. M40 had no occasion to run faster than 1.746 rad/s. Its first voltage corner lies at 2 rad/s.
+}{The largest public load and the highest public speed leave a region of the torque--speed curve untouched. Decide what the evidence lets you sign.}
+% 30
+\slide{Stop here and sign the claim}{
+Write down one plan for the next trial, a condition under which you would prefer a simpler design and a measurement that would make you withdraw your claim.
+\sepv
+On page 4 name the person or mechanism that carries the load when the correction ends. Leave that answer open if the intended product has no such mechanism yet.
+\sepv
+Now open \hl{Trial.pdf}. Keep the original plan for all six rows. Complete page 5 before reading the next slide. Label any subsequent change as a redesign.
+}{A simulated fixture has the authority to enforce a path. We have given no such authority or capability to a person.}
+
+\topic{After the trial}
+% 31
+\slide{A short, fast lift reverses the ranking}{
+In \emph{dash} the first two steps are $10\dg$ each, so $\omega=3.49066$ rad/s. At $G=40$ the motor already generates 1.3963 V of back emf.
+\eqn{i_V=\frac{1.6-1.39626}{4}=0.05094\ \mathrm{A},\qquad
+\tau\simeq20.374\tq.}
+\begin{center}\begin{tabular}{@{}lrrr@{}}\toprule
+At the second endpoint &M20&M40&Air\\\midrule
+Delivered (mN\,m)&40&20.374&45.453\\
+Shortfall from 48&8&27.626&2.547\\\bottomrule
+\end{tabular}\end{center}
+Air starts with 120 kPa and the pin is still close to horizontal. The larger gear suffers most from speed. M40 recovers its output once the arm stops.
+}{M20 stays at its current ceiling even after the motion ends. M40 can supply the full load at rest. Air has the smallest endpoint error on this run.}
+% 32
+\slide{How much could a different gearbox buy?}{
+With joint speed fixed at $3.49066$ rad/s, the voltage ceiling alone gives a concave function of $G$ in mN\,m.
+\eqn{\tau_V=10G\frac{1.6-0.01G\omega}{4}=4G-0.0872665G^2.}
+Its maximum is about $45.84\tq$. No ratio delivers all 48 at this speed. Our tolerance of 6 allows a smaller target of 42. Solving the quadratic inequality gives
+\eqn{\tau_V\ge42\quad\Longleftrightarrow\quad 16.288\lesssim G\lesssim29.549.}
+The current ceiling $2G$ must also reach 42. This requires $G\ge21$.
+}{This is a redesign after seeing the trial. Changing the tolerance to zero would change feasibility even with a continuously adjustable ratio.}
+% 33
+\slide{An interval of choices survives the old data}{
+The largest slow demand is 52 on \emph{full}. Delivering at least 46 needs $2G\ge46$. For $23\le G\le29$ the smallest voltage margin occurs at the fastest slow step, $5\dg$ in 50 ms, and still permits 0.20 A.
+\eqn{G\in\{23,24,25,26,27,28,29\}.}
+Try $G=24$. Its slow ceiling is 48 and its fast ceiling is 45.735 mN\,m. The largest slow shortfall is 4. The fast shortfall on \emph{dash} is 2.265.
+\sepv
+The other fast case requests 36. Every motor pause removes torque immediately in this model. All seven ratios pass the twelve known cases.
+}{We have used both workloads to design this revision. A fresh trial should probe a different speed, an uncertain load or the omitted dynamics.}
+% 34
+\slide{The same cylinder at a higher shelf}{
+In \emph{high} the arm is already at $60\dg$. The drive needs $48\tq$ at rest. Its moment arm is 10 mm, so the rod would have to push with 4.8 N.
+\eqn{p_{\rm needed}=\frac{4.8\times1000}{20}=240\kp,\quad
+\tau_{\rm available}=3.2(10)=32\tq.}
+Waiting longer cannot close this gap. A larger radius could help at this pose, but it also increases the carriage stroke and speed for a given path.
+\sepv
+At the same pose a passive prop could carry a known static load. Specify how it clears the next movement before adopting it.
+}{This calculation compares simulated geometries. It offers no operating pressure recommendation for a physical cylinder.}
+% 35
+\slide{The fixture has to push back}{
+In \emph{unload} the load drops from 48 to $12\tq$ at $20\dg$. The chamber is at 122.637 kPa. A new target of 31.925 kPa brings it to about 77.281 kPa after one interval.
+\eqn{\tau_1=0.4(77.281)\cos25\dg=28.016\tq.}
+The fixture must oppose the remaining excess. Over the whole run,
+\eqn{W_f=20.944-24.303=-3.359\mj.}
+A controller reporting only the motion would have missed this reversal of effort. The energy goes into the ideal fixture. Its eventual destination is outside the model.
+}{The sign of net work summarizes the run. To locate the reversal keep the interval record. No energy recovery is credited.}
+% 36
+\slide{An immediate pause and an empty bench}{
+\rowx{Early}{The chamber starts with 100 kPa. A pause at time zero blocks every new request. At 100 ms the pressure is 25 kPa and the angle is $10\dg$. The drive still gives $10\cos10\dg=9.848\tq$.}
+\rowx{Quiet}{At zero load and zero motion the disconnected drive passes. Adding a motor can only be justified by a broader task.}
+\rowx{Rush}{A $36\tq$ load during the fast motion is within M20's current limit. M40 still has only $20.374\tq$ available while moving.}
+}{The same zero command can describe different physical states. Ask what happened just before the clock started.}
+% 37
+\slide{A handoff Mara could challenge}{
+I would keep M24 as a candidate for another simulation. I would ask for measured output during a reversal and a check of the force required to move the joint with the drive disabled.
+\sepv
+The virtual fixture quietly accepted responsibility for the load. On a real arm the load could transfer to a support, a caregiver or Mara herself. The torque table cannot tell us which transfer she intended.
+\sepv
+For Chapter 19 bring the pause time, gate request, delivered torque and the signed fixture contribution. Add one sentence about what should happen if the intended support is absent.
+}{Next comes Human--Machine Agency. Keep the original decision and its first counterexample beside any revised design.}
+\end{document}

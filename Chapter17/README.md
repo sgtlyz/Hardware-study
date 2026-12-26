@@ -54,6 +54,6 @@ The two photographs show the object in the story and a historical control mechan
 - Slide 1 reuses [Mug, American, 1800–1830](https://www.metmuseum.org/art/collection/search/5291), The Metropolitan Museum of Art, Gift of Robert Macauley Jackson, 1920, 20.109.8. Public domain. The file is in [Chapter 5](../Chapter05/mug.jpg).
 - Slide 4 uses [Boulton and Watt centrifugal governor](https://commons.wikimedia.org/wiki/File:Boulton_and_Watt_centrifugal_governor-MJ.jpg) by Dr. Mirko Junge, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The [local preview](governor.png) is resized and converted to PNG.
 
-Use the [reading guide](../Readings.md#17--feedback-and-control) for the governor, proportional and integral control, discrete stability and the optional Lyapunov proof. Take a record of requested and applied torque to Chapter 18, *Actuation and Physical Interaction*.
+Use the [reading guide](../Readings.md#17--feedback-and-control) for the governor, proportional and integral control, discrete stability and the optional Lyapunov proof. Take a record of requested and applied torque to [Chapter 18 · Actuation and Physical Interaction](../Chapter18/README.md).
 
 [Chapter 16](../Chapter16/README.md) · [Lecture source](Feedback.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)
