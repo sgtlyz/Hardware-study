@@ -1,0 +1,8 @@
+case,load_mNm,half_ms,restart,repeat,isolate,resume,drop
+original,10,50,6,0,0,-,-
+press,10,50,6,1,0,-,-
+cut,10,50,6,0,1,-,-
+joint,10,50,6,1,1,-,-
+return,10,50,6,0,0,10,-
+silent,0,50,6,0,0,-,-
+gap,10,50,6,1,0,-,7

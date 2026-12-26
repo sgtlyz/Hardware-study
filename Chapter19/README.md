@@ -54,4 +54,6 @@ The [reading guide](../Readings.md#19--humanmachine-agency) pairs MIT's human su
 
 All three photographs are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The lecture scales the previews to fit.
 
+Keep the signed restart prediction for [Chapter 20 · Failure as a Source of Knowledge](../Chapter20/README.md). A second unit has come back with the same symptom.
+
 [Previous chapter](../Chapter18/README.md) · [Lecture source](Agency.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)

@@ -145,9 +145,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 24 and 30–34.** Nancy Leveson and John Thomas, [STPA Handbook, identifying unsafe control actions](https://psas.mit.edu/get_file.php?name=STPA_handbook.pdf#page=36). Keep the context of a control action beside its value. Compare providing assistance during a pause, withholding it after a new grant, applying it too early and continuing it too long. Give one situation in which withdrawing assistance creates a different problem.
 - **Studio IV review.** Kevin Lynch and Frank Park, [Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion and force objectives. Return to the fixture in Chapter 18 and decide which objective would let you identify the transfer of load, then state what an angle-only test could miss.
 
+## 20 · Failure as a Source of Knowledge
+
+- **Slides 2–6.** [MIT 6.033, Computer System Engineering, lecture 14](https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-8/lecture-14-outline/). Take the lecture's distinction between a fault, a bad internal state and a service failure to the drive. Move the boundary from the gate to the final writer. A functioning component can now sit inside a failed service.
+- **Slides 7–8.** The Hubble Space Telescope Optical Systems Board of Investigation, [The Hubble Space Telescope Optical Systems Failure Report](https://ntrs.nasa.gov/citations/19910003124), NASA-TM-103443, November 1990. Start with the summary. Trace the dependence of fabrication and verification on one null corrector. Name the evidence the team discounted. Pair that evidence with a gate log and an independent record at the drive. The optical case concerns a physical reference error. Our exercise also allows a second path to issue a command.
+- **Slides 13–20.** [NIST/SEMATECH e-Handbook of Statistical Methods, §5.3.3.3.1, Two-level full factorial designs](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm). Use the two-factor design to expose masking. Read each difference while holding the other switch fixed. The exercise uses binary outcomes in a deterministic model. Estimating failure probabilities or experimental uncertainty would require a sampling plan.
+- **Slides 21–26.** Return to [Chapter 11, Identification and Observability](Chapter11/README.md). There the unknown was a property of a mechanism. Here it is a pair of hidden faults. Explain why a perfectly precise trace from a single experiment can leave either problem unresolved. Compare the two independent records you would keep if you had to discard everything else.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 20–27.
+These are starting points for Chapters 21–27.
 
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.
 - **VI · Independent creation.** Use the [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) and the [Agent Skills specification](https://agentskills.io/specification) to separate a repeatable review procedure from the permissions a tool actually receives. Check current versions when implementing.

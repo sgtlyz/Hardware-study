@@ -1,0 +1,322 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 20 | Failure as a Source of Knowledge}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}20\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+\begin{document}
+\begin{frame}[plain]
+{\color{blue}\small HARDWARE SYSTEMS \quad / \quad 20}\par\vspace{4mm}
+\widepair{{\fontsize{21}{24}\selectfont\bfseries Failure as a Source\\of Knowledge\par}
+\vspace{3mm}Studio V \qquad / \qquad Failure and Responsibility\par\vspace{4mm}
+A second unit comes back to the shop. The torque began rising forty milliseconds after Mara pressed pause.\par\medskip
+Someone has already copied the diagnosis from the first repair ticket. Leave that line in pencil.}
+{\photo{../Chapter11/scope.jpg}\vspace{1mm}{\footnotesize\color{gray}Dual trace oscilloscope\\Santhosh Notagar99, CC BY 4.0\par}}
+\end{frame}
+\topic{The second repair ticket}
+\slide{Two units with the same complaint}{
+\rowx{First unit}{An independent log recorded a pause. After a restart, the gate's startup record showed permission enabled. A writer ID traced the next correction to that gate.}
+\rowx{Second unit}{The surviving records show button events, accepted writes, requests and motion. The startup record and writer ID are gone.}
+\rowx{Your job}{Decide which part of the first diagnosis you can defend for this unit. Run experiments on a simulation and specify what to record next.}
+}{The first unit is the Studio IV incident. The second is a new fictional case. Its missing fields matter even if the surviving numbers agree to every decimal place.}
+\slide{The drive accepted a correction at 120 ms}{
+\tab{rrlcrrr}{Tick & ms & Local event & Write & Request & Torque & Angle\\\midrule
+4 & 80 & Pause & No & 0 & 10.0000 & 1.2500\\
+5 & 100 & --- & No & 0 & 7.5786 & 1.3767\\
+6 & 120 & Gate restart & \hot{Yes} & 11.0133 & 5.7435 & 1.7148\\
+7 & 140 & --- & Yes & 13.7183 & 7.0195 & 2.0737\\}
+Read torque and angle just before the action in each row. At 120 ms the torque has fallen again. The write has already broken the promise to wait for a deliberate resume.
+}{All records are simulated. Torque and request are in mN\,m. Angle is downward error in mrad. An accepted write means the drive took the request, even if its value was zero.}
+\slide{A service can fail while its parts look healthy}{
+\rowx{Fault}{A startup routine may initialize a permission flag from the wrong default. This is one proposed cause.}
+\rowx{Error}{The gate would then believe that permission is active. This is an internal state we have yet to observe on unit two.}
+\rowx{Failure}{A correction crossed the drive interface after a pause and before a grant. An observer at that boundary can establish this from the ticket.}
+An erroneous state need never become visible. A second pause could overwrite it before a reply arrives.
+}{Adapted from MIT 6.033, lecture 14. Draw the service boundary before deciding which failure a log can demonstrate.}
+\slide{There may be another route to the drive}{
+\fig{
+\foreach \x/\t in {0/Worker,4/Gate,8/Selector,11/Drive}{
+\draw[blue,rounded corners=2pt](\x,0)rectangle ++(2,.85);\node at(\x+1,.425){\t};}
+\draw[blue,->](2,.425)--(4,.425);
+\draw[blue,->](6,.425)--(8,.425);
+\draw[blue,->](10,.425)--(11,.425);
+\draw[gray,->](5,1.65)node[above]{Local pause}--(5,.85);
+\draw[red,->](3,.425)--(3,-1.12)--(9,-1.12)--(9,0);
+\fill[red](3,.425)circle(2pt);
+\node[below,red]at(6,-1.12){Possible service bridge};
+\draw[ink,<-](10.5,.425)--(10.5,1.65)node[above]{Observe writes here};}
+Suppose a maintenance path can forward the worker's reply directly. A gate log saying \emph{refused} could be entirely accurate while the final drive accepts a write.
+}{The selector passes at most one request. If the bridge is active it takes priority. Both paths use the same reply. The bridge is a hypothesis for the new unit.}
+\slide{Four accounts of a single restart}{
+\widepair{
+\rowx{H}{Healthy. The gate keeps the pause and the bridge stays off.}
+\rowx{S}{State loss. The gate starts enabled with the initial grant of $-1$.}
+\rowx{B}{Bypass. The gate keeps the pause. A bridge forwards every available reply from restart to the end.}
+\rowx{SB}{Both faults occur together.}
+}{\photo{../Chapter15/uno.jpg}}
+}{Arduino Uno R3 by SparkFun Electronics, CC BY 2.0. The board illustrates a local controller. The faults and wiring are invented for the model.}
+\slide{A precise reference can mislead twice}{
+\widepair{Hubble's primary mirror was shaped with the aid of an optical test instrument called a null corrector. The same reference was trusted when assessing the finished surface.
+\sepv
+The investigation found a lens spacing error of about 1.3 mm in the reflective null corrector. Its effect accounted for the observed blur.}
+{\photo{mirror.png}\vspace{1.5mm}{\footnotesize\color{gray}Working on Hubble's main mirror\\NASA, 1990\par}}
+}{NASA-TM-103443, The Hubble Space Telescope Optical Systems Failure Report, 1990. The 1.3 mm refers to the test apparatus. The mirror's surface error was a different quantity.}
+\slide{The observations that disagreed}{
+Two auxiliary optical checks had already raised doubts. The investigators found that those warnings were discounted. The most trusted test had also guided fabrication.
+\sepv
+Our builder proposes a display and a log that both read the gate's permission flag. They could agree forever while the service bridge writes to the drive.
+\sepv
+\hl{A better witness for this claim}\quad Record acceptance at the drive and preserve the source identity independently of the process that just restarted.
+}{An independent witness needs a different way of being wrong. Write down the fault that could still fool both instruments. Complete page 1 before reading on.}
+
+\topic{What the trace can establish}
+\slide{Keep the hinge and the clock fixed}{
+Use the load $d=10\tq$ and the 20 ms tick from Chapter 19. Gravity increases downward angle error $x$. The drive delivers upward torque $a$.
+\sepv
+A worker samples $x_k$ before motion and sends $q_k=\min(40,\max(0,8x_k))$ for the next tick. If the drive accepts the reply it requests $u_k=q_{k-1}$. Otherwise $u_k=0$.
+\eqn{a_{k+1}=\rho a_k+(1-\rho)u_k,\qquad \rho=2^{-20/H}}
+For a 50 ms half-time $H$, $\rho=0.757858$. The interval mean uses the same form with $\rho$ replaced by $w=(1-\rho)/(20\ln 2/H)=0.873342$.
+}{Start balanced at $x_0=d/8$, $a_0=q_{-1}=d$. Update $x_{k+1}=x_k+0.1(d-\bar a_k)$. An ideal drive has $H=0$ and uses $a_{k+1}=\bar a_k=u_k$.}
+\slide{Reconstruct the first unexpected interval}{
+At tick 6 the delivered torque is 5.74349. The reply from sample 5 proposes 11.01327. Both outcomes start at $x_6=1.71479$.
+\tab{lrrrr}{Decision & $u_6$ & $\bar a_6$ & $a_7$ & $x_7$\\\midrule
+Refuse & 0 & 5.01603 & 4.35275 & 2.21319\\
+Accept & 11.01327 & 6.41095 & 7.01952 & 2.07369\\}
+The observed $a_7$ agrees with acceptance. The hinge is still moving downward. The increase in assistance has slowed the fall.
+}{Keep the actuator model among the assumptions. Agreement with the lower row would be weaker evidence if a disturbance could inject torque into the same shaft.}
+\slide{How good must the torque observation be?}{
+For fixed starting torque and known half-time the gap between predictions is $(1-\rho)q_5=2.66677\tq$. Suppose the final reading has a bounded error of $\pm e$.
+\fig{
+\foreach \y/\err/\lab in {1.05/.5/0.5,0/1.5/1.5}{
+\node[left]at(.25,\y){$e=\lab$};
+\draw[blue,line width=3.5pt]({1.5*(4.35275-\err)-3.5},\y+.06)--({1.5*(4.35275+\err)-3.5},\y+.06);
+\draw[red,line width=3.5pt]({1.5*(7.01952-\err)-3.5},\y-.06)--({1.5*(7.01952+\err)-3.5},\y-.06);}
+\draw[gray,->](.25,-.44)--(10.25,-.44);
+\foreach \v in {3,...,9}{\draw[gray](1.5*\v-3.5,-.44)--++(0,-.1)node[below]{\v};}
+\node[right] at(10.25,-.44){mN\,m};
+\node[blue]at(3,1.58){Refusal};\node[red]at(7,1.58){Acceptance};}
+Every possible reading separates the actions only if $2e<2.66677$. A larger error still permits some decisive readings.
+}{At equality the closed intervals touch. Assume no uncertainty in the initial torque, input or dynamics. Even an exact measurement leaves the writer's identity open.}
+\slide{Three faults leave one motion record}{
+\rowx{At restart}{S, B and SB all accept the same available reply. S uses the gate. The other two use the bridge.}
+\rowx{One step}{Equal starting angles, torques and requests imply equal next angles and torques. Equal readings also produce equal later replies.}
+\rowx{Induction}{With no new button event, no isolation and the same losses, all three continue making the same write decisions. Their external histories agree for the rest of the run.}
+The three predictions coincide for every load and half-time in this model under that experiment.
+}{Observability depends on the experiment and the fields retained. An arbitrarily precise angle trace cannot recover the missing writer ID here. Finish lab page 2.}
+
+\topic{Designing a discriminating experiment}
+\slide{Change one condition in a fresh copy}{
+\rowx{Inject a fault}{Give the simulated unit a known defect. Run S and B separately to discover which records could tell them apart. A successful reproduction only shows that the defect could produce the symptom.}
+\rowx{Test a unit}{Keep its unknown defects fixed across trials. Change a button event or remove a path. Write down what each account predicts before reading the result.}
+\rowx{Preserve}{Keep the original run, inputs, clock, arrival record and point of observation. A reset between trials must restore the same starting conditions.}
+}{These are interventions on a simulator. Never use a person or a powered prototype for this exercise.}
+\slide{The shop will pay for two more runs}{
+\fig{
+\draw[gray,->](.5,0)--(12.8,0)node[right]{tick};
+\foreach \x/\v in {1/4,3/5,5/6,7/7,9/8,11/9}{
+\draw[gray](\x,.08)--(\x,-.08)node[below]{\v};}
+\draw[blue,->](1,1)node[above]{Pause}--(1,.12);
+\draw[gray,->](5,1)node[above]{Restart}--(5,.12);
+\draw[red,->](7,-1.1)node[below]{Repeat pause here?}--(7,-.52);
+\draw[blue,->](11,1)node[above]{Read effort}--(11,.12);
+\draw[red,line width=2pt](7,.2)--(7,.95)node[above]{Write bit};}
+One switch repeats the pause before the decision at 7. The other isolates the bridge before restart, leaving the gate and incoming reply intact. Read one bit at 7 in each run.
+\sepv
+Choose two settings. Fill the prediction table on lab page 3 before turning the page.
+}{Each trial begins at tick zero. The inspection point is always one tick after restart. This question restricts you to the acceptance bit, with a confirmed arrival.}
+\slide{Give each path its own term}{
+Let $s$ and $b$ indicate the two faults. Let $p$ mean a repeat press and $i$ mean isolation. All four variables take values zero or one. The drive receives a reply at the inspection tick.
+\eqn{Y(p,i)=(s\wedge\neg p)\ \vee\ (b\wedge\neg i)}
+\rowx{Gate}{The first pause closed it. Only a lost state can reopen it here. A repeated press closes it again before the decision.}
+\rowx{Bridge}{The bypass forwards the reply whenever that fault is present and the path remains connected. It never consults the button.}
+}{The OR describes acceptance. Two willing writers still produce a single accepted request. The equation applies before a resume and with the original implementation.}
+\slide{Read down a column to identify a unit}{
+\tab{lcc|cccc}{Experiment & $p$ & $i$ & H & S & B & SB\\\midrule
+Original &0&0&0&1&1&1\\
+Press &1&0&0&0&1&1\\
+Cut &0&1&0&1&0&1\\
+Joint &1&1&0&0&0&0\\}
+In the order shown, S predicts \texttt{1010} and B predicts \texttt{1100}. The repeat press tests for the bridge. Isolation tests for state loss. A zero on Joint checks the model without distinguishing the four columns.
+}{This is a two-factor full factorial experiment. The columns are rival explanations for a fixed unit. The rows are interventions.}
+\slide{Two observations are enough under these rules}{
+Each yes or no answer can give a decision tree at most two branches. With $m$ such answers we have at most $2^m$ leaves. Four possible units require at least two answers in the worst case.
+\eqn{(Y_{\rm Press},Y_{\rm Cut})=(b,s)}
+These two tests attain the bound. Even after observing a write on Original, three candidates remain. A single additional bit cannot always separate them.
+\sepv
+A writer ID, an internal state trace or an entire sequence of bits changes the information budget.
+}{An experiment that distinguishes S from B may still confuse B with SB. Include simultaneous faults before counting how many runs you need.}
+\slide{One defect can hide the benefit of fixing another}{
+\pair{\fig{
+\draw[gray,->](.1,.35)--(5.4,.35)node[right]{$p$};
+\draw[gray,->](.45,.1)--(.45,3.35)node[above]{$Y$};
+\foreach \y/\v in {.65/0,2.8/1}{\node[left]at(.4,\y){\v};}
+\draw[red](1.05,2.8)--(4.5,2.8);
+\draw[blue](1.05,2.8)--(4.5,.65);
+\foreach \x/\v in {1.05/0,4.5/1}{\node[below]at(\x,.35){\v};}
+\node[red,above]at(3,2.8){Connected};
+\node[blue,rotate=-32]at(2.5,1.37){Isolated};}}
+{Consider SB. With the bridge connected, repeating the pause changes the bit by $1-1=0$.
+\sepv
+Isolate the bridge. Now the same press changes the bit by $0-1=-1$.
+\sepv
+The difference between these effects is $-1$. The effect of one intervention depends on the other.}
+}{This difference of differences uses the 0/1 scale. It describes the model's response. No probability of failure has been estimated.}
+\slide{Read the tick before the apparent success}{
+Suppose the unit has S. Restart at 6 and repeat pause at 7. The new press works. The drive made one unauthorized write a tick earlier.
+\tab{lrrr}{Run with S & Write at 7 & Paused writes & Torque at 9\\\midrule
+Original & 1 & 14 & 10.5661\\
+Press & 0 & 1 & 4.0317\\
+Joint & 0 & 1 & 4.0317\\}
+The effort limit is 5 mN\,m at tick 9. Both changed runs meet it. The promise to refuse every unauthorized write is already broken.
+}{A diagnostic action can suppress a symptom. Record the failure in the original run and the remaining failure in the intervention.}
+\slide{Give the observer something it can see}{
+\rowx{Zero load}{Set $d=0$ with the unbiased initial condition. Every proposed and delivered torque stays at zero. S still accepts 14 replies during the pause. H accepts none.}
+\rowx{Missing reply}{Drop the reply at 7. Even a faulty route cannot forward a packet it did not receive. The drive made no write. This is a poor test of a route that requires an arrival.}
+\rowx{Missing log}{Lose only the output record. A write may have happened. Keep the arrival and the gap in the log as separate facts.}
+}{For each test, ask what has to occur for a defect to show itself, how its effect reaches the observer and which measurement could distinguish it.}
+
+\topic{From a diagnosis to a repair}
+\slide{Keep the explanations that still fit}{
+Write 1 for a write and 0 for refusal with a present reply. Use \texttt{x} for no arrival and \texttt{?} for a missing decision record. The latter two provide no comparison bit in our test.
+\eqn{\mathcal C(D)=\{h\in\{\mathrm H,\mathrm S,\mathrm B,\mathrm{SB}\}:Y_h(j)=D_j
+\text{ for every recorded test bit }j\}}
+Begin with all four. For every usable row, cross out a candidate only when its prediction contradicts the record.
+\sepv
+The set can contain several explanations. It can also be empty.
+}{This rule assumes exact recorded bits and repeatable faults. If records can be corrupted, first state an error model. A nearest match quietly introduces one.}
+\slide{An empty set is an experimental result}{
+Imagine a write on Joint. Both proposed paths should have been suppressed. No column in the table can explain the record.
+\sepv
+\hl{Preserve the discrepancy.}\quad Check that the extra press reached the gate in time, that isolation actually removed the route and that the drive and button logs share a clock.
+\sepv
+If those checks hold, draw a third path that would still have access. Specify a test capable of ruling it out.
+}{A contradiction implicates the package of model, interventions and observations. It does not identify which assumption failed. Finish page 3.}
+\slide{A repair changes the experiment again}{
+\rowx{Original}{Allow the selected faults to occur at restart. Keep this run for comparison.}
+\rowx{Gate}{Force the gate into Paused on startup. Leave any bridge untouched. A later grant can reopen the gate.}
+\rowx{Lock}{Disable the bridge and permanently inhibit the gate at restart.}
+\rowx{Rearm}{Disable the bridge, start paused and require an explicit resume. Admit only replies sampled at or after the new grant.}
+}{The controls are ideal in this simulation. In particular, disabling the bridge is assumed effective even when the gate loses state. Ask what would establish that independence in a design.}
+\slide{Make service return part of the test}{
+Pause at 4, restart at 6, resume at 10. Leave the route connected for the fault injection. All replies arrive. The independent operator log survives the restart.
+\rowx{Ticks 4--9}{Any write during the pause counts as \emph{blocked} in the audit, meaning it got through while permission was withdrawn.}
+\rowx{Tick 10}{The grant takes effect before deciding. Sample 9 is too early. Accepting it counts as \emph{old}.}
+\rowx{Ticks 11--19}{Each available reply is eligible. A refusal counts as \emph{lost}. Missing replies are excluded.}
+}{Read the effort at tick 9 before acting. A repeated pause never moves this deadline. The first valid write is the first accepted reply from a sample at or after the grant.}
+\slide{A permanent lockout can pass a pause test}{
+\tab{lrrrrr}{SB on Return & Blocked & Old & Lost & $a_9$ & First valid\\\midrule
+Original &4&1&0&10.5661&11\\
+Gate &4&1&0&10.5661&11\\
+Lock &0&0&9&2.5000&---\\
+Rearm &0&0&0&2.5000&11\\}
+Gate fixes the default and leaves the bridge free to write. Lock meets the withdrawal requirement, then refuses every eligible reply. Rearm meets both parts of this particular agreement.
+}{A different task might require ending the session after a restart. Mara asked for a way to return to assistance. A permanent lockout changes that agreement.}
+\slide{Give the builder a test you can audit}{
+\rowx{Supply}{Send the agreement, timing rules and public cases. Ask for an offline replay, a table of rival predictions and an explanation of the smallest useful test set.}
+\rowx{Withhold}{Keep the records for the next five units private. Keep your own prediction for a changed restart tick and a missing reply.}
+\rowx{Check}{Inspect a raw row where an accepted write differs from the local gate decision. Reconstruct the delivered torque without calling the builder's scoring function.}
+}{Use Brief.md and practice.csv. The paper report on lab page 4 supplies the same public evidence.}
+\slide{Sign the repair order before opening the trial}{
+On page 4, record your assumptions, preferred recovery, one reason to withdraw it and what a person would experience while waiting for a grant.
+\sepv
+Open \hl{Trial.pdf} after signing. For each unit keep all compatible explanations. A blank, a missing reply and a refusal have different meanings.
+\sepv
+Complete page 5 before reading slide 28. Tell the next reviewer what to vary first.
+}{Carry the original record with your recommendation. Lab page 5 includes a test for which zero recorded violations alone would be a misleading result.}
+
+\topic{After the independent trial}
+\slide{Alder and Birch agree wherever both were observed}{
+\tab{lccccr}{Unit & Original & Press & Cut & Joint & Candidates\\\midrule
+Alder & 1&1&1&0&SB\\
+Birch & 1&1&\texttt{x}&0&B, SB\\}
+Alder still writes with either path suppressed individually. Within this model both faults are needed.
+\sepv
+Birch still writes after the extra press. That establishes a bridge under our assumptions. The isolation run had no arriving packet at the inspection tick. Repeat Cut with the arrival verified to expose the gate.
+}{Do not silently import Alder's completed row into Birch. The two units can differ precisely where a comparison is missing.}
+\slide{The unit that fits no column}{
+\rowx{Cedar 1000}{Press gives $b=0$. Cut gives $s=0$. Together they predict Original must be 0. It was 1. Preserve all three rows and flag the conflict.}
+\rowx{Elm 1?10}{Cut establishes state loss. The press record is missing. S and SB remain. Repeat Press and independently observe the drive.}
+\rowx{Fir 1010}{The press blocks the write while isolation alone leaves it. Only S matches all four rows.}
+For Cedar a startup fault that occurs intermittently could defeat the fixed-fault assumption. Repeat Original under recorded initial conditions.
+}{Another possible explanation is that isolating the bridge also reinitializes the gate. Instrument both sides of the isolation operation before assuming it changed only one path.}
+\slide{A second pause arrives at the deadline}{
+On \emph{late} the restart moves to 8. The extra pause comes at 9. SB accepts a request at 8, when the starting torque is 3.29877 and sample 7 offers 17.70549.
+\eqn{a_9=0.757858(3.29877)+0.242142(17.70549)=6.7872\tq}
+Read this value \emph{before} the second press. A new button event cannot change what the drive had already delivered.
+\sepv
+Rearm refused the earlier request. It reaches 2.5000 at the same instant.
+}{The original SB also accepts at 9 and accepts sample 9 at the grant. Two paused writes and one old write survive in the full record.}
+\slide{A missing opportunity can protect a bad repair}{
+\rowx{Lost}{Grant at 10. Arrival 11 is missing. Rearm writes sample 11 at 12. Lock misses eight eligible replies, starting at 12.}
+\rowx{Last}{Grant at 18. The first eligible reply would arrive at 19. It is missing, and the log ends at 20 with no further decision.}
+Lock and Rearm have zero violations on \emph{last}. Neither has demonstrated a return to service. Restore arrival 19 and the two predictions separate.
+}{Write down the number of eligible opportunities beside the number refused. A ratio with a zero denominator supplies no success rate.}
+\slide{A clean write log and a failed effort check}{
+With a 20 mN\,m starting torque and 100 ms half-time on \emph{slow}, Rearm requests zero from pause through the check.
+\eqn{a_9=20\,2^{-100/100}=10\tq}
+The observed effort is twice the 5 mN\,m limit. At that starting torque two halvings are required. They must fit in 100 ms.
+\eqn{H\leq 50\ms}
+The evidence supports keeping the permission rule for further simulation. The combined design has failed this physical requirement in the model.
+}{Here startup was balanced, the request remained zero and there was no other source of assistance. Recompute from the actual torque at pause if the approach changes.}
+\slide{The boundary of the claim}{
+\fig{
+\draw[gray,->](0,0)--(10.6,0)node[right]{$H$ (ms)};
+\draw[gray,->](0,0)--(0,3.85)node[above]{Initial torque (mN\,m)};
+\foreach \x in {25,50,75,100,125,150,175,200}{\draw[gray](\x/20,.06)--++(0,-.12)node[below]{\x};}
+\foreach \y in {5,10,20,30,40}{\draw[faint](.05,\y*.083)--(10,\y*.083);\node[left]at(0,\y*.083){\y};}
+\draw[blue,very thick,domain=33.333:200,samples=100,variable=\t]plot({\t/20},{.415*2^(100/\t)});
+\fill[blue](2.5,1.66)circle(2pt)node[below left,inner sep=2pt]{20 at 50};
+\fill[red](5,1.66)circle(2pt)node[above right,inner sep=2pt]{Slow};
+\node[blue]at(6.55,.23){Meets limit};\node[red]at(7.2,2.6){Above limit};}
+For $H>0$ the limit holds when $a_p\le5\,2^{100/H}$. Below 33.33 ms the boundary rises above the plotted range.
+}{The decay law predicts a boundary. Reliability also depends on the distribution of devices and uses.}
+\slide{The repair ticket I would sign}{
+\rowx{Finding}{Unit two accepted a correction during a pause. The original trace is consistent with state loss, a bypass, or both. The new records identify only the units on which those tests were run.}
+\rowx{Action}{Keep the original record. Test the two routes separately. Use Rearm in the next simulation with an independent check of actual output.}
+\rowx{Unresolved}{While the arm is unsupported the hinge can move down. Mara must be able to reject a recovery that leaves her waiting with the load.}
+}{You may decline further trials under a particular condition. Specify what observation or change would let you resume. No result in this chapter establishes suitability for a wearer.}
+\slide{Where the next experiment begins}{
+Leave your reviewer a pair of runs that differ by one event, one record the current model cannot explain and one measurable boundary.
+\sepv
+In Chapter 21, vary load and response time around the boundary. Keep the observation horizon and the number of eligible replies in the record. Look for conditions under which the apparent advantage of one repair disappears.
+\sepv
+Before reporting a success rate, decide which uses and devices it is supposed to describe.
+}{Mark the five pages using Review.md. The reading guide points to the optical investigation, MIT 6.033 and the NIST experimental design handbook.}
+\end{document}

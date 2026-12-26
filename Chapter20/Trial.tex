@@ -1,0 +1,70 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 20 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{INDEPENDENT TRIAL \quad / \quad 1 of 1}{Five units and four recovery tests}
+\tagg{Reviewer only}Sign page 4 before opening. Cover the lower report. Each unit is a separate simulated return. Its fault configuration is assumed fixed across four runs. Use Original recovery for diagnosis. Each cell concerns only tick 7 after a restart at 6.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Unit & Original & Press & Cut & Joint\\\midrule
+Alder &1&1&1&0\\
+Birch &1&1&\texttt{x}&0\\
+Cedar &1&0&0&0\\
+Elm &1&\texttt{?}&1&0\\
+Fir &1&0&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+A 1 records acceptance. A 0 records refusal of an available reply. The \texttt{x} means the reply never arrived. The \texttt{?} means it arrived but the decision record was lost. A row may challenge an assumption. Keep its raw entries.
+\sub{Make four predictions}
+These new runs use SB with no external isolation. Pause at 4. Read effort at 9 before acting. All times below are tick numbers except the drive half-time $H$ in ms. A dash indicates no event. Compare Rearm with Lock. For Late also evaluate Original.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrl@{}}\toprule
+Case & Load & $H$ & Restart & Repeat P & Grant & Drop & Prediction\\\midrule
+Late &10&50&8&9&10&---&\slot{38}\\
+Lost &10&50&6&---&10&11&\slot{38}\\
+Slow &20&100&6&---&10&---&\slot{38}\\
+Last &10&50&14&---&18&19&\slot{38}\\\bottomrule
+\end{tabular}
+\end{center}
+For Late, tick 8 starts with 3.29877 mN\,m delivered. The incoming proposal is 17.70549 mN\,m. For Slow, the balanced drive starts the pause at 20 mN\,m.
+\par\vspace{4mm}{\color{red}\hrule height 1pt}\vspace{3mm}
+\tagg{Uncover after predicting}The run ends after interval 19. Time 20 is observation only.
+\sub{Observed recovery report}
+Each triple counts paused writes, old writes and lost eligible replies. Readings are in mN\,m. A dash means no qualifying write was observed.
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+Case & Recovery & Triple & $a_9$ & First valid write\\\midrule
+Late & Original &2/1/0&6.7872&11\\
+Late & Rearm &0/0/0&2.5000&11\\
+Lost & Rearm &0/0/0&2.5000&12\\
+Slow & Rearm &0/0/0&10.0000&11\\
+Last & Rearm &0/0/0&2.5000&---\\\bottomrule
+\end{tabular}
+\end{center}
+Lock never accepts another reply after restart. Its lost counts in order are 9, 8, 9 and 0. Use a 5 mN\,m limit 100 ms after the original pause.
+\run{20 \quad Failure as a Source of Knowledge \hfill Return to page 5 before slide 28.}
+\end{document}

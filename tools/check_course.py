@@ -1894,6 +1894,140 @@ def check_agency():
     print("Chapter 19 gate histories, torque integrals, printed trials and Studio IV incident OK.")
 
 
+def check_failure():
+    """Check the independent ticket records and every allowed restart position."""
+    import itertools
+    import runpy
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+
+    root = ROOT / "Chapter20"
+    src = root / "replay.py"
+    module = runpy.run_path(str(src))
+    read, run, match = (module[key] for key in ("read", "run", "compatible"))
+    models, repairs = ("H","S","B","SB"), ("original","gate","lock","rearm")
+    public, stress = read(root / "practice.csv"), read(root / "stress.csv")
+    docs = {n:(root/n).read_text(encoding="utf-8") for n in
+            ("Bench.html","practice.csv","Trial.tex","Lab.tex","Failure.tex","Review.md")}
+    require(docs["practice.csv"].strip() in docs["Bench.html"], "Chapter 20 public inputs")
+    require(all(n not in docs["Bench.html"] for n in ("Alder","Cedar","challenge.csv","stress.csv")),
+            "Chapter 20 hidden trial leaked")
+    require([c.name for c in public+stress] ==
+            "original press cut joint return silent gap late lost slow last".split(), "Chapter 20 cases")
+
+    # Independent signatures. Missing packets and missing decision records are
+    # distinct observations but provide no usable bit for this diagnostic.
+    codes = dict(zip(models, ("0000","1010","1100","1110")))
+    for m,code in codes.items():
+        require("".join(run(c,m).bit for c in public[:4]) == code == module["signature"](m),
+                "Chapter 20 predicted column")
+    for pattern in itertools.product("01x?",repeat=4):
+        expected = [m for m in models if all(v not in "01" or codes[m][i]==v
+                                              for i,v in enumerate(pattern))]
+        require(match("".join(pattern))==expected, "Chapter 20 evidence handling")
+    with (root / "challenge.csv").open(encoding="utf-8",newline="") as f:
+        rows = list(csv.reader(f))
+    require(rows[0] == ["unit","original","press","cut","joint"], "Trial header")
+    diagnoses = {"alder":["SB"],"birch":["B","SB"],"cedar":[],"elm":["S","SB"],"fir":["S"]}
+    require([r[0] for r in rows[1:]]==list(diagnoses), "Trial unit list")
+    for unit,*bits in rows[1:]:
+        code = "".join(bits)
+        require(match(code)==diagnoses[unit] and code in docs["Review.md"], "Independent diagnosis")
+        line = unit.title()+"&"+"&".join(bits)
+        plain = docs["Trial.tex"].replace("\\texttt{x}","x").replace("\\texttt{?}","?")
+        require(line in plain.replace(" ",""), "Mismatch with printed evidence")
+
+    # Predict each decision from time intervals without replaying the gate state machine.
+    def audit(c,model,repair):
+        z = run(c,model,repair)
+        r,g = c.restart,c.resume if c.resume>=0 else 20
+        forget = model in ("S","SB") and repair=="original"
+        bypass = model in ("B","SB") and not c.isolate and repair in ("original","gate")
+        x,a,q = c.load/8,c.load,c.load
+        counts = [0,0,0]
+        writes = []
+        require(len(z.rows)==20, "Fault replay duration")
+        for k,t in enumerate(z.rows):
+            here = k!=c.drop
+            improper = forget and r<=k<=g and (not c.repeat or k==r)
+            gate = here and (k<4 or improper or (k>g and repair!="lock"))
+            writer = "bridge" if here and bypass and k>=r else "gate" if gate else "-"
+            write = writer!="-"
+            if write:
+                writes.append(k)
+            flags = [write and 4<=k<g, write and k==g, not write and here and (k<4 or k>g)]
+            counts = [v+bad for v,bad in zip(counts,flags)]
+            violation = next((name for name,v in zip(("blocked","old","lost"),flags) if v),"-")
+            event = "P" if k==4 or c.repeat and k==r+1 else "R" if k==g else "boot" if k==r else "-"
+            require((t.k,t.event,t.present,t.gate,t.writer,t.violation)==(k,event,here,gate,writer,violation),
+                    f"Fault trace {c} {model} {repair} at {k}")
+            if k==9:
+                require(math.isclose(z.effort,a,abs_tol=1e-9), "Effort at original deadline")
+            u = q if write else 0
+            end = u+(a-u)*2**(-20/c.half) if c.half else u
+            impulse = 20*u+c.half*(a-end)/math.log(2)
+            x1 = x+(20*c.load-impulse)/200
+            require(all(math.isclose(v,w,abs_tol=1e-9) for v,w in
+                        zip((t.request,t.proposal,t.x,t.before,t.end,t.after),(u,q,x,a,x1,end))),
+                    "Chapter 20 impulse and delayed output")
+            q,x,a = min(40,max(0,8*x)),x1,end
+        bit = "x" if c.drop==r+1 else str(int(r+1 in writes))
+        first = next((k for k in writes if k>g),-1)
+        require(tuple(counts)==z[1:4] and first==z.first and bit==z.bit and
+                math.isclose(x,z.final,abs_tol=1e-9),"Chapter 20 outcomes")
+
+    for c,m,p in itertools.product(public+stress,models,repairs):
+        audit(c,m,p)
+    for r,press,cut,m,p in itertools.product(range(5,15),range(2),range(2),models,repairs):
+        g = max(10,r+2)
+        for d,h,grant,drop in [(10,0,-1,r),(20,50,g,g),(40,200,g,g+1),(13,1,18,r+1),(0,50,18,19)]:
+            audit(module["Case"]("grid",d,h,r,press,cut,grant,drop),m,p)
+
+    require(run(public[5],"S").blocked==14 and run(public[5],"S").final==0, "Zero writes")
+    require(run(public[6],"B").bit=="x", "Missing opportunity")
+    for m in ("S","B","SB"):
+        z = run(public[0],m)
+        require([round(z.rows[6].after,5),round(z.rows[6].end,5)]==[7.01952,2.07369],
+                "Original incident")
+        require([(t.request,t.x,t.before) for t in z.rows]==
+                [(t.request,t.x,t.before) for t in run(public[0],"S").rows], "Output equivalence")
+    for p in repairs:
+        z = run(public[4],"SB",p)
+        line = p.title()+"&"+"&".join(map(str,z[1:4]))+f"&{z.effort:.4f}&"+(
+            "---" if z.first<0 else str(z.first))
+        require(line in docs["Lab.tex"].replace(" ",""),"Printed public recovery record")
+    for c,p in [(stress[0],"original")]+[(case,"rearm") for case in stress]:
+        z = run(c,"SB",p)
+        line = c.name.title()+"&"+p.title()+"&"+"/".join(map(str,z[1:4]))+f"&{z.effort:.4f}&"
+        require(line+("---" if z.first<0 else str(z.first)) in docs["Trial.tex"].replace(" ",""),
+                "Printed recovery trial")
+    require([run(c,"SB","lock").lost for c in stress]==[9,8,9,0], "Lock denominators")
+    for h in (49,51):
+        z = run(stress[2]._replace(half=h),"SB","rearm")
+        require(f"{z.effort:.4f}" in docs["Review.md"],"Boundary examples")
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(src,tmp)
+        shutil.copy(root/"practice.csv",tmp)
+        cli = [sys.executable,"-B",str(Path(tmp)/"replay.py")]
+        out = subprocess.check_output(cli+["--case","press","--model","S","--trace"],text=True)
+        require("4.0317" in out and "alder" not in out,"Builder folder isolation")
+        require("none" in subprocess.check_output(cli+["--diagnose","1000"],text=True),"Empty diagnosis")
+        path = Path(tmp)/"test.csv"
+        header,line = docs["practice.csv"].splitlines(keepends=True)[:2]
+        for bad in ("",line+line,"1,10,50,6,0,0,-,-","a,0,5,4,0,0,-,-","a,0,5,15,0,0,-,-",
+                    "a,41,0,6,1,1,10,-","a,20,201,7,1,1,10,-","a,20,0,9,1,0,10,-",
+                    "a,10,1,7,2,0,-,-","a,10,1,5,1,0,19,0","a,0,1,6,0,0,-,0","a,0,1,6,1,1,-"):
+            path.write_text(header+bad,encoding="utf-8")
+            try:
+                read(path)
+            except ValueError:
+                continue
+            raise ValueError("Bad fault replay input accepted")
+    print("Chapter 20 full factorial tests, 256 evidence patterns, 3200 timing cases and printed records OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -1918,3 +2052,4 @@ if __name__ == "__main__":
     check_feedback()
     check_actuation()
     check_agency()
+    check_failure()
