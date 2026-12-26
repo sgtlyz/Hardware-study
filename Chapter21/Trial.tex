@@ -1,0 +1,69 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 21 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{INDEPENDENT TRIAL \quad / \quad 1 of 1}{The evening shift}
+\tagg{Reviewer only}Sign lab page 4 before opening. Cover the lower report. Keep the same acceptance rule, including equality at both limits. These three tests answer different questions.
+\sub{A \quad New use weights}
+The following are proportions per hundred, not counts of independent runs. Keep the immediate response law for this part. Transfer the four physical verdicts from lab page 4.
+\begin{center}\small
+\begin{tabular}{@{}rrrrcc@{}}\toprule
+Load & Base (ms) & Morning & Evening & Fast & Stock\\\midrule
+16&45&45&5&\slot{19}&\slot{19}\\
+16&55&5&45&\slot{19}&\slot{19}\\
+20&45&5&45&\slot{19}&\slot{19}\\
+20&55&45&5&\slot{19}&\slot{19}\\\bottomrule
+\end{tabular}
+\end{center}
+Evening winner and expected margin in percentage points\quad\slot{51}
+\sub{B \quad A separate observation ledger}
+Each design has 100 starts, five early returns and some missing verdicts. The ledger has no link to the four conditions above. Fast has fewer recorded failures. Write a criterion for when a success ranking would be forced by the data even with unknown outcomes.
+\blank
+\sub{C \quad Two clocks}
+Use load 20 and base time 50 ms. The gate requests zero immediately. The drive maintains balance for 10 ms before decay starts. Predict the direction of change in both outputs relative to immediate decay. Keep the check at 100 ms.
+\blank
+\par\vspace{3mm}{\color{red}\hrule height 1pt}\vspace{3mm}
+\tagg{Uncover after predicting}All observations below are synthetic.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Design & Starts & Early & Pass & Fail & Missing eligible verdicts\\\midrule
+Fast &100&5&85&1&9\\
+Stock &100&5&89&5&1\\\bottomrule
+\end{tabular}
+\end{center}
+For the delay test, use the following decay factors for the remaining 90 ms. If $r=2^{-90/H}$, delivered effort during the decay contributes $dH(1-r)/\ln 2$ in torque times ms. Use $\ln 2=0.693147$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Design & $H$ (ms) & $r$ & Effort at 100 ms & Travel at 100 ms\\\midrule
+Fast &40&0.210224&\slot{23}&\slot{23}\\
+Stock &50&0.287175&\slot{23}&\slot{23}\\
+Screened, $T=53$ &49.82&0.285883&\slot{23}&\slot{23}\\\bottomrule
+\end{tabular}
+\end{center}
+With immediate decay at $(20,50)$, Fast gives $(3.5355,5.2494)$ and Stock gives $(5.0000,4.5899)$ in mN\,m and mrad. Compare to the first two rows.
+\run{21 \quad Robustness and Reliability \hfill Return to page 5 before slide 28.}
+\end{document}

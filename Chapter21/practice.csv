@@ -1,0 +1,9 @@
+mix,load_mNm,base_ms,delay_ms,weight
+grid,16,45,0,1
+grid,16,55,0,1
+grid,20,45,0,1
+grid,20,55,0,1
+morning,16,45,0,45
+morning,16,55,0,5
+morning,20,45,0,5
+morning,20,55,0,45

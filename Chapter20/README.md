@@ -60,6 +60,6 @@ The [reading guide](../Readings.md#20--failure-as-a-source-of-knowledge) connect
 - Slide 6 uses [Arduino Uno – R3](https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg) by SparkFun Electronics, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [resized preview](../Chapter15/uno.jpg).
 - Slide 7 uses NASA's [Working on Hubble’s Main Mirror (1990)](https://science.nasa.gov/asset/hubble/working-on-hubbles-main-mirror-1990/), [256 px preview](mirror.png). The photograph shows the mirror. The spacing discrepancy was in a test instrument.
 
-Take your failure record, two nearby settings and one untested assumption into Chapter 21, *Robustness and Reliability*.
+Take your failure record, two nearby settings and one untested assumption into [Chapter 21 · Robustness and Reliability](../Chapter21/README.md).
 
 [Chapter 19](../Chapter19/README.md) · [Lecture source](Failure.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)

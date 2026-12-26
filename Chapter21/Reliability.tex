@@ -1,0 +1,338 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 21 | Robustness and Reliability}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}21\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+
+\newcommand{\mr}{\,\mathrm{mrad}}
+\begin{document}
+\begin{frame}[plain]
+{\color{blue}\small HARDWARE SYSTEMS \quad / \quad 21}\par\vspace{4mm}
+\widepair{{\fontsize{22}{25}\selectfont\bfseries Robustness and\\Reliability\par}
+\vspace{4mm}Studio V \qquad / \qquad Failure and Responsibility\par\vspace{4mm}
+Three parachutes open above the Arizona desert. The test article reaches the ground.\par\medskip
+An engineer can point to the landing. A second engineer wants a number for the chance of success on the next flight.}
+{\photo{orion.png}\vspace{1.5mm}{\footnotesize\color{gray}Orion test at Yuma, 2018\\Photograph by the U.S. Army\par}}
+\end{frame}
+\topic{One demand}
+\slide{The parachute that stayed closed}{
+In a different Orion drop test, engineers arranged for one of the three main parachutes to stay closed. The test article landed on the other two.
+\sepv
+\rowx{What it shows}{Under that particular combination of conditions the system could complete the descent with one main parachute unavailable.}
+\rowx{What it leaves open}{How often a parachute would fail to open in service, and how the system would fare under other conditions.}
+Counting the deliberately disabled parachute as a random failure would get the experiment backwards.
+}{The cover shows the later three-main test. See the NASA two-main test report and the U.S. Army account of the 2018 drop in the reading guide.}
+\slide{Mara still has the mug in her hand}{
+\widepair{The gate now remembers a pause. It stops making corrections. The remaining assistance fades.
+\sepv
+Mara has yet to reach the shelf. If help vanishes too quickly, the arm can drop before she has time to take the load. If it fades too slowly, the device keeps pushing after her request.
+\sepv
+We will judge the same 100 ms twice.}
+{\photo{../Chapter05/mug.jpg}\vspace{1mm}{\footnotesize\color{gray}American mug, 1800--1830\\The Metropolitan Museum of Art\par}}
+}{The mug supplies a task, not measured parameters. We simulate a hinge with no fixture and no human contribution. The angle describes the hinge.}
+\slide{Write the acceptance rule before choosing a design}{
+\rowx{Demand}{One uninterrupted pause lasting at least 100 ms, beginning with a balanced drive. Time zero is the local pause. No new write is allowed.}
+\rowx{Effort}{Delivered upward torque $A$ at 100 ms must be at most $5\tq$. This is the earlier check.}
+\rowx{Travel}{Downward travel $D$ from the pause to 100 ms must be at most $5\mr$. This is a new design proposal.}
+Both inequalities include equality. Either failure defeats this combined rule.
+}{The numerical limits are classroom choices. No usability study or biological limit supports them. Ask who would have to accept the tradeoff before using these criteria elsewhere.}
+\slide{Three claims that sound much alike}{
+\rowx{One case}{The unit completed this demand within both limits. Keep the response trace and the conditions.}
+\rowx{Robustness}{For every condition in a declared set, the design meets both limits. A single counterexample inside that set defeats the claim.}
+\rowx{Reliability}{A demand drawn from a specified pattern of use succeeds with a given probability. The frequencies and their source now matter.}
+A fourth claim is still waiting. Does this pair of limits capture what Mara wants when she presses pause?
+}{Here the service is a single demand. We make no inference about the lifetime of the mechanism. Complete lab page 1.}
+
+\topic{Two limits on the same motion}
+\slide{Start the clock at the button}{
+\widepair{
+Let $d$ be the constant downward load in mN\,m. The actuator initially delivers $a(0)=d$. After the request goes to zero, let the remaining effort halve every $H$ ms.
+\eqn{a(t)=d\,2^{-t/H}}
+The downward error $x$ is in mrad. With time in ms the chapter 17 viscous hinge gives
+\eqn{\dot x(t)=(d-a(t))/200.}}
+{\photo{../Chapter18/cylinder.jpg}}
+}{The first model assumes immediate onset, constant geometry and no inertia. Photograph of a Festo DV cylinder by Festo (Unternehmen), CC BY-SA 4.0. The decay law is synthetic.}
+\slide{The endpoint misses most of the support}{
+\fig{
+\foreach \v in {0,5,10,15,20}{\draw[faint](0,.135*\v)--(10,.135*\v);\node[left]at(0,.135*\v){\v};}
+\foreach \v in {0,20,...,100}{\node[below]at(.1*\v,0){\v};}
+\fill[cyan!32](0,2.7)--(10,2.7)--plot[domain=100:0,samples=80,variable=\t]({.1*\t},{2.7*2^(-\t/50)})--cycle;
+\draw[blue,very thick,domain=0:100,samples=80,variable=\t]plot({.1*\t},{2.7*2^(-\t/50)});
+\draw[gray](0,2.7)--(10,2.7)node[right]{Load};
+\node[blue]at(6.5,1.96){Unbalanced torque};
+\fill[red](10,.675)circle(2pt)node[right]{5 mN\,m};
+\node[right]at(10.29,-.26){ms};
+\node[above right]at(0,2.7){Torque (mN\,m)};}
+The shaded area divided by 200 gives downward travel. Treating the last reading as the torque throughout would predict $7.5\mr$. The true area gives much less.
+}{Simulated response for $d=20$ and $H=50$. Since $0\le a(t)\le d$, motion is downward or stationary throughout. Here the final displacement is also the peak.}
+\slide{Integrate the part of the load left over}{
+Let $W=100\ms$, $\lambda=\ln(2)/H$ and $b=\lambda W$. The mean delivered effort follows from the area under the decay curve.
+\eqn{\bar a=\frac{1}{W}\int_0^W d\,e^{-\lambda t}\,dt=d\,\frac{1-e^{-b}}{b}}
+The two tests now have closed forms.
+\eqn{A=d\,e^{-b},\qquad D=\frac{W}{200}(d-\bar a)}
+At $d=20$ and $H=50$, $b=2\ln 2$. The actuator still supplies 5 at the deadline, averages 10.8202 and allows 4.5899 mrad of travel.
+}{An interval average is essential for the motion. Its units are torque. Only the second expression converts the missing effort to an angle.}
+\slide{The two milliseconds from the last chapter}{
+\tab{rrrrl}{Half-time (ms) & $A$ (mN\,m) & $D$ (mrad) & & Verdict\\\midrule
+40 & 3.5355 & 5.2494 && Too much travel\\
+49 & 4.8605 & 4.6488 && Pass\\
+50 & 5.0000 & 4.5899 && Pass at the effort limit\\
+51 & 5.1378 & 4.5324 && Too much effort\\}
+Hold $d=20$ fixed. Making the drive faster cures the failure at 51 ms. Continue speeding it up and the motion fails instead.
+}{Use the unrounded results when comparing to a limit. A reported 5.00 could hide either side of the boundary.}
+\slide{Find both edges without scanning a grid}{
+For every positive time, increasing $H$ increases $2^{-t/H}$. The endpoint rises. The area left between load and assistance shrinks. This gives monotonicity for both tests.
+\rowx{Upper edge}{At $d=20$, $20\,2^{-100/H}\le 5$ requires two halvings. Hence $H\le 50\ms$.}
+\rowx{Lower edge}{At $H=43$, $D=5.0340$. At $44$, $D=4.9658$. Bisect this interval, keeping the failing low end and passing high end.}
+The unique travel boundary is about 43.495 ms. Any half-time between that root and 50 ms passes, including both ends.
+}{If $d\le5$ the effort limit is automatic here. The two-edge result above is for the stated load. Finish lab page 2.}
+\slide{The load changes the available window}{
+\fig{
+\foreach \y in {14,16,...,24}{\draw[faint](0,.32*\y-4.48)--(10,.32*\y-4.48);\node[left]at(0,.32*\y-4.48){\y};}
+\foreach \v in {35,40,...,60}{\node[below]at(.4*\v-14,0){\v};}
+\begin{scope}\clip(0,0)rectangle(10,3.2);
+\fill[cyan!26](0,0)--plot[domain=35:60,samples=160,variable=\t]({.4*\t-14},{.32*min(5*2^(100/\t),10/(1-(1-2^(-100/\t))*\t/69.314718))-4.48})--(10,0)--cycle;
+\draw[blue,very thick,domain=35:60,samples=100,variable=\t]plot({.4*\t-14},{.32*10/(1-(1-2^(-100/\t))*\t/69.314718)-4.48});
+\draw[red,very thick,domain=35:60,samples=100,variable=\t]plot({.4*\t-14},{.32*5*2^(100/\t)-4.48});
+\draw[ink,dashed](0,1.92)--(10,1.92);
+\draw[ink,line width=2.5pt](3.398,1.92)--(6,1.92);\end{scope}
+\node[above right]at(0,3.2){Load (mN\,m)};
+\node[blue]at(1.45,.85){Travel limit};
+\node[red]at(8.68,.54){Effort limit};
+\node at(4.75,.52){Both tests pass};
+\node[right]at(10.23,-.24){$H$ (ms)};}
+Follow the dashed line at 20. Only the dark segment passes both checks. At 16, almost the entire plotted range is available.
+}{Each curve gives the greatest load its own test permits. Their lower envelope bounds the shaded region. The picture uses the immediate-onset model.}
+
+\topic{What a guarantee covers}
+\slide{Give both designs the same test conditions}{
+Let $T$ be the half-time a stock unit would have in the current condition. The two proposed designs use the same $T$ and the same load. They change the actual half-time by a multiplier $c$.
+\rowx{Fast}{Set $c=0.80$, so $H=0.80T$. The aim is to reduce remaining effort.}
+\rowx{Stock}{Keep $c=1$, so $H=T$. The aim is to reduce downward travel.}
+Use the whole rectangle $16\le d\le20$ and $45\le T\le55$ ms. Every pair inside is admissible, including the corners.
+}{These are design hypotheses, not specifications of a purchased part. A common $T$ makes this a paired comparison. We have yet to assign any probabilities.}
+\slide{The worst conditions depend on the claim}{
+Both outputs scale with $d$. Effort increases with $H$ while travel decreases. For any fixed positive multiplier, this proves where each maximum lies.
+\tab{lcc}{Design & Max effort at $(20,55)$ & Max travel at $(20,45)$\\\midrule
+Fast & 4.1388 & \hot{5.5636}\\
+Stock & \hot{5.6716} & 4.8992\\}
+Fast misses the travel limit. Stock misses the effort limit. Neither covers the full rectangle.
+}{These maxima occur in different runs. Combining them into a fictitious single observation would misrepresent the mechanism. Two corners suffice because we proved monotonicity.}
+\slide{A knob with no acceptable setting}{
+Allow any positive multiplier $c$. At load 20 the smallest possible half-time must meet the travel bound, and the largest must meet the effort bound.
+\eqn{45c\ge43.495\quad\text{and}\quad55c\le50}
+\fig{
+\draw[gray,->](0,0)--(11.1,0)node[right]{$c$};
+\foreach \x/\v in {1/0.85,3.5/0.90,6/0.95,8.5/1.00}{\draw[gray](\x,.07)--++(0,-.14)node[below]{\v};}
+\draw[red,line width=2.5pt,<-](.24,.65)--(3.955,.65)node[right]{Effort needs $c\le0.9091$};
+\draw[blue,line width=2.5pt,->](6.828,1.5)node[left]{Travel needs $c\ge0.9666$}--(10.72,1.5);}
+The two feasible intervals do not intersect. Searching more finely cannot rescue a fixed multiplier.
+}{This impossibility concerns the assumed range, the constant multiplier family and the joint acceptance rule. It says nothing about other mechanisms.}
+\slide{A supplier offers a narrower range}{
+Suppose a screening step could restrict $T$ to $[47,53]$ ms for the same loads. The required interval becomes
+\eqn{43.495/47\ \lesssim\ c\ \le\ 50/53,\quad\text{approximately }[0.9254,0.9434].}
+Try $c=0.94$. The extreme half-times are 44.18 and 49.82 ms. The worst effort is 4.9750 mN\,m and the worst travel is 4.9537 mrad.
+\sepv
+The calculation works. The new range needs a separate justification. Counting only units that passed a screen changes the population being discussed.
+}{Write down the rejected units, the cost of sorting and how the range would be maintained during use. A claim conditional on selection must remain conditional.}
+\slide{Even a passing design has little room here}{
+\rowx{Effort margin}{$5-4.9750=0.0250\tq$. A worst-case upward discrepancy of $0.03\tq$ would exceed this margin.}
+\rowx{Travel margin}{$5-4.9537=0.0463\mr$. Compare it with an error bound in the same units.}
+\rowx{Scope}{A measurement error makes a conclusion harder to establish. A physical modeling error can change what the device does. The same numerical allowance can have different meanings.}
+A robust claim always has a list of allowed variations. Our list currently excludes delay before decay begins.
+}{Stop for page 3. A physical margin in mN\,m cannot be added directly to an angular margin in mrad.}
+
+\topic{From a test plan to a population}
+\slide{Four good places to test}{
+\tab{rrll}{Load $d$ & Base $T$ & Fast & Stock\\\midrule
+16 & 45 & Pass & Pass\\
+16 & 55 & Pass & Pass\\
+20 & 45 & \hot{Travel} & Pass\\
+20 & 55 & Pass & \hot{Effort}\\}
+Each design passes three of the four corners. The engineer chose these corners to expose weaknesses. Nothing in the rectangle tells us how often any one of them occurs.
+\sepv
+For the next calculation imagine that these four conditions are the entire population of eligible demands. We can then give each one a weight.
+}{The continuous box and the four-point distribution are two different specifications. Keep the model response for each individual condition fixed.}
+\slide{The morning schedule}{
+\pair{\tab{lrrr}{& $T=45$ & $T=55$ & Total\\\midrule
+$d=16$ &45&5&50\\
+$d=20$ &5&45&50\\\midrule
+Total &50&50&100\\}}
+{These are use weights. The cell with weight 45 represents 45 percent of morning demands.
+\sepv
+Mark each design's failing cell on the table. Calculate its pass probability before reading the next slide.}
+All four cells are still possible. Load 20 tends to arrive with the slower base response. Nothing about the mechanism changed.
+}{The schedule is synthetic. A weight of 45 is a claim about how to average outcomes. It supplies no new experiments.}
+\slide{One average per specified use pattern}{
+Write $I_c(d,T)$ for the indicator that both limits are met. With probability masses $\pi_j$ on the four cells, the modeled success probability is
+\eqn{R_c=\mathbb{E}_\pi[I_c]=\sum_{j=1}^4\pi_j I_c(d_j,T_j).}
+\rowx{Fast}{Only $(20,45)$ fails. It carries weight 5 of 100. Hence $R_{\rm Fast}=0.95$.}
+\rowx{Stock}{Only $(20,55)$ fails. It carries weight 45 of 100. Hence $R_{\rm Stock}=0.55$.}
+Fast wins on morning success probability. It still fails a permitted corner.
+}{With real variability within a cell, replace its pass indicator by the conditional success probability there. That quantity would have to be measured or modeled too.}
+\slide{Two histograms can hide a dependence}{
+A shop records the load frequencies and the response-time frequencies in separate files. Each is split evenly. Let $p$ be the fraction of all eligible demands at $(20,45)$.
+\tab{lcc}{& $T=45$ & $T=55$\\\midrule
+$d=16$ & $0.5-p$ & $p$\\
+$d=20$ & $p$ & $0.5-p$\\}
+All $0\le p\le0.5$ give the same two histograms. Pairing a load with a particular response time requires more information.
+\eqn{R_{\rm Fast}=1-p,\qquad R_{\rm Stock}=0.5+p}
+}{Assuming independence sets $p=0.25$. That is a substantive modeling choice. A shared event ID would let the shop check the pairing directly.}
+\slide{The point where the choice changes}{
+\fig{
+\foreach \y/\v in {0/50,1.4/75,2.8/100}{\draw[faint](0,\y)--(10,\y);\node[left]at(0,\y){\v\%};}
+\foreach \x/\v in {0/0,1/.05,5/.25,9/.45,10/.50}{\node[below]at(\x,0){\v};}
+\draw[gray,dashed](5,0)--(5,2.8);
+\draw[blue,very thick](0,2.8)--(10,0)node[right]{Fast};
+\draw[red,very thick](0,0)--(10,2.8)node[right]{Stock};
+\fill[blue](1,2.52)circle(2.2pt);\fill[red](1,.28)circle(2.2pt);
+\node[above]at(1,2.88){Morning};\node[right]at(10.29,-.29){$p$};
+\fill[ink](5,1.4)circle(2pt);}
+At $p=0.25$ the scores tie. Below it Fast wins. Above it Stock wins. If the only known facts are the two histograms, each design's success probability could be as low as 50 percent.
+}{The line crossing is a property of the assumed outcomes and weights. It does not settle how to value an effort failure relative to a travel failure.}
+
+\topic{Evidence for a rate}
+\slide{Count the opportunities first}{
+\rowx{Start}{Record every local pause. A grant strictly before 100 ms ends that episode early. Count it separately.}
+\rowx{Eligible}{The 100 ms opportunity existed. Count the episode even if a sensor record went missing. A grant exactly at the deadline follows the observation.}
+\rowx{Observed}{The record supports a pass or failure decision. Otherwise mark the eligible outcome missing.}
+A design could provoke early restarts. Excluding those episodes can change which tasks remain in the comparison.
+}{This chapter studies success conditional on a sustained pause. For the experience of all users, the reason a pause ended early could be central.}
+\slide{The missing outcomes have limits}{
+Suppose 50 pauses start. Five end early. Of the 45 eligible pauses, 40 are known passes, two are failures and three have no usable verdict.
+\eqn{\text{Observed pass fraction}=40/42=95.24\%}
+Assign all three unknowns to failure and then to success. Without further assumptions the eligible pass fraction can be anywhere between
+\eqn{40/45=88.89\%\qquad\text{and}\qquad43/45=95.56\%.}
+These bounds concern the recorded cohort. Inferring a probability for future demands adds another layer of uncertainty.
+}{If no eligible demand exists, the fraction is undefined. With eligible demands but no known outcomes, the possible range is the whole interval from zero to one.}
+\slide{Thirty quiet runs}{
+Suppose an entirely separate experiment starts with a fixed sample size $n$. Each demand is independently drawn from the target population and observed completely, with the same failure probability $q$.
+\eqn{\Pr_q(\text{zero failures})=(1-q)^n}
+For the outcome of zero failures, solve $(1-q_U)^n=0.05$ for the exact one-sided 95 percent upper confidence limit.
+\eqn{q_U=1-0.05^{1/n}}
+At $n=30$ it is about $9.50\%$. Zero observed failures leaves substantial room for failures on new demands.
+}{The confidence level describes a procedure across repeated studies. The expression shown is its zero-failure case. It gives no posterior probability for $q$.}
+\slide{The sample size belongs to the claim}{
+For a preplanned study that will report an upper bound of at most 1 percent if all trials pass, we need
+\eqn{0.99^n\le0.05,\qquad n\ge\frac{\ln 0.05}{\ln 0.99}=298.07\ldots}
+The smallest integer is 299. This calculation does not promise 299 passing trials.
+\sepv
+Replaying a fixed trace 299 times tests repeatability of the calculation. If an entire shift shares one hidden condition, even 299 distinct pauses can carry much less independent information than this calculation requires.
+}{One opportunity is one demand. The five intervals within a 100 ms pause share a trajectory. Avoid counting them as five independent tests.}
+\slide{A morning of twenty pauses}{
+Suppose success on one demand has probability $0.95$. Under independent demands with this common probability,
+\eqn{\Pr(\text{all 20 succeed})=0.95^{20}\approx0.3585.}
+Now draw the operating condition once for the whole session. Within that condition the outcome is deterministic and repeats. A random pause still has success probability $0.95$. The probability that all twenty succeed is now $0.95$.
+\sepv
+The second model also puts every failure in a bad session. A person assigned such a session experiences twenty failures together.
+}{Specify whether a claim concerns one demand, a whole session or survival up to a time. A per-demand number alone cannot specify the pattern of failures.}
+\slide{Sign the comparison before opening the trial}{
+On lab page 4 write down whose demands count, which performance criterion leads and which failure would make you withhold the design. Choose Fast, Stock or neither for the next simulation.
+\sepv
+Give the builder \hl{Brief.md} and \hl{practice.csv}. Keep the challenge weights and the separate observation ledger outside the builder's folder.
+\sepv
+Open \hl{Trial.pdf} after signing. Complete page 5 before reading slide 28. Keep the original recommendation visible when you revise it.
+}{The printed record is sufficient. For a fresh exercise after seeing the answers, change the pairing of loads and base times while preserving both histograms.}
+
+\topic{After the independent trial}
+\slide{The evening shift reverses the result}{
+\pair{\tab{lrrr}{& $T=45$ & $T=55$ & Total\\\midrule
+$d=16$&5&45&50\\
+$d=20$&45&5&50\\\midrule
+Total&50&50&100\\}}
+{Each histogram is unchanged. The joint record puts 45 percent of evening demands in the cell that defeats Fast. Only 5 percent defeat Stock.}
+\tab{lrrr}{Design & Equal corner weights & Morning & Evening\\\midrule
+Fast &75\%&95\%&55\%\\
+Stock &75\%&55\%&95\%\\}
+}{No actuator coefficient was refitted. Preserve each pair of load and response time in the data you ask a builder to collect.}
+\slide{A shift schedule is another set of weights}{
+If a fraction $w$ of eligible demands occur in the morning and the rest in the evening, then
+\eqn{R_{\rm Fast}=0.55+0.40w,\qquad R_{\rm Stock}=0.95-0.40w.}
+With twice as many morning demands as evening demands, $w=2/3$. Fast reaches $81.67\%$ and Stock reaches $68.33\%$.
+\sepv
+Equal hours on the clock would justify equal demand weights only if demand rates were also equal. A busy hour can contribute more exposures than an entire quiet afternoon.
+}{Averages over demands and averages over people can disagree. A person who makes many pauses contributes repeatedly to one of them.}
+\slide{Fast looks better in the complete records}{
+The independent ledger is a different synthetic exercise. Each design has 100 starts and five early returns.
+\tab{lrrrr}{& Pass & Fail & Missing & Observed pass\\\midrule
+Fast &85&1&9&$85/86=98.84\%$\\
+Stock &89&5&1&$89/94=94.68\%$\\}
+Fast has fewer observed failures. It also has nine missing outcomes. Before preferring it, account for all 95 eligible opportunities on each side.
+}{The ledger is not a sample from either four-cell schedule. Mixing these counts into those weights would silently change the question.}
+\slide{Two completions tell opposite stories}{
+\fig{
+\foreach \v in {88,90,92,94,96,98,100}{\draw[faint]({.83*(\v-88)},0)--++(0,2.1);\node[below]at({.83*(\v-88)},0){\v};}
+\node[left]at(0,1.63){Fast};\node[left]at(0,.55){Stock};
+\draw[blue,line width=4pt](1.223,1.63)--(9.086,1.63);
+\draw[red,line width=4pt](4.718,.55)--(5.592,.55);
+\node[above]at(1.223,1.71){85/95};\node[above]at(9.086,1.71){94/95};
+\node[left]at(4.62,.55){89/95};\node[right]at(5.68,.55){90/95};
+\node[right]at(10.29,-.22){\%};}
+If every missing outcome failed, Stock wins with 89 passes against 85. If every missing outcome passed, Fast wins with 94 against 90. Both completions fit the record.
+}{This is a statement about missing data. These intervals are not confidence intervals. A request for the lost records should say why those records might be systematically different.}
+\slide{Move one physical event by ten milliseconds}{
+The gate requests zero immediately. Suppose the drive holds its starting torque until $\delta$ ms and only then starts to decay. During that delay the load is exactly balanced.
+\eqn{h=100-\delta,\qquad A=d\,2^{-h/H}}
+\eqn{D=\frac{d}{200}\left[h-\frac{H}{\ln 2}\left(1-2^{-h/H}\right)\right]}
+The observation deadline stays fixed. Less time to decay raises the remaining effort. More time under full support reduces travel.
+}{This is one specific delay model. A delay in recording the sensor value or an actuator that drifts during the lag would need a different calculation.}
+\slide{The design that wins now depends on latency}{
+At $d=20$ and $T=50$, compare both mechanisms before and after introducing the lag.
+\tab{lrrrrl}{Design & $H$ & $\delta$ & Effort & Travel & Verdict\\\midrule
+Fast&40&0&3.5355&5.2494&Travel\\
+Stock&50&0&5.0000&4.5899&Pass\\
+Fast&40&10&4.2045&4.4424&Pass\\
+Stock&50&10&5.7435&3.8581&Effort\\}
+The screened $c=0.94$ design also loses its guarantee. At $T=53$ and $\delta=10$ the remaining effort reaches $5.7177\tq$.
+}{For an onset interval $[0,10]$, inspect effort at the longest delay and travel at the shortest. Keep the actual actuator onset separate from the time the gate acknowledged pause.}
+\slide{A decision to put in front of Mara}{
+For a morning-only simulation with equal cost assigned to both violations I would keep Fast. For a guarantee covering the whole original rectangle I would sign neither design.
+\sepv
+A shop may prefer a screen or an additional passive support. Screening excludes some units. A support can restrict motion when Mara wants to move away from the shelf.
+\sepv
+\hl{My question for Mara}\quad When you press pause before the mug touches down, which part of the task do you still want the mechanism to carry?
+}{An aggregate success probability counts a small miss and a large miss equally. Preserve their magnitudes and the conditions under which they occur.}
+\slide{Two different tests for the next chapter}{
+\rowx{Verification}{For $d=20$, $T=50$, Stock and a measured 10 ms onset delay, log effort and travel at 100 ms. Reject if either exceeds its limit. The model predicts an effort failure.}
+\rowx{Validation}{Show the task sequence on paper, with a pause just before contact. Ask which action the person meant to interrupt and what should carry the load next. A person may reject the chosen task even when the equations pass.}
+Keep your signed decision, the failing condition, the opportunity count and an assumption that might change the result.
+}{Use Review.md to mark the lab. Chapter 22 takes up Verification and Validation. No simulation in this chapter establishes suitability for a person.}
+\end{document}

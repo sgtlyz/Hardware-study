@@ -152,9 +152,17 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 13–20.** [NIST/SEMATECH e-Handbook of Statistical Methods, §5.3.3.3.1, Two-level full factorial designs](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3331.htm). Use the two-factor design to expose masking. Read each difference while holding the other switch fixed. The exercise uses binary outcomes in a deterministic model. Estimating failure probabilities or experimental uncertainty would require a sampling plan.
 - **Slides 21–26.** Return to [Chapter 11, Identification and Observability](Chapter11/README.md). There the unknown was a property of a mechanism. Here it is a pair of hidden faults. Explain why a perfectly precise trace from a single experiment can leave either problem unresolved. Compare the two independent records you would keep if you had to discard everything else.
 
+## 21 · Robustness and Reliability
+
+- **Slides 1–5.** Compare the [U.S. Army account of Orion's 2018 Yuma test](https://www.army.mil/article/211599/final_nasa_orion_test_at_yuma_proving_ground_a_rousing_success) with [NASA's test on two main parachutes](https://www.nasa.gov/missions/artemis/orion/nasas-orion-lands-safely-on-two-of-three-parachutes-in-test/). Identify what the engineers deliberately selected. Describe the sampling process you would need before interpreting a fraction of such tests as a frequency in service.
+- **Slides 9–16.** John Duchi, Stanford EE364b, [Optimization with uncertain data](https://web.stanford.edu/class/ee364b/lectures/robust_notes.pdf), §§1 and 6. The hinge exercise replaces a family of constraints with two endpoint checks. Write down the monotonicity argument that makes this reduction legal. Compare a requirement on every member of a set with one on probability mass.
+- **Slides 17–21.** [Penn State STAT 506, Lesson 6, stratified sampling](https://online.stat.psu.edu/stat506/Lesson06). Compare stratum weights with the allocation of runs. Our four conditions have deterministic outcomes, so the target proportions alone give the model probability. For a measurement campaign, identify what has to be estimated within each stratum.
+- **Slides 22–26.** [NIST/SEMATECH e-Handbook, §8.1.2.2, reliability or survival function](https://www.itl.nist.gov/div898/handbook/apr/section1/apr122.htm) and [NIST Dataplot, exact binomial limits](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm). Distinguish successful completion of a single specified demand from lifetime survival. Derive the one-sided zero-failure bound by inverting the probability of observing no failures. Decide when running the same model repeatedly gives no additional evidence.
+- **Slides 31–35.** Return to [Chapter 20](Chapter20/Review.md). The time of the software request and the onset of physical decay can differ. Move only that onset, then record the measurement that could disprove the assumed response law. Carry a separate question about the user's task into Chapter 22.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 21–27.
+These are starting points for Chapters 22–27.
 
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.
 - **VI · Independent creation.** Use the [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) and the [Agent Skills specification](https://agentskills.io/specification) to separate a repeatable review procedure from the permissions a tool actually receives. Check current versions when implementing.

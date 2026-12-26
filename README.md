@@ -12,7 +12,7 @@ This is the first of a series of decisions about a wearable robot. You will foll
 
 ## Course map
 
-The six studios contain 27 chapters. **Chapters 01–20 and the first four studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+The six studios contain 27 chapters. **Chapters 01–21 and the first four studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 
@@ -72,7 +72,7 @@ Inject faults into the simulated prototype. Give a second reviewer a recovery pr
 | Chapter | Design task |
 |---|---|
 | [20 · Failure as a Source of Knowledge](Chapter20/README.md) | Make a hidden dependency visible by breaking it. |
-| 21 · Robustness and Reliability | Map the conditions under which performance degrades. |
+| [21 · Robustness and Reliability](Chapter21/README.md) | Map the conditions under which performance degrades. |
 | 22 · Verification and Validation | Test the specification and the original need separately. |
 | 23 · Safety, Ethics and Responsibility | Assign authority to halt, investigate and resume a trial. |
 
