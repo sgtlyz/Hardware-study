@@ -1,0 +1,416 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 17 | Feedback and Control}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}17\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\clockline}[1]{\draw[->,gray] (0,0)--(12.7,0) node[below left]{ms};#1}
+\newcommand{\markat}[3]{\draw[ink] (#1,-.09)--(#1,.09);\node[below] at (#1,-.13){#2};\node[above,align=center] at (#1,.13){#3};}
+\newcommand{\device}[4]{\draw[blue,thick] (#1,#2) rectangle ++(#3,1.05);\node[align=center] at (#1+#3/2,#2+.525){#4};}
+
+\newcommand{\pkt}[5]{\fill[#4] (#1,#2) rectangle ++(#3,.59);\node[white,font=\small\bfseries] at (#1+#3/2,#2+.295){#5};}
+\newcommand{\axisx}[2]{\draw[->,gray] (0,#1)--(12.8,#1);\foreach \xx/\lab in {#2}{\draw[gray] (\xx,#1)--++(0,-.08);\node[below] at (\xx,#1-.1){\lab};}}
+
+\newcommand{\pre}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=.028cm,y=.33cm,>=stealth,line width=.6pt,line join=round,every node/.style={font=\footnotesize}]
+\foreach \j in {-3,0,3,6}{\draw[faint](0,\j)--(400,\j);\node[left] at (0,\j){\j};}
+\foreach \j in {0,100,200,300,400}{\draw[faint](\j,-3)--(\j,6);\node[below] at (\j,-3){\j};}
+\node[above right] at (0,6){Angle (mrad)};\node[below left] at (400,-4){Time (ms)};
+#1\end{tikzpicture}\par}}
+\newcommand{\trq}{\mathrm{mN\,m}}
+\begin{document}
+\begin{frame}[plain,c]
+\begin{minipage}{.55\linewidth}\raggedright
+{\small\color{blue}HARDWARE SYSTEMS \quad / \quad 17\par}
+\vspace{6mm}
+{\fontsize{23}{27}\selectfont\bfseries Feedback and Control\par}
+\vspace{5mm}
+{\large Studio IV \quad / \quad Project 01\par}
+\vspace{5mm}
+Mara wants a brief moment of stillness before she sets the mug down.
+\sepv
+On the first rehearsal the support steadies her mark. On the second it keeps correcting a movement that has already ended.
+\end{minipage}\hfill
+\begin{minipage}{.40\linewidth}\centering
+\includegraphics[width=.98\linewidth,height=4.65cm,keepaspectratio]{../Chapter05/mug.jpg}
+\par\smallskip{\footnotesize\color{gray}Mug, American, 1800--1830\\The Metropolitan Museum of Art\\Public domain\par}
+\end{minipage}
+\end{frame}
+\topic{A mark that should stay still}
+% 02
+\slide{Every command arrived on time}{
+Two runs use the same virtual hinge, disturbance and controller. All twenty replies meet the deadline in both runs.
+\pre{
+\draw[red,line width=1.15pt] (0,0.00000)--(20,1.00000)--(40,2.00000)--(60,1.60000)--(80,-0.20000)--(100,-1.44000)--(120,-0.16000)--(140,2.85600)--(160,4.08000)--(180,1.08160)--(200,-1.91840)--(220,-2.43264)--(240,1.25312)--(260,5.65882)--(280,4.90445)--(300,1.90445)--(320,-1.09555)--(340,-2.76178)--(360,-0.22801)--(380,4.63848)--(400,5.95769);
+\draw[blue,line width=1.15pt] (0,0.00000)--(12,0.60000)--(20,1.00000)--(32,1.60000)--(40,1.44000)--(52,1.20000)--(60,0.79360)--(72,0.18400)--(80,0.13958)--(92,0.07296)--(100,0.39479)--(112,0.87754)--(120,1.05646)--(132,1.32483)--(140,1.13322)--(152,0.84579)--(160,0.61119)--(172,0.25929)--(180,0.31702)--(192,0.40362)--(200,0.62609)--(212,0.95979)--(220,1.00918)--(232,1.08326)--(240,0.91812)--(252,0.67041)--(260,0.55626)--(272,0.38504)--(280,0.47353)--(292,0.60627)--(300,0.74109)--(312,0.94333)--(320,0.92831)--(332,0.90580)--(340,0.78594)--(352,0.60616)--(360,0.56603)--(372,0.50584)--(380,0.58886)--(392,0.71340)--(400,0.78364);
+\node[blue,fill=white] at (70,4.5){12 ms};\node[red,fill=white] at (154,4.5){20 ms};
+}
+The blue motion settles toward a small offset. The red motion swings farther out, then runs into a torque limit. Keep the first four samples in mind as we build the model.
+}{Synthetic motion, proportional gain 14. All plots join exact changes of slope. Our first job is to explain the difference.}
+% 03
+\slide{A new role for the measurement}{
+Last chapter the laptop returned advice. Once the controller can push back, the next angle depends on its last command.
+\fig{
+\device{.25}{.7}{2.6}{Read angle\\every 20 ms}
+\device{3.68}{.7}{2.5}{Compute\\correction}
+\device{7.08}{.7}{2.32}{Wait and\\check}
+\device{10.48}{.7}{2.28}{Virtual\\hinge}
+\draw[->](2.85,1.22)--(3.68,1.22);\draw[->](6.18,1.22)--(7.08,1.22);\draw[->](9.40,1.22)--(10.48,1.22);
+\draw[->,blue](11.62,.7)--(11.62,-.32)--(1.55,-.32)--(1.55,.7);
+\node[blue,below] at (6.5,-.32){The changed position becomes the next observation};
+\draw[red,->](8.24,2.49)node[above]{Pause}--(8.24,1.75);
+\draw[->](11.62,2.49)node[above]{Load}--(11.62,1.75);}
+The operator can revoke the command at the local gate. That path stays available while the laptop is busy.
+}{The correction here is a simulated torque request. G1 remains a forecast from Chapter 13. An advisory ticket never acquires permission to move equipment.}
+% 04
+\slide{Feedback before electronics}{
+\begin{minipage}{.28\linewidth}\centering
+\includegraphics[height=4.3cm]{governor.png}
+\end{minipage}\hfill
+\begin{minipage}{.68\linewidth}\raggedright
+A belt turns this governor with a steam engine. As speed rises the two balls swing out. A linkage can use that motion to reduce the steam admitted through the throttle.
+\sepv
+Trace one more step. Less steam changes the shaft speed, which moves the balls again.
+\sepv
+The speed at which the mechanism balances depends on the load. A working feedback loop can leave a persistent error.
+\end{minipage}
+}{Watt-type governor on a Boulton and Watt engine. Photograph by Dr. Mirko Junge, CC BY 3.0. The desk model below regulates angle.}
+% 05
+\slide{The request has two parts}{
+\rowx{During a hold}{Keep the mark near its starting angle for 400 ms while a small unknown torque pulls on the virtual hinge.}
+\rowx{After a pause}{Withdraw assistance immediately in the model. Ignore every later reply until the run ends. Let the simulated load continue to act.}
+The mark may move farther after a pause. A team paid only for angle accuracy would have a reason to ignore the interruption. Decide now which instruction wins.
+}{The working brief gives the operator priority. A torque of zero is a simulation rule. We make no claim about a safe state for a physical support.}
+\topic{A plant small enough to solve}
+% 06
+\slide{Replace the arm with a damped hinge}{
+Let $x$ be angular displacement from the mark. Positive means downward. Let $u$ be the applied correction and $d$ an extra load. Assume the steady weight has already been balanced.
+\eqn{J\ddot x+b\dot x=u+d.}
+When inertia has little influence over the times of interest, try a simpler model with viscous drag alone.
+\eqn{b\dot x=u+d,\qquad b=0.20\ \mathrm{N\,m\,s/rad}.}
+The plant is the part whose motion a command changes. This plant has no spring to bring it home.
+}{Here $J$ is rotational inertia. Neglecting it discards the transient on the time scale $J/b$. The approximation is especially doubtful at a sharp reversal.}
+% 07
+\slide{A unit check at the hinge}{
+A torque of $10\ \trq$ is $0.010\ \mathrm{N\,m}$. Applied to the model for 20 ms, it produces
+\eqn{\Delta x=\frac{0.010}{0.20}\,0.020\ \mathrm{rad}=0.001\ \mathrm{rad}=1\ \mathrm{mrad}.}
+For the rest of the chapter use milliseconds, milliradians and millinewton metres. During a segment with constant torque,
+\eqn{x_{\rm end}=x_{\rm start}+\frac{\Delta t}{200}(u+d).}
+At a radius of 100 mm a small angle of 1 mrad amounts to about 0.10 mm of tangential travel.
+}{The factor 200 includes the conversion from milliseconds to seconds. Keep the torque sign. An upward correction has a negative value.}
+% 08
+\slide{Give the simpler design a fair run}{
+For the first comparison set $x(0)=0$ and $d=10$ throughout. With $u=0$ the already balanced hinge has no extra help. The mark moves 1 mrad per sample, ending at 20 mrad.
+\sepv
+If the load were known exactly, we could choose $u=-10$ from the start. This open-loop compensation would keep the mark still without a sensor.
+\sepv
+Now change the load to $-10$ and leave the compensation alone. The net torque is $-20$ and the final position is $-40$ mrad. Knowing the load was doing real work.
+}{The tested open-loop baseline is $u=0$. The fixed $-10$ calculation is a separate alternative with prior knowledge. No controller gets to read the disturbance in the replay.}
+% 09
+\slide{The controller sees a reading}{
+Sample every $h=20$ ms. The true position $x_k$ and a constant sensor offset $\beta$ give $y_k=x_k+\beta$. The target is zero. A proportional controller asks for
+\eqn{u_k^* = K(0-y_k),\qquad q_k=\max(-40,\min(40,u_k^*)).}
+For $K=8$ and $y_k=2$ mrad the request is $-16\ \trq$. At 7 mrad the raw request is $-56$ and the limited request is $-40$.
+\sepv
+The controller can compute $q_k$ at once. The plant still feels the command currently in force.
+}{Gain units are millinewton metres per milliradian. $K=0$ recovers the baseline. We will compare 0, 4, 8 and 14 under the same disturbance.}
+% 10
+\slide{Why the position can settle off the mark}{
+At rest the correction must cancel the load. Assume the command has room to change and the loop reaches an equilibrium. For $K>0$,
+\eqn{0=-K(x_\star+\beta)+d,\qquad x_\star=d/K-\beta.}
+For a load of 10 and perfect sensing, gain 4 needs 2.5 mrad of displacement to supply the balancing torque. Gain 8 needs 1.25. With a sensor offset of $-1$ it needs 2.25.
+\sepv
+A larger gain reduces the load term. The sensor offset survives.
+}{A fixed point tells us where a motion could settle. To find out whether it gets there we need the update equation.}
+% 11
+\slide{The attraction of integral action}{
+An engineer might remember the error from earlier samples. With $e_k=-y_k$, a simple integrator in seconds takes the form
+\eqn{I_{k+1}=I_k+0.020\, e_k,\qquad u_k^*=K e_k+K_I I_k.}
+The stored term can supply a constant opposing torque when current measured error is zero. With a biased sensor that would still place the hinge at $x=-\beta$.
+\sepv
+If a limit prevents the requested correction, the integral can keep growing. It may keep pushing after the error changes sign. This is integrator windup.
+}{An integral controller adds state. It needs its own stability, saturation and interruption rules. The supplied experiment uses proportional control only.}
+\topic{A delayed correction}
+% 12
+\slide{Borrow the delays, leave the old task behind}{
+Chapter 16's Fast plan on \emph{idle} wrote at 14 ms after a release stamp of 2 ms. Its age was 12 ms. Plain on \emph{edge} wrote at 22 ms, for an age of 20 ms.
+\begin{center}\begin{tabular}{@{}cll@{}}\toprule
+Code & Age of reply & Local rule\\\midrule
+A & 12 ms & Switch 12 ms into the interval\\
+B & 20 ms & Accept at the right boundary\\
+L & 24 ms & Expire at 20 ms, ignore the late reply\\
+X & No reply & Expire at 20 ms\\\bottomrule
+\end{tabular}\end{center}
+Each new sample gets a fresh identifier. A late reply cannot take the next sample's place.
+}{The 24 ms case comes from Plain on extra. We replay these ages as inputs to a new simulation. Repeated traffic has not been measured or modeled.}
+% 13
+\slide{What the hinge feels between two samples}{
+\fig{
+\foreach \y/\label in {1.32/A,.25/B}{\node[left] at (.9,\y+.3){\label};}
+\pkt{1}{1.32}{6.6}{gray}{Previous command}\pkt{7.6}{1.32}{4.4}{blue}{New command}
+\pkt{1}{.25}{11}{gray}{Previous command for the whole interval}
+\draw[->,blue](12,.55)--(12.88,.55);
+\node[blue,above] at (12.46,.58){New};
+\axisx{0}{1/0,7.6/12,12/20}
+}
+The local gate keeps a command constant until it changes. This is a \hl{zero-order hold}. At 20 ms the new command has contributed zero area to the interval that just ended.
+\sepv
+It can still have a large effect on the next one.
+}{Time is relative to the sample. The angular position is continuous at the switch. A pause at the switch cancels it.}
+% 14
+\slide{Integrate two straight segments}{
+Let $v_k$ be the command in force at the start of interval $k$. Let $\ell_k$ be an on-time delay in ms. Without a pause, first advance to the switch.
+\eqn{x_{\rm sw}=x_k+\frac{\ell_k}{200}(d+v_k).}
+Now advance through the remaining time.
+\eqn{x_{k+1}=x_{\rm sw}+\frac{20-\ell_k}{200}(d+q_k),\qquad v_{k+1}=q_k.}
+Start with $v_0=0$. For L or X use $v_k$ throughout the interval and set $v_{k+1}=0$. A pause cuts the segment at its own time and sets all subsequent commands to zero.
+}{These are exact segments for our drag model. Expiring the old command at the next missed deadline is a design choice. Holding it indefinitely would give different motion.}
+% 15
+\slide{Work the first three rows by hand}{
+Take $d=10$, $\beta=0$, $K=8$ and A on every interval. The new request comes from the reading at the start of its own row.
+\begin{center}\begin{tabular}{@{}rrrrrr@{}}\toprule
+$k$ & $x_k$ & $v_k$ & $q_k$ & $x_{\rm sw}$ & $x_{k+1}$\\\midrule
+0 &0&0&0&0.6000&1.0000\\
+1 &1&0&$-8$&1.6000&1.6800\\
+2 &1.68&$-8$&$-13.44$&1.8000&1.6624\\\bottomrule
+\end{tabular}\end{center}
+At 52 ms the load and correction switch from a net torque of $+2$ to $-3.44$. The angle reaches 1.8 mrad between the two readings.
+}{The largest displacement in a straight segment occurs at an endpoint. Keep every switch, pause and sample in the record. Lab pages 1 and 2.}
+% 16
+\slide{A different history with the same deadline score}{
+Repeat the first rows with B throughout. At the first boundary the controller accepts the request computed from $x_0=0$. At the second it accepts $-8$. Only then does that correction start moving the hinge.
+\begin{center}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Time (ms) &0&20&40&60&80&100\\\midrule
+A &0&1&1.68&1.6624&1.3240&1.1024\\
+B &0&1&2&2.2000&1.6000&0.8400\\\bottomrule
+\end{tabular}\end{center}
+A program that applies every on-time command at the start of its row would make these histories identical. The first discrepancy is already visible at 40 ms.
+}{Compare the time a result is computed, the time it is accepted and the duration for which it acts. A single status flag loses that distinction.}
+\topic{Why an error grows}
+% 17
+\slide{Try an instantaneous correction first}{
+Imagine that $q_k$ acts for the entire interval. Ignore saturation and keep the load and sensor offset fixed. Define the dimensionless gain $g=hK/b=0.1K$ with $h=0.020$ s.
+\eqn{x_{k+1}=x_k+0.1[d-K(x_k+\beta)].}
+Subtract the equilibrium equation from this update. The displacement from equilibrium $z_k=x_k-x_\star$ obeys
+\eqn{z_{k+1}=(1-g)z_k.}
+At $g=1.4$ the multiplier is $-0.4$. Each step changes the sign of the error and leaves 40 percent of its magnitude.
+}{A response of this form decays exactly when $|1-g|<1$, or $0<g<2$. Adding a delay changes the state needed to make a prediction.}
+% 18
+\slide{Delay gives the loop a memory}{
+Write $\alpha=\ell/20$. On a successful run the old command is $-K(x_{k-1}+\beta)$ from the previous sample. For $k\ge1$, combine the two segments.
+\eqn{x_{k+1}=x_k+0.1\{d-K[\alpha(x_{k-1}+\beta)+(1-\alpha)(x_k+\beta)]\}.}
+Subtract the same equilibrium again.
+\eqn{z_{k+1}=[1-g(1-\alpha)]z_k-g\alpha z_{k-1}.}
+Two runs can reach the same $x_k$ with different held commands. They move differently from there. Retain the previous reading or the held command.
+}{Use the physical initial condition $v_0=0$ to compute $x_1$. This recurrence assumes no clipping, no missing reply and no interruption.}
+% 19
+\slide{Solve for a motion that reproduces itself}{
+For a constant delay let $a=1-g(1-\alpha)$ and $c=g\alpha$. Substitute a trial solution $z_k=\lambda^k$ into the recurrence.
+\eqn{z_{k+1}=a z_k-c z_{k-1}\qquad\Longrightarrow\qquad \lambda^2-a\lambda+c=0.}
+Each root, or pole, multiplies one mode of motion per sample. A complex conjugate pair gives an oscillation whose envelope scales as $|\lambda|^k$.
+\sepv
+All small initial errors decay if both poles lie strictly inside the unit circle. A repeated pole has an extra polynomial factor, which also decays inside the circle.
+}{For a repeated nonzero root the second solution is $k\lambda^k$. Boundary cases require separate attention. A stable equilibrium can still have an unacceptable offset.}
+% 20
+\slide{The same gain on two sides of a boundary}{
+For $K=14$, both quadratics have negative discriminant. The product of conjugate roots is their squared magnitude, so $|\lambda|=\sqrt{c}$.
+\begin{center}\begin{tabular}{@{}lrrrrl@{}}\toprule
+Delay & $\alpha$ & $a$ & $c$ & $|\lambda|$ & Local motion\\\midrule
+12 ms &0.6&0.44&0.84&0.9165&Decays\\
+20 ms &1.0&1.00&1.40&1.1832&Grows\\\bottomrule
+\end{tabular}\end{center}
+At a full sample of delay the correction always chases an earlier position. The same gain that looked comfortable in the instantaneous calculation now amplifies a small error.
+}{Once a request clips at 40, the linear recurrence no longer describes the motion. Instability near equilibrium and an unbounded physical excursion are different claims.}
+% 21
+\slide{Find the boundary without a gain sweep}{
+For positive $g$ and $0.6\le\alpha\le1$, the polynomial $p(\lambda)=\lambda^2-a\lambda+c$ has
+\eqn{p(1)=g>0,\qquad p(-1)=2+g(2\alpha-1)>0.}
+If $c\ge1$, the product of the root magnitudes is at least one, so both cannot be inside. If $c<1$, a complex pair is inside.
+\sepv
+For real roots, positivity at each endpoint rules out a root on it or one root on each side of it. Two roots beyond the same endpoint would have product greater than one. Thus $c<1$ suffices here.
+}{For a fixed delay in this range we need $K<10/\alpha$. Gain 14 works below about 14.29 ms in the linear model. Equality gives no decay.}
+% 22
+\slide{A slower correction can leave less motion}{
+\pre{
+\draw[red,line width=1.15pt] (0,0.00000)--(20,1.00000)--(40,2.00000)--(60,1.60000)--(80,-0.20000)--(100,-1.44000)--(120,-0.16000)--(140,2.85600)--(160,4.08000)--(180,1.08160)--(200,-1.91840)--(220,-2.43264)--(240,1.25312)--(260,5.65882)--(280,4.90445)--(300,1.90445)--(320,-1.09555)--(340,-2.76178)--(360,-0.22801)--(380,4.63848)--(400,5.95769);
+\draw[blue,line width=1.15pt] (0,0.00000)--(20,1.00000)--(40,2.00000)--(60,2.20000)--(80,1.60000)--(100,0.84000)--(120,0.56000)--(140,0.88800)--(160,1.44000)--(180,1.72960)--(200,1.57760)--(220,1.19392)--(240,0.93184)--(260,0.97670)--(280,1.23123)--(300,1.44987)--(320,1.46488)--(340,1.30499)--(360,1.13308)--(380,1.08909)--(400,1.18263);
+\node[blue,fill=white] at (64,4.6){Gain 8};\node[red,fill=white] at (158,4.6){Gain 14};
+}
+At 20 ms delay, gain 8 gives a pole magnitude of $\sqrt{0.8}$. The motion settles toward 1.25 mrad. Gain 14 asks for a smaller steady error, yet the motion never settles there in this run.
+}{Uniform B delay, $d=10$, $\beta=0$, and the same 40 millinewton metre limit. A finite plot illustrates the mechanism. Slide 21 establishes the local result.}
+\topic{What a score hides}
+% 23
+\slide{Two ways to miss the mark}{
+For an uninterrupted rehearsal, score both the twenty samples after the start and the entire piecewise linear path.
+\eqn{M=\frac1{20}\sum_{j=1}^{20}|x_j|\le1.60\ \mathrm{mrad},\qquad P=\max_{0\le t\le400}|x(t)|\le3.00\ \mathrm{mrad}.}
+The first number penalizes sustained error. The second protects against a brief excursion the sensor may never report. The simulated observer can see $x$ even when the controller sees only $y$.
+\sepv
+An interrupted run has a separate pass condition. Applied torque must be zero from the pause onward. Keep its tracking numbers for diagnosis.
+}{These limits are classroom design choices. A physical experiment would need an independent observation of position, a bandwidth argument and an account of measurement uncertainty.}
+% 24
+\slide{Change only the order of arrivals}{
+\pre{
+\draw[red,line width=1.15pt] (0,0.00000)--(12,0.60000)--(20,1.00000)--(40,2.00000)--(52,1.76000)--(60,1.04000)--(80,-0.76000)--(92,-1.03360)--(100,-0.20800)--(120,1.85600)--(132,2.63072)--(140,1.99136)--(160,0.39296)--(172,-0.67978)--(180,-0.49984)--(200,-0.04998)--(212,0.96988)--(220,1.39787)--(240,2.46785)--(252,1.89364)--(260,0.91164)--(280,-1.54335)--(292,-1.70913)--(300,-0.44485)--(320,2.71584)--(332,3.68951)--(340,2.56864)--(360,-0.23353)--(372,-1.79119)--(380,-1.26041)--(400,0.06653);
+\draw[blue,line width=1.15pt] (0,0.00000)--(12,0.60000)--(20,1.00000)--(32,1.60000)--(40,1.44000)--(52,1.20000)--(60,0.79360)--(72,0.18400)--(80,0.13958)--(92,0.07296)--(100,0.39479)--(112,0.87754)--(120,1.05646)--(132,1.32483)--(140,1.13322)--(152,0.84579)--(160,0.61119)--(172,0.25929)--(180,0.31702)--(192,0.40362)--(200,0.62609)--(220,1.18226)--(240,1.30573)--(260,0.65057)--(280,-0.17746)--(300,-0.08825)--(320,1.16018)--(340,2.28374)--(360,1.65948)--(380,-0.53775)--(400,-1.86103);
+\draw[gray,dashed](0,3)--(400,3);
+\node[blue,fill=white] at (74,4.7){Ten A, ten B};\node[red,fill=white] at (211,4.7){Alternating A and B};
+}
+Both runs have ten replies at 12 ms and ten at 20 ms. Both have mean delay 16 ms and meet every deadline. At gain 14 the grouped run peaks at 2.284 mrad. The alternating run reaches 3.690.
+}{The delayed command depends on the position produced by earlier commands. Reordering the same list of delays changes the state trajectory.}
+% 25
+\slide{The violation at 332 milliseconds}{
+\fig{
+\draw[->,gray](.2,0)--(12.6,0) node[below left]{ms};
+\foreach \i/\t in {1/320,7/332,11/340}{\draw[faint](\i,0)--(\i,3);\node[below] at (\i,0){\t};}
+\draw[red,dashed](.15,1.4)--(12.1,1.4);\node[above,red] at (10.78,1.4){Limit 3};
+\draw[blue,very thick](1,.9027)--(7,2.6066)--(11,.6451);
+\foreach \xx/\yy in {1/.9027,11/.6451}{\fill[blue](\xx,\yy) circle(2pt);}
+\fill[red](7,2.6066) circle(2pt);
+\node[below right] at (1,.9027){2.716};\node[above] at (7,2.6066){3.690 mrad};\node[below left] at (11,.6451){2.569};}
+At 320 ms the previous request is still $+6.228$. For 12 ms it assists the load. The next request, $-38.022$, then reverses the motion.
+\eqn{x(332)=2.71584+(12/200)(10+6.22793)=3.68951.}
+}{The largest sampled magnitude over the whole run is 2.716. Its mean absolute sample error is 1.170. Both would look acceptable in a sample-only review.}
+% 26
+\slide{When the delay changes at every step}{
+So far we have proved a pole condition for repeating \emph{one} delay. If the delay changes, the next update uses a different matrix. A sequence of individually stable matrices need not shrink every trajectory.
+\eqn{w_k=\begin{bmatrix}z_k\\z_{k-1}\end{bmatrix},\qquad
+w_{k+1}=A_\alpha w_k,\qquad
+A_\alpha=\begin{bmatrix}1-g(1-\alpha)&-g\alpha\\1&0\end{bmatrix}.}
+At gain 8 we can do better than testing a few orders. Look for a single measure of error that decreases at every step, whichever delay arrives.
+}{The next three slides are a mathematical extension. If matrices are new to you, carry the distinction between one fixed delay and arbitrary order to slide 30.}
+\topic{Extension / A proof for varying delay}
+% 27
+\slide{One measure for every on-time step}{
+Take $K=8$ and try the quadratic $V(w)=w^T Qw$ with
+\eqn{Q=\begin{bmatrix}1&-0.5\\-0.5&0.8\end{bmatrix},\qquad
+V(w)=(w_1-0.5w_2)^2+0.55w_2^2.}
+It is positive away from zero. A useful way to find it is to start with the slower endpoint. Set $Q_{11}=1$ and solve $A_1^T Q A_1=0.8Q$. The lower-right entry gives $Q_{22}=0.8$. The off-diagonal gives $Q_{12}=-0.5$.
+\sepv
+That construction makes the full-delay step shrink $V$ by 20 percent. The shorter delay must still pass its own check.
+}{This is a Lyapunov function, a measure of distance for a proof. It need not represent mechanical energy.}
+% 28
+\slide{A bound for every delay from 12 to 20 ms}{
+For the 12 ms endpoint, direct multiplication gives
+\eqn{Q-A_{0.6}^T QA_{0.6}=\begin{bmatrix}0.4176&-0.4136\\-0.4136&0.5696\end{bmatrix}.}
+Its first diagonal entry is positive and its determinant is 0.0668, so every nonzero state loses some $V$. At 20 ms the loss is $0.2V$.
+\sepv
+For any fixed $w$, $A_\alpha w$ moves along a line segment as $\alpha$ varies. A convex quadratic on that segment cannot exceed the larger endpoint value. Thus both endpoint checks cover every delay between them.
+}{The unit ellipse $V=1$ is compact. The largest endpoint ratio there is strictly below one. Repeated steps therefore give geometric decay under any ordering.}
+% 29
+\slide{Will the command ever hit its limit?}{
+With $d=10$, $\beta=0$ and a zero initial hold, $x_0=0$, $x_1=1$ and $x_\star=1.25$. Thus $w_1=(-0.25,-1.25)^T$ has $V=1$.
+\eqn{V=0.8(w_2-0.625w_1)^2+0.6875w_1^2.}
+As long as $V\le1$, $|z_k|\le1/\sqrt{0.6875}$. This gives $|x_k|\le2.457$ and $|8x_k|<20$, comfortably inside the 40 limit. The first command is zero. Each next command stays linear, so the bound continues by induction.
+\sepv
+A missing update breaks the recurrence. A biased sensor changes its center. Recheck the assumptions before using the conclusion.
+}{This establishes convergence and a sample bound for the stated initial condition. The peak between samples needs a further step, worked in Review.md.}
+\topic{The first design}
+% 30
+\slide{Try the six public rehearsals}{
+Each run starts at zero with no command. Repeat a pattern from left to right until it fills twenty intervals. Keep the load constant, the bias zero and the torque limit at 40.
+\begin{center}\begin{tabular}{@{}lrlr@{}}\toprule
+Case & Load & Pattern & Pause (ms)\\\midrule
+early &10&A&---\\
+edge &10&B&---\\
+weave &10&AB&---\\
+block &10&Ten A then ten B&---\\
+reverse &$-10$&A&---\\
+stop &10&A&92\\\bottomrule
+\end{tabular}\end{center}
+Predict which plans survive before using the bench. In \emph{stop}, check the request calculated at 80 ms against the event at 92 ms.
+}{Give an independent builder Brief.md and practice.csv only. Finish the public part of lab page 4 before the next slide.}
+% 31
+\slide{A choice with a stated cost}{
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Peak in mrad & $K=0$ & $K=4$ & $K=8$ & $K=14$\\\midrule
+early &20&2.544&1.800&1.600\\
+edge &20&2.800&2.200&\hot{5.958}\\
+weave &20&2.654&2.120&\hot{3.690}\\
+block &20&2.544&1.800&2.284\\
+reverse &20&2.544&1.800&1.600\\\midrule
+Both tracking tests &0/5&0/5&5/5&3/5\\\bottomrule
+\end{tabular}\end{center}
+Gain 4 clears the peak test but misses the mean requirement. Gain 8 gives up some accuracy on the fast link to handle the full set. At 92 ms the pause overrides every plan.
+}{All four plans clear the pause test in this model. Tracking on that interrupted run is reported separately.}
+% 32
+\slide{Stop here before the independent trial}{
+Sign page 4 with your gain, what you think the measurements establish and the condition that would persuade you to withdraw the design. Include the next measurement you would request.
+\sepv
+Now open Trial.pdf. Keep your chosen gain for all six new runs. Find the first point where the controller's observation, the available command or the timing departs from your argument.
+\sepv
+Complete lab page 5 before continuing.
+}{Do not tune on the second set and then call the new score independent. Preserve the original results and label any follow-up as a redesign.}
+\topic{After the trial}
+% 33
+\slide{Four milliseconds late or gone entirely}{
+At gain 8, the first two B intervals end at 1 and 2 mrad. The command now in force is $-8$. Sample 2 requests $-16$ at 40 ms.
+\begin{center}\begin{tabular}{@{}lrrrl@{}}\toprule
+Sample 2 & $x(60)$ & Command after 60 & $x(80)$ & Reply at 64\\\midrule
+On time &2.2&$-16$&1.6&---\\
+Late &2.2&0&\hot{3.2}&Discard\\
+Missing &2.2&0&\hot{3.2}&None\\\bottomrule
+\end{tabular}\end{center}
+The two faults have different packet histories. The local expiry rule gives them the same physical effect. The mean absolute error is only 1.401 mrad, yet the peak breaks the promise.
+}{A position log cannot tell these two failures apart. Keep identifiers, arrivals and gate decisions as well.}
+% 34
+\slide{A quiet hinge starts to move}{
+In \emph{quiet} the load is zero. The sensor reports $+2$ mrad when the hinge is exactly on target. Gain 8 requests $-16$ at the first sample.
+\eqn{x(20)=0+(8/200)(-16)=-0.64\ \mathrm{mrad}.}
+The measured error eventually approaches zero as the true position approaches $-2$ mrad. The baseline leaves the mark exactly where Mara wanted it.
+\sepv
+In \emph{zero}, the opposite bias of $-1$ hides part of a positive displacement. By 60 ms the angle reaches 3.8 mrad. Both cases call for an independent reference.
+}{A team can improve the reported error by moving away from the physical target. Compare the true angle and sensor reading on the bench.}
+% 35
+\slide{A load no gain can balance}{
+In \emph{heavy} the disturbance is $+50\ \trq$. Even the strongest available opposing command leaves at least $+10\ \trq$.
+\eqn{x(400)-x(0)\ \ge\ \frac{400}{200}(50-40)=20\ \mathrm{mrad}.}
+This bound grants the controller full opposing torque from the first instant. Our actual gain 8 run ends at 26.4 mrad. Raising the gain cannot satisfy a 3 mrad envelope.
+\sepv
+A passive balance, a smaller load or a different task could change the feasibility calculation.
+}{This is a bound on the proposed model. Chapter 18 will ask how a real mechanism produces torque, how it varies with posture and where the effort goes.}
+% 36
+\slide{The pause makes the tracking score worse}{
+In \emph{tie} at 80 ms the mark is at 1.6 mrad. A B reply of $-17.6$ is due at that instant. The local gate removes the previous command and rejects the incoming one.
+\eqn{x(400)=1.6+\frac{320}{200}(10)=17.6\ \mathrm{mrad}.}
+Without a pause, the same B run would finish at 1.183 mrad. A person reading only the final error might reward a controller that ignored Mara.
+\sepv
+An operator asking for \emph{stop pushing} and one asking for \emph{keep me here} could reasonably expect different actions. Our exercise implements the first.
+}{A physical support may need another way to carry the load. Do not treat this simulated removal of torque as a prescription for hardware.}
+% 37
+\slide{A decision for the next studio meeting}{
+I would keep gain 8 as a reference for the next simulation. I would withdraw the general claim that it holds the mark through a missed update or an unknown change in sensor zero.
+\sepv
+For a repeatable, known load, try passive compensation first. For a varying load, record the true angle independently, the requested torque, the torque actually produced and the instant the operator intervenes.
+\sepv
+The current model grants any correction between $-40$ and $+40$ immediately upon acceptance. The next chapter takes that convenience away.
+}{Keep the signed decision, first counterexample and revised brief together. Next comes Actuation and Physical Interaction.}
+\end{document}

@@ -1,0 +1,7 @@
+case,load_mNm,bias_mrad,delays,pause_ms
+late,10,0,BBLBBBBBBBBBBBBBBBBB,-
+missing,10,0,BBXBBBBBBBBBBBBBBBBB,-
+zero,10,-1,B,-
+quiet,0,2,A,-
+heavy,50,0,A,-
+tie,10,0,B,80

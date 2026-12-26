@@ -123,9 +123,16 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 10–13 and 26.** [UC Berkeley CS 168, Congestion Control Principles](https://textbook.cs168.io/transport/cc-principles.html) and [CAN in Automation, Classical CAN](https://www.can-cia.org/can-knowledge/can-cc). Compare a waiting packet at a transmitter with two messages competing for bus access. Identify where priority can still change the order and which bits must finish first. Explain why knowing a CAN identifier alone cannot bound a round trip.
 - **Slides 19–23.** [RFC 5905, section 8, On-Wire Protocol](https://www.rfc-editor.org/rfc/rfc5905.html#section-8). Map T1 through T4 to the four probe stamps. Insert one additional millisecond into the return path alone. Calculate the effect on the offset estimate and the measured round trip separately. Decide which part of Mara’s display contract actually needs synchronized clocks.
 
+## 17 · Feedback and Control
+
+- **Slides 3–5.** Trace the linkage in the [governor photograph](https://commons.wikimedia.org/wiki/File:Boulton_and_Watt_centrifugal_governor-MJ.jpg). Compare it with the Science Museum Group's [model beam engine](https://collection.sciencemuseumgroup.org.uk/objects/co50983/model-of-beam-engine-cabinet-steam-engine), a separate machine. Draw the effect of a speed increase through the throttle and back to the shaft. Identify the source of the work that turns the shaft.
+- **Slides 9–11.** Kevin Lynch and Frank Park, [Modern Robotics, §11.3, part 2](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-3-motion-control-with-velocity-inputs-part-2-of-3/). Treat a constant load divided by viscous drag as an extra velocity. Compare the steady error under proportional and integral control. Add a sensor offset. Which quantity can an integrator drive to zero?
+- **Slides 17–22.** Dahleh, Dahleh and Verghese, [MIT 6.241J, Lectures on Dynamic Systems and Control, §13.3](https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/996025f6db0d90b00f11c44fc49b85f9_MIT6_241JS11_textbook.pdf#page=124). Recast the delayed update as a two-state system. Check the determinant and trace against the polynomial. Explain why moving a pole onto the unit circle costs you a convergence claim.
+- **Slides 26–29, optional.** Stephen Boyd, [Stanford EE363, Linear quadratic Lyapunov theory](https://web.stanford.edu/class/ee363/notes/lq-lyap-notes.pdf). Use the discrete-time difference of a quadratic form. Show why the same matrix must work at both endpoints for our interpolation proof. Keep the change of center under sensor bias separate from the contraction calculation.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 17–27.
+These are starting points for Chapters 18–27.
 
 - **IV · Control.** [Kevin Lynch and Frank Park, Modern Robotics, §11.1](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/). Compare motion, force and impedance objectives before selecting an interface for assistance.
 - **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.
