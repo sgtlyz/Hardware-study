@@ -64,6 +64,6 @@ The [reading guide](../Readings.md#22--verification-and-validation) links the sh
 - Slide 12 · [Opened 13-track Gray-code absolute encoder](https://commons.wikimedia.org/wiki/File:Gray_code_rotary_encoder_13-track_opened.jpg) by Mike1024, public domain (via Wikimedia Commons). [Included copy](encoder.jpg) at presentation resolution. The disc has a reference pattern. Relating its zero to the arm requires a mounting convention. The classroom bounds are independent of this encoder.
 - Slide 34 · [STS-125, EVA 4, working inside Hubble](https://commons.wikimedia.org/wiki/File:STS-125_EVA4_Working_inside_Hubble_2.jpg) by NASA, public domain (via Wikimedia Commons). [Included copy](access.jpg) at presentation resolution. A closer view of the work area for the same spacewalk. The picture illustrates access and does not establish which bolt was stuck.
 
-Bring the unresolved restart decision into Chapter 23, *Safety, Ethics and Responsibility*.
+Bring the unresolved restart decision into [Chapter 23 · Safety, Ethics and Responsibility](../Chapter23/README.md).
 
 [Chapter 21](../Chapter21/README.md) · [Lecture source](Verification.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)

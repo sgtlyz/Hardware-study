@@ -12,7 +12,7 @@ This is the first of a series of decisions about a wearable robot. You will foll
 
 ## Course map
 
-The six studios contain 27 chapters. **Chapters 01–22 and the first four studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+The six studios contain 27 chapters. **Chapters 01–23 and the first five studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 
@@ -67,14 +67,14 @@ Keep the four-coin arm for [the timing experiment](Chapter10/Lab.pdf). If you ar
 
 ### V · Failure and Responsibility
 
-Inject faults into the simulated prototype. Give a second reviewer a recovery procedure and the evidence for stopping a trial.
+[Studio V review](Chapter23/Project.md) · Investigate a disputed restart. Keep the passing test, the failed task and the participant's objection in the same decision record.
 
 | Chapter | Design task |
 |---|---|
 | [20 · Failure as a Source of Knowledge](Chapter20/README.md) | Make a hidden dependency visible by breaking it. |
 | [21 · Robustness and Reliability](Chapter21/README.md) | Map the conditions under which performance degrades. |
 | [22 · Verification and Validation](Chapter22/README.md) | Test the specification and the original need separately. |
-| 23 · Safety, Ethics and Responsibility | Assign authority to halt, investigate and resume a trial. |
+| [23 · Safety, Ethics and Responsibility](Chapter23/README.md) | Assign authority to halt, investigate and resume a trial. |
 
 ### VI · Independent Creation
 

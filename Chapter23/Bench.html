@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>23 · The review desk</title>
+<style>
+:root{--ink:#152f3a;--teal:#12635d;--rust:#9e3c20;--line:#c5d1d1;--paper:#fffefa}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f2f5f2;font:16px/1.5 system-ui,sans-serif}main,header,footer{max-width:1150px;margin:auto;padding:1.3rem}header{display:flex;gap:2rem;justify-content:space-between;align-items:end;padding-top:2rem}header p{max-width:410px}h1,h2,p{margin:0 0 .6em}h1{font:normal clamp(2.2rem,5vw,3.3rem)/1.12 Georgia,serif;margin-bottom:.1em;letter-spacing:-.03em}h2{font-size:1.25rem;line-height:1.25}
+small,.label{font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--teal)}.label{text-transform:uppercase}section{padding:1.35rem;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--teal);min-width:0;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem;align-items:start}label{display:block;font-weight:600;margin:.75em 0 .25em}button,select,input,textarea{font:inherit;border-radius:3px;padding:.54em .68em}textarea,input:not([type=range]),select{border:1px solid #899b9c;display:block;width:100%;color:var(--ink);background:white}button{background:var(--teal);color:white;border:1px solid var(--teal);font-weight:650;cursor:pointer}button:disabled{opacity:.45;cursor:default}.light{color:var(--teal);background:transparent}button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #699a93}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ae6703;outline-offset:2px}code,#events,.num{font:15px/1.6 ui-monospace,Consolas,monospace}textarea{resize:vertical}.actions,.strip{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0 .4rem}.strip{padding:.8rem;background:#e4efeb;justify-content:space-between;margin:.4rem 0 .9rem}.strip b{display:block;font-size:1.15rem}.warn{color:var(--rust);font-weight:bold}.note,details,footer{font-size:.9rem;color:#435d65}summary{font-weight:650;cursor:pointer;color:var(--teal)}details{margin-top:1rem}table{width:100%;font-size:.86rem;border-collapse:collapse}td,th{text-align:left;padding:.45rem .25rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:#486573}tr:last-child td{background:#f2f6f3}.scroll{overflow:auto;max-height:27rem}#report{min-height:2rem}svg{width:100%;max-height:162px;display:block}input[type=range]{width:100%;accent-color:var(--teal)}a{color:var(--teal)}.paper{background:#fff9ea;border-top-color:#a36626}#stamp{font-weight:700}#error{color:var(--rust)}.foot{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}#witness{margin-top:.75rem}
+@media(max-width:830px){.grid{display:block}header{display:block}header p{margin-top:1.2rem}section{padding:1rem}header,main,footer{padding:.8rem}}
+@media print{button,select,input[type=range],.actions{display:none}.grid{display:block}.scroll{max-height:none}section{break-inside:avoid}body{background:white}}
+</style></head>
+<body>
+<header><div><div class="label">Hardware Systems &nbsp; / &nbsp; 23</div><h1>The review desk</h1></div><p class="note">A paper simulation. Nothing here grants permission or operates a device. Use fictional notes only. Save a copy before leaving.</p></header>
+<main><div class="grid"><div>
+<section>
+<h2>Which event came first?</h2>
+<p class="note">The receipt is at 100 ± 2 ms. The last commit is at <span id="stamp"></span> ± 3 ms. A tie counts as late.</p>
+<label for="clock">Indicated commit time <output id="time"></output></label>
+<input type="range" id="clock" min="88" max="112" step="1" value="96">
+<svg viewBox="0 0 400 136" role="img" aria-label="The stop interval and the possible commit times on one millisecond axis">
+<g font-family="system-ui" font-size="13" fill="#152f3a">
+<text x="12" y="22">Commit</text><text x="12" y="68">Stop receipt</text>
+<path d="M16 100H384" stroke="#73878f"/>
+<path d="M177 78 H223" stroke="#aa422b" stroke-width="9"/>
+<path id="segment" stroke="#12635d" stroke-width="9"/>
+<g id="axis" text-anchor="middle"></g>
+</g></svg>
+<p id="delta" aria-live="polite"></p>
+<label for="witness">Recorder position</label>
+<select id="witness"><option value="both">Both paths covered</option><option value="gate">Local gate only</option></select>
+<p class="note" id="scope"></p>
+<button class="light" id="example">Use this time in a new example</button>
+<p class="note foot">The slider alone leaves the ticket unchanged. Try 94, 95 and 105 ms. Move the witness and see which claim survives.</p>
+</section>
+<section><h2>A practice file</h2>
+<label for="case">Record</label><select id="case"></select>
+<label for="events">Ticks in arrival order</label><textarea rows="3" spellcheck="false" id="events"></textarea>
+<details><summary>Read the notation</summary><p>Start on A with H. Each space separates ticks. H halts, N declines, F flags adverse evidence, XA and XB replace the setup. Each opens the next empty review. L and P record a repair and a narrow pass.</p>
+<p>V1A:94 is a review packet with clock reading 94. A matching before packet clears earlier votes and enters reviewed. An open or late matching packet opens a fresh hold. Y1 opts in, C1 signs, G1 requests one start. Ignore stale and early votes. H or N wins a tie with G in either order. See <a href="Lab.pdf">lab page 3</a> for the premises.</p></details>
+<label for="prediction">Your prediction before replay</label><textarea rows="2" id="prediction" placeholder="First disputed tick and why"></textarea>
+<div class="actions"><button id="lock">Keep prediction</button><button class="light" id="reset">New attempt</button></div>
+<p class="note">Keep a record before starting over. A new attempt unlocks the text and clears the verdict, prediction and notes.</p><p id="error" role="alert"></p></section>
+</div><div>
+<section><h2>Follow the authority</h2>
+<div class="strip" aria-live="polite"><div><small>TICK</small><b id="tick">—</b></div><div><small>CARD</small><b id="card">—</b></div><div><small>STAGE</small><b id="stage">Unopened</b></div><div><small>STARTS</small><b id="count">—</b></div></div>
+<p id="report" aria-live="polite">Keep your prediction to open the ledger.</p>
+<div class="actions"><button id="step" disabled>Next tick</button><button class="light" id="run" disabled>Finish record</button><button class="light" id="rewind" disabled>Rewind</button></div>
+<div class="scroll"><table><thead><tr><th>Tick</th><th>Event</th><th>Card</th><th>Stage</th><th>G</th><th>Reason</th></tr></thead><tbody id="ledger"></tbody></table></div>
+<p class="note foot">The clerk takes each V packet at face value. The clock experiment at left is separate. If the witness turns out to be blind, keep the original decision and insert F in a new attempt.</p>
+</section>
+<section class="paper"><h2>What you would sign</h2><p>Preserve one result, one objection and one uncertainty. Leave the person's decision in their own hands.</p>
+<label for="claim">Supported claim and its limits</label><textarea id="claim" rows="2"></textarea>
+<label for="dissent">Whose objection remains?</label><textarea id="dissent" rows="2"></textarea>
+<label for="next">Owner, permitted work and cancellation trigger</label><textarea id="next" rows="3"></textarea>
+<label for="signed">Initials, date and rule version</label><input id="signed" autocomplete="off">
+<div class="actions"><button id="save" disabled>Save the visible record</button></div><p class="note">Downloads a local JSON copy, including the prediction and your notes. Nothing is sent or stored automatically.</p></section>
+</div></div></main>
+<footer>Practice data only · <a href="Responsibility.pdf">Lecture</a> · <a href="Lab.pdf">Paper route</a> · Open the independent trial after page 4.</footer>
+<script>
+"use strict";
+const samples={"ticket":"H L P Y1 C1 G1","clear":"H V1A:94 Y1 C1 G1 G1","wrong":"H V1B:94 Y1 C1 G1","doubt":"H V1A:96 Y1 C1 G1","veto":"H V1A:94 Y1 C1 N G1","tie":"H V1A:94 Y1 C1 G1+H G1","repair":"H V1A:94 Y1 C1 XB V1A:94 Y1 C1 G1 V2B:93 Y2 C2 G2","revision":"H V1A:93 Y1 C1 V1A:94 G1 Y1 C1 G1"};
+function order(w){return [w-105,w-95,w<95?"before":w>=105?"late":"open"]}
+function replay(text){
+ const ev=text.trim().split(/\s+/);
+ if(ev[0]!=="H"||ev.length>500)throw Error("Start with H and use 1 to 500 ticks.");
+ let rev=0,set="A",stage=0;
+ const stages=["hold","reviewed","willing","signed"];
+ function refresh(){rev++;stage=0}
+ return ev.map((raw,i)=>{
+  let parts=raw.split("+"),why="",result="-";
+  if(!parts.every(t=>/^(?:[HNFPL]|X[AB]|[YCG][1-9][0-9]{0,3}|V[1-9][0-9]{0,3}[AB]:[0-9]{1,4})$/.test(t)))throw Error("Unknown event at tick "+(i+1));
+  let t=parts[0];
+  if(parts.length>1){
+   if(!["GH","GN"].includes(parts.map(x=>x[0]).sort().join("")))throw Error("Only H or N can share a tick with G.");
+   t=parts.find(x=>x==="H"||x==="N");result="block";
+  }
+  let k=t[0],n=Number(t.slice(1));
+  if("HNFX".includes(k)){
+   refresh(); if(k==="X")set=t[1];
+   why=({H:"halt",N:"declined",F:"new adverse evidence",X:"setup changed"})[k]+(result==="block"?" has priority":"");
+  }else if(k==="L"||k==="P"){why=k==="L"?"logger repair only":"limited pass only"}
+  else if(k==="V"){
+   const [id,s]=t.substring(1).split(":");
+   if(id!==rev+set)why="wrong review or setup";
+   else{
+    const [lo,hi,v]=order(Number(s));why=v+" ["+lo+","+hi+"] ms";
+    if(v==="before")stage=1;else{refresh();why+=", reopen"}
+   }
+  }else if(k==="G"){
+   if(n===rev&&stage===3){result="start";why="one fictional run, authority spent";refresh()}
+   else{result="block";why=n!==rev?"stale request":"missing authority"}
+  }else if(n!==rev)why="stale decision";
+  else if(k==="Y"&&stage===1){stage++;why="fresh opt-in"}
+  else if(k==="C"&&stage===2){stage++;why="chair signed"}
+  else why="out of order";
+  return [i+1,raw,rev+set,stages[stage],result,why];
+ });
+}
+// Display
+const $=id=>document.getElementById(id);
+let rows=[],pos=0;
+const px=v=>200+(v-100)*11.5;
+for(let i=85;i<=115;i+=5){const label=document.createElementNS("http://www.w3.org/2000/svg","text");label.setAttribute("x",px(i));label.setAttribute("y",121);label.textContent=i;$("axis").append(label)}
+function clock(){
+ const w=Number($("clock").value),[lo,hi,v]=order(w);
+ $("stamp").textContent=w;$("time").textContent=w+" ms";
+ $("segment").setAttribute("d","M"+px(w-3)+" 34H"+px(w+3));
+ $("delta").textContent="Commit minus receipt: ["+lo+", "+hi+"] ms · "+v;
+ $("scope").textContent=$("witness").value==="both"?"The interval covers the last commit on either route.":"The visible event can still be timed. A later bridge write could be absent from this record.";
+}
+function show(){
+ let r=rows[pos-1],visible=rows.slice(0,pos),body=$("ledger");
+ $("tick").textContent=rows.length?pos+" / "+rows.length:"—";$("card").textContent=r?r[2]:"—";
+ $("stage").textContent=r?r[3]:"Unopened";$("count").textContent=visible.filter(a=>a[4]==="start").length;
+ $("report").textContent=r?r[1]+" · "+r[5]:rows.length?"Ready to inspect the first event.":"Keep your prediction to open the ledger.";
+ body.replaceChildren();
+ for(let row of visible){let tr=body.insertRow();for(let x of row){const cell=tr.insertCell();cell.textContent=x;if(x==="block")cell.className="warn"}}
+ body.parentElement.parentElement.scrollTop=body.parentElement.scrollHeight;
+ for(let id of ["case","events","example","prediction","lock"])$(id).disabled=!!rows.length;
+ $("run").disabled=$("step").disabled=pos===rows.length;
+ $("rewind").disabled=$("save").disabled=pos===0;
+}
+function reset(){rows=[];pos=0;for(let id of ["prediction","claim","dissent","next","signed"])$(id).value="";$("error").textContent="";show()}
+for(let k of [...Object.keys(samples),"custom"])$("case").add(new Option(k,k));
+$("case").onchange=()=>{$("events").value=samples[$("case").value]||"H ";$("prediction").value=""};
+$("events").oninput=()=>{$("case").value="custom"};
+$("example").onclick=()=>{$("case").value="custom";$("events").value="H V1A:"+$("clock").value+($("witness").value==="gate"?" F":"")+" Y1 C1 G1";$("prediction").value=""};
+$("lock").onclick=()=>{
+ try{if(!$("prediction").value.trim())throw Error("Write a prediction first.");rows=replay($("events").value);$("error").textContent="";show()}catch(e){$("error").textContent=e.message}
+};
+$("step").onclick=()=>{pos++;show()};$("run").onclick=()=>{pos=rows.length;show()};$("rewind").onclick=()=>{pos=0;show()};
+$("reset").onclick=()=>{if(confirm("Clear this attempt? Unsaved notes will be lost."))reset()};
+$("save").onclick=()=>{
+ let file={scope:"Fictional replay only",when:new Date().toISOString(),ticks:rows.slice(0,pos),complete:pos===rows.length};
+ for(let id of ["case","events","prediction","claim","dissent","next","signed"])file[id]=$(id).value;
+ const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:"application/json"}));link.download="review-"+Date.now()+".json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+$("clock").oninput=$("witness").onchange=clock;$("case").onchange();clock();show();
+</script></body></html>

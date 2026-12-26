@@ -168,11 +168,20 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 18–27.** Try the paper plot before using the software. Our between-frame calculation makes a physical assumption about the fastest possible motion. Challenge the source of that bound, then identify which conclusions still follow from the samples alone.
 - **Slides 28–35.** MIT 16.842, [Session 9, Verification and Validation](https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/resources/session-9-verification-and-validation/). Compare the lecture's treatment of testing and readiness review with your release decision. Replace a single readiness vote with two statements that name the configuration, evidence and unresolved risk. Carry the disputed authority to resume into Chapter 23.
 
+## 23 · Safety, Ethics and Responsibility
+
+Follow one decision through three records. The builder can supply a better instrument. The reviewer can narrow the claim. The person asked to continue can still decline.
+
+- **Slides 5–8 and lab page 2.** Nancy Leveson and John Thomas, [STPA Handbook, Chapter 2](https://psas.scripts.mit.edu/home/get_file1.php?name=STPA_Handbook.pdf#page=19). Work from a loss to the dangerous condition and the control decision that could produce it. Look for a case in which every part works as intended. Our small example leaves out most of the surrounding organization.
+- **Slides 9–12.** Derive the interval twice, first with independently bounded readings and then with an identical clock offset in both readings. Explain why moving a probe can change the question even when the arithmetic survives.
+- **Slides 13–15.** Read the opening findings of the [Rogers Commission, Volume I, Chapter V](https://www.nasa.gov/history/rogersrep/v1ch5.htm). List the information available before launch, then list what reached the decision makers. Keep the liftoff photograph out of the first list. Compare [MIT 16.63J System Safety, assignments 2 and 3](https://ocw.mit.edu/courses/16-63j-system-safety-spring-2016/pages/assignments-and-class-project/). Use the hindsight check from Assignment 2 and the controller analysis from Assignment 3 to write the chair's briefing.
+- **Slides 16–18.** [The Belmont Report](https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html), parts B.1 and C.1. Separate information, comprehension and a voluntary decision. Apply that distinction to the cost of the missed booking. The fictional rule in this chapter has no standing as a real research protocol.
+- **Slides 19–35.** Try [the replay](Chapter23/Bench.html) offline. A review number can reject a stale signature. It cannot certify a witness's location, the truth of an assertion or a person's choice. In [the studio review](Chapter23/Project.md), save the document that first persuaded you and explain the amendment on a separate page.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 23–27.
+These are starting points for Chapters 24–27.
 
-- **V · Failure and responsibility.** Return to the review record in [Chapter 22](Chapter22/Review.md). Name the people who can halt, investigate and authorize a new run.
 - **VI · Independent creation.** Use the [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) and the [Agent Skills specification](https://agentskills.io/specification) to separate a repeatable review procedure from the permissions a tool actually receives. Check current versions when implementing.
 
 [Course index](README.md)

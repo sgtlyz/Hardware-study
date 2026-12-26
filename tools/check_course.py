@@ -2273,6 +2273,80 @@ def check_verification():
     print("Chapter 22 comparator, 2718 error cases, camera paths, geometry and separate trial OK.")
 
 
+
+def check_responsibility():
+    """Independent paper cases and an event-order test for the Chapter 23 clerk."""
+    import itertools
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT / "Chapter23"
+    mod = runpy.run_path(str(folder / "replay.py"))
+    replay, order = mod["replay"], mod["order"]
+    for w in range(0, 201):
+        gaps = [c-s for c in range(w-3, w+4) for s in range(98, 103)]
+        verdict = "before" if all(x < 0 for x in gaps) else "late" if min(gaps) >= 0 else "open"
+        require(order(w) == (min(gaps), max(gaps), verdict), "Clock boundary")
+
+    expected = {
+        "ticket": "6b", "clear": "5s 6b", "wrong": "5b", "doubt": "5b",
+        "veto": "6b", "tie": "5b 6b", "repair": "9b 13s", "revision": "6b 9s",
+        "bay": "9b 13b 14b", "offer": "6b 8s 9b", "recall": "7b 11b", "echo": "6b 10b",
+    }
+    practice = mod["read_cases"](folder / "practice.csv")
+    trial = mod["read_cases"](folder / "challenge.csv")
+    require(len(practice) == 8 and len(trial) == 4 and not practice.keys() & trial.keys(), "Trial split")
+    require(set(practice) | set(trial) == set(expected), "Case roster")
+    for name, log in {**practice, **trial}.items():
+        summary = " ".join(f"{i}{a[0]}" for i, _, _, _, a, _ in log if a != "-")
+        require(summary == expected[name], name)
+    page = (folder / "Bench.html").read_text(encoding="utf-8")
+    samples = json.loads(page.split("const samples=", 1)[1].split(";", 1)[0])
+    require({k: replay(v) for k, v in samples.items()} == practice, "Offline practice parity")
+
+    # A single request after any ordering of votes, packet and optional interruption.
+    resets = ("H", "N", "F", "XA", "XB", "V1A:95", "V1A:105")
+    cases = 0
+    for extra in resets + ("P", "L", "V1B:94", "V2A:94"):
+        for seq in itertools.permutations(("V1A:94", "Y1", "C1", extra)):
+            for vote in ("G1", "G1+H", "H+G1", "N+G1", "G1+N"):
+                log = replay(" ".join(("H",) + seq + (vote, "G1")))
+                good = (extra not in resets and vote == "G1" and
+                        seq.index("V1A:94") < seq.index("Y1") < seq.index("C1"))
+                require(log[-2][4] == ("start" if good else "block") and log[-1][4] == "block",
+                        "Ordering, tie or duplicate start")
+                cases += 1
+    corrected = replay("H XB V2B:94 C2 Y2 G2 C2 F G2 G2")
+    require(all(a != "start" for _, _, _, _, a, _ in corrected), "Late witness disclosure")
+    require(replay("H V1A:94 Y1 C1 V1A:96 G1")[-1][2:5] == ("2A", "hold", "block"),
+            "Replacement clears old authority")
+    require(replay("H N V2A:93 Y2 C2 G2")[-1][4] == "start", "Fresh voluntary return")
+    for invalid in ("", "P", "H Y0", "H XA+G1", "H V1A:", "H V1A:-1", "H G1+G1",
+                    "H Y1 C1+N", "H H+N+G1", "H Y01", "H " * 501):
+        try:
+            replay(invalid)
+        except ValueError:
+            continue
+        raise ValueError(f"Invalid tick accepted {invalid[:30]}")
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "extra.csv"
+        for invalid in ("case,events\n", "x,y\nx,H\n", "case,events\nx,H\nx,H\n",
+                        "case,events\nx,H,extra\n"):
+            p.write_text(invalid, encoding="utf-8")
+            try:
+                mod["read_cases"](p)
+            except ValueError:
+                continue
+            raise ValueError("Malformed replay accepted")
+        p.write_text("case,events\nnew,H XB V2B:94 Y2 C2 G2\n", encoding="utf-8")
+        cli = [sys.executable, "-B", str(folder / "replay.py")]
+        run = lambda *args: subprocess.check_output(cli + list(args), text=True, cwd=td)
+        require("new 6=start" in run("--file", str(p)), "New event file")
+        require("offer" not in run() and "8=start" in run("--reveal", "--case", "offer"), "Reveal")
+    print(f"Chapter 23 clocks, {cases} orderings, practice and reserved files, tie priority and CLI OK.")
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -2300,3 +2374,4 @@ if __name__ == "__main__":
     check_failure()
     check_reliability()
     check_verification()
+    check_responsibility()
