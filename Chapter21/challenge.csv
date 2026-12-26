@@ -1,0 +1,7 @@
+mix,load_mNm,base_ms,delay_ms,weight
+evening,16,45,0,5
+evening,16,55,0,45
+evening,20,45,0,45
+evening,20,55,0,5
+prompt,20,50,0,1
+lag,20,50,10,1

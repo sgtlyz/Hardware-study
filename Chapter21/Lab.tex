@@ -1,0 +1,144 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 21 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{The last few centimetres}
+\tagg{8 points}Mara pauses her support just before the mug reaches the shelf. New corrections stop. The drive continues to carry some load as the assistance fades. Work entirely on paper or with the simulation. Read slides 1--5.
+\sub{1 \quad Name the event you will count}
+One pause begins at 80 ms and the user resumes at 160 ms. Another begins at 300 ms and the user resumes at 400 ms. The readings at 400 ms are 6 mN\,m and 4 mrad. A third lasts 150 ms, but both sensor records disappear. A fourth lasts 140 ms, with measured effort and travel each equal to 5 in their respective units at its deadline.
+\par
+The 100 ms check precedes any action at the same instant. Record the counts below. Explain how you treated the grant at the deadline and the missing readings.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+Starts & Early & Eligible & Known verdicts & Passes\\\midrule
+\slot{17}&\slot{17}&\slot{17}&\slot{23}&\slot{17}\\\bottomrule
+\end{tabular}
+\end{center}
+\blank\blank
+\sub{2 \quad What a deliberate failure can establish}
+In one Orion drop test engineers deliberately prevented a main parachute from inflating. Write one claim the landing supports and one frequency claim the experiment cannot establish. Give a corresponding pair of statements for a simulated hinge tested at the largest allowed load.
+\blank\blank\blank
+\sub{3 \quad Challenge the proposed rule}
+The proposal requires at most 5 mN\,m of upward effort and at most 5 mrad of downward travel at 100 ms. Sketch the mug before and after contact with the shelf. Mark what could carry the load at each instant.
+\vspace{21mm}{\color{faint}\hrule}
+Describe a task that could go badly even if both checks pass. Write one question for Mara before interpreting either limit as a user requirement.
+\blank\blank
+\run{21 \quad Robustness and Reliability \hfill Keep the early returns beside your eligible count.}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{A window between two failures}
+\tagg{8 points}Use slides 6--10. Set $t=0$ at pause, $W=100$ ms, load $d=20$ mN\,m and drive half-time $H$ in ms. During withdrawal $a(t)=d\,2^{-t/H}$ and downward velocity in mrad/ms is $(d-a(t))/200$. There is no human or fixture in the model.
+\sub{4 \quad Reconstruct the two observations}
+Integrate the torque to find its mean over $[0,W]$. Derive $D=x(W)-x(0)$ from the same integral. Explain why $D$ is also the largest downward excursion during this interval.
+\blank\blank\blank
+At $H=50$ ms, compute the torque $A$ at the deadline, the mean torque and $D$. Compare with using the last torque for the entire interval.
+\blank\blank
+\sub{5 \quad Move across both edges}
+Complete the table. For the paper route the decay factor is $r=2^{-100/H}$, and the average is $d(1-r)H/69.31472$. Use unrounded values near a limit. The $H=50$ case is exact.
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+$H$ & $r$ & $A$ in mN\,m & $D$ in mrad & Verdict and cause\\\midrule
+40 &0.176777&\slot{18}&\slot{18}&\slot{38}\\
+49 &0.243026&\slot{18}&\slot{18}&\slot{38}\\
+50 &0.250000&\slot{18}&\slot{18}&\slot{38}\\
+51 &0.256889&\slot{18}&\slot{18}&\slot{38}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{6 \quad Locate the valid interval}
+Prove the direction of change of both outputs with $H$. Derive the effort boundary exactly. For travel use $D(43)=5.03399$, $D(43.5)=4.99966$ and $D(44)=4.96576$. Give a bracket after one bisection of $[43,44]$ and explain why there is only one travel boundary.
+\blank\blank\blank
+\run{21 \quad Robustness and Reliability \hfill Travel is measured from the angle at pause.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{A guarantee for every unit}
+\tagg{8 points}Use slides 11--16. All loads $d$ from 16 to 20 and all stock half-times $T$ from 45 to 55 ms may occur together. Effective half-time is $H=cT$. Use Fast ($c=0.80$) and Stock ($c=1$). For now, decay begins immediately.
+\sub{7 \quad Find the two worst cases}
+The table gives results at load 20. For any other load both outputs scale by $d/20$. Mark the two limiting corners for each design. Prove that no interior condition can do worse on either test.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Design & $T$ & $H$ & Effort & Travel\\\midrule
+Fast &45&36&2.9163&5.5636\\
+Fast &55&44&4.1388&4.9658\\
+Stock &45&45&4.2862&4.8992\\
+Stock &55&55&5.6716&4.3153\\\bottomrule
+\end{tabular}
+\end{center}
+\blank\blank
+Compute the corresponding results at load 16. Does either design cover the full range? State a specific counterexample for each failure.
+\blank\blank
+\sub{8 \quad Offer the builder any constant multiplier}
+Use the travel root $H_*\simeq43.49502$ ms. Write the two constraints on $c$ for the full box. Now suppose a supplier can guarantee $47\le T\le53$ ms. Solve again. State exactly which design family your argument addresses.
+\blank\blank\blank
+\sub{9 \quad Audit the new promise}
+At $c=0.94$ in the narrower box, worst effort is 4.97502 and worst travel is 4.95366. Compute both margins. Could an unmodeled $+0.03$ mN\,m physical bias defeat the guarantee? What changes if only the instrument has this error? State one cost of screening.
+\blank\blank\blank
+\run{21 \quad Robustness and Reliability \hfill Keep physical uncertainty and readout uncertainty distinct.}
+\newpage
+\head{LAB \quad / \quad 4 of 5}{Put a population behind the number}
+\tagg{8 points}Read slides 17--18, then predict the two morning scores before slide 19. Use page 3 for the physical results. These weights specify a fictional use distribution.
+\sub{10 \quad Change the weights, keep the mechanics}
+Fill in the verdicts and compute weighted success for each design under each column. Give a reason why an engineer might deliberately choose the Grid column for testing.
+\begin{center}\small
+\begin{tabular}{@{}rrrrcc@{}}\toprule
+$d$ & $T$ & Grid & Morning & Fast & Stock\\\midrule
+16&45&1&45&\slot{18}&\slot{18}\\
+16&55&1&5&\slot{18}&\slot{18}\\
+20&45&1&5&\slot{18}&\slot{18}\\
+20&55&1&45&\slot{18}&\slot{18}\\\bottomrule
+\end{tabular}
+\end{center}
+\blank\blank
+Now read slides 19--21. Suppose you have only the two marginal histograms. Each splits evenly. Let $p$ be the share of all demands at $(20,45)$. Express both success probabilities in terms of $p$ and find the crossing point. Give a way to measure $p$.
+\blank\blank
+\sub{11 \quad Thirty successes}
+Read slides 22--26. In a separate fixed-size experiment, all 30 independent demands from one target distribution pass. Derive a one-sided 95 percent upper bound on failure probability. How many all-success trials are needed for the bound to be at most one percent? Use $\ln(0.05)=-2.99573$, $\ln(0.99)=-0.01005034$. State why a deterministic rerun cannot substitute.
+\blank\blank
+\sub{12 \quad Sign before opening the trial}
+Choose Fast, Stock or neither. State whether your leading criterion concerns all admitted conditions or a defined population. Identify an adverse case, who bears its cost and what observation would change your choice.
+\blank\blank
+\textsf{Choice}\quad\slot{34}\hfill\textsf{Reviewer and date}\quad\slot{52}
+\run{21 \quad Robustness and Reliability \hfill Stop at slide 27. Open Trial.pdf after signing.}
+\newpage
+\head{LAB \quad / \quad 5 of 5}{What survived the second shift}
+\tagg{8 points}Use the independent trial. Complete the predictions above its fold line before reading the lower report. Keep the decision on page 4 intact.
+\sub{13 \quad The second schedule and the audit}
+Confirm both marginal histograms and report each design's evening score. Compute the combined pass probabilities if two of every three eligible demands occur in the morning. Explain why a timetable of equal shift lengths would be insufficient.
+\blank\blank\blank
+For the separate ledger, give the number of eligible and observed demands, the observed pass fraction and the range over all completions of the missing outcomes. Give two completions that reverse the ranking.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Design & Eligible & Observed & Observed rate & Eligible range\\\midrule
+Fast &\slot{13}&\slot{17}&\slot{26}&\slot{33}\\
+Stock &\slot{13}&\slot{17}&\slot{26}&\slot{33}\\\bottomrule
+\end{tabular}
+\end{center}
+\blank\blank
+\sub{14 \quad Keep the deadline fixed}
+Allow a 10 ms delay before physical decay begins. During that time the load is balanced. Derive the corrected torque and travel formulas. Compare Fast and Stock at $(20,50)$. Does the $c=0.94$ guarantee on page 3 survive this new uncertainty?
+\blank\blank\blank
+Give one decision you would now sign. Write a numerical test that could reject a specific requirement and a separate check of what Mara wanted to accomplish. Identify a record you would ask the AI builder to retain.
+\blank\blank\blank
+\run{21 \quad Robustness and Reliability \hfill Finish slides 28--35. Use Review.md to mark your work.}
+\end{document}

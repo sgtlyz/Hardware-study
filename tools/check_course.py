@@ -2028,6 +2028,123 @@ def check_failure():
     print("Chapter 20 full factorial tests, 256 evidence patterns, 3200 timing cases and printed records OK.")
 
 
+def check_reliability():
+    """Check the Chapter 21 hinge by integrated load and by time slicing."""
+    import runpy
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT / "Chapter21"
+    api = runpy.run_path(str(folder / "reliability.py"))
+    response, worst, bounds = (api[k] for k in ("response", "worst", "bounds"))
+    read, score, zero = (api[k] for k in ("read", "score", "upper_zero"))
+
+    def close(a, b):
+        return math.isclose(a, b, abs_tol=1e-11, rel_tol=1e-11)
+
+    def predict(d, half, delay=0, time=100):
+        active = max(0, time-delay)
+        end = d*2**(-active/half)
+        angle = (d*active-(d-end)*half/math.log(2))/200
+        errors = [k for k, v in (("effort",end), ("travel",angle)) if v>5+1e-10]
+        return end, angle, "+".join(errors) or "pass"
+
+    # Independently sum 10 microsecond midpoint slices without using the integral.
+    for half in (36, 40, 43.495019368149535, 49, 50, 51, 55):
+        for delay in (0, 10, 100):
+            a, x, _ = response(20, half, delay)
+            travel = sum(1-2**(-max(0, (i+.5)/100-delay)/half)
+                         for i in range(10000))/1000
+            require(abs(travel-x)<2e-8 and close(a,20*2**(-(100-delay)/half)), "Sliced hinge")
+    for time in (0, 2, 10, 80, 100):
+        for d in (0, 16, 20, 40):
+            a, x, flag = response(d, 50, 10, time)
+            ae, xe, fe = predict(d, 50, 10, time)
+            require(close(a,ae) and close(x,xe) and flag==fe, "Onset clock")
+    require(response(20, 50).status=="pass" and response(20,50.0001).status=="effort",
+            "Equality at the effort limit")
+    require(response(20,43.495).status=="travel" and response(20,43.4951).status=="pass",
+            "Travel edge")
+    require(response(40,52).status=="effort+travel", "Keep both reasons")
+    for t0, t1 in ((45,55),(47,53)):
+        for percent in (80,94,100):
+            for lag in (0,10):
+                samples = [predict(d, t*percent/100, delay) for d in range(16,21)
+                           for t in range(t0,t1+1) for delay in range(lag+1)]
+                a, x, ok = worst(20,t0,t1,percent,lag)
+                require(close(a,max(v[0] for v in samples)) and close(x,max(v[1] for v in samples))
+                        and ok==all(v[2]=="pass" for v in samples), "Two different worst cases")
+                require(ok==(percent==94 and t0==47 and lag==0), "Conditional guarantee")
+
+    public = read(folder/"practice.csv")
+    challenge = read(folder/"challenge.csv")
+    require(set(public)=={"grid","morning"} and set(challenge)=={"evening","prompt","lag"},
+            "Practice and trial separation")
+    reference = [(16,45,0),(16,55,0),(20,45,0),(20,55,0)]
+    for rows, weights, successes in ((public["grid"], [1]*4, [3,3]),
+                                     (public["morning"], [45,5,5,45], [95,55]),
+                                     (challenge["evening"], [5,45,45,5], [55,95])):
+        require([r[:3] for r in rows]==reference and [r.weight for r in rows]==weights,
+                "Printed joint conditions")
+        for scale, target in zip((80,100),successes):
+            require(score(rows,scale)[:2]==(target,sum(weights)), "Use weights")
+    for p in range(51):
+        rows = [r._replace(weight=7*w)
+                for r,w in zip(public["morning"],(50-p,p,p,50-p))]
+        require(score(rows,80)[:2]==(7*(100-p),700) and score(rows,100)[:2]==(7*(50+p),700),
+                "Fixed marginal histograms")
+    for name, delay, winners in (("prompt",0,[0,1]),("lag",10,[1,0])):
+        require(challenge[name]==[(20,50,delay,1)] and
+                [score(challenge[name],s)[0] for s in (80,100)]==winners, "Fixed deadline")
+    book = api["ledger"](folder/"ledger.csv")
+    require(book=={"Fast":(95,86,85/86,85/95,94/95),"Stock":(95,94,89/94,89/95,90/95)},
+            "Observed and eligible passes")
+    require(bounds(4,4,0,0,0)==(0,0,None,None,None)
+            and bounds(4,0,0,0,4)==(4,0,None,0,1), "Empty denominators")
+    require(close((1-zero(30))**30,.05) and zero(298)>.01>=zero(299), "Exact upper bound")
+    for operation, args in ((bounds,(6,0,4,1,0)), (bounds,(1,-1,2,0,0)), (response,(10,0)),
+                            (response,(10,40,101)), (zero,(0,)), (score,(public["grid"],0)),
+                            (worst,(20,55,45,80)), (worst,(20,45,55,201))):
+        try:
+            operation(*args)
+        except ValueError:
+            continue
+        raise ValueError(f"Accepted invalid Chapter 21 arguments {args}")
+
+    docs = {p.name:p.read_text(encoding="utf-8") for p in folder.iterdir()
+            if p.suffix in (".md",".html",".csv",".tex")}
+    require(docs["practice.csv"].strip() in docs["Bench.html"] and
+            "evening" not in docs["Bench.html"].lower(), "Bench practice rows")
+    require("4.5899" in docs["Reliability.tex"] and "4.95366" in docs["Lab.tex"]
+            and "0.285883" in docs["Trial.tex"] and "5.71766" in docs["Review.md"],
+            "Worked numerical examples")
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in ("reliability.py","practice.csv"):
+            shutil.copyfile(folder/name,Path(tmp)/name)
+        args = [sys.executable,"-B",str(Path(tmp)/"reliability.py"),"--trace","--zero","30"]
+        result = subprocess.check_output(args,text=True)
+        require("evening" not in result and "9.503385%" in result and "95/100" in result,
+                "Isolated practice run")
+        args[2] = str(folder/"reliability.py")
+        result = subprocess.check_output(args+["--reveal","--scale","94","--box","20","47","53","10"],
+                                         text=True)
+        require(all(s in result for s in ("5.71766","evening","98.837%","eligible 95","4.20448")),
+                "Independent trial report")
+        test = Path(tmp)/"bad.csv"
+        header, row = docs["practice.csv"].splitlines(keepends=True)[:2]
+        for body in ("",row+row,"u,1,2,0,0","u,-1,1,0,1","a,20,0,0,1","u,1,3,101,1",
+                     "u,41,1,0,1","u,1,201,0,1","g,1,1,2,1.2","1,20,30,0,1","u,1,2,3"):
+            test.write_text(header+body,encoding="utf-8")
+            try:
+                read(test)
+            except ValueError:
+                continue
+            raise ValueError("Bad Chapter 21 condition accepted")
+    print("Chapter 21 torque, integrated motion, worst cases, 51 use patterns and trial records OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -2053,3 +2170,4 @@ if __name__ == "__main__":
     check_actuation()
     check_agency()
     check_failure()
+    check_reliability()
