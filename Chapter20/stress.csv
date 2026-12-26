@@ -1,0 +1,5 @@
+case,load_mNm,half_ms,restart,repeat,isolate,resume,drop
+late,10,50,8,1,0,10,-
+lost,10,50,6,0,0,10,11
+slow,20,100,6,0,0,10,-
+last,10,50,14,0,0,18,19

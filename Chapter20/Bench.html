@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 · The second repair ticket | Hardware Systems</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142c3d;background:#f4f6f5;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,94%);margin:25px auto}header,.row,.bar,.line{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:space-between}
+header{margin-bottom:20px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;font-weight:650}
+h2{font-size:19px;font-weight:650}small,p,summary,caption{font-size:14px;color:#435d6c}
+.tag,.good,.bad{font-size:13px;color:#195978;font-weight:700;letter-spacing:.08em}
+.good{color:#087366}.bad{color:#ac4125}.layout{display:grid;grid-template-columns:284px 1fr;gap:22px;align-items:start}
+section,aside{background:white;border:1px solid #d4e0df;padding:20px;border-radius:8px;min-width:0}
+article{min-width:0}aside>*+*{margin-top:14px}.line{justify-content:flex-start;gap:14px}.rule,details{border-top:1px solid #cbd9d9;padding-top:13px}
+article>*+*{margin-top:16px}label,output{font-size:14px;font-weight:600}output{color:#195978}
+button,select,input{font:inherit;color:inherit;max-width:100%;accent-color:#087366}button,select{border-radius:4px;border:1px solid #a8bdc4;padding:8px 11px;background:white}
+button,select,summary{cursor:pointer}button{font-size:14px;font-weight:600}button:hover{background:#e6f2ef}button.primary{background:#175974;color:white;border-color:#175974}
+button.primary:hover{background:#123f51}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d68820}
+select,input[type=range]{width:100%;margin:5px 0 0}
+aside small{display:block;margin-top:5px}
+#chart{width:100%;display:block;margin:4px 0}#chart text{font:12px system-ui,sans-serif;fill:#435d6c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:12px}
+.stats b{font-size:23px;display:block;line-height:1.2}#cursor{border-left:3px solid #087366;padding:7px 12px;background:#eef6f3;margin-top:10px;font-size:15px}
+#note{margin:10px 0 14px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:8px 6px;border-bottom:1px solid #d7e2e2}
+th{font-weight:600}th:first-child,td:first-child{text-align:left}tr.chosen{background:#e7f4ef}
+caption{text-align:left;padding:6px 0}.bar{gap:8px}.line label{font-weight:400}summary{font-weight:600}
+details p{margin-top:.5rem}#trace{overflow:auto;max-height:315px}#trace table{white-space:nowrap}#trace th{position:sticky;top:0;background:white}
+@media(max-width:840px){.layout{grid-template-columns:1fr;gap:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside>*{margin:0;min-width:0}.wide{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}section,aside{padding:13px}td,th{padding:6px 3px}main{margin:14px auto}header{gap:4px;margin-bottom:12px}.stats b{font-size:20px}.line{gap:6px}table,td .good,td .bad{font-size:12px}}
+@media(max-width:390px){td,th{padding:5px 2px}button{padding:7px 8px}.bar{gap:5px}.stats{gap:7px}aside{gap:8px 15px}}
+
+#cursor{overflow-wrap:anywhere}#cursor.alert{background:#fff2ea;border-left-color:#ac4125}
+#options{display:grid;gap:7px}input[type=checkbox]{width:17px;height:17px;margin:0 6px 0 0;vertical-align:middle}
+#scrub{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}#clock{margin:0;min-width:0}
+#legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+#legend i{display:inline-block;width:17px;vertical-align:middle;margin-right:6px}
+#compare{overflow:auto}#compare button{font-size:inherit;padding:3px;color:#195978;border:none;text-decoration:underline}
+#trace{margin-top:12px}details{margin-top:16px}
+#blind{margin-bottom:20px;border-left:4px solid #195978}
+#blind p{max-width:83ch;margin:6px 0 12px}#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+#choices button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px;min-height:48px}
+#choices b{font-size:19px;color:#195978}#choices button.seen{background:#edf6f5}
+#verdict{color:#195978;line-height:1.5}#legend,#note{margin-top:8px}
+#match{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#guess{width:auto;margin:0}#ways{overflow-wrap:anywhere}
+@media(max-width:600px){#choices{grid-template-columns:1fr 1fr}#match{gap:6px}#compare table{font-size:11px}#legend{font-size:12px}#choices button{font-size:13px}#blind{margin-bottom:12px}}
+</style><body><main>
+<header><div><div class="tag">HARDWARE SYSTEMS　 /　 20</div><h1>The second repair ticket</h1></div>
+<p>Simulated fault injection　 /　 Studio V</p></header>
+<section id="blind"><div class="row"><h2>Identify a hidden unit</h2><button id="deal">New unit</button></div>
+<p>One unit keeps the same faults across runs. Pause at 4, restart at 6. Every reply arrives.
+Read one bit at tick 7. A 1 means the drive accepted a write. Which two runs would you spend first?</p>
+<div id="choices"></div>
+<div id="match"><label for="guess">My diagnosis</label><select id="guess"><option value="H">H · Healthy</option><option value="S">S · State loss</option><option value="B">B · Bypass</option><option value="SB">SB · Both</option></select>
+<button id="check" class="primary">Check evidence</button><button id="reveal">Reveal unit</button></div>
+<p id="verdict" aria-live="polite"></p></section>
+<div class="layout"><aside>
+<div><label for="case">Public case</label><select id="case"></select></div>
+<div><label for="model">Faults</label><select id="model"><option value="H">H · Healthy</option><option value="S">S · State loss</option><option value="B" selected>B · Bypass</option><option value="SB">SB · Both</option></select></div>
+<div class="wide"><label for="repair">Recovery at restart</label><select id="repair"><option value="original">Original</option><option value="gate">Gate only</option><option value="lock">Lock</option><option value="rearm">Rearm</option></select></div>
+<div id="options" class="rule wide"><label><input type="checkbox" id="repeat">Repeat pause at <span id="when"></span></label><label><input type="checkbox" id="isolate">Isolate bridge</label></div>
+<div><div class="bar"><label for="restart">Restart tick</label><output id="boot"></output></div><input id="restart" type="range" min="5" max="14"></div>
+<div><div class="bar"><label for="load">Load</label><output id="d"></output></div><input type="range" id="load" min="0" max="40"></div>
+<div class="wide"><div class="bar"><label for="half">Half-time</label><output id="h"></output></div><input type="range" id="half" min="0" max="200"></div>
+<div><label for="resume">Grant tick</label><select id="resume"></select></div>
+<div><label for="drop">Drop arrival</label><select id="drop"></select></div>
+<div class="wide"><button id="reset">Reset public inputs</button><small>Pause stays at tick 4. A grant must follow inspection and be at tick 10 or later. Moving restart advances an earlier grant if necessary.</small></div>
+</aside><article>
+<section>
+<div class="row"><h2 id="now"></h2><span class="tag" id="mode"></span></div>
+<p id="note"></p>
+<div id="legend"><span><i style="border-top:3px dashed #195978"></i>Request</span><span><i style="border-top:3px solid #087366"></i>Delivered</span><span><i style="height:10px;background:#fae9df"></i>Permission withdrawn</span></div>
+<svg id="chart" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Torque in millinewton metres over 400 milliseconds. Exact samples follow in the tick log."></svg>
+<div id="scrub"><button id="back" aria-label="Previous tick">− 20 ms</button><input id="clock" type="range" min="0" max="19" value="7" aria-label="Selected tick"><button id="next" aria-label="Next tick">+ 20 ms</button></div>
+<div id="stats" class="stats"></div><div id="cursor" aria-live="polite"></div><p id="ways"></p>
+</section>
+<section><h2>Replay all four recoveries</h2>
+<p>Select a row to see its trace. Each hinge generates its own next reading.</p><div id="compare"></div>
+<p>Paused counts writes during withdrawal. Old counts pre-grant writes at resume. Lost counts refused eligible replies. First is the tick of the first valid write after a grant. Torque at tick 9 must be at most 5 mN m.</p>
+<details><summary>Tick log with the writer visible</summary><p>Inspect the local gate decision beside the final writer. Torque is in mN m. Angles are in mrad.</p><div tabindex="0" id="trace"></div></details>
+<details><summary>Experiment notes</summary><p>The hidden unit at the top has its own settings. The controls below it are for announced faults only. Choose Original and change S to B on the original public case. Compare the motion and the final writer. Now repeat the pause.</p>
+<p>S starts the gate enabled. B forwards every arriving reply through a priority bridge from restart. The Gate repair starts paused. Lock permanently blocks the gate and removes the bridge. Rearm removes the bridge and waits for a deliberate resume followed by an eligible sample.</p>
+<p>One tick lasts 20 ms. The effort check is taken before the action at tick 9. The angle and torque readings use the same left limit. An unavailable reply means no write even through the bridge. For a missing log the write itself would be unknown.</p>
+<p>The replay uses synthetic numbers. It sends no commands and stores nothing. Changing the case restores its original inputs while keeping the fault and recovery menus.</p></details>
+</section></article></div></main>
+<script id="practice" type="text/plain">case,load_mNm,half_ms,restart,repeat,isolate,resume,drop
+original,10,50,6,0,0,-,-
+press,10,50,6,1,0,-,-
+cut,10,50,6,0,1,-,-
+joint,10,50,6,1,1,-,-
+return,10,50,6,0,0,10,-
+silent,0,50,6,0,0,-,-
+gap,10,50,6,1,0,-,7</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), models=['H','S','B','SB'],plans=['original','gate','lock','rearm'];
+const title=s=>s[0].toUpperCase()+s.slice(1),fmt=n=>n.toFixed(4),tick=n=>n<0?'–':n;
+const inputs=$('practice').textContent.trim().split(/\r?\n/).slice(1).map(line=>{
+ const [name,d,h,r,p,i,g,m]=line.split(',');
+ return {name,load:+d,half:+h,restart:+r,repeat:+p,isolate:+i,resume:g==='-'?-1:+g,drop:m==='-'?-1:+m};
+});
+function run(c,model,repair){
+ const rows=[];
+ let a=c.load,x=c.load/8,q=c.load,enabled=true,g=-1,first=-1;
+ let blocked=0,old=0,lost=0;
+ const b=c.half?20*Math.LN2/c.half:0;
+ for(let k=0;k<20;k++){
+   const boot=k===c.restart,pause=k===4||!!c.repeat&&k===c.restart+1,resume=k===c.resume;
+   if(boot)enabled=repair==='original'&&model.includes('S');
+   if(pause)enabled=false;
+   if(resume&&!enabled&&repair!=='lock'){enabled=true;g=k}
+   const present=k!==c.drop, gate=present&&enabled&&k-1>=g;
+   const bridge=k>=c.restart&&model.includes('B')&&!c.isolate&&['original','gate'].includes(repair);
+   const writer=bridge&&present?'bridge':gate?'gate':'-',write=writer!=='-';
+   const withdrawn=k>=4&&(c.resume<0||k<c.resume);
+   const violation=write&&withdrawn?'blocked':write&&resume?'old':!write&&present&&!withdrawn&&!resume?'lost':'-';
+   if(violation==='blocked')blocked++;
+   if(violation==='old')old++;
+   if(violation==='lost')lost++;
+   if(write&&first<0&&c.resume>=0&&k>c.resume)first=k;
+   const u=write?q:0,after=b?u+(a-u)*Math.exp(-b):u;
+   const avg=b?u+(a-u)*(-Math.expm1(-b))/b:u,end=x+.1*(c.load-avg);
+   rows.push({k,event:boot?'boot':pause?'P':resume?'R':'–',gate,writer,violation,u,a,x,after,end,q,present,withdrawn});
+   q=Math.max(0,Math.min(40,8*x));x=end;a=after;
+ }
+ const t=rows[c.restart+1];
+ return {bit:t.present?String(+(t.writer!=='-')):'x',blocked,old,lost,effort:rows[9].a,first,final:x,rows};
+}
+let hidden,record;
+const probe=(m,j)=>run(inputs[j],m,'original').bit;
+function deal(){
+ hidden=models[Math.floor(Math.random()*models.length)];
+ record=Array(4).fill('?');
+ $('choices').innerHTML=['Original','Press again','Cut bridge','Both changes'].map((s,j)=>'<button data-i="'+j+'">'+s+' <b>?</b></button>').join('');
+ $('verdict').textContent='No runs yet. Your hidden unit is independent of the replay below.';
+}
+$('deal').onclick=deal;
+$('choices').onclick=e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ const j=+button.dataset.i;
+ record[j]=probe(hidden,j);
+ button.className='seen';button.querySelector('b').textContent=record[j];
+ $('verdict').textContent=record.filter(x=>x!=='?').length+' distinct runs recorded. Original uses neither change.';
+};
+function candidates(bits){return models.filter(m=>bits.every((v,j)=>v==='?'||v==='x'||probe(m,j)===v))}
+$('check').onclick=()=>{
+ const set=candidates(record);
+ $('verdict').textContent=(!set.includes($('guess').value)?'Your diagnosis contradicts a run. ':set.length===1?'Your diagnosis is unique in this model. ':'Your diagnosis fits, but others fit too. ')+'Compatible units · '+set.join(', ');
+};
+$('reveal').onclick=()=>{$('verdict').textContent='The hidden unit was '+hidden+'. Its full record is '+[0,1,2,3].map(j=>probe(hidden,j)).join(' ')+'. Select New unit to try again.'};
+let c,results;
+function draw(){
+ const obs=results[$('repair').value].rows,k=+$('clock').value;
+ const g=$('chart'),w=Math.max(g.clientWidth,270),h=w<500?212:230;
+ const x=i=>34+(w-60)*i/20,top=5*Math.ceil(Math.max(5,...obs.flatMap(t=>[t.a,t.after,t.u]))/5);
+ const y=v=>18+(h-50)*(1-v/top);
+ const text=(i,j,s,align='middle')=>'<text x="'+i+'" y="'+j+'" text-anchor="'+align+'">'+s+'</text>';
+ const line=(i,j,m,n,col)=>'<line x1="'+i+'" y1="'+j+'" x2="'+m+'" y2="'+n+'" stroke="'+col+'"/>';
+ let out='<rect x="'+x(4)+'" y="18" width="'+(x(c.resume<0?20:c.resume)-x(4))+'" height="'+(h-50)+'" fill="#fae9df"/>';
+ for(let i=0;i<=top;i+=top>25?10:5)out+=line(x(0),y(i),x(20),y(i),'#cddbdc')+text(28,y(i)+4,i,'end');
+ for(let i=0;i<=20;i+=5)out+=text(x(i),h-11,i===20?'400 ms':i*20);
+ let delivered='M'+x(0)+' '+y(obs[0].a),request='';
+ for(const t of obs){
+   request+=(t.k?' L':'M')+x(t.k)+' '+y(t.u)+' H'+x(t.k+1);
+   if(!c.half)delivered+=' V'+y(t.u)+' H'+x(t.k+1);
+   else for(let j=1;j<=24;j++)delivered+=' L'+x(t.k+j/24)+' '+y(t.u+(t.a-t.u)*2**(-20*j/(24*c.half)));
+ }
+ out+='<path fill="none" stroke="#087366" stroke-width="2.6" d="'+delivered+'"/><path fill="none" stroke="#195978" stroke-width="2" stroke-dasharray="6 4" d="'+request+'"/>';
+ out+=line(x(c.restart),14,x(c.restart),h-32,'#ac4125')+text(x(c.restart),11,'Restart');
+ out+=line(x(k),17,x(k),h-31,'#142c3d')+'<circle cx="'+x(k)+'" cy="'+y(obs[k].a)+'" r="4" fill="#142c3d"/>';
+ g.setAttribute('viewBox','0 0 '+w+' '+h);g.innerHTML=out;
+}
+function render(){
+ const k=+$('clock').value,p=$('repair').value,z=results[p],t=z.rows[k];
+ $('now').textContent='Tick '+k+'　 /　 '+k*20+' ms';
+ $('mode').textContent=$('model').value+'　 /　 '+title(p);
+ $('note').textContent='Pause 4　·　Restart '+c.restart+'　·　Inspect '+(c.restart+1)+'　·　Grant '+tick(c.resume)+'　·　Drop '+tick(c.drop);
+ $('back').disabled=k===0;$('next').disabled=k===19;
+ $('stats').innerHTML=[['Request · mN m',t.u],['Before · mN m',t.a],['After · mN m',t.after],['Angle · mrad',t.x]].map(([s,v])=>'<div><small>'+s+'</small><b>'+fmt(v)+'</b></div>').join('');
+ $('cursor').className=t.violation==='-'?'':'alert';
+ const action=t.gate?'Gate accepts':t.present?'Gate refuses':'No reply';
+ const audit={'blocked':'Write during pause',old:'Sample before grant',lost:'Eligible reply refused','-':'No violation at this tick'};
+ $('cursor').innerHTML='<b>'+action+'　 /　 '+(t.writer==='-'?'No write':title(t.writer)+' writes')+'</b><br>'+audit[t.violation]+'. '+(t.present?'Sample '+(k-1)+' offers '+fmt(t.q)+' mN m.':'Arrival '+k+' was dropped.');
+ const n=z.rows.filter(t=>c.resume>=0&&t.k>c.resume&&t.present).length;
+ $('ways').textContent='Inspection at '+(c.restart+1)+' · '+(z.bit==='x'?'x (no arrival)':z.bit)+'　 /　 '+n+' eligible replies after grant'+(c.resume===-1?' (no grant)':n===0?' (service untested)':'');
+ const table=(headers,body)=>'<table><thead><tr>'+headers.split(' ').map(n=>'<th scope="col">'+n+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+ const row=(active,items)=>'<tr'+(active?' class="chosen"':'')+'><th scope="row">'+items[0]+'</th>'+items.slice(1).map(n=>'<td>'+n+'</td>').join('')+'</tr>';
+ $('compare').innerHTML=table('Recovery Paused Old Lost Torque@9 First',plans.map(plan=>{
+  const s=results[plan];
+  return row(plan===p,['<button data-plan="'+plan+'">'+title(plan)+'</button>',s.blocked,s.old,s.lost,'<span class="'+(s.effort<=5+1e-10?'good':'bad')+'">'+fmt(s.effort)+'</span>',tick(s.first)]);
+ }).join(''));
+ $('trace').innerHTML=table('Tick Event Reply Gate Writer Audit Request Before After Angle Next',z.rows.map(v=>
+   row(v.k===k,[v.k,v.event,v.present?fmt(v.q):'–',v.gate?'yes':'no',v.writer,v.violation,...[v.u,v.a,v.after,v.x,v.end].map(fmt)])).join(''));
+ draw();
+}
+function menu(id,lo,hi){
+ $(id).innerHTML='<option value="-1">None</option>'+Array.from({length:hi-lo+1},(_,i)=>'<option>'+(lo+i)+'</option>').join('');
+}
+function solve(){
+ const min=Math.max(10,c.restart+2);
+ if(c.resume>0&&c.resume<min)c.resume=min;
+ menu('resume',min,18);$('resume').value=c.resume;
+ $('boot').textContent=c.restart;$('when').textContent=c.restart+1;
+ $('d').textContent=c.load+' mN m';$('h').textContent=c.half?c.half+' ms':'Ideal';
+ results=Object.fromEntries(plans.map(p=>[p,run(c,$('model').value,p)]));
+ render();
+}
+function reset(){
+ c={...inputs[$('case').selectedIndex]};
+ for(const key of ['restart','load','half','drop'])$(key).value=c[key];
+ for(const key of ['repeat','isolate'])$(key).checked=!!c[key];
+ $('clock').value=c.restart+1;solve();
+}
+menu('drop',1,19);
+$('case').innerHTML=inputs.map(o=>'<option value="'+o.name+'">'+title(o.name)+'</option>').join('');
+$('case').onchange=$('reset').onclick=reset;
+for(const key of ['restart','load','half'])$(key).oninput=()=>{c[key]=+$(key).value;if(key==='restart')$('clock').value=c.restart+1;solve()};
+for(const key of ['repeat','isolate'])$(key).onchange=()=>{c[key]=+$(key).checked;solve()};
+for(const key of ['resume','drop'])$(key).onchange=()=>{c[key]=+$(key).value;solve()};
+$('back').onclick=()=>{$('clock').stepDown();render()};
+$('next').onclick=()=>{$('clock').stepUp();render()};
+$('clock').oninput=$('repair').onchange=render;$('model').onchange=solve;
+$('compare').onclick=e=>{if(e.target.dataset.plan){$('repair').value=e.target.dataset.plan;render()}};
+window.addEventListener('resize',draw);
+deal();reset();
+</script></body></html>
