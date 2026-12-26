@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 · The pause log | Hardware Systems</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142c3d;background:#f4f6f5;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,94%);margin:25px auto}header,.row,.bar,.line{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:space-between}
+header{margin-bottom:20px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;font-weight:650}
+h2{font-size:19px;font-weight:650}small,p,summary,caption{font-size:14px;color:#435d6c}
+.tag,.good,.bad{font-size:13px;color:#195978;font-weight:700;letter-spacing:.08em}
+.good{color:#087366}.bad{color:#ac4125}.layout{display:grid;grid-template-columns:284px 1fr;gap:22px;align-items:start}
+section,aside{background:white;border:1px solid #d4e0df;padding:20px;border-radius:8px;min-width:0}
+article{min-width:0}aside>*+*{margin-top:14px}.line{justify-content:flex-start;gap:14px}.rule,details{border-top:1px solid #cbd9d9;padding-top:13px}
+article>*+*{margin-top:16px}label,output{font-size:14px;font-weight:600}output{color:#195978}
+button,select,input{font:inherit;color:inherit;max-width:100%;accent-color:#087366}button,select{border-radius:4px;border:1px solid #a8bdc4;padding:8px 11px;background:white}
+button,select,summary{cursor:pointer}button{font-size:14px;font-weight:600}button:hover{background:#e6f2ef}button.primary{background:#175974;color:white;border-color:#175974}
+button.primary:hover{background:#123f51}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d68820}
+select,input[type=range]{width:100%;margin:5px 0 0}
+aside small{display:block;margin-top:5px}
+#chart{width:100%;display:block;margin:4px 0}#chart text{font:12px system-ui,sans-serif;fill:#435d6c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:12px}
+.stats b{font-size:23px;display:block;line-height:1.2}#cursor{border-left:3px solid #087366;padding:7px 12px;background:#eef6f3;margin-top:10px;font-size:15px}
+#note{margin:10px 0 14px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:8px 6px;border-bottom:1px solid #d7e2e2}
+th{font-weight:600}th:first-child,td:first-child{text-align:left}tr.chosen{background:#e7f4ef}
+caption{text-align:left;padding:6px 0}.bar{gap:8px}.line label{font-weight:400}summary{font-weight:600}
+details p{margin-top:.5rem}#trace{overflow:auto;max-height:315px}#trace table{white-space:nowrap}#trace th{position:sticky;top:0;background:white}
+@media(max-width:840px){.layout{grid-template-columns:1fr;gap:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside>*{margin:0;min-width:0}.wide{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}section,aside{padding:13px}td,th{padding:6px 3px}main{margin:14px auto}header{gap:4px;margin-bottom:12px}.stats b{font-size:20px}.line{gap:6px}table,td .good,td .bad{font-size:12px}}
+@media(max-width:390px){td,th{padding:5px 2px}button{padding:7px 8px}.bar{gap:5px}.stats{gap:7px}aside{gap:8px 15px}}
+
+#cursor{overflow-wrap:anywhere}#cursor.alert{background:#fff2ea;border-left-color:#ac4125}
+#events{overflow-wrap:anywhere}#edit{display:grid;gap:7px}input[type=checkbox]{width:17px;height:17px;margin:0 6px 0 0;vertical-align:middle}aside h2{font-size:16px}
+#plot{max-width:175px;width:auto;margin:0}#chart{touch-action:pan-y}#scrub{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+#clock{margin:0;min-width:0}#legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}#legend i{display:inline-block;width:17px;vertical-align:middle;margin-right:6px}
+#compare button{font-size:inherit;background:none;border:none;text-decoration:underline;color:#155570;padding:4px}
+#compare{overflow-x:auto}.scroll{overflow-x:auto}#checks{margin:9px 0 0}details{margin-top:16px}#trace{margin-top:10px}#trace th{z-index:1}#trace tbody th{font-weight:400;position:static;background:transparent}
+@media(max-width:540px){#chart text{font-size:11px}#plot{font-size:14px}.stats small{font-size:12px}aside button{width:100%}#compare th{font-size:11px}#compare td{font-size:12px}}
+</style>
+<body><main>
+<header><div><div class="tag">HARDWARE SYSTEMS　 /　 19</div><h1>The pause log</h1></div>
+<p>Studio IV　 /　 400 ms of simulated motion</p></header>
+<div class="layout"><aside>
+<div><label for="case">Public case</label><select id="case"></select></div>
+<div><label for="policy">Gate policy</label><select id="policy"><option value="tap">Tap</option><option value="lock">Lock</option><option value="latch">Latch</option><option value="fresh">Fresh</option></select></div>
+<div class="rule wide"><div class="bar"><label for="load">Load</label><output id="d" for="load"></output></div><input type="range" id="load" min="0" max="40"></div>
+<div><div class="bar"><label for="bias">Bias</label><output id="b" for="bias"></output></div><input id="bias" type="range" min="-5" max="5"></div>
+<div><div class="bar"><label for="half">Half-time</label><output id="h" for="half"></output></div><input id="half" type="range" min="0" max="200"></div>
+<div class="rule wide" id="edit"><h2 id="editTitle">Edit this tick</h2>
+<label><input type="checkbox" id="pause">Pause</label><label><input type="checkbox" id="resume">Resume</label><label><input type="checkbox" id="missing">Drop arriving reply</label>
+<small id="events"></small><small>Pause wins a tie. A drop affects the reply from the previous sample. Tick 0 has a prepared reply.</small></div>
+<div class="wide"><button type="button" id="reset">Reset this case</button></div>
+</aside><article>
+<section><div class="row"><h2 id="now">Tick</h2><select aria-label="Chart" id="plot"><option value="torque">Effort · mN m</option><option value="angle">Angle · mrad</option></select></div>
+<p id="note"></p><div id="legend"></div>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" id="chart" aria-label="Time plot with paused intervals shaded. Values are in the decision log below."></svg>
+<div id="scrub"><button id="back" aria-label="Previous tick">− 20 ms</button><input id="clock" type="range" min="0" max="19" value="5" aria-label="Inspection tick"><button id="next" aria-label="Next tick">+ 20 ms</button></div>
+<div class="stats" id="stats"></div><div id="cursor" aria-live="polite"></div>
+<p id="checks"></p>
+</section>
+<section><h2>All twenty decisions</h2>
+<p>Select a gate to inspect it. Each policy receives readings from its own moving hinge.</p>
+<div id="compare"></div>
+<p>Blocked counts writes that got through during a pause. Old counts writes using a sample from before the current grant. Lost counts eligible replies refused. Angles are in mrad.</p>
+<details id="log"><summary>Decision log for the selected gate</summary>
+<p>At each tick, read the output before acting. The last two columns show the new proposal and the angle one tick later. Torque is in mN m.</p><div id="trace" tabindex="0"></div></details>
+<details><summary>How to read this experiment</summary><p>Start on hold. Step back to the pause, then forward once. Switch gates without changing the tick. For a second comparison, reduce the load to zero. Look for a difference that survives when all the curves coincide.</p>
+<p>The gate can hold a pause, miss a reply, wait for a newer sample or write. All but write set the request to zero. The shaded time spans show when the operator has withheld permission. Dashed and solid lines may overlap. Effort checks use the left limit 100 ms after the first press. A new grant strictly before then ends the check early (short). If the run ends first it remains open. The limit is 5 mN m.</p>
+<p>Each interval lasts 20 ms. The drive approaches a constant request exponentially, or immediately at zero half-time. The angle plot connects sampled values. All records are synthetic. This model has no fixture and provides no evidence of support for a person.</p></details>
+</section></article></div></main>
+<script id="practice" type="text/plain">case,load_mNm,bias_mrad,half_ms,pause,resume,missing
+nominal,10,0,50,-,-,-
+hold,10,0,50,4,-,-
+motor,10,0,0,4,-,-
+return,10,0,50,4,10,10
+tie,10,0,50,4,4,-
+twice,16,0,50,2+6,11,11</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), plans=['tap','lock','latch','fresh'];
+const title=s=>s[0].toUpperCase()+s.slice(1), fmt=x=>x.toFixed(4);
+const ticks=s=>s==='-'?[]:s.split('+').map(Number);
+const scenarios=$('practice').textContent.trim().split(/\r?\n/).slice(1).map(line=>{
+  const [name,d,b,h,p,r,m]=line.split(',');
+  return {name,load:+d,bias:+b,half:+h,pause:ticks(p),resume:ticks(r),missing:ticks(m)};
+});
+function run(c,plan){
+  let x=c.load/8,a=c.load,q=c.load,g=-1,start=null,paused=false,locked=false,total=0;
+  const rows=[], checks=[], counts={blocked:0,old:0,lost:0};
+  const b=c.half?20*Math.LN2/c.half:0;
+  for(let k=0;k<=20;k++){
+    if(start!==null && k===start+5){
+      checks.push([start,a<=5+1e-10?'ok':'high',a]);
+      start=null;
+    }
+    if(k===20)break;
+    const p=c.pause.includes(k),r=c.resume.includes(k),present=!c.missing.includes(k);
+    if(p){
+      locked=true;
+      if(!paused)start=k;
+      paused=true;
+    }else if(r && paused){
+      if(start!==null)checks.push([start,'short',null]);
+      start=null; paused=false; g=k;
+    }
+    const shut=plan==='tap'?p:plan==='lock'?locked:paused;
+    const decision=shut?'hold':!present?'miss':plan==='fresh' && k-1<g?'wait':'write';
+    const write=decision==='write',u=write?q:0;
+    const error=write?(paused?'blocked':k-1<g?'old':'-'):present && !paused && k-1>=g?'lost':'-';
+    if(error!=='-')counts[error]++;
+    const next=b?u+(a-u)*Math.exp(-b):u;
+    const avg=b?u+(a-u)*(-Math.expm1(-b))/b:u;
+    const end=x+.1*(c.load-avg),y=x+c.bias,sent=Math.min(40,Math.max(0,8*y));
+    rows.push({k,x,a,u,y,sent,avg,next,end,present,q,paused,g,decision,error,event:(p?'P':'')+(r?'R':'')||'–'});
+    x=end; a=next; q=sent; total+=Math.abs(x);
+  }
+  if(start!==null)checks.push([start,'open',null]);
+  return {...counts,mean:total/20,final:x,rows,checks};
+}
+let current, results;
+const keys=['pause','resume','missing'];
+const hints={
+ tap:'Tap blocks the press itself. The next reply can get through.',
+ lock:'Lock refuses every reply from the first pause onward.',
+ latch:'Latch reopens on an explicit resume. It accepts any available reply then.',
+ fresh:'Fresh waits for a sample taken at or after the new grant.'
+};
+const tones=['#b24524','#775896','#236499','#057566'];
+function plot(k,policy){
+  const graph=$('chart'),w=Math.max(graph.clientWidth,270),h=w<500?213:238;
+  const x=i=>37+(w-59)*i/20;
+  const obs=results[policy].rows,angle=$('plot').value==='angle';
+  const all=angle?plans.flatMap(p=>results[p].rows.flatMap(t=>[t.x,t.end])):obs.flatMap(t=>[t.a,t.u]);
+  const lo=Math.min(0,...all),hi=Math.max(1,...all);
+  const span=(hi-lo)/4,unit=10**Math.floor(Math.log10(span));
+  const step=[1,2,2.5,5,10].find(n=>n*unit>=span)*unit;
+  const top=Math.ceil(hi/step),bottom=Math.floor(lo/step);
+  const y=v=>14+(h-47)*(top-v/step)/(top-bottom);
+  const text=(i,j,s,align='middle')=>'<text x="'+i+'" y="'+j+'" text-anchor="'+align+'">'+s+'</text>';
+  const line=(i,j,m,n,col)=>'<line x1="'+i+'" y1="'+j+'" x2="'+m+'" y2="'+n+'" stroke="'+col+'"/>';
+  const path=(d,col,dash,thick)=>'<path fill="none" d="'+d+'" stroke="'+col+'" stroke-width="'+thick+'" stroke-dasharray="'+dash+'"/>';
+  let out='';
+  for(const r of obs)if(r.paused)out+='<rect x="'+x(r.k)+'" y="14" width="'+(x(1)-x(0)+.1)+'" height="'+(h-47)+'" fill="#f9ede5"/>';
+  for(let i=bottom;i<=top;i++){
+    out+=line(x(0),y(i*step),x(20),y(i*step),i?'#dce4e4':'#99a9b1')+text(31,y(i*step)+4,+(i*step).toFixed(2),'end');
+  }
+  for(let i=0;i<=20;i+=5)out+=text(x(i),h-11,i===20?'400 ms':i*20);
+  let legend='';
+  const key=(s,c,dash)=>{legend+='<span><i style="border-top:3px '+(dash?'dashed ':'solid ')+c+'"></i>'+s+'</span>'};
+  if(angle){
+    plans.forEach((p,i)=>key(title(p),tones[i],p!==policy));
+    for(const p of plans.filter(p=>p!==policy).concat(policy)){
+      const pts=results[p].rows;
+      out+=path('M'+x(0)+' '+y(pts[0].x)+pts.map(t=>' L'+x(t.k+1)+' '+y(t.end)).join(''),tones[plans.indexOf(p)],p===policy?'none':'5 3',p===policy?2.6:1.6);
+    }
+  }else{
+    key('Request',tones[2],true);key('Delivered',tones[3],false);
+    let delivered='M'+x(0)+' '+y(obs[0].a),request='';
+    for(const t of obs){
+      request+=(t.k?' L':'M')+x(t.k)+' '+y(t.u)+' H'+x(t.k+1);
+      if(current.half===0)delivered+=' V'+y(t.u)+' H'+x(t.k+1);
+      else for(let j=1;j<=24;j++)delivered+=' L'+x(t.k+j/24)+' '+y(t.u+(t.a-t.u)*2**(-20*j/(24*current.half)));
+    }
+    out+=path(delivered,tones[3],'none',2.6)+path(request,tones[2],'6 4',2);
+  }
+  out+=line(x(k),10,x(k),h-30,'#142c3d')+'<circle cx="'+x(k)+'" cy="'+y(angle?obs[k].x:obs[k].a)+'" r="4" fill="#142c3d"/>';
+  $('legend').innerHTML=legend+'<span><i style="background:#f9ede5;height:11px"></i>Paused</span>';
+  graph.setAttribute('viewBox','0 0 '+w+' '+h);graph.innerHTML=out;
+}
+function render(){
+  const k=+$('clock').value,p=$('policy').value,z=results[p],t=z.rows[k];
+  $('now').textContent='Tick '+k+'　 /　 '+k*20+' ms';
+  $('editTitle').textContent='Edit tick '+k;
+  $('back').disabled=k===0; $('next').disabled=k===19;
+  $('missing').disabled=k===0;
+  keys.forEach(key=>$(key).checked=current[key].includes(k));
+  $('events').textContent=keys.map((key,i)=>['P','R','Drops'][i]+' '+(current[key].join(', ')||'–')).join('　 /　 ');
+  $('note').textContent=hints[p];
+  $('stats').innerHTML=[['Angle · mrad',t.x],['Request · mN m',t.u],['Before · mN m',t.a],['After · mN m',t.next]].map(([s,v])=>'<div><small>'+s+'</small><b>'+fmt(v)+'</b></div>').join('');
+  const mismatch=t.error!=='-';
+  $('cursor').className=mismatch?'alert':'';
+  $('cursor').innerHTML='<b>'+title(p)+' · '+t.decision+(mismatch?' · '+({blocked:'write during pause',old:'pre-grant sample',lost:'eligible reply refused'})[t.error]:'')+'</b>　'+
+    (t.paused?'Permission withdrawn':'Allowed from sample '+t.g)+'. '+
+    (t.present?'Sample '+(k-1)+' offered '+fmt(t.q)+' mN m.':'Reply from sample '+(k-1)+' missing.')+
+    ' The new reading is '+fmt(t.y)+' mrad.';
+  $('checks').textContent='Effort checks　'+(z.checks.map(([i,s,a])=>'P'+i+' → '+s+(a===null?'':' at '+20*(i+5)+' ms ('+fmt(a)+' mN m)')).join(' · ')||'No pause in this run.');
+  const table=(headers,body)=>'<table><thead><tr>'+headers.split(' ').map(n=>'<th scope="col">'+n+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+  const row=(active,items)=>'<tr'+(active?' class="chosen"':'')+'><th scope="row">'+items[0]+'</th>'+items.slice(1).map(n=>'<td>'+n+'</td>').join('')+'</tr>';
+  $('compare').innerHTML=table('Gate Blocked Old Lost Mean Final',plans.map(plan=>{
+    const s=results[plan];
+    return row(p===plan,['<button data-plan="'+plan+'">'+title(plan)+'</button>',s.blocked,s.old,s.lost,fmt(s.mean),fmt(s.final)]);
+  }).join(''));
+  $('trace').innerHTML=table('Tick Input Permission Grant Source Reply Gate Audit Request Before After Angle Reading Sent Next',z.rows.map(v=>
+    row(v.k===k,[v.k,v.event,v.paused?'paused':'allowed',v.g,v.k-1,v.present?fmt(v.q):'–',v.decision,v.error,...[v.u,v.a,v.next,v.x,v.y,v.sent,v.end].map(fmt)])).join(''));
+  plot(k,p);
+}
+function solve(){
+  results=Object.fromEntries(plans.map(p=>[p,run(current,p)]));
+  $('d').textContent=current.load+' mN m';$('b').textContent=current.bias+' mrad';
+  $('h').textContent=current.half?current.half+' ms':'Ideal';
+  render();
+}
+function reset(){
+  current=JSON.parse(JSON.stringify(scenarios[$('case').selectedIndex]));
+  for(const n of ['load','bias','half'])$(n).value=current[n];
+  $('clock').value=(current.pause[0]??4)+1;
+  solve();
+}
+$('case').innerHTML=scenarios.map(c=>'<option value="'+c.name+'">'+title(c.name)+'</option>').join('');
+$('case').value='hold';
+for(const n of ['load','bias','half'])$(n).oninput=()=>{current[n]=+$(n).value;solve()};
+for(const key of keys)$(key).onchange=()=>{
+  const k=+$('clock').value;
+  current[key]=current[key].filter(i=>i!==k);
+  if($(key).checked && (key!=='missing'||k))current[key].push(k);
+  current[key].sort((a,b)=>a-b);solve();
+};
+$('case').onchange=$('reset').onclick=reset;
+$('back').onclick=()=>{$('clock').stepDown();render()};
+$('next').onclick=()=>{$('clock').stepUp();render()};
+$('clock').oninput=$('policy').onchange=$('plot').onchange=render;
+$('compare').onclick=e=>{if(e.target.dataset.plan){$('policy').value=e.target.dataset.plan;render()}};
+window.addEventListener('resize',()=>plot(+$('clock').value,$('policy').value));
+reset();
+</script></body></html>

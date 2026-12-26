@@ -1,0 +1,69 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 19 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{INDEPENDENT TRIAL \quad / \quad 1 of 1}{The second appointment}
+\tagg{Reviewer only}Sign lab page 4 before opening this sheet. Cover the report below. For each row, predict a decision or an effort observation your chosen gate must produce. Record the tick. If you know these cases already, invent one new sequence before running it.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrl@{}}\toprule
+Case & $d$ & $\beta$ & $H$ (ms) & P & R & Missing & Prediction\\\midrule
+clear &10&0&50&4&10&---&\slot{45}\\
+short &10&0&50&4&7&---&\slot{45}\\
+edge &10&0&50&4&9&10&\slot{45}\\
+slow &20&0&100&4&---&---&\slot{45}\\
+late &10&0&50&17&---&---&\slot{45}\\
+echo &10&$-1$&50&3, 12&8, 12, 18&9&\slot{45}\\\bottomrule
+\end{tabular}
+\end{center}
+P and R are local events. Missing refers to arrival ticks. Each tick lasts 20 ms. Bias applies from tick zero. Use $d$ in mN\,m and $\beta$ in mrad. A simultaneous P and R counts as P.
+\par\vspace{3mm}{\color{red}\hrule height .9pt}\vspace{2mm}
+\tagg{Fold here}Uncover after recording all six predictions.
+\sub{The decision log}
+Triples count blocked writes, old writes and lost replies. Means are over $x_1$ through $x_{20}$, with absolute values taken before averaging. Use mrad.
+\begin{center}\small
+\begin{tabular}{@{}lccccrr@{}}\toprule
+Case & Tap & Lock & Latch & Fresh & $M_{\rm Latch}$ & $M_{\rm Fresh}$\\\midrule
+clear &5/1/0&0/0/9&0/1/0&0/0/0&2.4338&2.7473\\
+short &2/1/0&0/0/12&0/1/0&0/0/0&1.3279&1.6438\\
+edge &4/1/0&0/0/9&0/1/0&0/0/0&2.3306&2.7473\\
+slow &15/0/0&0/0/0&0/0/0&0/0/0&8.8816&8.8816\\
+late &2/0/0&0/0/0&0/0/0&0/0/0&1.3277&1.3277\\
+echo &9/2/0&0/0/3&0/2/0&0/0/0&4.2061&5.1806\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{The effort observer}
+These are the Fresh readings in mN\,m, taken just before any action at the due tick. A dash means the episode ended early or the observation period ran out.
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Case & clear & short & edge & slow & late & echo\\\midrule
+Pause tick &4&4&4&4&17&3 and 12\\
+Reading &2.5000&---&2.5000&10.0000&---&1.6487 and 4.2801\\\bottomrule
+\end{tabular}
+\end{center}
+Check each reading against the 5 mN\,m limit at 100 ms. Classify both blanks. Reconstruct the first difference in \emph{clear} on lab page 5. The last available observation is at tick 20.
+\run{19 \quad Human--Machine Agency \hfill Simulated records only. Keep this sheet out of the builder's inputs.}
+\end{document}

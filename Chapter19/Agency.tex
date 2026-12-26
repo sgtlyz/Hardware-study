@@ -1,0 +1,384 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 19 | Human--Machine Agency}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}19\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+\newcommand{\labelline}[1]{\draw[gray,->] (0,0)--(12.1,0);\foreach \j in {0,...,5}{\draw[gray](2.3*\j,-.08)--++(0,.16);\node[below]at(2.3*\j,-.08){\the\numexpr#1+\j*20\relax};}\node[right]at(12.1,0){ms};}
+\newcommand{\sq}[4]{\draw[#1] (#2,#3)rectangle ++(2.58,1.06);\node[align=center]at(#2+1.29,#3+.53){#4};}
+\begin{document}
+\begin{frame}[plain]
+{\color{blue}\small HARDWARE SYSTEMS \quad / \quad 19}\par\vspace{4mm}
+\widepair{{\fontsize{22}{25}\selectfont\bfseries Human--Machine\\Agency\par}
+\vspace{4mm}Studio IV \qquad / \qquad Project 01\par\vspace{5mm}
+The button asks you to wait. Pressing it and receiving permission to cross are different events.\par\medskip
+Mara's support has a button too. She presses it once. The word \emph{Paused} appears. Twenty milliseconds later the drive accepts another correction.}
+{\photo{button.png}\vspace{1mm}{\footnotesize\color{gray}Pedestrian crossing button\\Photograph by Jengod, CC BY-SA 4.0\par}}
+\end{frame}
+
+\topic{A result worth contesting}
+% 2
+\slide{The best tracking score belongs to the wrong run}{
+\begin{center}\begin{tikzpicture}[x=.55cm,y=.205cm,>=stealth,every node/.style={font=\small}]
+\foreach \v in {0,4,8,12}{\draw[faint](0,\v)--(20,\v);\node[left]at(0,\v){\v};}
+\foreach \v in {0,5,...,20}{\draw[faint](\v,0)--(\v,14);\node[below]at(\v,0){\the\numexpr20*\v\relax};}
+\draw[gray,dashed](4,0)--(4,14);\node[right]at(4,12.9){Pause at 80 ms};
+\draw[blue,very thick]plot coordinates{(0,1.25) (1,1.2500) (2,1.2500) (3,1.2500) (4,1.2500) (5,1.3767) (6,1.7148) (7,2.2132) (8,2.8330) (9,3.5449) (10,4.3266) (11,5.1611) (12,6.0357) (13,6.9407) (14,7.8687) (15,8.8141) (16,9.7727) (17,10.7414) (18,11.7176) (19,12.6996) (20,13.6860)};
+\draw[red,very thick]plot coordinates{(0,1.25) (1,1.2500) (2,1.2500) (3,1.2500) (4,1.2500) (5,1.3767) (6,1.5881) (7,1.7356) (8,1.8013) (9,1.7707) (10,1.6468) (11,1.4492) (12,1.2111) (13,0.9739) (14,0.7796) (15,0.6639) (16,0.6494) (17,0.7413) (18,0.9259) (19,1.1729) (20,1.4399)};
+\node[blue]at(11.5,9.6){Stayed paused};\node[red]at(14,3.1){Wrote again};
+\node[above right]at(0,14){Angle (mrad)};\node[right]at(20.3,0){ms};
+\end{tikzpicture}\end{center}
+Both controllers receive the same pause. The red trace averages just 1.25 mrad from the mark. The blue trace averages 5.72. Mara had asked to stop the corrections.
+}{Simulated run \emph{hold}. Lines join 20 ms samples. The average is the mean absolute error at the twenty endpoints. The operator never asked for a restart.}
+% 3
+\slide{What the operator thinks will happen next}{
+\pair{\photo{cockpit.jpg}}{In a cockpit, the same action can have different consequences depending on which function is active. Sarter and Woods called attention to the burden of keeping track of automation modes.
+\par\medskip
+For Mara, a useful test is much smaller. Show her the display and ask her to predict what the next reply will do. Then check the prediction against the gate.}
+}{Cockpit photograph by Funforme3, CC BY-SA 4.0. The image illustrates a setting for mode awareness. We make no claim about a particular aircraft event.}
+% 4
+\slide{Give the word pause a meaning}{
+Mara sets the mug down. The drive is still lifting. For this exercise she wants to withdraw permission for new corrections until she explicitly grants it again.
+\sepv
+\rowx{A second person}{A colleague wants the support to hold position until the mug rests on the shelf. That requires a load path and may require continued effort.}
+\rowx{The designer}{I can implement either interpretation in a model. The measured angle will never tell me which promise Mara understood.}
+Write the interpretation into the brief. Give Mara a way to reject it before choosing a controller.
+}{Agency here means the practical ability to direct, interrupt and deliberately reauthorize assistance, with enough feedback to know what the machine will do.}
+% 5
+\slide{Five claims need five pieces of evidence}{
+\rowx{Requested}{The local input recorded a pause at a particular tick.}
+\rowx{Acknowledged}{The local gate changed state and rejected new writes. A display can report that change.}
+\rowx{Released}{An independent observation of output effort fell below a stated limit at a stated time.}
+\rowx{Supported}{Something identifiable carries the remaining load. Check the load path and the resulting motion.}
+\rowx{Restarted}{A deliberate new grant precedes the sample on which the next accepted correction depends, or occurs at that sample.}
+}{Our model assumes reliable local inputs. A record that a message was sent does not establish that it was seen or understood.}
+
+\topic{A closed loop for the studio}
+% 6
+\slide{Put the gate where it can refuse a write}{
+\fig{
+\sq{blue}{0}{0}{Read angle\\and sample}
+\sq{blue}{3.26}{0}{Compute\\proposal}
+\sq{red}{6.52}{0}{Decide\\locally}
+\sq{blue}{9.78}{0}{Drive and\\hinge}
+\foreach \a in {2.58,5.84,9.1}{\draw[->,ink](\a,.53)--++(.68,0);}
+\draw[->,blue](11.07,0)--(11.07,-.61)--(1.29,-.61)--(1.29,0);
+\node[blue,below]at(6,-.61){The next observation depends on this decision};
+\draw[->,red](7.81,2.1)node[above]{Pause or resume}--(7.81,1.06);
+\draw[->,gray](11.07,2.1)node[above]{Load}--(11.07,1.06);
+\node[gray] at(4.55,1.64){20 ms round trip};}
+The laptop may keep computing while the operator has paused. Only the local gate owns the drive request. A reply has to pass through it every time.
+}{Chapters 14--16 separated proposing an action, finding time for it and delivering it. We now give the local gate a reliable slot and model any missing reply explicitly.}
+% 7
+\slide{Remove the fixture}{
+\pair{\photo{../Chapter18/cylinder.jpg}}{In Chapter 18 a fixture supplied any missing torque. Here it is gone. Positive $x$ is a downward error in mrad. The residual load $d$ pulls down. Delivered assistance $a$ acts upward.
+\par\medskip
+Use the viscous hinge from Chapter 17. Keep a single delivery lag from Chapter 18. Freeze the moment arm near horizontal and assume no spring, friction threshold or retained inertia.}
+}{Festo DV cylinder, photograph by Festo (Unternehmen), CC BY-SA 4.0. The half-time is synthetic. This reduced model predicts neither contact force on skin nor a person's response.}
+% 8
+\slide{From an angle to a proposal}{
+Use twenty intervals of $h=20\ms$, indexed $k=0,\ldots,19$. The sensor has constant offset $\beta$ from tick zero onward. At each tick the controller computes
+\eqn{y_k=x_k+\beta,\qquad q_k=\min(40,\max(0,8y_k)).}
+The gain is 8 mN\,m per mrad. This drive can only lift. Proposal $q_k$ arrives at tick $k+1$ unless that arrival is missing. Every reply carries its sample index.
+\sepv
+Start from an unbiased, balanced preparation with $x_0=d/8$, $a_0=d$ and $q_{-1}=d$. The first reply is ready at tick zero.
+}{We have changed the initial condition and the direction convention for the drive torque. The earlier stability result for a signed, instantaneous drive does not carry over.}
+% 9
+\slide{One tick has a definite order}{
+\rowx{1 \quad Observe}{Record $x_k$ and the torque just before the decision. If a physical check is due, read it now.}
+\rowx{2 \quad Listen}{Apply local pause or resume. If both arrive, pause wins and the resume is discarded.}
+\rowx{3 \quad Decide}{Consider the reply from sample $k-1$. If refused or missing, set the request $u_k$ to zero. Never keep the old request by default.}
+\rowx{4 \quad Sample}{Use $x_k$ for a new proposal tagged $k$, even if paused. Pass the request through the drive for one interval.}
+At 400 ms make the final observation only.
+}{The events share a timestamp. Their order is part of the design. A physical implementation would need evidence that the local input can win the race.}
+% 10
+\slide{The request changes before the torque does}{
+Let $H$ be the number of milliseconds for the gap between delivered torque and a constant target to halve. During a tick, with $0\le t\le h$,
+\eqn{a(t)=u_k+(a_k-u_k)2^{-t/H}.}
+Take $H=50\ms$, $a_k=10\tq$ and $u_k=0$. After one tick $a=10(2^{-0.4})=7.579\tq$. After five uninterrupted ticks the drive still supplies $2.5\tq$.
+\sepv
+For an ideal drive use the separate rule $a(t)=u_k$ immediately after the decision. Call that case $H=0$.
+}{An instantaneous change in the request and a slow physical response can coexist. Log both. In this chapter an observation of effort means a value from the simulated plant.}
+% 11
+\slide{Integrate the torque that actually acted}{
+With $b=h\ln2/H$ and $H>0$, integrate the exponential over one interval and divide by $h$. This gives
+\eqn{a_{k+1}=u_k+(a_k-u_k)e^{-b},\qquad
+\bar a_k=u_k+(a_k-u_k)\frac{1-e^{-b}}{b}.}
+The drag coefficient is 0.20 N\,m\,s/rad. In our working units the angle increment is
+\eqn{x_{k+1}=x_k+\frac{20}{200}(d-\bar a_k).}
+For $H=0$ use $a_{k+1}=\bar a_k=u_k$. In either case the angle is continuous.
+}{Using only the last torque overestimates the loss of help during a falling transient. The factor 200 follows from the unit conversion on Chapter 17, slide 7.}
+% 12
+\slide{The first 20 milliseconds after a pause}{
+On the \emph{hold} run, $d=10$, $\beta=0$ and $H=50$. The system stays at $x=1.25$ with torque 10 until tick 4. When the pause arrives, set $u_4=0$.
+\eqn{\bar a_4=10\frac{1-2^{-0.4}}{0.4\ln2}=8.7334\tq.}
+\eqn{x_5=1.25+0.1(10-8.7334)=1.3767\ \mathrm{mrad}.}
+The reply waiting at tick 5 is still $q_4=10$. It was formed before the hinge had moved. A new value $q_5=11.0133$ is already on its way to tick 6.
+}{Exactly the same first 20 ms occur under all four policies below. Looking at the first reaction alone cannot establish persistence.}
+\topic{Permission and memory}
+% 13
+\slide{A momentary button can make a lasting request}{
+Suppose the gate sees no button press now and receives a correction for $10\tq$. Consider two histories with exactly these inputs at the gate.
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+ & Tick 4 & Required action at tick 5\\\midrule
+A & Ordinary operation & Accept the reply\\
+B & Pause, no later grant & Refuse the reply\\\bottomrule
+\end{tabular}\end{center}
+The gate needs information about the past. Any deterministic rule of the current button and reply alone has the same output on A and B. It must be wrong on one.
+}{This is a lower bound on the information the gate needs. At least two distinguishable states are needed, even before we ask how fresh a reply must be.}
+% 14
+\slide{Write down the operator's rule first}{
+\fig{
+\draw[blue,rounded corners=3pt](0,0)rectangle(3.5,1.22);\node at(1.75,.61){Allowed};
+\draw[red,rounded corners=3pt](8,0)rectangle(11.5,1.22);\node at(9.75,.61){Paused};
+\draw[red,->](3.5,.91)--(8,.91)node[midway,above]{P or PR};
+\draw[blue,->](8,.29)--(3.5,.29)node[midway,below]{R alone};
+\node[align=center,gray]at(1.75,-.65){R has no effect\\while already allowed};
+\node[align=center,gray]at(9.75,-.65){Another P preserves\\the original pause time};}
+Start allowed. Only an explicit local resume while paused opens the gate again. A simultaneous P and R counts as P. A quiet tick changes nothing.
+\sepv
+Record the tick $g$ of the latest transition back to Allowed. At preparation take $g=-1$.
+}{This reference follows what Mara asked for. Keep it independent of whatever a candidate gate actually does.}
+% 15
+\slide{A reply needs two kinds of permission}{
+A restart authorizes help based on a new reading. A sample from the paused period may describe an entirely different task. For sample index $j$ arriving at tick $k$,
+\eqn{\mathrm{eligible}_k=\mathrm{present}_k\ \land\
+\mathrm{allowed}_k\ \land\ (j\ge g).}
+On this link $j=k-1$. At the instant of a new grant $g=k$, the arriving reply cannot qualify. The reading taken after the grant can qualify at the next tick.
+\sepv
+A designer could deliberately choose to reuse a recent reading. That would be a different agreement with Mara. It would need a reason and a separate test.
+}{This rule measures freshness relative to an event. Two messages of the same age can fall on different sides of that event.}
+% 16
+\slide{Four implementations a builder might send}{
+All four set $u=0$ on a pause tick or missing reply. On other ticks with a reply, compare these rules.
+\sepv
+\rowx{Tap}{Block only the tick with the pause press. Accept the next reply automatically.}
+\rowx{Lock}{After the first pause refuse all further replies for the rest of the run, even after an explicit resume.}
+\rowx{Latch}{Remember pause until a new grant. Then accept any arriving reply while allowed.}
+\rowx{Fresh}{Remember pause and the latest grant. Require both permission now and a sample taken at or after that grant.}
+}{Lock would fit a task in which a pause ends the entire session. We promised a way to resume this one.}
+% 17
+\slide{Audit the write even if the value is zero}{
+Keep one decision per tick. Use \emph{hold} for a closed gate, \emph{miss} for an open gate with no reply, \emph{wait} for a rejected earlier sample and \emph{write} for acceptance.
+\sepv
+\rowx{Blocked}{A write occurred while the operator's reference state was Paused.}
+\rowx{Old}{A write occurred while allowed using a sample taken before the current grant.}
+\rowx{Lost}{The gate refused an available, eligible reply. A missing reply is never counted here.}
+The audit categories are disjoint. A clean decision record has zero of each.
+}{A write of zero and a refusal both produce a zero request. Only the decision log distinguishes them. The column names describe the reviewer's counters.}
+% 18
+\slide{At tick five the histories separate}{
+\begin{center}\begin{tabular}{@{}llrrr@{}}\toprule
+Run \emph{hold} & Gate at 5 & $u_5$ & $a_6$ & $x_6$\\\midrule
+Tap &write &10&8.1649&1.5881\\
+Lock &hold &0&5.7435&1.7148\\
+Latch &hold &0&5.7435&1.7148\\
+Fresh &hold &0&5.7435&1.7148\\\bottomrule
+\end{tabular}\end{center}
+Tap makes a smaller angle error at 120 ms. It has also made its first unauthorized write. With no resume and no losses it keeps doing so through tick 19.
+\sepv
+There are fifteen decisions to challenge, although Mara only pressed the button once.
+}{Two review questions have different units. Count violations as events. Measure the motion in mrad.}
+% 19
+\slide{A pulse and a commitment look alike at first}{
+\fig{\labelline{80}
+\foreach \x in {0,1,...,5}{\draw[faint](2.3*\x,.15)--(2.3*\x,3.1);}
+\draw[blue,very thick](0,.55)--(11.5,.55);\node[blue,above]at(8.9,.55){Fresh request stays at zero};
+\draw[red,very thick](0,.55)--(2.3,.55)--(2.3,2.05)--(4.6,2.05)--(4.6,2.2)--(6.9,2.2)--(6.9,2.46)--(9.2,2.46)--(9.2,2.63)--(11.5,2.63);
+\node[red,above]at(7.9,2.78){Tap keeps accepting};
+\draw[gray,->](0,2.52)node[above]{P}--(0,.67);
+\node[gray,above]at(2.3,2.25){10};}
+Tap treats release of a momentary button as authorization. Mara's contract requires another action. Holding the button down for the entire pause would shift that work onto her.
+}{Requests in mN\,m on \emph{hold}. The vertical axis is offset for clarity. At 180 ms take the physical reading before processing the next reply.}
+% 20
+\slide{One check for the drive, one for the gate}{
+At the first P of a pause, record $p$. Inspect delivered torque immediately before the decision at $p+5$, exactly 100 ms later. Retain the Chapter 18 limit of $5\tq$.
+\sepv
+\rowx{OK or high}{If the check is reached, report the value. Equality at 5 passes. Resume at the check tick comes after the observation.}
+\rowx{Short}{A new grant came before the check. The interrupted interval ended early. Report it separately.}
+\rowx{Open}{The run ended before the check and permission had not returned. The evidence is incomplete.}
+A second P while paused must leave the original deadline intact.
+}{These four outcomes belong to each pause episode. Short and open carry no measured value and earn no claim about release.}
+% 21
+\slide{A display Mara can challenge}{
+\begin{center}\begin{tabular}{@{}lll@{}}\toprule
+Time & What the gate knows & What the observer sees\\\midrule
+80 ms & Pause recorded & $10.00\tq$ before the action\\
+100 ms & Corrections blocked & $7.58\tq$ remaining\\
+180 ms & Still paused & $2.50\tq$ at the check\\\bottomrule
+\end{tabular}\end{center}
+On \emph{hold} with Fresh, a truthful display might read \hl{Corrections paused. Output still falling.} If the instrument is missing, say \hl{Output unknown.}
+\sepv
+Show the action required to resume. Allow another pause to contest an unintended restart. Keep the time and the disputed action for review.
+}{Decide how to communicate through a failed display in a real design. This exercise assumes a visible, local acknowledgment and provides no usability evidence.}
+
+\topic{What can be proved}
+% 22
+\slide{A small proof about every sequence of presses}{
+Initially the gate is enabled with grant $-1$, matching the reference. Assume they agree just before a tick.
+\sepv
+\rowx{P present}{Both enter Paused. A simultaneous R is discarded. No reply can write.}
+\rowx{R alone}{If paused, both become allowed and record this tick as the grant. If already allowed, neither moves the grant.}
+\rowx{No action}{Both retain their state. The arrival of a reply cannot change permission.}
+Fresh therefore writes exactly when a reply is present, the state is allowed and its source index is at least the grant. This establishes the invariant by induction.
+}{The proof assumes reliable local events, a trustworthy sample index, retained state and a single final writer. A process restart deserves its own test.}
+% 23
+\slide{The controller that never acts}{
+Lock satisfies a rule that forbids every write after a pause. It is unusable if Mara subsequently asks for help and expects it to return.
+\sepv
+Suppose a resume becomes effective at tick $g$ and no new pause intervenes. A sample is taken at $g$. With no loss, Fresh writes at $g+1$. With at most $m$ consecutive missing replies, it writes by
+\eqn{g+m+1,\qquad \text{within }20(m+1)\ \mathrm{ms}.}
+This bound assumes sampling continues and the run lasts long enough. Nothing in the gate rule makes a disconnected worker send another reply.
+}{A bounded deadline has a finite counterexample. An unbounded promise of eventual service is a liveness property. Keep the delivery assumptions with either claim.}
+% 24
+\slide{A bound the software alone cannot supply}{
+If permission stays withdrawn and the gate keeps $u=0$, the physical residual after 100 ms depends on the torque at interruption $a_p$ and the half-time $H$.
+\eqn{a_{p+5}=a_p 2^{-100/H},\qquad
+H\le\frac{100}{\log_2(a_p/5)}\quad (a_p>5,\ H>0).}
+At $a_p=10$ the half-time may be as long as 100 ms. At 40 the same limit requires at most $33.33\ms$. If $a_p\le5$, withdrawal already meets this particular torque bound.
+}{No support for the load has been established. The bound assumes the stated lag, no external drive command and no renewed grant during the interval.}
+% 25
+\slide{Score the six public runs}{
+\begin{center}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Run & $d$ & $\beta$ & $H$ (ms) & P & R & Missing arrival\\\midrule
+nominal &10&0&50&---&---&---\\
+hold &10&0&50&4&---&---\\
+motor &10&0&0&4&---&---\\
+return &10&0&50&4&10&10\\
+tie &10&0&50&4&4&---\\
+twice &16&0&50&2, 6&11&11\\\bottomrule
+\end{tabular}\end{center}
+An event number is a tick, not a time in ms. For \emph{return}, the sample from tick 9 is missing when tick 10 starts. The reading at tick 10 can still arrive at 11.
+}{Use Brief.md and practice.csv for the builder. Complete the public comparison on page 4 before looking at the next slide.}
+% 26
+\slide{Two policies leave identical public records}{
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+Across six cases & Tap & Lock & Latch & Fresh\\\midrule
+Blocked writes &57&0&0&0\\
+Old writes &0&0&0&0\\
+Lost eligible replies &0&17&0&0\\
+Cases with clean decisions &1&4&6&6\\\bottomrule
+\end{tabular}\end{center}
+On both effective resumes, the reply that could distinguish Latch and Fresh is missing. Once the following packet arrives, its sample is new enough for either rule.
+\sepv
+The two implementations agree on every public tick. That tells us something about the choice of tests.
+}{A missing observation can make two designs look equivalent. Identify the smallest edit that could distinguish them before requesting another hundred runs.}
+% 27
+\slide{Stop here before the second appointment}{
+Sign your choice on lab page 4. State what counts as a new grant, which record could disprove your claim and how you would explain a growing angle error during a pause.
+\sepv
+Open \hl{Trial.pdf} only after signing. Keep the same policy for all six cases. Record a separate verdict about the gate, the delivered effort and the unassisted motion.
+\sepv
+Finish page 5 before moving to slide 28. The studio review has its own incident, which you can leave closed for now.
+}{If you have already seen the trial, treat it as a replay. Write a fresh test and a prediction before running it.}
+\topic{After the independent trial}
+% 28
+\slide{The missing reply comes back}{
+The case \emph{clear} changes just one thing in \emph{return}. The reply at tick 10 now arrives. At tick 9 the angle was 3.54495 mrad. That reading generated $q_9=28.3596\tq$.
+\fig{\labelline{160}
+\draw[gray,dashed](4.6,.13)--(4.6,2.85);
+\node[above,red]at(4.6,2.9){R at tick 10};
+\draw[red,->,thick](2.3,2.14)node[left]{$q_9$}--(4.6,2.14)node[right]{arrives with the grant};
+\draw[blue,->,thick](4.6,1.1)node[left]{$q_{10}$}--(6.9,1.1)node[right]{first eligible reply};}
+Latch writes $q_9$ immediately. Fresh rejects it. Both record the new grant before the reading at tick 10. The first reply permitted by that grant can arrive at 220 ms.
+}{The arriving packet is only 20 ms old. It is the wrong side of a decision that changed who could act.}
+% 29
+\slide{The two histories diverge after the grant}{
+\begin{center}\begin{tabular}{@{}lrrrr@{}}\toprule
+On \emph{clear} & $u_{10}$ & $a_{11}$ & $x_{11}$ & Mean $|x|$\\\midrule
+Latch &28.3596&8.3029&4.802&2.4338\\
+Fresh &0&1.4359&5.1611&2.7473\\\bottomrule
+\end{tabular}\end{center}
+At tick 10 both have $x=4.32661$ and $a=1.89465$. The reading from this tick produces $34.6129\tq$ for both. At tick 11 their different motions start to change the proposals they send.
+\sepv
+A comparison that reused one controller's sensor log for both would lose the consequences of their decisions.
+}{Latch improves the mean by about 0.314 mrad. It also uses one reading obtained while permission was withdrawn. Keep both results.}
+% 30
+\slide{Three ways a check can meet a restart}{
+\rowx{Short}{Pause at 4, resume at 7. Only 60 ms elapsed. Close the episode as short. A reading at tick 9 would include renewed operation.}
+\rowx{Edge}{Pause at 4, resume at 9. First record the 2.5 mN\,m residual. Then grant permission. The next reply at 10 is missing. Fresh first writes at 11.}
+\rowx{Late}{Pause at 17. The observation at 20 comes after just 60 ms. The due tick is 22. Mark it open and request a longer record.}
+A missing measurement, an early end to the pause and a measured failure call for different follow-up.
+}{In \emph{edge}, update order at a shared timestamp matters. A check just after a new command could give a different answer on an ideal drive.}
+% 31
+\slide{A correct gate with too much effort remaining}{
+On \emph{slow}, the drive starts at $20\tq$ and its half-time is 100 ms. Fresh refuses every reply from the pause onward. At the check,
+\eqn{a_9=20(2^{-100/100})=10\tq.}
+The gate has zero violations. The observed effort is twice the limit. At this starting torque the model would need a half-time of at most 50 ms.
+\sepv
+Keep the record. Test the assumed pressure decay under different starting conditions. If ongoing support is necessary, identify what carries the load during withdrawal.
+}{Changing a display label cannot reduce delivered torque. A physical remedy needs a different model and new evidence.}
+% 32
+\slide{The operator changes her mind twice}{
+\begin{center}\begin{tabular}{@{}rlll@{}}\toprule
+Tick & Input & Fresh decision & Observation\\\midrule
+3 &P&hold&First pause\\
+8 &R&wait&Check $1.649\tq$ first\\
+9 &Missing&miss&No eligible reply arrived\\
+10 &---&write&Sample 9 available\\
+12 &PR&hold&Second pause wins\\
+17 &---&hold&Check $4.280\tq$\\
+18 &R&wait&Discard sample 17\\
+19 &---&write&Accept sample 18\\\bottomrule
+\end{tabular}\end{center}
+The second pause starts with $17.121\tq$ still being delivered. A fixed 100 ms check does not imply a fixed amount of residual effort.
+}{In \emph{echo}, a sensor bias of $-1$ mrad begins at tick 0. Preparation was unbiased. Neither the bias nor a large correction can grant permission.}
+% 33
+\slide{A motion trace is a poor record of consent}{
+Choose $d=0$ and $\beta=0$. Pause at tick 4 and never resume. With no disturbance, every sample, proposal, request and delivered torque is zero.
+\sepv
+Tap still accepts fifteen replies after the pause. Fresh accepts none. A reviewer given all twenty angle and torque samples cannot distinguish the two.
+\sepv
+Log the event, the state after the event, the source index, the arrival and the actual write decision. Keep the physical observation alongside that record.
+}{The information needed to explain authority differs from the information needed to explain motion. Try this comparison on the bench by setting the load to zero.}
+% 34
+\slide{Who pays for the smaller error?}{
+On \emph{hold}, keeping the mark close would be useful if Mara still wanted assistance. Her request changed the objective. Treat permission as a constraint before comparing tracking scores.
+\sepv
+There is a cost on the other side too. At 400 ms the Fresh hinge is 13.686 mrad below its mark. The controller has respected the pause, and the load is still moving.
+\sepv
+For a stationary task, a passive support could carry the load without asking a controller to guess. Account for the effort of moving it aside when the task changes.
+}{These are consequences of a stated agreement and a simulated hinge. They cannot settle what a wearer prefers or whether the device is suitable for a particular person.}
+% 35
+\slide{The record to take into the studio review}{
+\rowx{Keep}{A signed choice, the first decision that distinguishes two policies and an output observation made independently of the gate.}
+\rowx{Challenge}{Find a failure that breaks one assumption in the induction proof. Predict which component notices it first.}
+\rowx{Hand over}{Tell Mara which actions remain available to her, what she will see if the output is unknown and who is expected to support the load.}
+The Studio IV review starts in \hl{Project.md}. Write your prediction before opening the separate incident record.
+}{Next comes Failure as a Source of Knowledge. A discrepancy between the decision log and the physical state can tell us where to look first.}
+\end{document}

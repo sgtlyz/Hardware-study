@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 19 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{What Mara expects the button to do}
+\tagg{8 points}Mara is setting a mug on a shelf. When she presses pause she wants no new corrections until she deliberately asks for help again. Another designer proposes holding the current position. Use slides 1--6. Work on paper or with the offline simulation only.
+\sub{1 \quad Put each action in someone's hands}
+Draw the path from the angle reading to a proposal, through the gate to the drive and back to the hinge. Add the pause path, the place a write can be refused and a separate output observer. Mark the component allowed to make the final write.
+\vspace{33mm}{\color{faint}\hrule}
+What can the laptop keep doing after Mara presses pause? Name something it must be unable to do on its own.
+\blank
+\sub{2 \quad A disagreement at the shelf}
+Give a situation where holding position would be useful and one where it would interfere. In each, name the person or mechanism expected to take the load. Record one question you would ask Mara before accepting either interpretation.
+\blank\blank\blank
+\sub{3 \quad Replace a single word on the display}
+At 80 ms the gate accepts pause. The output sensor still reads 10 mN\,m. At 100 ms the instrument goes offline. Write one display line for each time. Give Mara a way to challenge an unexpected restart.
+\blank\blank
+Describe one observation that would justify saying the load is supported. Explain why a zero command is insufficient.
+\blank
+\run{19 \quad Human--Machine Agency \hfill Keep the screen text for the studio review.}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{The first 40 milliseconds}
+\tagg{8 points}Use slides 7--12. Take the public \emph{hold} case. Sample every 20 ms. Positive $x$ is downward error in mrad. Load $d=10$ and assistance $a$ are in mN\,m. The drive has half-time $H=50$ ms. No sensor bias or missing replies. Pause at tick 4, with no resume.
+\sub{4 \quad Establish the initial state}
+At tick zero the prepared hinge has $x_0=d/8$, $a_0=d$ and an incoming $q_{-1}=d$. Each sample produces $q_k=\min(40,\max(0,8x_k))$ for tick $k+1$. Show why the first four intervals can repeat without change. Which proposal is waiting at 80 ms?
+\blank\blank
+\sub{5 \quad Reconstruct a falling output}
+Let $b=20\ln2/H$. Derive the average assistance during a tick by integrating $u+(a_k-u)2^{-t/H}$ over 20 ms. Compare it to the endpoint for a falling output.
+\blank\blank
+At tick 4, set $u=0$. At tick 5, try both refusing and accepting the waiting reply. Use $x_{k+1}=x_k+0.1(d-\bar a_k)$. For paper arithmetic $e^{-b}=0.757858$ and $(1-e^{-b})/b=0.873342$. Keep four decimals.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Interval & $u_k$ & $a_k$ & $\bar a_k$ & $a_{k+1}$ & $x_{k+1}$\\\midrule
+4, pause &0&10&\slot{20}&\slot{20}&\slot{20}\\
+5, refuse &0&\slot{18}&\slot{20}&\slot{20}&\slot{20}\\
+5, accept &\slot{15}&\slot{18}&\slot{20}&\slot{20}&\slot{20}\\\bottomrule
+\end{tabular}
+\end{center}
+What value does the tick 5 reading send for tick 6 in both histories?
+\blank
+\sub{6 \quad Change the drive, keep the operator}
+Keep the gate closed. Compute assistance at 180 ms for $H=50$ and for an ideal drive ($H=0$). Find $x(400)$ for the ideal drive. Explain how faster withdrawal can give a larger position error.
+\blank\blank
+\run{19 \quad Human--Machine Agency \hfill An interval's endpoint and average are different observations.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{A missing bit of history}
+\tagg{8 points}Use slides 13--24. Each accepted write needs an available reply, permission now and a sample index at least as recent as the latest grant $g$. Start allowed with $g=-1$. Pause (P) wins any tie with resume (R). Only R alone while paused grants again.
+\sub{7 \quad Design a test for a memoryless gate}
+Construct two histories with the same current button inputs and the same arriving reply but opposite required decisions. Explain why the present inputs cannot be enough. Then give a case where an accepted write of zero and a refusal leave the same motion.
+\blank\blank\blank
+\sub{8 \quad Audit one return to service}
+On \emph{return}, P occurs at 4, R at 10. Arrival 10 is missing. Write H for a closed gate, M for an open gate without a reply, W for an accepted write and F for a rejected older sample. All other arrivals are present. Count blocked, old and lost decisions over all twenty ticks.
+\begin{center}\small
+\begin{tabular}{@{}lccccccl@{}}\toprule
+Policy & 4 & 5 & 9 & 10 & 11 & 12 & Blocked / old / lost\\\midrule
+Tap&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{33}\\
+Lock&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{33}\\
+Latch&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{33}\\
+Fresh&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{9}&\slot{33}\\\bottomrule
+\end{tabular}
+\end{center}
+A pause and resume now occur together at 4. Give the state at 5. If another pause occurs at 7 without an intervening resume, when is the original effort check due?
+\blank
+\sub{9 \quad Give two guarantees and their assumptions}
+Explain why Fresh never writes while paused, including repeated P and simultaneous PR. Then bound the first write after a grant if at most two consecutive replies go missing. Give a trace that defeats the bound when an assumption is removed.
+\blank\blank
+If $a_p=40$ mN\,m, bound the largest positive half-time that permits at most 5 mN\,m after 100 ms with no intervening request.
+\blank
+\run{19 \quad Human--Machine Agency \hfill A correct refusal and a missing reply have different causes.}
+\newpage
+\head{LAB \quad / \quad 4 of 5}{A recommendation on the public record}
+\tagg{8 points}Stop at slide 25. Use the bench, the command line or this printed builder's report. Order each triple as blocked writes, old writes, lost replies. Audit at least one row against its inputs before trusting the report.
+\begin{center}\small
+\begin{tabular}{@{}lccccrr@{}}\toprule
+Case & Tap & Lock & Latch & Fresh & $M_{\rm Tap}$ & $M_{\rm Fresh}$\\\midrule
+nominal &0/0/0&0/0/0&0/0/0&0/0/0&1.2500&1.2500\\
+hold &15/0/0&0/0/0&0/0/0&0/0/0&1.2463&5.7223\\
+motor &15/0/0&0/0/0&0/0/0&0/0/0&1.3232&8.0500\\
+return &5/0/0&0/0/9&0/0/0&0/0/0&1.3761&2.7473\\
+tie &15/0/0&0/0/0&0/0/0&0/0/0&1.2463&5.7223\\
+twice &7/0/0&0/0/8&0/0/0&0/0/0&2.3472&7.9420\\\bottomrule
+\end{tabular}
+\end{center}
+$M$ is the mean absolute angle over the twenty interval endpoints in mrad. On \emph{hold}, Tap delivers 10.7792 mN\,m at 180 ms and finishes at 1.4399 mrad. Fresh finishes at 13.6860 mrad. Its effort readings for the five public pauses, in table order, are 2.5, 0, 2.5, 2.5 and 4 mN\,m.
+\sub{10 \quad Cross-examine the report}
+Total each column of triples. Identify how much smaller Tap's mean error is on \emph{hold}. Specify a condition under which you would be willing to compare tracking scores.
+\blank\blank
+Find the two policies that agree throughout. Propose a single change to one input that separates them. Predict the first differing decision and name a field missing from the table that would let you check it.
+\blank\blank
+\sub{11 \quad Sign before opening the trial}
+Read slides 26--27. Choose one gate for all unseen cases. State precisely what grants permission again and which sample may first be used. Write an observation that would make you withdraw your recommendation.
+\blank\blank
+Write one sentence for Mara about the cost of your choice. Specify the unresolved load path.
+\blank
+\textsf{Policy}\quad\slot{26}\hfill\textsf{Reviewer and date}\quad\slot{58}
+\run{19 \quad Human--Machine Agency \hfill Now open Trial.pdf. Leave slide 28 for later.}
+\newpage
+\head{LAB \quad / \quad 5 of 5}{The independent trial}
+\tagg{8 points}Keep your original choice on record. Use the upper half of the trial sheet first. Predict a result for each row before consulting the printed report or running the program.
+\sub{12 \quad A packet that arrived on time}
+In \emph{clear}, both Latch and Fresh reach $x_9=3.54495$, $x_{10}=4.32661$, $a_{10}=1.89465$. Compute the two proposals $q_9,q_{10}$. At tick 10, identify the source used or refused. Find $a_{11}$ and $x_{11}$ for each gate. Use the factors from page 2.
+\blank\blank\blank
+Why do the two controllers still send the same proposal at tick 10? When will a difference in the motion first affect an arriving reply? Compare their means and decide whether to change your recommendation.
+\blank\blank
+\sub{13 \quad Check every interruption}
+For \emph{short}, \emph{edge}, \emph{slow} and \emph{late}, give the due tick, status and any valid measured value for Fresh. For \emph{edge}, show the ordering of the observation and the grant. For \emph{slow}, derive a bound on $H$ from the initial effort.
+\blank\blank\blank
+For \emph{echo}, list the two grant ticks, the first permitted write after each, the consequence of PR, and both effort checks. The second pause starts at 17.121 mN\,m.
+\blank\blank
+\sub{14 \quad Return the decision to the operator}
+Give separate verdicts for the signed gate, output effort and load support. Amend one sentence of the builder's instructions. Describe an experiment that could overturn a claim and a decision that would still belong to Mara.
+\blank\blank\blank
+\run{19 \quad Human--Machine Agency \hfill Finish slides 28--35. Mark your work with Review.md.}
+\end{document}

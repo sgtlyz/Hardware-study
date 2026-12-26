@@ -56,6 +56,6 @@ The [reading guide](../Readings.md#18--actuation-and-physical-interaction) conne
 - Slide 7 uses the [metal gearmotor with encoder](https://www.sparkfun.com/metal-gearmotor-with-encoder-12v-9-7-1.html) by SparkFun Electronics under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), from the [introduction](../Chapter00/motor.png).
 - Slide 13 uses [Festo History Pneumatics](https://commons.wikimedia.org/wiki/File:Festo_History_Pneumatics.jpg) by Festo (Unternehmen), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The [500 px preview](cylinder.jpg) shows a double-acting type DV cylinder.
 
-Keep the interruption time, delivered torque and fixture reaction for Chapter 19, *Human–Machine Agency*. Name the intended replacement for the fixture before anyone assumes the wearer can do its job.
+Keep the interruption time, delivered torque and fixture reaction for [Chapter 19 · Human–Machine Agency](../Chapter19/README.md). Name the intended replacement for the fixture before anyone assumes the wearer can do its job.
 
 [Chapter 17](../Chapter17/README.md) · [Lecture source](Actuation.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)
