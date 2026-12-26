@@ -50,8 +50,9 @@ The full-duplex UART, both rates, message sizes, queue snapshots and host appoin
 
 The [reading guide](../Readings.md#16--communication-and-timing) connects the experiment to UART framing, network delay, Classical CAN and clock synchronization.
 
-- Slides 1 and 5 use [USB to Serial Converter With CH340T IC](https://commons.wikimedia.org/wiki/File:15938_-_USBtoSerial_1.jpg) by SparkFun Electronics, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The included preview is in PNG format, with the margins trimmed on the slides.
-- Slide 34 reuses [Dual Trace Oscilloscope](https://commons.wikimedia.org/wiki/File:Dual_Trace_Oscilloscope.jpg) by Santhosh Notagar99 from [Chapter 11](../Chapter11/README.md), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neither photograph documents a measurement for this exercise.
+- Slide 1 · [Nine-pin D-sub connector](https://commons.wikimedia.org/wiki/File:9_pin_d-sub_connector_male_closeup.jpg) by Mike1024, public domain (via Wikimedia Commons). [Included copy](pins.jpg) at presentation resolution. Pin count alone does not tell us the data rate, voltage levels or framing.
+- Slide 5 uses [USB to Serial Converter With CH340T IC](https://commons.wikimedia.org/wiki/File:15938_-_USBtoSerial_1.jpg) by SparkFun Electronics, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The included preview is in PNG format, with the margins trimmed on the slides.
+- Slide 34 · [Saleae Logic8](https://commons.wikimedia.org/wiki/File:Saleae_Logic8_IMG_2876.jpg) by Myself248, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) (via Wikimedia Commons). [Included copy](analyzer.jpg) at presentation resolution. A digital transition can mark a software event. A visible change needs its own observation.
 
 Take the 12 ms and 20 ms delays to [Chapter 17 · Feedback and Control](../Chapter17/README.md). Each command now changes the next measurement.
 

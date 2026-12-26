@@ -53,7 +53,7 @@ In [Chapter 14 · Abstraction and Decomposition](../Chapter14/README.md), a new 
 
 ## Photographs
 
-- Slide 1 shows a 1:20 X-15 model in a release test at NASA Langley. [NASA, GPN-2000-001882](https://commons.wikimedia.org/wiki/File:North_American_X-15_Model_-_GPN-2000-001882.jpg), public domain. The included copy is a Wikimedia Commons preview.
-- Slide 2 reuses [Drafting board with T Square](https://commons.wikimedia.org/wiki/File:Drafting_board_with_T_Square.jpg) from Chapter 12, Michael Holley, 2012, released into the public domain by the photographer.
+- Slide 1 shows a 1:20 X-15 model in a release test at Langley. [NACA via NASA, GPN-2000-001882](https://commons.wikimedia.org/wiki/File:North_American_X-15_Model_-_GPN-2000-001882.jpg), public domain. The included copy is a Wikimedia Commons preview.
+- Slide 2 · [Homemade pen plotter](https://commons.wikimedia.org/wiki/File:Homemade_plotter_printer.jpg) by Chiffre01, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](plotter.jpg) at presentation resolution. Identify the parts that would have to reverse with the pen. The two-millisecond command comes from the exercise.
 
 [Lecture source](Simulation.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)

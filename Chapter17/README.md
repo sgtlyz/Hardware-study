@@ -49,9 +49,9 @@ In the trace, *cut* is the scheduled switch or deadline. A pause may split an in
 
 ## What the pictures establish
 
-The two photographs show the object in the story and a historical control mechanism. The plotted trajectories come from the model. The hinge has viscous drag, no spring, no retained inertia and an ideal source of bounded torque. Neither the classroom limits nor the pause rule establish the suitability of a physical support. There is no human or hardware test here.
+The two photographs show a steering servo and a centrifugal governor. The plotted trajectories come from the model. The hinge has viscous drag, no spring, no retained inertia and an ideal source of bounded torque. Neither the classroom limits nor the pause rule establish the suitability of a physical support. There is no human or hardware test here.
 
-- Slide 1 reuses [Mug, American, 1800–1830](https://www.metmuseum.org/art/collection/search/5291), The Metropolitan Museum of Art, Gift of Robert Macauley Jackson, 1920, 20.109.8. Public domain. The file is in [Chapter 5](../Chapter05/mug.jpg).
+- Slide 1 · [Inside a radio-controlled car steering servo](https://commons.wikimedia.org/wiki/File:Inside_a_servo_motor.JPG) by Jstapko, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (via Wikimedia Commons). [Included copy](servo.jpg) at presentation resolution. Locate the motor and gears. Which signal could tell a controller when to stop correcting?
 - Slide 4 uses [Boulton and Watt centrifugal governor](https://commons.wikimedia.org/wiki/File:Boulton_and_Watt_centrifugal_governor-MJ.jpg) by Dr. Mirko Junge, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The [local preview](governor.png) is resized and converted to PNG.
 
 Use the [reading guide](../Readings.md#17--feedback-and-control) for the governor, proportional and integral control, discrete stability and the optional Lyapunov proof. Take a record of requested and applied torque to [Chapter 18 · Actuation and Physical Interaction](../Chapter18/README.md).

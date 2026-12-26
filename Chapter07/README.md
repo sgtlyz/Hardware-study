@@ -50,7 +50,8 @@ The [screening calculation](screen.py) and [profile generator](cad/profiles.py) 
 
 ## Images and sources
 
-The two [SparkFun Electronics photographs](https://news.sparkfun.com/735) from Chapter 00 show a [bracket kit](https://www.sparkfun.com/pan-tilt-bracket-kit-multi-attachment.html) on slide 1 and a [camera mount](https://learn.sparkfun.com/tutorials/setting-up-the-pi-zero-wireless-pan-tilt-camera/all) on slide 25. Both are reproduced under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The diagrams describe the classroom geometry.
+- Slide 1 · [Euro hinge with adjustment screw](https://commons.wikimedia.org/wiki/File:Euro_hinge_4.jpg) by Dvortygirl, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (via Wikimedia Commons). [Included copy](adjustment.jpg) at presentation resolution. Changing one screw setting can move the whole door relative to its frame.
+- Slide 25 · [Manfrotto 410 geared tripod head](https://commons.wikimedia.org/wiki/File:Manfrotto_MA_410_Junior_geared_head.jpg) by Apie, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (via Wikimedia Commons). [Included copy](head.jpg) at presentation resolution. Follow the load from the camera plate to the base. The classroom fit model covers only one joint.
 
 [Next chapter · Trade-offs and Design Decisions](../Chapter08/README.md) · [Build the tabletop arm](../Chapter08/Build.pdf)
 

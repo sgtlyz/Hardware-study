@@ -18,4 +18,9 @@ Run [signals.py](signals.py) with Python 3 after making your prediction. From th
 
 A stored mean can lose a vibration even when the raw samples contain it. Save both versions. The next experiment tests how much a recorder can miss *before* any averaging takes place.
 
+## Photographs
+
+- Slide 2 · [Triangle and square waves on an oscilloscope](https://commons.wikimedia.org/wiki/File:Oscilloscope_sine_square.jpg) by Xato, public domain (via Wikimedia Commons). [Included copy](traces.jpg) at presentation resolution. Compare a rounded peak with a sharp transition. The joint readings are synthetic.
+- Slide 9 · [Dial indicator on a lathe](https://commons.wikimedia.org/wiki/File:Dial_Indicator_in_Use.jpg) by David English, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](indicator.jpg) at presentation resolution. Trace the support back to the lathe. Moving it can shift an entire set of readings together.
+
 [Reading guide](../Readings.md) · [04 · Sampling and Reconstruction](../Chapter04/README.md)

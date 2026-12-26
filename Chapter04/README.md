@@ -6,6 +6,8 @@ A strobe flashed 25 times a second as this ball bounced. The dots are positions.
 
 [MichaelMaggs, edited by Richard Bartz](https://commons.wikimedia.org/wiki/File:Bouncing_ball_strobe_edit.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Published edit shown at reduced resolution.
 
+- Slide 1 · [The Horse in Motion](https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg) by Eadweard Muybridge, [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) (via Wikimedia Commons). [Included copy](gallop.jpg) at presentation resolution. Read the sequence for changes in contact. Use the separate ball photograph on slide 2 for the timed calculation.
+
 Open [Sampling.pdf](Sampling.pdf). This chapter follows a small hinge oscillation from a clocked voltage reading to a reconstructed motion. The two candidate frequencies are 8 Hz and 42 Hz. All three runs are synthetic.
 
 ## A first experiment

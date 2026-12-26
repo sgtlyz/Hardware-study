@@ -51,7 +51,8 @@ All clocks here agree. The local reviewer has an ideal independent path, and we 
 
 Use the [reading guide](../Readings.md#15--computation-in-the-physical-world) for the board specifications, scheduling theory and the incident on Mars. The pictured hardware supplies a sense of scale. The CPU, logging and storage budgets are classroom proposals.
 
-- Slides 1 and 6 use [Arduino Uno – R3](https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg) by SparkFun Electronics, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). A resized JPEG is included.
+- Slide 1 uses [Arduino Uno – R3](https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg) by SparkFun Electronics, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). A resized JPEG is included.
+- Slide 6 · [ATmega328P](https://commons.wikimedia.org/wiki/File:ATMEGA328P.jpg) by CCDBarcodeScanner, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](mcu.jpg) at presentation resolution. The clock and memory figures in the example come from the Uno R3 documentation.
 - Slide 21 uses [NASA/JPL, PIA00903](https://commons.wikimedia.org/wiki/File:PIA00903.jpg), a view of the Mars Pathfinder lander from Sojourner on sol 39. Public domain in the US. A resized JPEG is included.
 
 Take the 10 ms left for the round trip into [Chapter 16 · Communication and Timing](../Chapter16/README.md). An extra byte can cost Mara an entire polling interval.

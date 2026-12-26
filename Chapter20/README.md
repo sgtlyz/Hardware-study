@@ -56,8 +56,8 @@ After page 5, run `python replay.py --reveal --model SB --repair rearm`. The pro
 
 The [reading guide](../Readings.md#20--failure-as-a-source-of-knowledge) connects the lab to MIT 6.033, the Hubble optical investigation and the NIST engineering statistics handbook. The photographs provide context. The torque records, units returned for review and service path were invented for the course.
 
-- Slide 1 uses [Dual Trace Oscilloscope](https://commons.wikimedia.org/wiki/File:Dual_Trace_Oscilloscope.jpg) by Santhosh Notagar99, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [resized preview](../Chapter11/scope.jpg).
-- Slide 6 uses [Arduino Uno – R3](https://commons.wikimedia.org/wiki/File:Arduino_Uno_-_R3.jpg) by SparkFun Electronics, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [resized preview](../Chapter15/uno.jpg).
+- Slide 1 · [Hands-free oscilloscope probes on a circuit board](https://commons.wikimedia.org/wiki/File:PCBite_handsfree_oscilloscope_probes_measuring_a_circuit_board.jpg) by Sensepeek AB, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](probes.jpg) at presentation resolution. Choose probe locations that could distinguish a retained command from a bypass.
+- Slide 6 · [Nucleo board](https://commons.wikimedia.org/wiki/File:Nucleo-board.jpg) by Avandalen, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](controller.png) at presentation resolution. The board is an example of a controller. Neither fault is attributed to it.
 - Slide 7 uses NASA's [Working on Hubble’s Main Mirror (1990)](https://science.nasa.gov/asset/hubble/working-on-hubbles-main-mirror-1990/), [256 px preview](mirror.png). The photograph shows the mirror. The spacing discrepancy was in a test instrument.
 
 Take your failure record, two nearby settings and one untested assumption into [Chapter 21 · Robustness and Reliability](../Chapter21/README.md).

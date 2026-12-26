@@ -361,13 +361,13 @@ If $A$ and $B$ lie on opposite sides, no definite label can be correct for both.
 % 31
 \slide{A tempting hardware fix}{
 \pair{
-\includegraphics[width=\linewidth,height=4.35cm,keepaspectratio]{../Chapter00/imu.jpg}
+\centering\includegraphics[width=\linewidth,height=4.45cm,keepaspectratio]{gyro.jpg}\par
 }{
-An angular-rate sensor could help when noisy angle differences spoil the velocity estimate. It would also bring a new clock, bias and mounting alignment.
+Read the part number. The gyro could help when noisy angle differences spoil the velocity estimate. You still need to align its axes to the hinge and account for timing and bias.
 \sepv
 If the two possible strokes agree in position and velocity until the decision, even a perfect reading of both at that instant leaves the future choice open.
 }
-}{\href{https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html}{Inertial sensor breakout, SparkFun Electronics.} \href{https://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0.} Reused from the introduction. No purchase is required.}
+}{MPU-6050 on a Nexus 7 board. \textcopyright\ Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons). No purchase is required.}
 % 32
 \slide{Give the builder a clock and keep the judge separate}{
 \rowx{Inputs}{Give an AI builder a deadline and only the packets delivered by then. Let the builder compute estimates, forecasts and ages. Keep reference columns with the reviewer.}

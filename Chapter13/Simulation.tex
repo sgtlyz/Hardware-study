@@ -48,22 +48,22 @@ A model airplane separates from its carrier. A scientist watches the first part 
 \end{minipage}\hfill
 \begin{minipage}{.55\linewidth}
 \includegraphics[width=\linewidth]{release.jpg}\par
-{\scriptsize\color{gray}\href{https://commons.wikimedia.org/wiki/File:North_American_X-15_Model_-_GPN-2000-001882.jpg}{NASA Langley. A 1:20 scale X-15 release test. Image GPN-2000-001882, public domain.} Our tabletop records are synthetic.}
+{\scriptsize\color{gray}\href{https://commons.wikimedia.org/wiki/File:North_American_X-15_Model_-_GPN-2000-001882.jpg}{X-15 release test, 1:20 scale. NACA via NASA, GPN-2000-001882, public domain.} Our tabletop records are synthetic.}
 \end{minipage}
 \end{frame}
 \topic{The motion we put into the computer}
 % 02
 \slide{A pencil turns around in two milliseconds}{
 \pair{
-\includegraphics[width=\linewidth]{../Chapter12/drawing.jpg}
+\centering\includegraphics[width=.96\linewidth,height=3.65cm,keepaspectratio]{plotter.jpg}\par
 }{
 In Chapter 12 the second pencil stroke fooled the preview. Its velocity went from $+15\dg/\mathrm{s}$ to $-15\dg/\mathrm{s}$ between 25 and 27 ms.
 \sepv
-We prescribed those velocities in a file. We never asked the four-coin arm to produce them.
+Look at the plotter. Which parts must reverse with the pen? In our file, changing a velocity cost nothing.
 }
 \sepv
-Mara's builder now wants to use that failure as a reason to change the joint. Before accepting the diagnosis I would calculate the torque the motion requires.
-}{\href{https://commons.wikimedia.org/wiki/File:Drafting_board_with_T_Square.jpg}{Drafting board, Michael Holley, public domain.} For this calculation only, identify the angle in the file with the arm angle. No mechanical coupling was demonstrated.}
+Before changing the joint, calculate what the reversal would demand of the four-coin arm. For this estimate, take the file angle as the arm angle.
+}{Homemade plotter, Chiffre01, CC BY-SA 4.0. The plotter illustrates moving mass. No coupling to the classroom arm was demonstrated.}
 % 03
 \slide{What the reversal would cost}{
 Let positive rotation move the right end down. At the compact setting B30, Chapter 10 gave $I=5.08125\times10^{-5}\ \mathrm{kg\,m^2}$, using a 2.5 g coin. Integrate $I\dot\omega=\tau_{\rm net}$.

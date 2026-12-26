@@ -54,6 +54,6 @@ For a fresh synthetic case copy [practice.csv](practice.csv) into a new director
 ## Photograph credits
 
 - Slide 1 uses [Drafting board with T Square](https://commons.wikimedia.org/wiki/File:Drafting_board_with_T_Square.jpg), Michael Holley, 2012, released into the public domain by the photographer. The included Wikimedia Commons preview is 960 × 640.
-- Slide 31 reuses the [inertial sensor photograph](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html) from the introduction, SparkFun Electronics, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The board is an illustration. It did not supply the data.
+- Slide 31 · [InvenSense MPU-6050 on a Nexus 7 board](https://commons.wikimedia.org/wiki/File:Nexus_7_%282012%29_-_board_-_InvenSense_MPU-6050-4865.jpg) © Raimond Spekking / [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](gyro.jpg) at presentation resolution. The chip marking identifies a sensor. Its orientation relative to the moving joint requires a separate check.
 
 [Lecture source](Estimation.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)

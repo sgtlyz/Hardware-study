@@ -1,18 +1,57 @@
-name: Check the illustrated lectures
+name: Build and review the illustrated lectures
 on:
   push:
     branches: [fix/00-22-lecture-photographs]
 permissions:
   contents: read
 jobs:
-  review:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: python3 tools/check_course.py
-      - name: Inspect the distribution of images
+      - name: Install TeX and the PDF reader
         run: |
-          grep -hoE '\{[^{}]*\.(jpg|png)\}' Chapter*/*.tex | sort | uniq -c | sort -nr
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends texlive-xetex texlive-pictures texlive-fonts-recommended lmodern
+          python3 -m venv /tmp/qa
+          /tmp/qa/bin/python -m pip install --only-binary=:all: pillow pymupdf
+      - name: Typeset and inspect the lecture pages
+        run: /tmp/qa/bin/python .github/illustration-review.py build
+      - name: Collect just the compiled lectures
+        run: |
+          mkdir -p /tmp/lectures
+          git diff --name-only -- 'Chapter*/*.pdf' | while read -r file ; do cp --parents "$file" /tmp/lectures/ ; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-lectures
+          path: /tmp/lectures/
+          if-no-files-found: error
+          retention-days: 2
+  collect:
+    needs: build
+    if: github.repository == 'sgtlyz/Hardware-study' && github.ref == 'refs/heads/fix/00-22-lecture-photographs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v5
+        with:
+          name: reviewed-lectures
+          path: /tmp/lectures/
+      - name: Update the branch PDFs
+        run: |
+          for file in /tmp/lectures/Chapter[0-9][0-9]/*.pdf ; do
+            dest=${file#/tmp/lectures/}
+            git ls-files --error-unmatch "$dest"
+            cp "$file" "$dest"
+            git add "$dest"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m 'Rebuild the illustrated Beamer lectures (#55)'
+          git push origin HEAD:refs/heads/fix/00-22-lecture-photographs
