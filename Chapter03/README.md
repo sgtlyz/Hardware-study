@@ -21,6 +21,6 @@ A stored mean can lose a vibration even when the raw samples contain it. Save bo
 ## Photographs
 
 - Slide 2 · [Triangle and square waves on an oscilloscope](https://commons.wikimedia.org/wiki/File:Oscilloscope_sine_square.jpg) by Xato, public domain (via Wikimedia Commons). [Included copy](traces.jpg) at presentation resolution. Compare a rounded peak with a sharp transition. The joint readings are synthetic.
-- Slide 9 · [Dial indicator on a lathe](https://commons.wikimedia.org/wiki/File:Dial_Indicator_in_Use.jpg) by David English, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](indicator.jpg) at presentation resolution. Trace the support back to the lathe. Moving it can shift an entire set of readings together.
+- Slide 9 · [Dial indicator on a lathe](https://commons.wikimedia.org/wiki/File:Dial_Indicator_in_Use.jpg) by David English, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](indicator.jpg) at presentation resolution. Imagine the mount shifting before the first reading. The entire set can move together.
 
 [Reading guide](../Readings.md) · [04 · Sampling and Reconstruction](../Chapter04/README.md)

@@ -110,10 +110,10 @@ This is a statement about the average of repeated noise realizations at a fixed 
 }{The standard deviation falls by a factor of $\sqrt{N}$. A fixed offset passes through untouched. Relate both conclusions to the installation experiment in Chapter 2.}
 
 \slide{Five readings can share one error}{
-\pair{During one installation, every reading shares the same mounting error $b$. Only the electrical noise $\eta_n$ varies independently from sample to sample. Assume both sources are independent and zero mean.
+\pair{Every reading shares a mounting error $b$. Take $b$ and the separate noise terms $\eta_1,\ldots,\eta_N$ to be mutually independent with zero mean.
 \eqn{x_n=s+b+\eta_n\qquad
 \operatorname{Var}(m_n)=\sigma_b^2+\sigma_\eta^2/N}
-For $\sigma_b=0.6$ and $\sigma_\eta=0.4$ in degrees per second, five samples give $\sqrt{0.392}\approx 0.626$. Even an infinite window leaves $0.6$.}{\centering\includegraphics[width=\linewidth,height=3.65cm,keepaspectratio]{indicator.jpg}\par\smallskip{\small Trace the dial indicator back to its base. What changes if the base shifts?\par}}
+For $\sigma_b=0.6$ and $\sigma_\eta=0.4$ in degrees per second, five samples give $\sqrt{0.392}\approx 0.626$. Even an infinite window leaves $0.6$.}{\centering\includegraphics[width=\linewidth,height=3.65cm,keepaspectratio]{indicator.jpg}\par\smallskip{\small Imagine the indicator mount slipping. How many readings would shift?\par}}
 }{Dial indicator, David English, CC BY-SA 4.0. A fresh mounting can tell us more than a thousand readings from one installation.}
 
 \topic{The frequency view}

@@ -9,7 +9,7 @@ def build(p):
     orig=fitz.open(pdf)
     pages=len(orig)
     orig.close()
-    if p.parent.name!='Chapter00':
+    if int(p.parent.name[-2:]) in (2,3,5,8,10,14,16,20):
         for run in range(2):
             r=subprocess.run(['xelatex','-no-shell-escape','-interaction=nonstopmode','-file-line-error','-halt-on-error',p.name],cwd=p.parent,capture_output=True,timeout=100)
             if r.returncode:
@@ -57,6 +57,15 @@ for p in decks:
     doc.close()
 print('AUDIT',len(decks),total,len(pictures),len(hashes))
 assert len(pictures)==len(hashes)==59
+expected=[[0,1,"assembly.jpg"],[0,4,"bracket.jpg"],[0,7,"imu.jpg"],[0,8,"motor.png"],[1,1,"rotary.jpg"],[1,6,"contact.jpg"],[1,19,"redboard.jpg"],[2,1,"module.jpg"],[3,2,"traces.jpg"],[3,9,"indicator.jpg"],[4,1,"gallop.jpg"],[4,2,"strobe.jpg"],[5,1,"mug.jpg"],[5,2,"reach.png"],[5,4,"porcelain.png"],[6,1,"lamp.jpg"],[6,32,"base.png"],[6,33,"joint.jpg"],[7,1,"adjustment.jpg"],[7,25,"head.jpg"],[8,1,"balance.jpg"],[8,14,"cardboard.jpg"],[9,1,"bridge.jpg"],[9,23,"photogate.jpg"],[10,1,"flywheel.jpg"],[10,30,"rim.jpg"],[11,1,"scope.jpg"],[11,10,"slider.jpg"],[12,1,"drawing.jpg"],[12,31,"gyro.jpg"],[13,1,"release.jpg"],[13,2,"plotter.jpg"],[14,1,"washer.jpg"],[14,9,"orbiter.jpg"],[14,12,"vernier.jpg"],[15,1,"uno.jpg"],[15,6,"mcu.jpg"],[15,21,"lander.jpg"],[16,1,"pins.jpg"],[16,5,"serial.png"],[16,34,"analyzer.jpg"],[17,1,"servo.jpg"],[17,4,"governor.png"],[18,1,"load-cell.jpg"],[18,7,"gearbox.jpg"],[18,13,"cylinder.jpg"],[19,1,"button.png"],[19,3,"cockpit.jpg"],[19,7,"gripper.jpg"],[20,1,"probes.jpg"],[20,6,"controller.png"],[20,7,"mirror.png"],[21,1,"orion.png"],[21,3,"grip.jpg"],[21,6,"valve.jpg"],[22,1,"hubble.png"],[22,3,"stack.jpg"],[22,12,"encoder.jpg"],[22,34,"access.jpg"]]
+assert [id for id,_ in pictures]==["Chapter%02d p.%d"%(n,page) for n,page,file in expected]
+for n,page,file in expected:
+    path=Path("Chapter%02d"%n)
+    notes=(path/"README.md").read_text()
+    lines=[line for line in notes.splitlines() if "]("+file+")" in line]
+    assert len(lines)==1 and ('slide %d'%page) in lines[0].lower() and 'https://' in lines[0],(n,page,file)
+print('Check complete: every embedded image has a local file, a matching page reference and a source URL.')
+pictures=[v for v in pictures if v[0] in ["Chapter02 p.1","Chapter03 p.2","Chapter03 p.9","Chapter05 p.2","Chapter08 p.14","Chapter10 p.30","Chapter14 p.12","Chapter16 p.1","Chapter16 p.34","Chapter20 p.1","Chapter20 p.6","Chapter19 p.7","Chapter20 p.7","Chapter21 p.1","Chapter21 p.3"]]
 for i in range(0,len(pictures),6):
     subset=pictures[i:i+6]
     sheet=Image.new('RGB',(1076,323*((len(subset)+1)//2)),"#d5e2ec")
@@ -65,7 +74,7 @@ for i in range(0,len(pictures),6):
         ImageDraw.Draw(sheet).text((x,y+2),s,fill="#0c2840")
         sheet.paste(im,(x,y+19))
     b=io.BytesIO()
-    sheet.save(b,"JPEG",quality=84,optimize=True)
+    sheet.save(b,"JPEG",quality=82,optimize=True)
     preview=base64.b64encode(b.getvalue()).decode()
-    for j in range(0,len(preview),4096):
-        print("SHEET",i//6,preview[j:j+4096])
+    for j in range(0,len(preview),2048):
+        print("SHEET",i//6,preview[j:j+2048])

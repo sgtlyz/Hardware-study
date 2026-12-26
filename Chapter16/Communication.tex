@@ -400,9 +400,9 @@ At the original rate, Priority with a 1 ms period also works. Its bound is $10+7
 }{The algebraic cutoff precedes rounding to a grid-compatible period. Measure the CPU and energy cost of the extra checks and verify the missed-read assumption again.}
 % 34
 \slide{Measure the boundary you plan to defend}{
-\widepair{Mark the release, final request bit, actual host read, final reply bit and display transition on a common record. Establish what each marker measures.
+\widepair{Mark the release, last request bit, host read, last reply bit and display transition on one clock.
 \sepv
-Vary the backlog on each side. Sweep the release through a polling period. Test the pause during a display write. Retain the first violation and the queued bytes at that instant.}
+Vary both backlogs. Sweep the release through one polling period. Pause during a display write. Keep the first violation and the bytes queued then.}
 {\centering\includegraphics[width=.96\linewidth,height=3.35cm,keepaspectratio]{analyzer.jpg}\par\smallskip{\footnotesize Saleae Logic8, Myself248, CC BY-SA 2.0\par}}
 \sepv
 Assign a digital channel to each marker. To time the first visible change, add a light sensor and put its output on the same clock.

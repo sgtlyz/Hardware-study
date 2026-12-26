@@ -20,10 +20,22 @@ jobs:
           /tmp/qa/bin/python -m pip install --only-binary=:all: pillow pymupdf
       - name: Typeset and inspect the lecture pages
         run: /tmp/qa/bin/python .github/illustration-review.py build
+      - name: Test a clean export of the release tree
+        run: |
+          git add -u -- 'Chapter*/*.pdf'
+          git rm --cached -- .github/illustration-review.py .github/workflows/illustrations-55.yml
+          tree=$(git write-tree)
+          echo "EXPORT_TREE $tree"
+          git archive --format=zip -o /tmp/Hardware_Chapters00-22_Illustrated.zip "$tree"
+          unzip -tq /tmp/Hardware_Chapters00-22_Illustrated.zip
+          unzip -q /tmp/Hardware_Chapters00-22_Illustrated.zip -d /tmp/release
+          cd /tmp/release
+          python3 tools/check_course.py
+          echo "EXPORTED $(find . -type f | wc -l) files"
       - name: Collect just the compiled lectures
         run: |
           mkdir -p /tmp/lectures
-          git diff --name-only -- 'Chapter*/*.pdf' | while read -r file ; do cp --parents "$file" /tmp/lectures/ ; done
+          git diff HEAD --name-only -- 'Chapter*/*.pdf' | while read -r file ; do cp --parents "$file" /tmp/lectures/ ; done
       - uses: actions/upload-artifact@v4
         with:
           name: reviewed-lectures

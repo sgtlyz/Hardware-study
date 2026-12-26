@@ -1,5 +1,6 @@
 """Run with Python 3 from any directory. No network, packages or notebook execution."""
 import csv
+import hashlib
 import json
 import math
 import re
@@ -26,21 +27,34 @@ def check_files():
         pos = index.find(n + " · " + title.replace("--", "–"))
         require(pos > previous, f"Course map disagrees at {n}")
         previous = pos
+    illustrations = {}
     for folder in folders:
         require(folder.name + "/README.md" in index, "Missing from index: " + folder.name)
         docs.extend(folder.glob("*.md"))
+        credits = (folder / "README.md").read_text(encoding="utf-8")
         for file in folder.glob("*.tex"):
             pdf = file.with_suffix(".pdf").read_bytes()
             require(pdf.startswith(b"%PDF-") and b"%%EOF" in pdf[-1024:], str(file))
             source = file.read_text(encoding="utf-8")
             for asset in re.findall(r"\\(?:photo|includegraphics)(?:\[[^\]]*\])?\{([^}]+)\}", source):
                 if not asset.startswith("#"):
-                    require((folder / asset).is_file(), "Missing photo: " + asset)
+                    photo = folder / asset
+                    require(photo.is_file(), "Missing photo: " + asset)
+                    if "{beamer}" in source:
+                        # Flag intentional callbacks for review without failing the course build.
+                        digest = hashlib.sha256(photo.read_bytes()).digest()
+                        where = f"{file.relative_to(ROOT)} ({asset})"
+                        if digest in illustrations:
+                            print(f"Review repeated photo: {illustrations[digest]} and {where}")
+                        illustrations[digest] = where
+                        if f"]({asset})" not in credits:
+                            print(f"Check the README photo credit and local link: {where}")
         for file in folder.glob("*.ipynb"):
             cells = json.loads(file.read_text(encoding="utf-8"))["cells"]
             for cell in cells:
                 if cell["cell_type"] == "code":
                     compile("".join(cell["source"]), str(file), "exec")
+    print(f"{len(illustrations)} distinct lecture image files.")
     for doc in docs:
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
             if link.startswith(("https://", "http://", "#", "mailto:")):

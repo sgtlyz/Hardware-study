@@ -44,7 +44,7 @@ Read the [record definitions](Brief.md#the-record) before editing a row. Downloa
 The Metropolitan Museum of Art designates the two collection images as public domain. The objects illustrate why a handle can matter more than the centre of a bowl. Neither is a scale model of the exercise.
 
 - Slide 1, [mug.jpg](mug.jpg). [Mug](https://www.metmuseum.org/art/collection/search/5291), American, 1800–1830, 20.109.8. Gift of Robert Macauley Jackson, 1920.
-- Slide 2 · [A hand reaches for a cup of coffee](https://commons.wikimedia.org/wiki/File:A_hand_reaches_for_a_cup_of_coffee.jpg) by Shixart1985, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) (via Wikimedia Commons). [Included copy](reach.png) at presentation resolution. The hand and the handle are on different sides. Choose what counts as completing a reach.
+- Slide 2 · [A hand reaches for a cup of coffee](https://commons.wikimedia.org/wiki/File:A_hand_reaches_for_a_cup_of_coffee.jpg) by [Nenad Stojković (Shixart1985)](https://commons.wikimedia.org/wiki/User:Shixart1985), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) (via Wikimedia Commons). [Included copy](reach.png) at presentation resolution. The hand and the handle are on different sides. Choose what counts as completing a reach.
 - Slide 4, [porcelain.png](porcelain.png). [Cup with handle](https://www.metmuseum.org/art/collection/search/194893), possibly Sèvres Manufactory, 22.45.20. Joint Bequest of Harriet K. and Grace Wilkes, 1922.
 
 [Lecture source](Needs.tex) · [Lab source](Lab.tex). Keep the photographs in the chapter directory when rebuilding.

@@ -54,7 +54,7 @@ For another case use `--folder path/to/case` with the same filenames, units, res
 
 ## Photograph credits
 
-- Slide 1 shows [Dual Trace Oscilloscope](https://commons.wikimedia.org/wiki/File:Dual_Trace_Oscilloscope.jpg), Santhosh Notagar99, 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The included preview is resized for the lecture. The scope illustrates a bench instrument. It did not supply the data.
+- Slide 1 shows [Dual Trace Oscilloscope](https://commons.wikimedia.org/wiki/File:Dual_Trace_Oscilloscope.jpg), Santhosh Notagar99, 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The included preview is resized for the lecture. The scope illustrates a bench instrument. It did not supply the data. [Local image](scope.jpg)
 - Slide 10 · [Mini Star 416 slide potentiometer](https://commons.wikimedia.org/wiki/File:Mini_Star_416_-_Slide_potentiometer-2974.jpg) © Raimond Spekking / [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](slider.jpg) at presentation resolution. A slider and a shaft can both move a contact. The recorder model represents a separate part of the circuit.
 
 [Next chapter · Estimation and Prediction](../Chapter12/README.md) · [Lecture source](Identification.tex) · [Lab source](Lab.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)
