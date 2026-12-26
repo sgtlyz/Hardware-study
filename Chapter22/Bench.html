@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 · The missing frame | Hardware Systems</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142c3d;background:#f4f6f5;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,94%);margin:25px auto}header,.row,.bar,.line{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:space-between}
+header{margin-bottom:20px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;font-weight:650}
+h2{font-size:19px;font-weight:650}small,p,summary,caption{font-size:14px;color:#435d6c}
+.tag,.good,.bad{font-size:13px;color:#195978;font-weight:700;letter-spacing:.08em}
+.good{color:#087366}.bad{color:#ac4125}.layout{display:grid;grid-template-columns:284px 1fr;gap:22px;align-items:start}
+section,aside{background:white;border:1px solid #d4e0df;padding:20px;border-radius:8px;min-width:0}
+article{min-width:0}aside>*+*{margin-top:14px}.line{justify-content:flex-start;gap:14px}.rule,details{border-top:1px solid #cbd9d9;padding-top:13px}
+article>*+*{margin-top:16px}label,output{font-size:14px;font-weight:600}output{color:#195978}
+button,select,input{font:inherit;color:inherit;max-width:100%;accent-color:#087366}button,select{border-radius:4px;border:1px solid #a8bdc4;padding:8px 11px;background:white}
+button,select,summary{cursor:pointer}button{font-size:14px;font-weight:600}button:hover{background:#e6f2ef}button.primary{background:#175974;color:white;border-color:#175974}
+button.primary:hover{background:#123f51}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d68820}
+select,input[type=range]{width:100%;margin:5px 0 0}
+aside small{display:block;margin-top:5px}
+#chart{width:100%;display:block;margin:4px 0}#chart text{font:12px system-ui,sans-serif;fill:#435d6c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:12px}
+.stats b{font-size:23px;display:block;line-height:1.2}#cursor{border-left:3px solid #087366;padding:7px 12px;background:#eef6f3;margin-top:10px;font-size:15px}
+#note{margin:10px 0 14px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:8px 6px;border-bottom:1px solid #d7e2e2}
+th{font-weight:600}th:first-child,td:first-child{text-align:left}tr.chosen{background:#e7f4ef}
+caption{text-align:left;padding:6px 0}.bar{gap:8px}.line label{font-weight:400}summary{font-weight:600}
+details p{margin-top:.5rem}#trace{overflow:auto;max-height:315px}#trace table{white-space:nowrap}#trace th{position:sticky;top:0;background:white}
+@media(max-width:840px){.layout{grid-template-columns:1fr;gap:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside>*{margin:0;min-width:0}.wide{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}section,aside{padding:13px}td,th{padding:6px 3px}main{margin:14px auto}header{gap:4px;margin-bottom:12px}.stats b{font-size:20px}.line{gap:6px}table,td .good,td .bad{font-size:12px}}
+@media(max-width:390px){td,th{padding:5px 2px}button{padding:7px 8px}.bar{gap:5px}.stats{gap:7px}aside{gap:8px 15px}}
+
+section>*+*{margin-top:11px}label{display:block}output{float:right}.stats{grid-template-columns:1fr 1fr;background:#f0f6f5;padding:10px 14px}.stats b{font-size:21px}#state{text-transform:capitalize}.blue{color:#195978}.rust{color:#ac4125}.marker{font-weight:650;font-size:14px}.bar{justify-content:flex-start}
+input[type=number]{width:100%;padding:7px 6px;border:1px solid #a8bdc4;border-radius:4px;margin:5px 0 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:13px}.stamp{font-size:12px;letter-spacing:.06em;font-weight:700;color:#516d7a}
+select{text-transform:capitalize}#hint{min-height:34px}#chart{margin:14px 0}
+@media(max-width:470px){.stats b{font-size:18px}.stats{gap:6px;padding:9px}.marker{font-size:13px}label,output{font-size:13px}.cols{gap:9px}}
+</style>
+<body>
+<main>
+<header><div><div class="tag">HARDWARE SYSTEMS &nbsp; / &nbsp; 22</div>
+<h1>The missing frame</h1><p>Two instruments, one camera and a pencil mark on the shelf.</p></div>
+<button class="primary" id="reset">Reset bench</button></header>
+<div class="layout">
+<aside>
+<div class="wide"><label>Recorded pause<select id="run"></select></label><small id="hint"></small></div>
+<div class="wide rule"><h2>Camera</h2><small>All times start at the button. The alignment line allows a drop of 900 µm throughout the pause.</small></div>
+<label class="wide"><input type="checkbox" id="keep" checked> Include the 90 ms frame</label>
+<label class="wide">Speed bound <output id="vout" for="v"></output><input id="v" type="range" min="10" max="30" value="20"></label>
+<label class="wide"><input id="free" type="checkbox"> Withdraw the speed bound</label>
+<div class="wide rule"><h2>Instruments</h2><small>The recorded endpoint and the camera frames use separate clocks. See the intervals in section 02.</small></div>
+<div class="wide"><label>Torque error <output id="aout"></output><input type="range" id="err" min="0" max="250" step="10" value="100"></label></div>
+<div class="wide"><label>Angle error per read <output id="dout"></output><input type="range" id="angle" min="0" max="120" step="5" value="50"></label></div>
+<p class="wide">Changing an error or speed bound explores an assumption. You still owe the reviewer evidence for it.</p>
+</aside>
+<article>
+<section>
+<div class="row"><h2>01 &nbsp; Between two frames</h2><div class="bar"><button id="sparse">Hide frame</button><button id="near">Restore frame</button></div></div>
+<p>Follow the blue segments, then try a path that turns as sharply as the speed bound permits. Only the dots are observations. The dashed line marks 900 µm.</p>
+<div class="line"><span class="marker blue">● &nbsp;Linear interpolation</span><span class="marker rust">▲ &nbsp;Largest possible drop</span><small>Vertical axis in µm</small></div>
+<svg id="chart" role="img" aria-label="Drop versus time from the local pause"></svg>
+<div class="stats" aria-live="polite"><div><small>Alignment line</small><b id="state"></b></div><div><small>Upper bound</small><b id="upper"></b></div></div>
+<p id="cursor"></p>
+<table><thead><tr><th>Gap (ms)</th><th>From (µm)</th><th>To (µm)</th><th>Bound (µm)</th></tr></thead><tbody id="gaps"></tbody></table>
+<p>For each gap, check that the distance between observations is possible. Add the two drops and the maximum distance the mark could travel during the gap, then divide by two.</p>
+</section>
+<section><div class="row"><h2>02 &nbsp; Verify the recorded pause</h2><span id="time" class="stamp"></span></div>
+<p id="origin"></p>
+<table><thead><tr><th>Channel</th><th>Reading</th><th>Interval</th><th>At 100 ms</th></tr></thead><tbody id="instruments"></tbody></table>
+<p id="spec" aria-live="polite"></p>
+<p>R1 and R2 each have an upper limit of 5000 in their own units. A shared, fixed encoder offset cancels in the difference. Each read can still contribute its entire error.</p>
+</section>
+<section><div class="row"><h2>03 &nbsp; Try to break the display</h2><span class="stamp">Exact values</span></div>
+<p>Use exact, timely inputs. The candidate rounds to the nearest 100 before comparing. Hold one channel comfortably below 5000. Find the first disagreement on the other.</p>
+<div class="cols"><label>Torque (µN·m)<input type="number" id="pa" value="5000" min="0" max="1000000"></label>
+<label>Travel (µrad)<input type="number" id="pd" value="4400" min="0" max="1000000"></label></div>
+<div class="bar"><button id="equality">Equality</button><button id="one">5001</button><button id="flip">Swap channels</button></div>
+<p id="probe" aria-live="polite"></p>
+</section>
+<section><div class="row"><h2>04 &nbsp; Move the mark</h2><span class="stamp">Separate model</span></div>
+<p>A horizontal arm starts in balance at 20 mN·m. Torque decays immediately. Select a constant half-time and a radius. Only the position of the mark changes with radius.</p>
+<div class="cols">
+<label>Radius <output id="lout"></output><input id="radius" type="range" min="150" max="240" value="180"></label>
+<label>Half-time <output id="hout"></output><input id="half" type="range" min="35" max="60" step=".5" value="49"></label>
+</div>
+<div class="bar"><button id="short">180 mm</button><button id="long">210 mm</button></div>
+<p id="model" aria-live="polite"></p>
+<p>The drop grows monotonically in this model. A real load moved farther out could change the torque. The camera calculation above makes no monotonicity assumption.</p>
+</section>
+</article></div>
+<p style="margin-top:18px">All records are synthetic. No device access or network connection. Keep your task decision on the lab sheet.</p>
+</main>
+<script id="practice" type="text/plain">case,end_ms,a_uNm,q0_urad,qend_urad,speed_um_per_ms,frames_ms_um
+near,100,4861,300,4949,20,0:0|50:255|90:704|100:837
+far,100,4861,300,4949,20,0:0|50:297|90:821|100:976
+sparse,100,4861,300,4949,20,0:0|50:255|100:837
+edge,100,4950,300,5200,20,0:0|50:255|90:704|100:837
+clock,110,5000,300,4890,20,0:0|50:167|90:570|100:694
+opposed,100,5200,300,4680,20,0:0|50:240|90:655|100:782</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),val=id=>$(id).valueAsNumber;
+const runs=$('practice').textContent.trim().split(/\r?\n/).slice(1).map(r=>{
+ let [name,t,a,b,c,v,f]=r.split(',');
+ return {name,t:+t,a:+a,b:+b,c:+c,v:+v,frames:f.split('|').map(s=>s.split(':').map(Number))};
+});
+runs.forEach(r=>$('run').add(new Option(r.name,r.name)));
+function channel(z,e=100){return z+e<=5000?'pass':z-e>5000?'fail':'open'}
+function verify(t,a,b,c,ae=100,de=50){
+ if(t!==100)return 'off-time';
+ let q=[channel(a,ae),channel(c-b,2*de)];
+ return q.includes('fail')?'fail':q.includes('open')?'open':'pass';
+}
+function test(a,d){
+ return [a<=5000&&d<=5000,Math.floor((a+50)/100)<=50&&Math.floor((d+50)/100)<=50];
+}
+function gaps(frames,v){
+ return frames.slice(1).map(([u,z],i)=>{
+  let [t,y]=frames[i],reach=v*(u-t),valid=v===null||Math.abs(z-y)<=reach;
+  let top=v===null||!valid?null:(z+y+reach)/2;
+  return {t,y,u,z,valid,top,when:v&&valid?t+(top-y)/v:t};
+ });
+}
+function clearance(frames,v){
+ let p=Math.max(...frames.map(f=>f[1])),parts=gaps(frames,v);
+ if(parts.some(g=>!g.valid))return ['conflict',p,null];
+ let u=v===null?null:Math.max(...parts.map(g=>g.top));
+ return [p>900?'crossed':u!==null&&u<=900?'clear':'open',p,u];
+}
+function model(H,L){
+ let k=Math.LN2/H,a=20*Math.exp(-100*k),d=(2000-(20-a)/k)/200;
+ return [a,d,L*1000*Math.sin(d/1000)];
+}
+function graph(f,parts,top){
+ const svg=$('chart'),w=Math.max(246,Math.round(svg.getBoundingClientRect().width)),h=w<430?208:246;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('height',h);
+ const max=Math.max(1200,Math.ceil(top/300)*300);
+ const x=u=>37+(w-57)*u/100,y=d=>h-32-(h-53)*d/max;
+ const label=(a,b,s,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+s+'</text>';
+ const poly=(pts,c,sw=1,dash='')=>'<polyline points="'+pts.map(([t,z])=>x(t)+','+y(z)).join(' ')+'" stroke="'+c+'" fill="none" stroke-linejoin="round" stroke-width="'+sw+'" stroke-dasharray="'+dash+'"/>';
+ let out='';
+ for(let a=0;a<=max;a+=300)out+=poly([[0,a],[100,a]],a===900?'#a43520':'#cbd9d9',1,a===900?'5 4':'')+label(30,y(a)+4,a,'end');
+ for(let t of [0,25,50,75,100])out+=label(x(t),h-13,t);
+ out+=label(x(50),12,'Time from pause (ms)');
+ if(top!==null){
+   for(let g of parts)out+=poly([[g.t,g.y],[g.when,g.top],[g.u,g.z]],'#ac4125',2.2);
+   let a=parts.find(g=>g.top===top),u=x(a.when),v=y(a.top);
+   out+='<path d="M'+u+' '+(v-6)+'l6 11h-12z" fill="#ac4125"/>';
+ }
+ if(parts.every(g=>g.valid))out+=poly(f,'#195978',2.6);
+ for(let [t,z] of f)out+='<circle cx="'+x(t)+'" cy="'+y(z)+'" r="4" fill="#195978"/>';
+ svg.innerHTML=out;
+}
+const notes={
+ near:"A mark at 180 mm. Hide one frame, then restore it.",
+ far:"A second mark at 210 mm with the same drive record.",
+ sparse:"Near with the 90 ms observation withheld. Restore it to recover Near.",
+ edge:"A close reading. Inspect both intervals before deciding.",
+ clock:"The logged endpoint was taken 110 ms after the button event.",
+ opposed:"Compare the torque reading and the path independently."
+};
+function render(){
+ let r=runs.find(r=>r.name===$('run').value);
+ let v=$('free').checked?null:val('v');
+ $('v').disabled=v===null;$('vout').textContent=v===null?'Unknown':v+' µm/ms';
+ $('hint').textContent=notes[r.name];
+ const frames=(r.name==='sparse'?runs[0].frames:r.frames).filter(([t])=>t!==90||$('keep').checked);
+ const [s,peak,upper]=clearance(frames,v),parts=gaps(frames,v);
+ $('sparse').disabled=!$('keep').checked;$('near').disabled=$('keep').checked;
+ $('state').textContent=s;$('state').className=s==='clear'?'good':s==='open'?'blue':'bad';
+ $('upper').textContent=upper===null?(s==='conflict'?'Inconsistent':'Unbounded'):upper+' µm';
+ $('cursor').textContent='Largest observed drop: '+peak+' µm. '+({
+  clear:'Every path consistent with these frames and this speed bound stays within the line.',
+  open:'A crossing and a clear path both fit the evidence.',
+  crossed:'A recorded frame already exceeds 900 µm.',
+  conflict:'The observations cannot coexist with the selected speed bound. Check timestamps and scale.'
+ })[s]+(upper===null?'':' A path reaches the upper bound at '+parts.find(g=>g.top===upper).when.toFixed(2)+' ms.');
+ $('gaps').innerHTML=parts.map(g=>'<tr><th>'+g.t+'–'+g.u+'</th><td>'+g.y+'</td><td>'+g.z+'</td><td>'+(!g.valid?'Conflict':g.top===null?'Unknown':g.top)+'</td></tr>').join('');
+ graph(frames,parts,upper);
+ const ae=val('err'),de=val('angle');
+ $('aout').textContent='±'+ae+' µN·m';$('dout').textContent='±'+de+' µrad';
+ $('time').textContent='Endpoint at '+r.t+' ms';
+ $('origin').textContent='Encoder readings: '+r.b+' and '+r.c+' µrad. The travel estimate is their difference.';
+ $('instruments').innerHTML=[['Torque (µN·m)',r.a,ae],['Travel (µrad)',r.c-r.b,2*de]].map(([label,z,e])=>'<tr><th>'+label+'</th><td>'+z+'</td><td>['+(z-e)+', '+(z+e)+']</td><td>'+(r.t===100?channel(z,e):'off-time')+'</td></tr>').join('');
+ $('spec').textContent='Joint verdict: '+verify(r.t,r.a,r.b,r.c,ae,de)+'. '+(r.t===100?'The two intervals apply at the deadline.':'The intervals apply at the later timestamp only.');
+ let a=val('pa'),d=val('pd');
+ if([a,d].every(z=>Number.isInteger(z)&&z>=0&&z<=1e6)){
+   let [e,c]=test(a,d);
+   $('probe').textContent='Exact rule: '+(e?'pass':'fail')+'. Candidate: '+(c?'pass':'fail')+'. '+(e===c?'These answers agree.':'This input exposes a rounding error.');
+ }else $('probe').textContent='Enter two integers between 0 and 1,000,000.';
+ const L=val('radius'),H=val('half'),[A,D,Y]=model(H,L);
+ $('lout').textContent=L+' mm';$('hout').textContent=H+' ms';
+ $('model').textContent='At 100 ms, torque is '+A.toFixed(4)+' mN·m and travel is '+D.toFixed(4)+' mrad. R1 and R2 '+(A<=5+1e-10&&D<=5+1e-10?'pass':'fail')+'. The mark drops '+Y.toFixed(2)+' µm. It '+(Y<=900?'stays clear.':'crosses the line.');
+}
+function selectRun(){
+ $('keep').checked=$('run').value!=='sparse';
+ $('v').value=20;$('free').checked=false;$('err').value=100;$('angle').value=50;
+ render();
+}
+$('run').onchange=selectRun;
+for(let el of document.querySelectorAll('input'))el.oninput=render;
+$('sparse').onclick=()=>{$('keep').checked=false;render()};
+$('near').onclick=()=>{$('keep').checked=true;render()};
+$('equality').onclick=()=>{$('pa').value=$('pd').value=5000;render()};
+$('one').onclick=()=>{$('pa').value=5001;$('pd').value=4400;render()};
+$('flip').onclick=()=>{let a=$('pa').value;$('pa').value=$('pd').value;$('pd').value=a;render()};
+$('short').onclick=()=>{$('radius').value=180;render()};
+$('long').onclick=()=>{$('radius').value=210;render()};
+$('reset').onclick=()=>{for(let el of document.querySelectorAll('input'))if(el.type!=='checkbox')el.value=el.defaultValue;$('run').selectedIndex=0;selectRun()};
+window.addEventListener('resize',render);
+selectRun();
+</script>
+</body></html>

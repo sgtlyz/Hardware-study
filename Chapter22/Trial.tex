@@ -1,0 +1,65 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 22 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{INDEPENDENT TRIAL \quad / \quad 1 of 1}{A delivery from the second shop}
+\tagg{Reviewer only}Sign page 4 first. Cover the lower portion at the red line. These four synthetic replays have independent instrument and camera clocks, both referenced to the local button. Treat each as an alignment run for your first review.
+
+\sub{A \quad The instrument report}
+The shop guarantees torque error at most 100 $\mu$N\,m. Each angle reading has error at most 50 $\mu$rad and both share one fixed offset. Check the timestamp. At 100 ms the two upper limits are 5000 in their respective micro-units.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Run & Time (ms) & Torque ($\mu$N\,m) & $q_0$ ($\mu$rad) & $q_{\rm end}$ ($\mu$rad)\\\midrule
+Elm &100&4900&230&5130\\
+Ash &100&5050&110&4900\\
+Pine &100&5130&330&4700\\
+Oak &110&4670&270&4990\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{B \quad The side camera}
+The mark's drop is in micrometres. A dash means the frame was lost. Use exact samples and a claimed absolute speed bound of 20 micrometres per millisecond. Check consistency before computing an upper bound.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Run & 0 ms & 50 ms & 90 ms & 100 ms\\\midrule
+Elm &0&300&800&948\\
+Ash &0&260&---&840\\
+Pine &0&220&640&780\\
+Oak &0&250&610&850\\\bottomrule
+\end{tabular}
+\end{center}
+Decide whether the mark could have dropped more than 900 at any time. Complete question 13 before uncovering the rest.
+\par\vspace{4mm}{\color{red}\hrule height 1pt}\vspace{4mm}
+\tagg{A second task}Mara points to a sketch of the mug already over the pad.
+\par\medskip
+\emph{Here I want to reach the mark. Holding me above it would make me press the button again. I also need to be able to carry the mug away if I change my mind.}
+\par\medskip
+For a paper comparison, suppose she explicitly selected Lower at the start. Reuse the paths of Elm and Pine. The proposed test is now at least 900 micrometres of drop at the deadline. The paths end at a virtual mark. We have no contact force or support transfer record.
+\par\medskip
+Give a new judgment on those two paths. Retain the original pause results. Neither a drawing nor this reinterpretation gives a device permission to move.
+\run{22 \quad Verification and Validation \hfill Finish page 5 before slide 28.}
+\end{document}

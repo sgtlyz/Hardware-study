@@ -2145,6 +2145,120 @@ def check_reliability():
     print("Chapter 21 torque, integrated motion, worst cases, 51 use patterns and trial records OK.")
 
 
+def check_verification():
+    """Audit each channel independently, then challenge the between-frame bound."""
+    import runpy
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT/"Chapter22"
+    api = runpy.run_path(str(folder/"acceptance.py"))
+    expected, candidate, verify = (api[k] for k in ("expected","candidate","verify"))
+    read, clearance = api["read"], api["clearance"]
+    public = read(folder/"practice.csv")
+    trial = read(folder/"challenge.csv")
+    records = {
+        "near": ("pass","clear",837,879.5), "far": ("pass","crossed",976,998.5),
+        "sparse": ("pass","open",837,1046), "edge": ("open","clear",837,879.5),
+        "clock": ("off-time","clear",694,768.5), "opposed": ("fail","clear",782,847.5),
+        "elm": ("pass","crossed",948,974), "ash": ("open","open",840,1050),
+        "pine": ("fail","clear",780,830), "oak": ("off-time","conflict",850,None)
+    }
+    require(list(public)==list(records)[:6] and list(trial)==list(records)[6:], "Trial separation")
+    for name,r in {**public,**trial}.items():
+        joint = verify(r.end,r.torque,r.q0,r.qend)
+        require((joint,*clearance(r.frames,r.speed))==records[name],f"Chapter 22 {name}")
+        require(verify(r.end,r.torque,r.q0-870,r.qend-870)==joint,"Shared zero")
+        require(clearance(r.frames,None)==("crossed" if records[name][2]>900 else "open",
+                                           records[name][2],None),"Withdraw the speed assumption")
+        if records[name][3] is not None:
+            for i in range(1,len(r.frames)-1):
+                reduced = r.frames[:i]+r.frames[i+1:]
+                require(clearance(reduced,r.speed)[2]>=records[name][3],"Withholding a camera frame")
+
+    for a in range(4850,5152):
+        for d in (4400,4900,4901,5000,5001,5049,5050,5100,5101):
+            require(expected(a,d)==(max(a,d)<=5000) and candidate(a,d)==(max(a,d)<=5049),
+                    "Display comparator")
+            possibilities = {expected(a+i,d+j-k) for i in (-100,100)
+                             for j in (-50,50) for k in (-50,50)}
+            oracle = "open" if len(possibilities)==2 else "pass" if True in possibilities else "fail"
+            require(verify(100,a,300,d+300)==oracle,"Independent error corners")
+            require(verify(99,a,300,d+300)=="off-time","Reject wrong timestamp")
+
+    # Reachability from both endpoints. The intersection time is a multiple
+    # of 1/(2v) ms on these integer inputs, so the grid attains the bound.
+    count = 0
+    for speed in (1,3,8,16,20):
+        for middle in (-350,0,200,460,700,920):
+            for final in (0,400,750,900,990):
+                frames = ((0,0),(50,middle),(100,final))
+                state,peak,top = clearance(frames,speed)
+                if max(abs(middle),abs(final-middle))>speed*50:
+                    require(state=="conflict" and top is None, "Impossible track")
+                    continue
+                upper = max(min(y+step/2,z+(speed*50-step/2))
+                            for y,z in ((0,middle),(middle,final))
+                            for step in range(100*speed+1))
+                verdict = "crossed" if peak>900 else "clear" if upper<=900 else "open"
+                require(top==upper and state==verdict,"Between-frame reachability")
+                count += 1
+    require(count>40 and clearance(((0,0),(100,0)),0)==("clear",0,0),"Constant track")
+    require(clearance(((0,0),(100,800)),10)==("clear",800,900),"Equality at line")
+    for drop, answer, top in ((700,"clear",880),(920,"crossed",990)):
+        track = ((0,0),(50,260),(90,drop),(100,840))
+        require(clearance(track,20)==(answer,max(drop,840),top),"New frame on Ash")
+
+    # Independent geometry and Chapter 21 clock predictions.
+    previous = runpy.run_path(str(ROOT/"Chapter21"/"reliability.py"))
+    r = previous["response"](20,49)
+    require(r.status=="pass" and [round(1000*L*math.sin(r.travel/1000)) for L in (180,210)]
+            ==[837,976],"One drive, two marks")
+    require(1000*math.asin(.9/210)<previous["response"](20,50).travel,"Long lever")
+    require(round(previous["response"](20,50,10).torque,5)==5.74349 and
+            previous["response"](20,50).torque==5,"Button and drive clocks")
+    docs = {p.name:p.read_text(encoding="utf-8") for p in folder.iterdir()
+            if p.suffix in (".md",".html",".csv",".tex")}
+    require(docs["practice.csv"].strip() in docs["Bench.html"] and
+            "0:0|50:300|90:800|100:948" not in docs["Bench.html"],"Public bench only")
+    require("89.55" in docs["Verification.tex"] and "879.5" in docs["Review.md"]
+            and "4949" in docs["Lab.tex"] and "5130" in docs["Trial.tex"],"Printed numbers")
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in ("practice.csv","acceptance.py"):
+            shutil.copyfile(folder/name,Path(tmp)/name)
+        cli = [sys.executable,"-B",str(Path(tmp)/"acceptance.py")]
+        def run(*args):
+            return subprocess.check_output(cli+list(args),text=True)
+        require("candidate True" in run("--probe","5001","4400"),"Exact probe")
+        require("879.5" in run("--trace","--case","near") and "elm" not in run(),
+                "Independent practice directory")
+        require("line open" in run("--case","near","--unbounded"),"Missing speed")
+        badfile = Path(tmp)/"other.csv"
+        header,line = docs["practice.csv"].splitlines(keepends=True)[:2]
+        for body in ("",line+line,"x,100,0,0,0,20,0:0|90:1",
+                     "x,100,1,2,3,20,0:0|50:2|50:3|100:4",
+                     "a,100,1,2,3,-1,0:0|100:1","a,100,0,1,0,1,0:1|100:1",
+                     "a,100,0,0,0,1,0:0|100:1:2","a,0,0,0,0,1,0:0|100:1",
+                     "0,100,0,0,0,1,0:0|100:1","a,100,0,1.0,2,1,0:0|100:1",
+                     "b,100,0,0,0,?,0:0|100:1000001","x,101,1"):
+            badfile.write_text(header+body,encoding="utf-8")
+            try:
+                read(badfile)
+            except ValueError:
+                continue
+            raise ValueError("Malformed acceptance record")
+        badfile.write_text(header+"extra,100,4900,-150,4750,?,0:0|13:-20|75:912|100:870\n",
+                           encoding="utf-8")
+        fresh = run("--file",str(badfile),"--trace")
+        require("spec pass" in fresh and "line crossed" in fresh and "912" in fresh,
+                "Fresh camera record")
+        cli[2] = str(folder/"acceptance.py")
+        require("line conflict" in run("--reveal","--case","oak"),"Trial clock and speed")
+    print("Chapter 22 comparator, 2718 error cases, camera paths, geometry and separate trial OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -2171,3 +2285,4 @@ if __name__ == "__main__":
     check_agency()
     check_failure()
     check_reliability()
+    check_verification()
