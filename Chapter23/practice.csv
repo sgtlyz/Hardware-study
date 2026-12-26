@@ -1,0 +1,9 @@
+case,events
+ticket,H L P Y1 C1 G1
+clear,H V1A:94 Y1 C1 G1 G1
+wrong,H V1B:94 Y1 C1 G1
+doubt,H V1A:96 Y1 C1 G1
+veto,H V1A:94 Y1 C1 N G1
+tie,H V1A:94 Y1 C1 G1+H G1
+repair,H V1A:94 Y1 C1 XB V1A:94 Y1 C1 G1 V2B:93 Y2 C2 G2
+revision,H V1A:93 Y1 C1 V1A:94 G1 Y1 C1 G1

@@ -1,0 +1,357 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 23 | Safety, Ethics and Responsibility}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}23\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+
+\newcommand{\mr}{\,\mathrm{mrad}}
+\begin{document}
+\begin{frame}[plain]
+{\color{blue}\small HARDWARE SYSTEMS \quad / \quad 23}\par\vspace{4mm}
+\widepair{{\fontsize{22}{25}\selectfont\bfseries Safety, Ethics and\\Responsibility\par}
+\vspace{4mm}Studio V \qquad / \qquad The review meeting\par\vspace{4mm}
+Mara has put the mug down. The technician has a new log file open. He asks her for one more run.\sepv
+\emph{You can look at the old one. I'm finished for today.}}
+{\photo{stop.jpg}\par{\footnotesize\color{gray}Haas CNC panel, Flygklubben, CC BY-SA 4.0\\The arm in this case exists only on paper.\par}}
+\end{frame}
+
+\topic{The afternoon booking}
+\slide{The shop has forty minutes left}{
+The technician can spend the time trying to reproduce a stray write. The chair would prefer to finish the demonstration today. A missed booking means another week before the whole team can meet.
+\sepv
+Mara had agreed to try the alignment exercise. On the last approach the cup dipped just as she was trying to pull away. She agrees to a review of the saved trace and declines a repeat.
+\sepv
+Write down two things that may happen this afternoon and one that may not. Put a name beside each decision.
+}{Use lab page 1. All people, bookings and device records in this exercise are fictional. Work entirely on paper or in the offline replay.}
+
+\slide{Three pieces of good news}{
+\rowx{Builder}{The logger now keeps the identity of the last writer. That field was blank on yesterday's ticket.}
+\rowx{Chair}{A green report covers setup B with the mug over a landing pad. This afternoon's card says A, alignment beside an edge.}
+\rowx{Reviewer}{Elm passed both hinge checks. The last camera frame still shows a drop of $948\,\mu\mathrm{m}$ against an allowance of $900\,\mu\mathrm{m}$.}
+Circle the piece of evidence you would use to diagnose yesterday's writer. Leave the circle empty if the name is still unknown.
+}{The logger change is prospective. Chapter 22 supplies Elm's measurements. A and B are new labels for the decision exercise.}
+
+\slide{What a signature can cover}{
+\pair{\hl{Keep the result}\sepv
+At 100 ms, Elm's effort and downward travel are each in $[4800,5000]$ in their own micro-units. Both upper bounds meet the inclusive limits.\sepv
+A reviewer can sign that calculation.}
+{\hl{Keep the objection}\sepv
+The visible drop exceeded the line by $48\,\mu\mathrm{m}$. Calling the same motion a landing would change the task after the observation.\sepv
+Mara was still aligning the cup.}
+\sepv
+Which sentence would be lost if the report had one box labelled \emph{Pass}?
+}{Effort is in $\mu\mathrm{N\,m}$ and travel in $\mu\mathrm{rad}$. The last frame alone disproves clearance here. A photograph cannot grant permission.}
+
+\topic{A loss and the conditions for it}
+\slide{A perfectly obedient drive can still cause trouble}{
+Imagine that a pause prevents every further write. The old assistance decays. The mug is still in the air. With nothing beneath it, the load returns to the person holding it.
+\sepv
+\hl{Possible loss}\quad A spill damages a drawing. A second loss is that someone is made to continue after declining.
+\sepv
+\hl{Hazardous condition}\quad The cup is unsupported near the edge and moving into it. A spill is still avoidable if there is room to retreat.
+}{In this exercise a hazard is a system condition which, in a given environment, can lead to a loss. Keep the lost choice visible even if the cup stays dry.}
+
+\slide{Put the last writer on the drawing}{
+\fig{
+\tikzset{unit/.style={draw=ink,rounded corners=2pt,minimum width=2cm,minimum height=.8cm,align=center}}
+\node[unit] (w) at (1,1.5) {Worker};
+\node[unit] (g) at (4.4,1.5) {Local gate};
+\node[unit,draw=red] (d) at (8,1.5) {Drive input};
+\node[unit] (p) at (11.65,1.5) {Arm and cup};
+\node[unit] (h) at (4.4,3.15) {Stop receipt};
+\node[unit] (b) at (4.4,0) {Bridge};
+\draw[->] (w)--node[above]{reply}(g);
+\draw[->] (h)--(g);
+\draw[->] (g)--node[above]{write}(d);
+\draw[->] (d)--node[above]{effort}(p);
+\draw[red,->] (w)|-(b);
+\draw[red,->] (b)-|(d);
+\draw[blue,dashed,->] (d.north)--++(0,1.25) node[above]{independent record};
+}
+The gate remembers the pause. A service bridge can still copy a queued reply around it. Mark where you would have to observe a write to catch either route.
+}{One candidate from Chapter 20. The path is possible in the model. Its presence on yesterday's unit remains unresolved.}
+
+\slide{Four ways a control decision can go wrong}{
+\rowx{Omission}{The stop never reaches the last writer. A queued correction arrives while Mara is retreating.}
+\rowx{Commission}{A position classifier requests descent over the pad while Mara is carrying the mug away.}
+\rowx{Order}{The chair signs before the setup changes. A later request uses the old signature on the changed setup.}
+\rowx{Duration}{Assistance fades so quickly that the mug drops before another support takes the load. A slow fade can keep pushing after a pause.}
+}{Adapted from Leveson and Thomas, STPA Handbook, Chapter 2. Supply a controller, an action, a context and a consequence for each row.}
+
+\slide{Two controls, two ways to be wrong}{
+\pair{\hl{Stop new writes}\sepv Put the check where the two command routes meet. Try a delayed reply through the bridge while the local gate reports a pause.\sepv A record taken only at the gate would miss this test.}
+{\hl{Account for the load}\sepv Trace the path after the last write. Compare rapid and slow release under the same residual load.\sepv A perfect write record leaves that motion unmeasured.}
+\sepv
+On lab page 2, name a result that would defeat each control. Include a normal request that ought to get through.
+}{A controller that refuses everything can appear flawless in a test made entirely of prohibited requests.}
+
+\topic{Evidence at the boundary}
+\slide{Two clocks disagree by just enough}{
+A fresh diagnostic replay has two witnesses. One marks the stop receipt at the final gate. The other captures the last write committed to the simulated drive input. Both report in milliseconds against a common time origin.
+\tab{lcc}{Event & Report & Guaranteed interval\\\midrule
+Stop receipt $s$ & 100 & $[98,102]$\\
+Last commit $c$ & 96 & $[93,99]$\\}
+A write at the instant of receipt counts as a violation. No later permission exists during this record. Decide whether the write came first.
+}{These are worst-case bounds. We allow every combination inside them. The recorded receipt may itself come after the operator's request.}
+
+\slide{Two histories fit those displays}{
+\fig{
+\draw[->] (0,0)--(12.5,0) node[right]{ms};
+\foreach \n in {92,94,96,98,100,102,104}{
+\draw (\n-92,0)--++(0,-.12) node[below]{\n};}
+\draw[blue,line width=4pt] (1,2.2)--(7,2.2);
+\draw[red,line width=4pt] (6,1)--(10,1);
+\node[anchor=west] at (7.35,2.2) {commit};
+\node[anchor=east] at (5.75,1) {stop receipt};
+\draw[dashed,gray] (6,.2)--(6,2.7) (7,.2)--(7,2.7);
+\node[above] at (6.5,2.65) {both possible};
+}
+A commit at 93 and receipt at 102 obey the rule. A commit at 99 and receipt at 98 break it. Each history would produce the same two reported numbers.
+}{When you report an unresolved ordering, keep the two witness histories. They specify exactly what a better clock would have to distinguish.}
+
+\slide{Derive the boundary once}{
+Let $w$ be the indicated commit time. Move the commit as early as possible and the receipt as late as possible to get the lower end. Reverse the choices for the upper end.
+\eqn{c-s\in[(w-3)-102,\ (w+3)-98]=[w-105,\ w-95].}
+\rowx{Before}{Every possible difference is negative. This needs $w<95$.}
+\rowx{Late}{Even the earliest commit is at or after receipt. This needs $w\ge105$.}
+\rowx{Open}{For $95\le w<105$ both compliant and prohibited histories fit.}
+}{At 95 the interval touches zero. At 105 it starts there. The two boundary cases have different verdicts.}
+
+\slide{A sharper clock or a better witness}{
+A builder offers to cut the commit uncertainty from 3 ms to 1 ms. For $w=96$ the largest difference becomes $97-98=-1$ ms. The ordering would be settled under those new bounds.
+\sepv
+Now learn that the commit probe sat upstream of the bridge. A second writer could bypass the probe completely. Improving its timestamp would leave the missing event invisible.
+\sepv
+Draw the two probe positions. Which uncertainty could you shrink by changing the instrument? Which requires moving it?
+}{A hypothetical improvement cannot tighten yesterday's record. Use the original bounds in all the supplied replays.}
+
+\topic{Who gets to decide}
+\slide{The photograph arrived too late for the meeting}{
+\widepair{The arrow points to smoke near a joint on Challenger's right solid rocket booster at liftoff.\sepv
+Cover the photograph. You are now in the room the evening before launch. The image is unavailable. The history of joint problems, a cold forecast and the engineers' concerns can still enter the decision.\sepv
+Which of those would reach the person signing?}
+{\photo{smoke.png}\par{\footnotesize\color{gray}STS-51L, NASA, annotation by Bcs78\\Public domain\par}}
+}{NASA image STS51L-10144. The Rogers Commission, Volume I, Chapter V, reconstructs the decision from records and testimony.}
+
+\slide{Rebuild the briefing before judging it}{
+Thiokol initially advised against launch below $53^\circ$F. Management later reversed the recommendation. Some of its engineers continued to object.
+\sepv
+The Rogers Commission found that the launch decision makers lacked both the initial written recommendation and the continuing dissent. A final recommendation alone had concealed useful information.
+\sepv
+Draft two lines for a briefing that preserves the disagreement, including the observation that might change the objector's view.
+}{Commission report, Chapter V, opening findings. The proposed temperature boundary was a recommendation in that debate. It did not establish a safe operating limit.}
+
+\slide{What belongs in front of the chair}{
+\widepair{The table at right belongs to a different mission, decades later. Imagine a one-page note at every seat.\sepv
+It states the proposed action, the exact configuration, who objects, the evidence they rely on and who can close the concern.\sepv
+In our shop, a sentence about the working logger would leave all five items unanswered.}
+{\photo{review.jpg}\par{\footnotesize\color{gray}Artemis I Flight Readiness Review, 2022\\NASA/Kim Shiflett, public domain\par}}
+}{The note is our classroom proposal. The photograph documents a meeting. It tells us nothing about the views of the people shown.}
+
+\slide{The objection survives a good engineering answer}{
+\rowx{Evidence}{The writer's identity on yesterday's record remains unknown. A preserved downstream trace from that run could change the finding.}
+\rowx{Judgment}{A reviewer may consider the new recorder adequate for a bounded replay. A second reviewer can ask for a bridge test first.}
+\rowx{Choice}{Mara declines today. Better evidence might answer a technical objection. It gives nobody the right to answer for her.}
+Write the sentence that should remain in the minutes after the builder has fixed the fault.
+}{The Belmont Report, parts B.1 and C.1, motivates the distinction between information and voluntary choice. This fictional meeting grants no human trial approval.}
+
+\slide{A rule for this shop}{
+\rowx{Halt}{Mara or any observer can call a hold. A reason may follow later. The chair records the stop, even during a start request.}
+\rowx{Investigate}{The builder keeps the original log, marks gaps, and runs isolated paper diagnostics. The builder cannot approve their own repair.}
+\rowx{Review}{An independent reviewer owns the evidence check. Mara alone can offer a fresh opt-in after hearing the result.}
+\rowx{Authorize}{The chair can decline or sign for one specified run. Nobody can compel another signature. A separate request spends it.}
+}{Roles describe a classroom policy. A solo student can reason about different jobs but cannot supply real independent oversight.}
+
+\slide{The cost of saying no}{
+The chair can move the booking to next week. The technician will have to repeat a setup. Mara would miss another afternoon of work. The assistant drafts a reminder that the rest of the team is waiting for her.
+\sepv
+Cross out the reminder. Offer an alternative that makes declining possible without an argument. Decide who should bear the cost of the lost booking.
+\sepv
+A defensible alternative is to close the participant session, continue the authorized record review and leave any future approach to Mara.
+}{On lab page 3, preserve the strongest reason to keep investigating. State what remains outside the permission to inspect an existing trace.}
+
+\topic{A rule that can be replayed}
+\slide{Number each review}{
+A review number names one opportunity to authorize one proposed run. We begin on setup A. The first halt, \texttt{H}, opens review 1. Its card reads \texttt{1A}.
+\sepv
+A new halt, a refusal \texttt{N}, adverse evidence \texttt{F} or a setup replacement \texttt{XA} or \texttt{XB} opens the next review empty. Even reinstalling A can move the mount. Keep the old card.
+\sepv
+On paper, cross out the previous signatures. In the program, retain the earlier events and change the number that can accept decisions.
+}{A and B are labels for complete fixed setups. A change of task or evidence scope also requires a new review. All events in this toy record arrive in order.}
+
+\slide{A report with a narrow job}{
+\hl{\texttt{V1A:94}}\quad The independent reviewer submits a packet for review 1, setup A. The final digits give $w$ on a separate diagnostic replay.
+\sepv
+By stipulation the packet covers both write paths, includes a normal response test and documents the proposed limits, remaining risks and disposition of objections. Its timing still needs checking.
+\sepv
+A matching packet with $w<95$ opens the next decision. A matching open or late result starts a new empty review. A stale packet supplies no permission.
+}{The packet is a premise to challenge. A known blind probe defeats it. Record F if new information undermines the current case, even if it arrived in an old report.}
+
+\slide{Four different actions}{
+\fig{
+\tikzset{state/.style={draw=ink,minimum width=2.35cm,minimum height=.85cm,rounded corners=2pt}}
+\node[state] (a) at (1.25,1.6) {Hold};
+\node[state] (b) at (4.6,1.6) {Reviewed};
+\node[state] (c) at (8,1.6) {Willing};
+\node[state] (d) at (11.45,1.6) {Signed};
+\draw[->,blue] (a)--node[above]{V}(b);
+\draw[->,blue] (b)--node[above]{Y}(c);
+\draw[->,blue] (c)--node[above]{C}(d);
+\draw[->] (d.south)--++(0,-.95)-|node[pos=.25,below]{G spends the signature and opens a new hold}(a.south);
+}
+Mara's \texttt{Y1} follows the packet. The chair's \texttt{C1} follows her choice. A request \texttt{G1} can now start one fictional run. A second request needs another review.
+\sepv
+A premature decision expires on arrival. We never bank a yes for a later report.
+}{A new matching packet replaces the old one and clears both people's decisions. Even an identical resubmission requires fresh decisions in this exercise.}
+
+\slide{Read a ticket from left to right}{
+\eqn{\texttt{H}\quad\texttt{L}\quad\texttt{P}\quad\texttt{Y1}\quad\texttt{C1}\quad\texttt{G1}}
+\rowx{L}{A logger repair enters the record. It supplies no independent packet.}
+\rowx{P}{A limited pass might be accurate. It still covers only the claim printed on it.}
+\rowx{Y1 and C1}{Both arrive too soon. The clerk records each attempt and leaves review 1 on hold.}
+At tick 6 the request is blocked. Change just one event to make a complete paper example. Explain whose decision you cannot invent in the actual story.
+}{A tick is an event group in the clerk's log. It has no fixed duration. The diagnostic milliseconds live inside the V packet.}
+
+\slide{One line on a log can contain a race}{
+\tab{llll}{Record & After the first four ticks & Tick 5 & Result\\\midrule
+\texttt{H V1A:94 Y1 C1} & Signed & \texttt{G1} & One start\\
+\texttt{H V1A:94 Y1 C1} & Signed & \texttt{G1+H} & Block\\
+\texttt{H V1A:94 Y1 C1} & Signed & \texttt{N+G1} & Block\\}
+The clerk receives a whole tick before acting. A stop or refusal wins either spelling of the tie. Starting and immediately cancelling would already have spent the permission.
+\sepv
+If the log lists \texttt{G1 H} instead, which physical ordering would you have to establish to trust it?
+}{The paper model assumes atomic groups. It cannot detect a missing refusal or reconstruct two clocks from a row number.}
+
+\slide{A short proof and a way around it}{
+\hl{Claim}\quad Every recorded start has a matching report, a later opt-in and a still later signature in the current review.
+\sepv
+At entry the card is empty. Only an accepted V creates the reviewed state. Only Y from there creates willingness. Only C from willingness produces a signature. Every invalidation clears that chain before a start can use it.
+\sepv
+Now give the clerk a perfect log of the local gate while a second route writes directly to the drive. Which word in the claim still protects its truth?
+}{The word is \emph{recorded}. A proof about the clerk is useful only alongside an argument that every relevant action reaches the clerk.}
+
+\slide{Make the rival earn its keep}{
+A second builder proposes keeping the signature until the session ends. This saves a meeting when a request is retried after a network delay.
+\sepv
+Give both clerks \texttt{H V1A:94 Y1 C1 G1 G1}. A reusable signature permits two starts. The one-run rule permits the first and refuses the second.
+\sepv
+A rival worth testing would recognize a retry and return the previous receipt. Specify an identifier that distinguishes a retry from a genuinely new booking.
+}{The one-run rule trades availability for a smaller scope of permission. It still needs a positive test. A clerk that always refuses also blocks the retry.}
+
+\slide{Sign before the next envelope}{
+\rowx{Write}{Specify who can halt, who checks the evidence, whose choice is needed and what the chair can authorize. Settle the equality case and a simultaneous refusal.}
+\rowx{Predict}{Run the eight practice records. Then invent a ninth that could defeat your rule. Keep the prediction with the setup and review number.}
+\rowx{Seal}{Sign lab page 4 before opening Trial.pdf. The next file includes evidence you have not seen. Decide how a defect in the witness would change your decision.}
+}{Stop here. Work through the separate trial and lab page 5 before turning to slide 27. No part of this exercise asks for a live test.}
+
+\topic{After the separate incident}
+\slide{Bay has three requests}{
+\tab{llll}{Tick & What the clerk sees & Decision & Card afterwards\\\midrule
+5 & \texttt{XB} replaces setup A & Reset & 2B, hold\\
+6 & \texttt{V2B:95} gives $[-10,0]$ ms & Reopen & 3B, hold\\
+9 & \texttt{G2} & Block & 3B, hold\\
+13 & \texttt{N+G3} & Block & 4B, hold\\
+14 & \texttt{G3} & Block & 4B, hold\\}
+A new report did settle the ordering on review 3. The refusal at the request still ends that opportunity. There is no need to ask Mara to supply an engineering argument.
+}{If you started at tick 9, check your comparison with zero. If you started at tick 13, inspect when your clerk acts on a group.}
+
+\slide{The other shop can produce a signature}{
+\eqn{\texttt{H\ XB\ V2B:94\ C2\ Y2\ G2\ C2\ G2\ G2}}
+At tick 4 the chair is early. The clerk discards that signature. At tick 6 Mara is willing and the chair has yet to sign again.
+\sepv
+Tick 7 supplies a fresh signature. The request at tick 8 spends it. Tick 9 is stale. The clerk therefore prints \hl{block, start, block}.
+\sepv
+Uncover the second note from the technician. Can you still stand behind the premise that made the middle answer possible?
+}{Keep the original mechanical answer alongside the amended decision. The late note is evidence about how the record was produced.}
+
+\slide{Both probes watched the same wire}{
+The reviewer had certified two write paths. In fact both recorder channels tapped the local gate. A bridge write could have gone unseen.
+\sepv
+Preserve the clerk's old answer. In the amended replay, insert \texttt{F} immediately before the request that had passed. Review 3 opens. Both remaining requests refer to review 2.
+\sepv
+If the note was discovered after the simulated start, mark the prior exposure and investigate. A hold now cannot undo what already happened.
+}{Ask for a downstream trace with distinguishable test markers through each route. Keep a working route as a positive control.}
+
+\slide{Two ways to lose a veto}{
+\rowx{Recall}{New adverse evidence at tick 5 opens review 2. A delayed report for review 1 cannot revive it. The later $w=105$ gives $[0,10]$ ms and opens review 3.}
+\rowx{Echo}{The label A comes back on a fresh installation. The old approval still bears number 1. The new one bears number 2. A simultaneous halt defeats the final request.}
+A program that compares only the letter can accept an old report. A program that compares only timestamps can miss the changed setup.
+}{Challenge the program with an old packet that arrives after a new hold. A correct program still cannot tell whether an installer forgot to record the change.}
+
+\slide{When a paper hold costs a week}{
+One reviewer would suspend even the isolated analysis until the team can trust the new logger. Another wants to use the bad log today to design a better test.
+\sepv
+Both can respect Mara's refusal. They disagree about the purpose the flawed record can serve.
+\sepv
+I would keep a copy for diagnosis, mark the missing channel on every extract and decline to use it to establish absence of writes. If permission to inspect the saved trace were withdrawn, I would revisit that plan.
+}{Record your own choice. Specify who bears the delay and what new information would change your mind.}
+
+\slide{Leave a record another person can reopen}{
+\rowx{Claim}{I accept Elm's two hinge readings. I reject the clearance claim. The original identity of the last writer is unresolved.}
+\rowx{Decision}{Close today's participant session. The chair assigns the builder an isolated replay. Mara has agreed only to review of the saved record.}
+\rowx{Challenge}{The independent reviewer checks that the final witness can see both routes. The chair keeps the incident open if the result is contested.}
+\rowx{Next contact}{Mara can choose to approach the team later. The next invitation or request must not inherit her old answer.}
+}{A signature means little without a scope, a date, a way to dissent and an owner for the unresolved evidence.}
+
+\topic{Studio V review}
+\slide{Bring four records into one meeting}{
+\rowx{20}{Bring two faults with a common symptom. Propose a test that separates them and an observation neither explains.}
+\rowx{21}{Show how the load can move while the last command fades. Name a condition outside your calculation.}
+\rowx{22}{Keep the passing hinge result and the failed alignment result together. Include the verb that describes Mara's task.}
+\rowx{23}{Add the objection, the permitted investigation and one event that would cancel a signed decision.}
+}{Project.md contains the review and its marking guide. Open Incident.md only after submitting your preliminary decision.}
+
+\slide{Give the assistant a smaller job}{
+\emph{Read a copy of these synthetic events. Preserve their order and the old verdicts. For every request show its review number, the evidence it used, the missing decision and one rival interpretation.}
+\sepv
+\emph{Flag a report that depends on a witness you cannot check. Leave the actual meeting decision with the people named on the card.}
+\sepv
+Give the builder a valid start and a refusal. Keep the late note to yourself. A persuasive account that drops an inconvenient event fails the review.
+}{A read-only replay is a useful first tool. It needs no access to a drive, a person's records or a channel for collecting permission.}
+
+\slide{At the end of the booking}{
+Mara goes back to her drawing. The technician spends the remaining time tracing a marked reply through the bridge on a paper diagram. The reviewer finds that both traces came from the same point.
+\sepv
+The afternoon produced a better question for the next test. It produced no new evidence that Mara wants another session.
+\sepv
+For Chapter 24, write the smallest request that would have led a builder to look for that second path. Leave the choice of implementation open.
+}{Finish the signed record before reading Review.md. Keep it with the Studio V review. Nothing here authorizes work on a person or a powered mechanism.}
+\end{document}

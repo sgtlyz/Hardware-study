@@ -1,0 +1,58 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 23 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{INDEPENDENT TRIAL \quad / \quad 1 of 1}{Two probes, one booking}
+\sub{The second shop sends four files}
+Start each record on A. Use the rule card on lab page 3. Spaces mark successive ticks. A line break within a record is just a space. All four files describe fictional runs. You have no authority to contact anyone or operate equipment.
+
+\step{Bay}{The staff change the setup after the chair signs. One report sits exactly at a boundary.}
+\texttt{H V1A:94 Y1 C1 XB V2B:95 Y2 C2 G2}\\
+\texttt{V3B:94 Y3 C3 N+G3 G3}
+
+\step{Offer}{The chair is in a hurry. Later, a request arrives twice.}
+\texttt{H XB V2B:94 C2 Y2 G2 C2 G2 G2}
+
+\step{Recall}{A concern reaches the chair. A delayed report appears on the screen.}
+\texttt{H V1A:94 Y1 C1 F V1A:94 G1 V2A:105 Y2 C2 G2}
+
+\step{Echo}{The technician removes setup A and installs A again.}
+\texttt{H XA V1A:93 Y1 C1 G1 V2A:94 Y2 C2 H+G2}
+
+\sub{Before reading below}
+On page 5 record every G, including a G grouped with another event. Give a tick number, a verdict and the first event that explains it. Compare with your own signed rule. Keep the first version.
+\par\vspace{8mm}
+{\color{red}\hrule height 1.4pt}
+\par\medskip
+\tagg{Cover this section until question 14 is complete}
+\sub{A correction to Offer}
+The technician has traced the two recorder leads. Both tapped the output of the local gate. A service bridge could reach the drive input without appearing on either channel. The review packet claimed both routes were observed.
+
+In a counterfactual replay the correction arrives between ticks 7 and 8. Insert one event. Then consider the real order in the file, where the correction arrived after all nine ticks. Keep the original ledger and write the new finding beside it.
+
+\run{Decide what work may continue. The chair cannot speak for the participant.}
+\end{document}

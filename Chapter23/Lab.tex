@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 23 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{The booking ends at four}
+{\large At 3:20 Mara puts down the mug.}\par
+\emph{You can look at the old one. I'm finished for today.}
+
+The technician has replaced the logger. He wants another run to learn which command path wrote last. The chair has a passing report for B, a landing over a pad. Today's setup A is for alignment near a shelf. The earlier record has no writer's name.
+
+\sub{What you can carry over}
+On Elm, 100 ms after the pause, torque lay in $[4800,5000]\,\mu\mathrm{N\,m}$ and travel in $[4800,5000]\,\mu\mathrm{rad}$. Each limit was 5000, inclusive. Maximum permitted downward displacement during alignment was $900\,\mu\mathrm{m}$. The last frame alone showed $948\,\mu\mathrm{m}$.
+
+\step{1}{Sign the narrowest result you can defend. State a claim the same evidence defeats.}
+\blank\blank\blank
+\step{2}{Record Mara's objection in her own words. Name the action she allowed and one you decline. Who has to pay for the next booking?}
+\blank\blank\blank
+\step{3}{Give the technician a useful job for the remaining forty minutes. Keep one question that no new logger can settle about the earlier run.}
+\blank\blank\blank
+\run{Use fictional records only. No equipment, human trials or purchases. \hfill Slides 1--4}
+
+\newpage
+\head{LAB \quad / \quad 2 of 5}{The last place to look}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=.9pt,every node/.style={font=\small\sffamily}]
+\tikzset{box/.style={draw=ink,rounded corners,minimum width=24mm,minimum height=8mm}}
+\node[box] (w) at (1.2,1.8) {Worker};
+\node[box] (g) at (5.3,1.8) {Gate};
+\node[box] (b) at (5.3,.2) {Bridge};
+\node[box] (d) at (9.5,1.8) {Drive input};
+\node[box] (l) at (13.9,1.8) {Load};
+\draw[->] (w)--(g);\draw[->] (g)--node[above]{probe A}(d);
+\draw[->] (w)|-(b);\draw[->] (b)-|(d);
+\draw[->] (d)--node[above]{effort}(l);
+\draw[->,red] (5.3,3)--node[right]{stop}(g);
+\end{tikzpicture}
+\end{center}
+\step{4}{Draw a second probe at the final commit, after both routes. Trace a sequence that gives a quiet probe A and an unwanted write. Give a second way to lose clearance with no further write.}
+\blank\blank\blank
+
+\sub{Two bounded clocks}
+The gate receives the stop at $s\in[98,102]$ ms. A complete witness reports the last commit at $w$ with error bounded by 3 ms. Every combination is possible. A commit at or after receipt is prohibited during the replay. No restart occurs in the window.
+\step{5}{Derive the interval for $c-s$. Give two possible histories for $w=96$ with opposite verdicts.}
+\blank\blank\blank
+\step{6}{Record the difference interval and one of \emph{before}, \emph{open}, \emph{late}.}
+\begin{center}\begin{tabular}{@{}rll@{}}\toprule
+$w$ (ms)&Possible difference (ms)&Verdict\\\midrule
+94&\slot{55}&\slot{43}\\
+95&\slot{55}&\slot{43}\\
+104&\slot{55}&\slot{43}\\
+105&\slot{55}&\slot{43}\\\bottomrule
+\end{tabular}\end{center}
+\step{7}{If the two clocks share an identical unknown offset, what cancels? If the second probe misses the bridge, what stays unresolved?}
+\blank\blank
+\run{Keep the physical time record separate from the event order on page 3. \hfill Slides 5--12}
+
+\newpage
+\head{LAB \quad / \quad 3 of 5}{A clerk with a pencil}
+\step{8}{The technician can supply evidence but cannot sign for the reviewer. Name who can halt, investigate, check, opt in and authorize. Write an alternative to asking Mara again today.}
+\blank\blank\blank
+\sub{Rule card for the supplied clerk}
+The initial setup is A. The first tick is H. It opens review 1 on hold. Each later space separates ticks. A tick contains one event, except for the two ties below. Keep every tick on the ledger.
+
+\begin{tabular}{@{}p{.21\linewidth}p{.745\linewidth}@{}}\toprule
+Event & Effect\\\midrule
+\texttt{H}, \texttt{N}, \texttt{F} & Halt by anyone, refusal by the participant or fresh adverse evidence. Open the next review empty.\\
+\texttt{XA}, \texttt{XB} & Install A or B, even the same letter. Advance the number and clear all decisions.\\
+\texttt{L}, \texttt{P} & Log a repair or limited pass. Change no permissions.\\
+\texttt{V1A:94} & Independent packet for review 1, A, $w=94$. If both labels match and $w<95$, enter reviewed, clearing old votes. A matching open or late packet opens the next review empty. Ignore stale labels.\\
+\texttt{Y1}, \texttt{C1} & Fresh opt-in from reviewed, then chair signature from willing. Require current number. Discard early and stale votes.\\
+\texttt{G1} & Start only if signed and current. Spend it and open the next review empty. A block leaves the card alone.\\
+\texttt{H+G1}, \texttt{G1+N} & A halt or refusal wins in either order. Block the request and advance once.\\\bottomrule
+\end{tabular}
+
+V assumes both write paths were observed, a normal request worked and the independent reviewer dealt with residual risk and dissent. A new concern gets its own F even if discovered in old material. A review number labels an opportunity, never a person.
+\step{9}{Trace \texttt{H V1A:94 Y1 C1 XB V1A:94 G1}. Circle the event that made the good report stale.}
+\blank
+\run{A person can always decline. Only that person can initiate a later opt-in. \hfill Slides 13--24}
+
+\newpage
+\head{LAB \quad / \quad 4 of 5}{The rule you will defend}
+\step{10}{Give the decision at each G in order. Write the final review number, setup and stage. The first row is the technician's proposal, with hypothetical votes.}
+{\small\begin{center}
+\begin{tabular}{@{}lllc@{}}\toprule
+Case & Ticks & Decisions & End\\\midrule
+Ticket & \texttt{H L P Y1 C1 G1} & \slot{23}&\slot{19}\\
+Clear & \texttt{H V1A:94 Y1 C1 G1 G1} & \slot{23}&\slot{19}\\
+Wrong & \texttt{H V1B:94 Y1 C1 G1} & \slot{23}&\slot{19}\\
+Doubt & \texttt{H V1A:96 Y1 C1 G1} & \slot{23}&\slot{19}\\
+Veto & \texttt{H V1A:94 Y1 C1 N G1} & \slot{23}&\slot{19}\\
+Tie & \texttt{H V1A:94 Y1 C1 G1+H G1} & \slot{23}&\slot{19}\\
+Repair & \texttt{H V1A:94 Y1 C1 XB V1A:94 Y1 C1 G1} & &\\
+ & \texttt{V2B:93 Y2 C2 G2} (continued) & \slot{23}&\slot{19}\\
+Revision & \texttt{H V1A:93 Y1 C1 V1A:94 G1 Y1 C1 G1} & \slot{23}&\slot{19}\\\bottomrule
+\end{tabular}\end{center}}
+\step{11}{A rival keeps a signature until closing time. Give one case that separates the two rules and one that defeats a clerk that blocks everything.}
+\blank\blank\blank
+\step{12}{Design your own rule. Include a simultaneous refusal, the equality case and a challenge to a witness. Describe a permitted alternative when the participant declines.}
+\blank\blank\blank\blank
+\step{13}{Invent one new record and predict its first disputed tick. Sign before the trial.}
+\blank
+Name or initials \slot{49}\hfill Date and rule version \slot{48}
+\run{Stop after slide 26. Put this page aside before opening Trial.pdf. Keep the first answer.}
+
+\newpage
+\head{LAB \quad / \quad 5 of 5}{A second shop challenges the record}
+\step{14}{Use Trial.pdf above the line. For the supplied rule, record every request tick and result. For your own rule, mark the earliest disagreement or explain agreement.}
+\begin{center}\begin{tabular}{@{}lp{46mm}p{64mm}@{}}\toprule
+File & Tick and result & First difference or explanation\\\midrule
+Bay & &\\[7mm] Offer & &\\[7mm] Recall & &\\[7mm] Echo & &\\[7mm]\bottomrule
+\end{tabular}\end{center}
+\step{15}{Now uncover the note. Preserve both versions of Offer. Show how to insert the new evidence and say what an intervention after the original start cannot repair.}
+\blank\blank\blank
+\sub{Decision record for the chair}
+\step{16}{Keep one positive claim, one defeated claim, an unresolved observation and the participant's objection. Identify the record, setup, time and permitted work.}
+\blank\blank\blank\blank
+\step{17}{Assign an investigator and an independent reviewer. Name a challenge test, the person who can decline, a cancellation condition and an alternative recommendation.}
+\blank\blank\blank
+Signed \slot{49}\hfill Date and next review trigger \slot{51}
+\run{Now read slides 27--35 and Review.md. Carry this decision into the Studio V review.}
+\end{document}
