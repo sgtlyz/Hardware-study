@@ -1,0 +1,61 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 18 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{INDEPENDENT TRIAL \quad / \quad 1 of 1}{The shelf is higher this time}
+\tagg{Open after signing}Keep your original plan from lab page 4. Cover the observations with a sheet of paper. Predict one failure mode before checking each row.
+\sub{The same test with six new inputs}
+Run eight 50 ms intervals starting at index zero. Advance by the specified number of degrees in each moving interval, then hold. The load changes at 200 ms even if motion has ended. A pause at index zero occurs after the chamber has been prepared.
+\begin{center}\begin{tabular}{@{}lrrrrrrc@{}}\toprule
+Run & Start & Step & Moves & First & Last & Pause & Prediction\\\midrule
+dash &$0\dg$&10&2&48&48&---&\slot{26}\\
+rush &$0\dg$&10&4&36&36&---&\slot{26}\\
+high &$60\dg$&0&0&48&48&---&\slot{26}\\
+unload &$0\dg$&5&8&48&12&---&\slot{26}\\
+early &$0\dg$&5&8&40&40&0&\slot{26}\\
+quiet &$0\dg$&0&0&0&0&---&\slot{26}\\\bottomrule
+\end{tabular}\end{center}
+First and last are opposing torques in mN\,m. Record any active endpoint error exceeding 6 mN\,m. With a pause, verify a zero request from the interruption onward and a residual torque of at most 5 mN\,m after 100 ms. A run with no active intervals has no tracking score.
+\sub{What changed first?}
+For the plan you signed, write the first row that breaks your claim or explain why it survives. In a redesign, distinguish a changed mechanism from a changed acceptance criterion.
+\blank\blank
+\vfill{\color{faint}\hrule}
+\sub{Reviewer observations \quad / \quad uncover after predicting}
+Numbers are simulated maximum absolute endpoint errors $E$ in mN\,m except on \emph{early}, where only $R_{100}$ applies. All commands after pause are zero. The fixture enforces the prescribed motion on every run.
+\begin{center}\begin{tabular}{@{}llrrrr@{}}\toprule
+Run & Metric & Disconnected & M20 & M40 & Air\\\midrule
+dash &$E$&48&8&27.626&2.547\\
+rush &$E$&36&0&15.626&5.794\\
+high &$E$&48&8&0&16.000\\
+unload &$E$&48&8&0&16.016\\
+early &$R_{100}$&0&0&0&9.848\\
+quiet &$E$&0&0&0&0.000\\\bottomrule
+\end{tabular}\end{center}
+For \emph{dash} the chamber starts at 120 kPa. After the second interval the rod delivers 45.453 mN\,m at the joint. For \emph{unload} the pressure at 200 ms is 122.637 kPa. For \emph{early} the hinge is at $10\dg$ when the residual torque is scored.
+\vfill
+\run{18 \quad Actuation and Physical Interaction \hfill Complete lab page 5 before slide 31.}
+\end{document}

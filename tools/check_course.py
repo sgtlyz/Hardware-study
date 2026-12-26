@@ -1618,6 +1618,150 @@ def check_feedback():
     print("Chapter 17 timing, gate priority, full peaks, scores and stability calculations OK.")
 
 
+def check_actuation():
+    """Compare joint torque against independent motor bounds and a numerical work integral."""
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT/"Chapter18"
+    code = folder/"drive.py"
+    m = runpy.run_path(str(code))
+    Run, read, sim = m["Run"], m["read"], m["simulate"]
+    plans = ("none","M20","M40","air")
+    require(m["PLANS"]==plans,"Public drive comparison")
+    bench = (folder/"Bench.html").read_text(encoding="utf-8")
+    brief = (folder/"Brief.md").read_text(encoding="utf-8")
+    public = (folder/"practice.csv").read_text(encoding="utf-8")
+    require(bench.split('type="text/plain">')[1].split("</script>")[0].strip()==public.strip(),
+            "Public drive rows in browser")
+    require("challenge.csv" not in bench+brief,"Separate the actuator trial")
+    training, trial = [read(folder/name) for name in ("practice.csv","challenge.csv")]
+    require([r.name for r in training]==["shelf","lift","full","reach","release","handoff"]
+            and [r.name for r in trial]==["dash","rush","high","unload","early","quiet"],
+            "Drive cases and order")
+    all_cases = training+trial
+
+    def close(x,y):
+        return math.isclose(x,y,abs_tol=1e-8,rel_tol=1e-9)
+
+    def verify(r,plan):
+        z = sim(r,plan)
+        gear = int(plan[1:]) if plan.startswith("M") else 0
+        p = min(160.,2.5*r.first/math.cos(math.radians(r.start)))
+        error = drive = heat = load_work = 0.
+        residual = None
+        require(len(z.rows)==8,"Eight drive intervals")
+        for k,o in enumerate(z.rows):
+            left = r.start+min(r.moves,k)*r.step
+            right = left+(r.step if k<r.moves else 0)
+            q,d = math.radians(left), math.radians(right-left)
+            load = r.last if k>=4 else r.first
+            on = r.pause is None or k<r.pause
+            req = load if on else 0
+            require((k,left,right,load,req)==(o.k,o.q0,o.q1,o.load,o.request),"Gate and pose")
+            loss = 0.
+            if plan=="air":
+                target = min(160.,2.5*req/math.cos(q))
+                require(close(o.p0,p) and close(o.target,target),"Air preparation and acceptance")
+                # Integrate instantaneous torque on a new time mesh. No closed-form primitive.
+                def torque(s):
+                    gap = (p-target)*math.exp(-math.log(2)*s)
+                    force = .02*(target+gap)
+                    return 20*math.cos(q+d*s)*force
+                x,y = torque(0),torque(1)
+                n = 128
+                work = d*(x+y+sum((4 if i%2 else 2)*torque(i/n) for i in range(1,n)))/(3*n)
+                p += (target-p)/2
+                require(close(o.p1,p),"Pressure memory")
+            else:
+                # Solve both limits directly for joint torque in mN m.
+                voltage_bound = max(0.,4*gear-.5*d*gear**2)
+                x = y = min(req,2*gear,voltage_bound)
+                work = y*d
+                amps = y/(10*gear) if gear else 0.
+                loss = 200*amps**2
+                require(close(o.target,amps) and close(o.p0,0) and close(o.p1,0),"Motor state")
+            require(all(close(u,v) for u,v in [(o.tau0,x),(o.tau1,y),(o.drive,work),
+                    (o.fixture,load*d-work),(o.copper,loss)]),"Torque and work "+r.name+" "+plan)
+            if on:
+                error = max(error,abs(load-y))
+            if r.pause is not None and k==r.pause+1:
+                residual = y
+            drive += work
+            heat += loss
+            load_work += load*d
+        verdict = error<=6+1e-10 and (residual is None or residual<=5+1e-10)
+        require(z.passed==verdict and close(z.error,error) and
+                (z.residual is None if residual is None else close(z.residual,residual)),
+                "Drive acceptance")
+        require(all(close(u,v) for u,v in [(z.copper,heat),(z.drive,drive),(z.load_work,load_work),
+                (z.fixture,load_work-drive),(z.fixture+z.drive,z.load_work)]),"Signed work balance")
+        return z
+
+    for rows,totals,doc in [(training,[0,5,6,2],"Lab"),(trial,[2,3,4,3],"Trial")]:
+        scores = [0]*4
+        printed = (folder/(doc+".tex")).read_text(encoding="utf-8")
+        for r in rows:
+            tag = r.name+" &"
+            candidates = [v for v in printed.splitlines() if v.startswith(tag)]
+            require(candidates,"Missing paper rehearsal")
+            cells = [v.strip() for v in candidates[-1].split("\\\\")[0].split("&")[-4:]]
+            for j,plan in enumerate(plans):
+                z = verify(r,plan)
+                scores[j] += z.passed
+                measured = ([] if r.pause==0 else [z.error])+([] if z.residual is None else [z.residual])
+                reported = [float(v) for v in cells[j].split("/")]
+                require(len(measured)==len(reported) and all(abs(a-b)<.000501
+                        for a,b in zip(measured,reported)),"Printed torque "+r.name+" "+plan)
+        require(scores==totals,"Drive score counts")
+    feasible = []
+    for g in range(10,41):
+        results = [verify(r,"M"+str(g)) for r in all_cases]
+        if all(z.passed for z in results):
+            feasible.append(g)
+    require(feasible==list(range(23,30)),"Redesigned gear range")
+    require(close(sim(training[0],"M40").copper,10) and close(sim(training[0],"air").error,10),
+            "Static shelf example")
+    require(sim(trial[3],"air").fixture<0 and close(sim(trial[2],"air").rows[0].tau1,32),
+            "Absorption and high-pose ceiling")
+    require(close(sim(training[4],"air").residual,10) and
+            abs(sim(training[1],"air").rows[4].tau1-30.327606)<1e-6,"Air calculations")
+    for pause in [None,*range(7)]:
+        for plan in (*plans,"M24"):
+            verify(Run("fresh",8,9,8,80,0,pause),plan)
+            verify(Run("still",80,0,0,0,80,pause),plan)
+    require(verify(Run("boundary",0,0,0,20,20,4),"air").passed,"Equality on residual")
+    require(verify(Run("limit",0,0,0,46,46,None),"M20").passed,"Equality on tracking")
+    with tempfile.TemporaryDirectory() as tmp:
+        script = Path(tmp)/"drive.py"
+        script.write_bytes(code.read_bytes())
+        script.with_name("practice.csv").write_text(public,encoding="utf-8")
+        cli = [sys.executable,"-B",str(script)]
+        out = subprocess.check_output(cli+["--plan","air","--trace"],text=True)
+        require("challenge" not in out and "6.1954" in out and "95.7760" in out,
+                "Standalone public actuator replay")
+        out = subprocess.check_output([sys.executable,"-B",str(code),"--gear","24","--reveal"],text=True)
+        require(out.count("pass")==12 and "2.2655" in out and "challenge.csv" in out,"Revised gear CLI")
+        path = script.with_name("other.csv")
+        header = public.splitlines()[0]+"\n"
+        line = "probe,20,7,8,50,10,2\n"
+        path.write_text(header+line,encoding="utf-8")
+        out = subprocess.check_output(cli+["--file",str(path)],text=True)
+        require(out.count("probe")==4,"Custom drive path")
+        for bad in ("",line+line,"0,0,5,4,5,5,-\n","z,0,5,4,5,5,-,1\n","z,80,1,1,20,20,-\n",
+                    "z,0,0,9,50,50,-\n","z,0,0,0,81,40,4\n","z,0,0,0,4,-2,0\n","z,0,11,1,4,5,2\n",
+                    "z,1,2.5,4,5,6,-\n","z,0,5,4,5,5,7\n","z,0,5,4,5,5\n"):
+            path.write_text(header+bad,encoding="utf-8")
+            try:
+                read(path)
+            except ValueError:
+                continue
+            raise ValueError("Bad actuator input accepted")
+    print("Chapter 18 motor limits, pneumatic work, printed trials and all 31 gear ratios OK.")
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -1640,3 +1784,4 @@ if __name__ == "__main__":
     check_computation()
     check_communication()
     check_feedback()
+    check_actuation()

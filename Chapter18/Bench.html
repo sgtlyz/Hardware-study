@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 · At the hinge | Hardware Systems</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142c3d;background:#f4f6f5;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,94%);margin:25px auto}header,.row,.bar,.line{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:space-between}
+header{margin-bottom:20px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;font-weight:650}
+h2{font-size:19px;font-weight:650}small,p,summary,caption{font-size:14px;color:#435d6c}
+.tag,.good,.bad{font-size:13px;color:#195978;font-weight:700;letter-spacing:.08em}
+.good{color:#087366}.bad{color:#ac4125}.layout{display:grid;grid-template-columns:284px 1fr;gap:22px;align-items:start}
+section,aside{background:white;border:1px solid #d4e0df;padding:20px;border-radius:8px;min-width:0}
+article{min-width:0}aside>*+*{margin-top:14px}.line{justify-content:flex-start;gap:14px}.rule,details{border-top:1px solid #cbd9d9;padding-top:13px}
+article>*+*{margin-top:16px}label,output{font-size:14px;font-weight:600}output{color:#195978}
+button,select,input{font:inherit;color:inherit;max-width:100%;accent-color:#087366}button,select,#pattern{border-radius:4px;border:1px solid #a8bdc4;padding:8px 11px;background:white}
+button,select,summary{cursor:pointer}button{font-size:14px;font-weight:600}button:hover{background:#e6f2ef}button.primary{background:#175974;color:white;border-color:#175974}
+button.primary:hover{background:#123f51}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d68820}
+select,#pattern,input[type=range]{width:100%;margin:5px 0 0}#pattern{font:16px ui-monospace,monospace;text-transform:uppercase}
+#pattern:invalid{border-color:#ac4125}#message{color:#ac4125;margin:6px 0}aside small{display:block;margin-top:5px}
+#chart{width:100%;display:block;margin:4px 0}#chart text{font:12px system-ui,sans-serif;fill:#435d6c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:12px}
+.stats b{font-size:23px;display:block;line-height:1.2}#cursor{border-left:3px solid #087366;padding:7px 12px;background:#eef6f3;margin-top:10px;font-size:15px}
+#note{margin:10px 0 14px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}td,th{padding:8px 6px;border-bottom:1px solid #d7e2e2}
+th{font-weight:600}th:first-child,td:first-child{text-align:left}tr.chosen{background:#e7f4ef}
+caption{text-align:left;padding:6px 0}.bar{gap:8px}.line label{font-weight:400}summary{font-weight:600}
+details p{margin-top:.5rem}#trace{overflow:auto;max-height:315px}#trace table{white-space:nowrap}#trace th{position:sticky;top:0;background:white}
+@media(max-width:840px){.layout{grid-template-columns:1fr;gap:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside>*{margin:0;min-width:0}.wide{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}section,aside{padding:13px}td,th{padding:6px 3px}main{margin:14px auto}header{gap:4px;margin-bottom:12px}.stats b{font-size:20px}.line{gap:6px}table,td .good,td .bad{font-size:12px}}
+@media(max-width:390px){td,th{padding:5px 2px}button{padding:7px 8px}.bar{gap:5px}.stats{gap:7px}aside{gap:8px 15px}}
+
+#rig{max-width:100%;width:225px;display:block}#inspect{display:grid;grid-template-columns:minmax(185px,240px) 1fr;align-items:center;gap:12px}
+#state p{margin:.3rem 0}#state b{font-size:19px}.stats b{font-size:20px}.stats{margin-bottom:10px}
+#trace{margin-top:8px}#trace td,#trace th{padding:6px 5px}#chart{height:240px}.red{color:#a64223}.blue{color:#195978}.green{color:#087366}
+#warning{color:#983716;font-weight:600}#warning:empty{display:none}#chart text,#rig text{font-family:system-ui,sans-serif;font-size:12px;fill:#435d6c}
+button[aria-pressed=true]{background:#195978;color:white}#pick{gap:6px}#pick button{padding:6px 10px}
+@media(max-width:570px){#inspect{grid-template-columns:1fr;gap:0}#rig{width:188px;margin:0 auto}#chart{height:205px}.stats b{font-size:17px}}
+</style>
+<body>
+<main>
+<header><div><div class="tag">HARDWARE SYSTEMS &nbsp; / &nbsp; STUDIO IV &nbsp; / &nbsp; 18</div><h1>At the hinge</h1></div>
+<p>The fixture prescribes the motion.<br>Offline simulation · no hardware connection</p></header>
+<div class="layout">
+<aside>
+<div class="wide"><div class="row"><label for="preset">Rehearsal</label><button id="reset">Reset case</button></div><select id="preset"></select></div>
+<div><div class="row"><label for="start">Starting angle</label><output id="startO" for="start"></output></div><input type="range" id="start" min="0" max="80"></div>
+<div><div class="row"><label for="step">Step per 50 ms</label><output id="stepO" for="step"></output></div><input type="range" id="step" min="0" max="10"></div>
+<div><div class="row"><label for="moves">Moving intervals</label><output id="movesO" for="moves"></output></div><input type="range" id="moves" min="0" max="8"></div>
+<div><div class="row"><label for="first">First load</label><output id="firstO" for="first"></output></div><input type="range" id="first" min="0" max="80"></div>
+<div><div class="row"><label for="last">Last load</label><output id="lastO" for="last"></output></div><input type="range" id="last" min="0" max="80"></div>
+<div><label for="pause">Pause at a boundary</label><select id="pause"><option value="-">No pause</option></select></div>
+<div class="wide rule"><div class="row"><label for="gear">Custom motor</label><output id="gearO" for="gear"></output></div><input type="range" id="gear" min="10" max="40" value="30"><small>Move the slider to compare a new ratio. Keep your original decision.</small></div>
+<p id="warning" class="wide" role="alert"></p>
+<p class="wide">Try <b>handoff</b>. Follow the air output past 200 ms. Switch to M40. The path stays the same. Who supplies the remaining torque?</p>
+</aside>
+<article id="results">
+<section>
+<div class="row"><h2>Joint torque · mN m</h2><span id="result" role="status"></span></div>
+<div id="pick" class="line" style="margin:10px 0">
+<button data-plan="none">Off</button><button data-plan="M20">M20</button><button data-plan="M40">M40</button><button data-plan="air">Air</button><button data-plan="custom" id="custom">Custom</button></div>
+<p><b class="blue">Solid</b> delivered &nbsp; <b class="red">Dashed</b> gate request &nbsp; <b class="green">Dotted</b> fixture &nbsp; · &nbsp; Time in ms</p>
+<svg id="chart" role="img" aria-label="Requested torque, delivered torque and signed fixture contribution"></svg>
+<div class="row"><label for="time">Inspect the motion</label><output id="ms" for="time"></output></div>
+<input type="range" id="time" min="0" max="400" value="300">
+<div class="bar"><button id="before">−50 ms</button><button id="stop">Pause at this boundary</button><button id="after">+50 ms</button></div>
+<div id="inspect"><svg id="rig" viewBox="0 0 228 172" role="img" aria-label="Current joint angle and pin position"></svg><div id="state" aria-live="polite"></div></div>
+<p id="note"></p>
+<div class="stats rule" id="summary"></div>
+<p>Signed work for 400 ms in mJ. A negative fixture value means the fixture absorbs net work. Copper heat covers the motor winding alone.</p>
+</section>
+<section><h2>Same path, different contributions</h2>
+<table><caption>Maximum active endpoint error E and residual at 100 ms in mN m. Work in mJ.</caption><thead><tr><th>Drive</th><th>E</th><th>R100</th><th>Drive W</th><th>Fixture W</th><th>Test</th></tr></thead><tbody id="scores"></tbody></table>
+<p style="margin:10px 0">Require E ≤ 6 while active. After pause, require no new positive request and R100 ≤ 5. A dash means the metric does not apply. Tests use unrounded values.</p>
+<details><summary>Inspect the eight intervals</summary><p>The last column gives the signed endpoint torque the fixture must supply. Motor targets are A, air targets and chamber readings are kPa gauge. Angles are degrees. Endpoint torques are read just before the next command.</p><div id="trace" tabindex="0"></div></details>
+</section>
+</article>
+</div>
+</main>
+<script id="practice" type="text/plain">case,start_deg,step_deg,moves,first_mNm,last_mNm,pause_k
+shelf,0,0,0,20,40,-
+lift,0,5,8,28,36,-
+full,0,5,4,52,52,-
+reach,30,5,6,30,38,-
+release,0,0,0,40,40,4
+handoff,0,5,8,28,36,4</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), val=id=>+el(id).value, fmt=(x,n=3)=>x===null?"—":(Math.abs(x)<0.5*10**(-n)?0:x).toFixed(n);
+const rad=Math.PI/180, fields=["start","step","moves","first","last"];
+const cases=el("practice").textContent.trim().split(/\r?\n/).slice(1).map(line=>{
+ const [name,start,step,moves,first,last,p]=line.split(",");
+ return {name,start:+start,step:+step,moves:+moves,first:+first,last:+last,pause:p==="-"?null:+p};
+});
+for(const r of cases)el("preset").add(new Option(r.name,r.name));
+for(let i=0;i<=6;i++)el("pause").add(new Option(50*i+" ms",i));
+let selected="air";
+function pressure(a,s){return a.target+(a.p0-a.target)*2**(-s)}
+function torque(a,s){return a.air ? 0.4*pressure(a,s)*Math.cos(a.q+s*a.delta):a.fixed}
+function simulate(r,plan){
+ const air=plan==="air", motor=plan.startsWith("M"), G=motor?+plan.slice(1):0;
+ const rows=[];let error=0,residual=null,drive=0,load_work=0,copper=0;
+ let p=air?Math.min(160,r.first/(.4*Math.cos(r.start*rad))):0;
+ for(let k=0;k<8;k++){
+   const q0=r.start+r.step*Math.min(k,r.moves),q1=r.start+r.step*Math.min(k+1,r.moves);
+   const q=q0*rad,delta=(q1-q0)*rad,load=k<4?r.first:r.last,active=r.pause===null||k<r.pause,request=active?load:0;
+   const emf=.01*G*delta/.05,cap=Math.max(0,(1.6-emf)/4);
+   const target=air?Math.min(160,request/(.4*Math.cos(q))):motor?Math.min(request/(10*G),.2,cap):0;
+   const a={k,q0,q1,q,delta,load,request,p0:p,target,air,motor,fixed:10*G*target,emf,cap,active};
+   if(air)p=pressure(a,1);
+   a.p1=p;a.left=torque(a,0);a.right=torque(a,1);
+   if(active)error=Math.max(error,Math.abs(load-a.right));
+   if(r.pause!==null&&k===r.pause+1)residual=a.right;
+   // Integrate air work independently by composite Simpson quadrature.
+   let w=a.fixed*delta;
+   if(air&&delta){
+     const N=96;
+     let sum=a.left+a.right;
+     for(let i=1;i<N;i++)sum+=(i%2?4:2)*torque(a,i/N);
+     w=delta*sum/(3*N);
+   }
+   drive+=w;load_work+=load*delta;
+   if(motor)copper+=200*target*target;
+   rows.push(a);
+ }
+ const fixture=load_work-drive,pass=error<=6+1e-10&&(residual===null||residual<=5+1e-10)&&rows.every(a=>a.active||a.request===0);
+ return {error,residual,drive,fixture,load_work,copper,pass,rows};
+}
+function inputs(){
+ const r={pause:el("pause").value==="-"?null:val("pause")};
+ fields.forEach(id=>r[id]=val(id));return r;
+}
+function plot(r,z,time){
+ const svg=el("chart"),W=Math.max(275,Math.round(svg.getBoundingClientRect().width)),H=svg.clientHeight;
+ svg.setAttribute("viewBox","0 0 "+W+" "+H);
+ const curves=[[],[],[]],vals=[0,10];
+ for(const a of z.rows)for(let j=0;j<=50;j++){
+   const u=torque(a,j/50),t=50*a.k+j;
+   [u,a.request,a.load-u].forEach((v,i)=>{curves[i].push([t,v]);vals.push(v)});
+ }
+ const step=Math.ceil((Math.max(...vals)-Math.min(...vals))/25)*5,
+ hi=Math.ceil(Math.max(...vals)/step)*step,lo=Math.floor(Math.min(...vals)/step)*step;
+ const X=t=>35+(W-53)*t/400,Y=v=>H-29-(H-46)*(v-lo)/(hi-lo);
+ let html="";
+ function line(x,y,u,v,c,w=1,d=""){html+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
+ function label(x,y,t,anchor="middle"){html+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+t+'</text>'}
+ for(let j=0;j<=400;j+=100){line(X(j),12,X(j),H-25,"#dce5e6");label(X(j),H-7,j)}
+ for(let i=lo;i<=hi;i+=step){line(35,Y(i),W-18,Y(i),i?"#dce5e6":"#91a9b3");label(28,Y(i)+4,i,"end")}
+ if(r.pause!==null)line(X(50*r.pause),10,X(50*r.pause),H-25,"#ac4125",1.5,"3 3");
+ curves.forEach((pts,i)=>{html+='<polyline fill="none" stroke="'+["#195978","#ac4125","#087366"][i]+'" stroke-width="'+[2.7,1.8,2.2][i]+'" stroke-dasharray="'+["","8 5","2 4"][i]+'" points="'+pts.map(([t,v])=>X(t).toFixed(2)+","+Y(v).toFixed(2)).join(" ")+'"/>'});
+ for(const a of z.rows)html+='<circle cx="'+X((a.k+1)*50)+'" cy="'+Y(a.right)+'" r="3" fill="white" stroke="#195978" stroke-width="1.5"/>';
+ line(X(time),9,X(time),H-25,"#142c3d",1.5);
+ svg.innerHTML=html;
+}
+function rig(a,s){
+ const angle=a.q+s*a.delta,x=34+108*Math.cos(angle),y=132-108*Math.sin(angle);
+ let html='<path d="M16 132 H208" stroke="#a6b9bc" stroke-dasharray="4 3"/>';
+ if(a.air)html+='<rect x="44" y="'+(y-6)+'" width="128" height="12" fill="#e3f0f1" stroke="#8dabb1"/><path d="M'+x+' '+y+' V151 M34 151 H'+x+'" stroke="#087366" fill="none" stroke-dasharray="4 2"/><text x="20" y="167">Lever arm '+fmt(20*Math.cos(angle),2)+' mm</text>';
+ html+='<path d="M34 132 L'+x+' '+y+'" stroke="#195978" stroke-width="7" stroke-linecap="round"/><circle cx="34" cy="132" r="8" fill="white" stroke="#195978" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#ac4125"/>';
+ if(a.air&&pressure(a,s)>0)html+='<path d="M'+x+' '+y+'v-19 m-4 5 l4 -5 l4 5" stroke="#ac4125" stroke-width="2" fill="none"/>';
+ html+='<text x="160" y="124">'+fmt(angle/rad,1)+'°</text>';
+ if(!a.air)html+='<text x="20" y="160">'+(a.motor?"Geared shaft":"Disconnected")+'</text>';
+ el("rig").innerHTML=html;
+}
+function refresh(){
+ const r=inputs(), t=val("time"), gear="M"+val("gear"),plan=selected==="custom"?gear:selected;
+ fields.forEach((id,i)=>el(id+"O").value=r[id]+["°","°",""," mN m"," mN m"][i]);
+ el("gearO").value=val("gear")+" ∶ 1";el("custom").textContent=gear+"*";
+ const bad=r.start+r.step*r.moves>80;
+ el("warning").textContent=bad?"The path ends above 80°. Reduce the start angle, step or number of moving intervals.":"";
+ el("results").hidden=bad;
+ if(bad)return;
+ document.querySelectorAll("[data-plan]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.plan===selected));
+ const z=simulate(r,plan),k=Math.min(7,Math.floor(t/50)),a=z.rows[k],s=(t-50*k)/50,u=torque(a,s);
+ plot(r,z,t);rig(a,s);el("ms").value=t+" ms";
+ el("before").disabled=t===0;el("after").disabled=t===400;
+ el("stop").disabled=t>300;
+ el("stop").textContent=t>300?"Pause up to 300 ms":"Pause at "+(k*50)+" ms";
+ const badge=b=>b.pass?'<span class="good">Pass</span>':'<span class="bad">Fail</span>';
+ el("result").innerHTML=badge(z);
+ const extra=a.air?"Target "+fmt(a.target,2)+" kPa · chamber "+fmt(pressure(a,s),2)+" kPa":a.motor?"Current "+fmt(a.target,4)+" A · back emf "+fmt(a.emf,3)+" V":"All effort comes from the fixture.";
+ el("state").innerHTML="<p>Interval "+k+" · load "+a.load+" mN m · "+(a.active?"active":"paused")+"</p><b>"+fmt(u)+" mN m delivered</b><p>Request "+a.request+" · fixture "+fmt(a.load-u)+" mN m</p><p>"+extra+"</p>";
+ el("note").textContent="Dots mark the end of each interval. At a boundary the cursor shows the new command, except at 400 ms. "+(r.pause===null?"":"Pause at "+r.pause*50+" ms. Residual checked at "+(r.pause+2)*50+" ms.");
+ el("summary").innerHTML=[["Drive work",z.drive],["Fixture work",z.fixture],["Load work",z.load_work],["Copper heat",a.motor?z.copper:null]].map(([label,v])=>'<div><small>'+label+'</small><b>'+fmt(v)+'</b></div>').join("");
+ el("scores").innerHTML=["none","M20","M40","air","custom"].map(p=>{
+   const b=simulate(r,p==="custom"?gear:p);
+   return '<tr class="'+(p===selected?"chosen":"")+'"><th>'+(p==="custom"?gear+"*":p)+'</th>'+[r.pause===0?null:b.error,b.residual,b.drive,b.fixture].map(x=>"<td>"+fmt(x,2)+"</td>").join("")+"<td>"+badge(b)+"</td></tr>";
+ }).join("");
+ el("trace").innerHTML="<table><thead><tr>"+["k","From","To","Load","Gate","Target","End kPa","Torque","Fixture"].map(v=>"<th>"+v+"</th>").join("")+"</tr></thead><tbody>"+z.rows.map(b=>'<tr class="'+(b===a?"chosen":"")+'">'+[b.k,b.q0,b.q1,b.load,b.request,fmt(plan==="none"?null:b.target,4),fmt(b.air?b.p1:null),fmt(b.right),fmt(b.load-b.right)].map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+}
+function reset(){
+ const r=cases.find(v=>v.name===el("preset").value);
+ fields.forEach(key=>el(key).value=r[key]);el("pause").value=r.pause??"-";
+ el("time").value=r.pause===null?250:(r.pause+2)*50;refresh();
+}
+el("reset").onclick=reset;el("preset").onchange=reset;
+document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{selected=b.dataset.plan;refresh()});
+el("before").onclick=()=>{el("time").value=val("time")-50;refresh()};
+el("after").onclick=()=>{el("time").value=val("time")+50;refresh()};
+el("stop").onclick=()=>{el("pause").value=Math.floor(val("time")/50);refresh()};
+el("gear").oninput=()=>{selected="custom";refresh()};
+for(const id of [...fields,"time","pause"])el(id).oninput=refresh;
+window.addEventListener("resize",refresh);
+el("preset").value="handoff";reset();
+</script>
+</body>
+</html>
