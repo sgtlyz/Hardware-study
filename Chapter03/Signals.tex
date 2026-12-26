@@ -32,7 +32,7 @@
 \newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
 \newcommand{\fig}[1]{{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
 \newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
-\newcommand{\credit}[2]{\href{#1}{Photo by SparkFun Electronics, #2} (\href{https://creativecommons.org/licenses/by-nc-sa/3.0/}{CC BY-NC-SA 3.0}).}
+
 \newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.35cm,keepaspectratio]{#1}\par}
 \newcommand{\chaps}[1]{\par\vspace{1.8mm}{\small\color{gray}#1\par}}
 \newcommand{\vtitle}[1]{{\large\bfseries\color{blue}#1\par}\vspace{1.6mm}}
@@ -55,12 +55,12 @@
 \end{frame}
 \topic{Reading a motion log}
 \slide{An interruption in a familiar motion}{
-A prototype records the angular velocity of a joint every 10 milliseconds. Positive means forward. At time zero, the newest sample is $-10^\circ$/s. All four earlier samples were $+10^\circ$/s.
+\pair{A joint moves forward. Four readings in a row say $+10^\circ$/s. Ten milliseconds later the next one says $-10^\circ$/s.
 \sepv
-The person preparing a demonstration wants a steady trace. A colleague investigating missed reversals wants every abrupt change preserved.
-\sepv
-Write one sentence about what each of them would call noise. Decide who you are working for today.
-}{This chapter uses synthetic records. The sign of a measured velocity tells us about motion. The intention behind a movement is a separate claim.}
+A colleague wants a steady trace for a demo. Another wants to catch brief reversals. Would they discard the same sample?}
+{\centering\includegraphics[width=\linewidth]{traces.jpg}\par\smallskip
+{\small Look at the peaks above and the edges below. Which details would smoothing cost you?\par}}
+}{Oscilloscope, Xato, public domain. The joint log is synthetic. The sign describes measured motion. Intention is a separate claim.}
 
 \slide{Two histories share a beginning}{
 \axesplot{\series{blue}{-4/10,-3/10,-2/10,-1/10,0/-10,1/10,2/10,3/10,4/10}
@@ -110,11 +110,11 @@ This is a statement about the average of repeated noise realizations at a fixed 
 }{The standard deviation falls by a factor of $\sqrt{N}$. A fixed offset passes through untouched. Relate both conclusions to the installation experiment in Chapter 2.}
 
 \slide{Five readings can share one error}{
-Suppose each sample contains a shared random mounting error $b$ plus independent electrical noise $\eta_n$. Both have zero mean and are independent of each other.
+\pair{Every reading shares a mounting error $b$. Take $b$ and the separate noise terms $\eta_1,\ldots,\eta_N$ to be mutually independent with zero mean.
 \eqn{x_n=s+b+\eta_n\qquad
 \operatorname{Var}(m_n)=\sigma_b^2+\sigma_\eta^2/N}
-If $\sigma_b=0.6$ and $\sigma_\eta=0.4$ in degrees per second, a five-point mean has standard deviation $\sqrt{0.392}\approx 0.626$. Increasing the window without limit can only bring it down to $0.6$ in this model.
-}{A different mounting experiment may tell us more than another thousand observations during one installation.}
+For $\sigma_b=0.6$ and $\sigma_\eta=0.4$ in degrees per second, five samples give $\sqrt{0.392}\approx 0.626$. Even an infinite window leaves $0.6$.}{\centering\includegraphics[width=\linewidth,height=3.65cm,keepaspectratio]{indicator.jpg}\par\smallskip{\small Imagine the indicator mount slipping. How many readings would shift?\par}}
+}{Dial indicator, David English, CC BY-SA 4.0. A fresh mounting can tell us more than a thousand readings from one installation.}
 
 \topic{The frequency view}
 \slide{A window gives each frequency a different weight}{

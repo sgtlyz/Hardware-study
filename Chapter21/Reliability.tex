@@ -66,8 +66,8 @@ Counting the deliberately disabled parachute as a random failure would get the e
 Mara has yet to reach the shelf. If help vanishes too quickly, the arm can drop before she has time to take the load. If it fades too slowly, the device keeps pushing after her request.
 \sepv
 We will judge the same 100 ms twice.}
-{\photo{../Chapter05/mug.jpg}\vspace{1mm}{\footnotesize\color{gray}American mug, 1800--1830\\The Metropolitan Museum of Art\par}}
-}{The mug supplies a task, not measured parameters. We simulate a hinge with no fixture and no human contribution. The angle describes the hinge.}
+{\photo{grip.jpg}\vspace{1mm}{\footnotesize\color{gray}Hands holding a cup\\Wilfredo Rodr\'iguez (Wilfredor), CC0\par}}
+}{If the support lets go now, who takes the weight? The calculation tracks the hinge alone, with no fixture or human contribution.}
 \slide{Write the acceptance rule before choosing a design}{
 \rowx{Demand}{One uninterrupted pause lasting at least 100 ms, beginning with a balanced drive. Time zero is the local pause. No new write is allowed.}
 \rowx{Effort}{Delivered upward torque $A$ at 100 ms must be at most $5\tq$. This is the earlier check.}
@@ -88,8 +88,8 @@ Let $d$ be the constant downward load in mN\,m. The actuator initially delivers 
 \eqn{a(t)=d\,2^{-t/H}}
 The downward error $x$ is in mrad. With time in ms the chapter 17 viscous hinge gives
 \eqn{\dot x(t)=(d-a(t))/200.}}
-{\photo{../Chapter18/cylinder.jpg}}
-}{The first model assumes immediate onset, constant geometry and no inertia. Photograph of a Festo DV cylinder by Festo (Unternehmen), CC BY-SA 4.0. The decay law is synthetic.}
+{\centering\includegraphics[width=\linewidth,height=4.05cm,keepaspectratio]{valve.jpg}\par\smallskip{\small When does a change at the coil reach the load?\par}}
+}{Solenoid valve, Pierre.hamelin, CC BY-SA 4.0. For now the decay starts immediately. The synthetic model assumes fixed geometry and no inertia.}
 \slide{The endpoint misses most of the support}{
 \fig{
 \foreach \v in {0,5,10,15,20}{\draw[faint](0,.135*\v)--(10,.135*\v);\node[left]at(0,.135*\v){\v};}

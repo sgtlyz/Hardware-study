@@ -35,6 +35,6 @@ Write your instructions before opening [the sample brief](Brief.md). Compare you
 
 ## Source and photograph
 
-[Lecture source](CalibrationSlides.tex) · [Case sheet source](Calibration.tex). Compile each twice from this directory. Keep the Chapter00 directory alongside Chapter02 for the photograph.
+[Lecture source](CalibrationSlides.tex) · [Case sheet source](Calibration.tex). Compile each twice from this directory.
 
-Slide 1 uses [SparkFun Electronics' ISM330DHCX breakout](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html) at presentation resolution under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). [Original course image](../Chapter00/imu.jpg) · [SparkFun's reuse statement](https://news.sparkfun.com/735). The board illustrates mounting. The shop data do not describe its performance.
+- Slide 1 · [GY-521 sensor board](https://commons.wikimedia.org/wiki/File:GY-521_MPU-6050_Module_3_Axis_Gyroscope_%2B_Accelerometer_0487.jpg) © Nevit Dilmen / [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (via Wikimedia Commons). [Included copy](module.jpg) at presentation resolution. The holes establish where the board can be held. The installer still has to align it with the joint.

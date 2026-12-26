@@ -67,10 +67,10 @@ Both controllers receive the same pause. The red trace averages just 1.25 mrad f
 }{Simulated run \emph{hold}. Lines join 20 ms samples. The average is the mean absolute error at the twenty endpoints. The operator never asked for a restart.}
 % 3
 \slide{What the operator thinks will happen next}{
-\pair{\photo{cockpit.jpg}}{In a cockpit, the same action can have different consequences depending on which function is active. Sarter and Woods called attention to the burden of keeping track of automation modes.
+\pair{\photo{cockpit.jpg}}{Look for a control that selects a mode. Where would you check which mode is active? Sarter and Woods described the work pilots do to keep track of what automation will do next.
 \par\medskip
 For Mara, a useful test is much smaller. Show her the display and ask her to predict what the next reply will do. Then check the prediction against the gate.}
-}{Cockpit photograph by Funforme3, CC BY-SA 4.0. The image illustrates a setting for mode awareness. We make no claim about a particular aircraft event.}
+}{Cessna Citation Mustang cockpit, H. Michael Miley, CC BY-SA 2.0. The picture illustrates mode awareness. No aircraft incident is implied.}
 % 4
 \slide{Give the word pause a meaning}{
 Mara sets the mug down. The drive is still lifting. For this exercise she wants to withdraw permission for new corrections until she explicitly grants it again.
@@ -106,10 +106,10 @@ The laptop may keep computing while the operator has paused. Only the local gate
 }{Chapters 14--16 separated proposing an action, finding time for it and delivering it. We now give the local gate a reliable slot and model any missing reply explicitly.}
 % 7
 \slide{Remove the fixture}{
-\pair{\photo{../Chapter18/cylinder.jpg}}{In Chapter 18 a fixture supplied any missing torque. Here it is gone. Positive $x$ is a downward error in mrad. The residual load $d$ pulls down. Delivered assistance $a$ acts upward.
+\pair{\photo{gripper.jpg}}{Imagine a stand under the gripper. In Chapter 18 a fixture supplied any missing torque. Take it away. The residual load $d$ pulls down, assistance $a$ acts up and positive $x$ is a downward error in mrad.
 \par\medskip
 Use the viscous hinge from Chapter 17. Keep a single delivery lag from Chapter 18. Freeze the moment arm near horizontal and assume no spring, friction threshold or retained inertia.}
-}{Festo DV cylinder, photograph by Festo (Unternehmen), CC BY-SA 4.0. The half-time is synthetic. This reduced model predicts neither contact force on skin nor a person's response.}
+}{Hydraulic toy gripper, Scoid, CC BY-SA 4.0. The half-time is synthetic. This hinge model predicts neither skin contact force nor a person's response.}
 % 8
 \slide{From an angle to a proposal}{
 Use twenty intervals of $h=20\ms$, indexed $k=0,\ldots,19$. The sensor has constant offset $\beta$ from tick zero onward. At each tick the controller computes

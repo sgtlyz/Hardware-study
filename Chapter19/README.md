@@ -48,11 +48,11 @@ To invent a test, duplicate the public CSV as `copy.csv`, keep the header and ch
 
 The [reading guide](../Readings.md#19--humanmachine-agency) pairs MIT's human supervisory control lectures with work on mode awareness, proofs about event sequences and control actions in context. The case, plots and data here were made for the course. The photos illustrate an interface, a setting with multiple modes and a physical drive. None supplied model parameters.
 
-- Slide 1 uses Jengod's [pedestrian crossing button](https://commons.wikimedia.org/wiki/File:BEG_BUTTON_to_cross_street_push_button_wait_for_walk_signal.jpg), [250 px preview](button.png).
-- Slide 3 uses Funforme3's [737 Max Cockpit](https://commons.wikimedia.org/wiki/File:737_Max_Cockpit.jpg), [960 px preview](cockpit.jpg).
-- Slide 7 uses Festo (Unternehmen)'s [Festo History Pneumatics](https://commons.wikimedia.org/wiki/File:Festo_History_Pneumatics.jpg), [preview from Chapter 18](../Chapter18/cylinder.jpg).
+- Slide 1 uses Jengod's [pedestrian crossing button](https://commons.wikimedia.org/wiki/File:BEG_BUTTON_to_cross_street_push_button_wait_for_walk_signal.jpg), [250 px preview](button.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Slide 3 · [Cessna Citation Mustang glass cockpit](https://commons.wikimedia.org/wiki/File:Cessna_Citation_Mustang_glass_cockpit.jpg) by H. Michael Miley, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) (via Wikimedia Commons). [Included copy](cockpit.jpg) at presentation resolution. Try to distinguish a command from an indication of the active mode. No aircraft incident is being reconstructed.
+- Slide 7 · [Hydraulic toy arm gripper](https://commons.wikimedia.org/wiki/File:Hydraulic_toy_robot_arm_gripper.jpg) by Scoid, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](gripper.jpg) at presentation resolution. Find the pivot and imagine a support under the tip. Our one-joint model uses invented parameters.
 
-All three photographs are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The lecture scales the previews to fit.
+The lecture scales the photographs to fit. The mode exercise concerns the fictional arm support.
 
 Keep the signed restart prediction for [Chapter 20 · Failure as a Source of Knowledge](../Chapter20/README.md). A second unit has come back with the same symptom.
 

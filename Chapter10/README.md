@@ -53,6 +53,8 @@ INSIDE means a predicted time lies within the frame bracket. NOT EXCLUDED means 
 
 ## Sources
 
-The flywheel photograph on slides 1 and 30 shows a stationary steam engine at the Deutsches Museum in Munich. [Wilfredor, 2024, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stationary_steam_engine_flywheel,_Deutsches_Museum.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The picture illustrates a different design purpose for inertia. It is independent of the tabletop experiment.
+The [flywheel photograph](flywheel.jpg) on slide 1 shows a stationary steam engine at the Deutsches Museum in Munich. [Wilfredor, 2024, via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stationary_steam_engine_flywheel,_Deutsches_Museum.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The picture illustrates a different design purpose for inertia. It is independent of the tabletop experiment.
+
+- Slide 30 · [Beam engine flywheel at Markfield](https://commons.wikimedia.org/wiki/File:Beam_Engine_flywheel%2C_Markfield_Sewage_works%2C_N15.jpg) by sludgegulper, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) (via Wikimedia Commons). [Included copy](rim.jpg) at presentation resolution. Compare these spokes with the full wheel on slide 1. Neither photograph tells us the mass distribution.
 
 [Next chapter · Identification and Observability](../Chapter11/README.md) · [Lecture source](Energy.tex) · [Lab source](Lab.tex) · [Reading guide](../Readings.md) · [Course map](../README.md)

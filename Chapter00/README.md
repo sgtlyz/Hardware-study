@@ -16,9 +16,9 @@ Keep the prediction from slide 2 for [Chapter 01](../Chapter01/README.md). The [
 
 SparkFun Electronics provided these photographs under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). They are reproduced at slide resolution. [Licensing statement](https://news.sparkfun.com/735).
 
-- Slide 1 · [Pi Zero pan-tilt camera assembly](https://learn.sparkfun.com/tutorials/setting-up-the-pi-zero-wireless-pan-tilt-camera/all)
-- Slide 4 · [Pan-tilt bracket kit](https://www.sparkfun.com/pan-tilt-bracket-kit-multi-attachment.html)
-- Slide 7 · [ISM330DHCX inertial sensor](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html)
-- Slide 8 · [Metal gearmotor with encoder](https://www.sparkfun.com/metal-gearmotor-with-encoder-12v-9-7-1.html)
+- Slide 1 · [Pi Zero pan-tilt camera assembly](https://learn.sparkfun.com/tutorials/setting-up-the-pi-zero-wireless-pan-tilt-camera/all) · [assembly.jpg](assembly.jpg)
+- Slide 4 · [Pan-tilt bracket kit](https://www.sparkfun.com/pan-tilt-bracket-kit-multi-attachment.html) · [bracket.jpg](bracket.jpg)
+- Slide 7 · [ISM330DHCX inertial sensor](https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html) · [imu.jpg](imu.jpg)
+- Slide 8 · [Metal gearmotor with encoder](https://www.sparkfun.com/metal-gearmotor-with-encoder-12v-9-7-1.html) · [motor.png](motor.png)
 
 Keep all four images beside [Introduction.tex](Introduction.tex) when rebuilding the slides. See [the build instructions](../CONTRIBUTING.md).

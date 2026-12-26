@@ -40,6 +40,7 @@ A dash in the reduction column means the tips do not share a position or the req
 
 - Slide 1, [lamp.jpg](lamp.jpg). [Anglepoise Type 1227](https://commons.wikimedia.org/wiki/File:Type_1227_desk_lamp,_Anglepoise,_designed_by_George_Carwardine,_manufactured_by_Herbert_Terry_and_Sons,_1935_-_Design_Museum,_Kensington_-_London_-_DSC01571.jpg), design by George Carwardine, photograph by Daderot at the Design Museum, London. [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 - Slide 32, [base.png](base.png). [Anglepoise desk lamp](https://commons.wikimedia.org/wiki/File:Anglepoise1227.jpg), photograph by CATMANUM, 2006. Released into the public domain by the photographer.
-- The two photographs illustrate how springs connect to a frame. The dimensions and computed forces belong to the classroom example.
+- The two lamp photographs illustrate how springs connect to a frame. The dimensions and computed forces belong to the classroom example.
+- Slide 33 · [Metal door hinge](https://commons.wikimedia.org/wiki/File:Metal_door_hinge.jpg) by Santeri Viinamäki, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (via Wikimedia Commons). [Included copy](joint.jpg) at presentation resolution. Locate the pin axis and the fasteners that transfer load to the frame.
 
-[Lecture source](Structure.tex) · [Lab source](Lab.tex). Keep both photographs beside the lecture source when compiling.
+[Lecture source](Structure.tex) · [Lab source](Lab.tex). Keep all three photographs beside the lecture source when compiling.

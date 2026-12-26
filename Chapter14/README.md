@@ -46,7 +46,8 @@ Take the last test from page 5 into [Chapter 15 · Computation in the Physical W
 
 ## Photographs
 
-- Slide 1 shows [Plain washer1](https://commons.wikimedia.org/wiki/File:Plain_washer1.jpg) by Tiesse, released into the public domain by the photographer. It illustrates the part type.
-- Slide 9 shows [Mars Climate Orbiter during tests](https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_during_tests.jpg), NASA, GPN-2000-000498, public domain. The picture shows an acoustic test. The interface error discussed in class occurred in ground software. The [reading guide](../Readings.md) points to the investigation.
+- Slide 1 shows [Plain washer1](https://commons.wikimedia.org/wiki/File:Plain_washer1.jpg) by Tiesse, released into the public domain by the photographer. It illustrates the part type. [Local image](washer.jpg)
+- Slide 9 shows [Mars Climate Orbiter during tests](https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_during_tests.jpg), NASA, GPN-2000-000498, public domain. The picture shows an acoustic test. The interface error discussed in class occurred in ground software. The [reading guide](../Readings.md) points to the investigation. [Local image](orbiter.jpg)
+- Slide 12 · [Scale on a vernier caliper](https://commons.wikimedia.org/wiki/File:Scale_on_vernier_caliper_DSC01343.JPG) by Peter Southwood, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) (via Wikimedia Commons). [Included copy](vernier.jpg) at presentation resolution. Find the fixed and moving zeros before deciding how to interpret a reported length.
 
 [Lecture source](Interfaces.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)
