@@ -1,0 +1,368 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 22 | Verification and Validation}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}22\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+
+\newcommand{\mr}{\,\mathrm{mrad}}
+\begin{document}
+\begin{frame}[plain]
+{\color{blue}\small HARDWARE SYSTEMS \quad / \quad 22}\par\vspace{4mm}
+\widepair{{\fontsize{22}{25}\selectfont\bfseries Verification and\\Validation\par}
+\vspace{4mm}Studio V \qquad / \qquad Failure and Responsibility\par\vspace{4mm}
+The repair crew brought a special plate to catch tiny screws inside Hubble.\par\medskip
+Before they could use it on the spectrograph, they had to get past a handrail. One bolt would not come out.}
+{\photo{hubble.png}\vspace{1.5mm}{\footnotesize\color{gray}Hubble servicing, STS-125, EVA 4\\Photograph by NASA\par}}
+\end{frame}
+
+\topic{The job and the test}
+\slide{The handrail came first}{
+Imagine a bench test in which a transparent plate captures every screw as the panel comes off. A reviewer signs the retention test.
+\sepv
+The crew in orbit still needs to reach the panel. On the fourth spacewalk a stripped bolt stood in the way. The crew eventually removed the rail and continued the repair.
+\sepv
+\hl{Two records worth keeping}\quad One shows how the plate holds loose screws. The other shows a gloved operator getting from the starting configuration to an accessible panel.
+}{The bench result here is hypothetical. NASA describes the capture plate and the actual handrail problem in two separate accounts linked in the reading guide.}
+
+\slide{Mara draws a line}{
+\widepair{The shop has returned the hinge. When Mara pauses, the display shows two green readings. The mug still brushes the shelf on the way in.
+\sepv
+She puts a pencil mark on a sketch. \emph{While I'm lining it up, keep the bottom of the mug above this edge.}
+\sepv
+For a first test we allow a drop of $0.90$ mm to the line. Touching the line counts as clear.}
+{\photo{../Chapter05/mug.jpg}\par{\footnotesize\color{gray}American mug, 1800--1830\\The Metropolitan Museum of Art\par}}
+}{Mara, her words and all records in this exercise are fictional. The line is virtual. A real impact would change the motion. Ask whether allowing equality fits the word \emph{above}.}
+
+\slide{The shop signed a narrower agreement}{
+A pause at the local button starts the clock. No further commands reach the drive. We inspect pauses that last at least $100\ms$.
+\sepv
+\rowx{R1, effort}{At $100\ms$, upward torque $A$ is at most $5\tq$.}
+\rowx{R2, travel}{At the same instant, downward hinge travel $D$ since the button event is at most $5\mr$.}
+\rowx{C, clearance}{At every instant from 0 to $100\ms$, the marked point on the mug has dropped at most $900\,\mu$m.}
+}{R1 and R2 are the Chapter 21 acceptance conditions. C is our proposed interpretation of one part of Mara's request. The other conditions in her task still need attention.}
+
+\slide{A verdict needs a reference}{
+\rowx{Verification}{Compare the delivered item with an agreed specification. Name the revision, conditions, measurement and decision rule.}
+\rowx{Validation}{Compare what the integrated system lets a person do with the intended task in its setting. Include the steps that come before and after the one you timed.}
+\sepv
+A video can serve both inquiries. Its timestamp may establish a deadline. Its wider view may reveal that Mara has to brace the mug with her other hand.
+}{Following NASA's Systems Engineering Handbook, sections 5.3 and 5.4. Once C becomes a formal requirement, checking C is itself verification. Its relevance to the job remains open to challenge.}
+
+\slide{Assign each observation to a claim}{
+\tab{lll}{Record & A conclusion it could support & Still in doubt\\\midrule
+Exact input pair & The comparator handles equality & The sensor scale\\
+Timed torque trace & The drive meets R1 on this run & The mug's path\\
+Hinge readings & The change of angle meets R2 & The lever length\\
+Side view & The marked point clears the line & The intended action\\
+Task walkthrough & The action fits this stage & Other users and tasks\\}
+Ask the builder to keep the records linked by run and configuration. A single green lamp would lose most of this table.
+}{Do lab page 1. Give a reason to reject the job even if the three numerical checks all pass.}
+
+\topic{The implementation}
+\slide{Give the builder an exact input}{
+Use integer micro-units. $5\tq=5000\,\mu\mathrm{N\,m}$ and $5\mr=5000\,\mu\mathrm{rad}$. In this first exercise the inputs are exact and taken on time.
+\sepv
+For inputs $a,d$ the required Boolean function is
+\eqn{P(a,d)=(a\le5000)\ \land\ (d\le5000).}
+Write a small table of expected answers before looking inside the delivered function. Include a case where only one channel fails.
+}{The lower-case inputs here are readings in micro-units. Load in Chapter 21 was denoted by $d$. We will write out the word load in this chapter.}
+
+\slide{A tidy display changes the decision}{
+The builder reuses a function written to display tenths of a milli-unit. For nonnegative integers it rounds to the nearest hundred micro-units, with ties up.
+\eqn{B(z)=\left\lfloor\frac{z+50}{100}\right\rfloor,\qquad
+P_B=(B(a)\le50)\land(B(d)\le50).}
+At $a=5001$ the screen reads $5.0$. The builder compares that displayed number with $5.0$. The exact reading has already exceeded the limit.
+\sepv
+Find the largest failing value the display will accept. Then switch channels.
+}{A test oracle supplies an expected answer independently of the calculation under test. Copying the display routine into the test would reproduce its mistake.}
+
+\slide{Use cases that distinguish the mistakes}{
+\tab{rrllll}{$a$ & $d$ & Required & Rounded & Strict $<$ & Either test\\\midrule
+5000 & 5000 & Pass & Pass & Fail & Pass\\
+5001 & 4400 & Fail & Pass & Fail & Pass\\
+4400 & 5001 & Fail & Pass & Fail & Pass\\
+5050 & 4400 & Fail & Fail & Fail & Pass\\
+4400 & 4400 & Pass & Pass & Pass & Pass\\}
+Rounding accepts up to 5049. One case far enough outside the limit distinguishes a rounded comparison from an incorrect logical OR.
+}{Each faulty variant changes one rule. A test that would also pass on the faulty version gives little evidence about that particular mistake. Keep a positive control for a version that rejects everything.}
+
+\slide{The builder started a different clock}{
+At load $20\tq$ the hinge is initially balanced. The drive holds for 10 ms after the button event, then its torque halves every 50 ms.
+\fig{
+\draw[gray,->](0,0)--(12,0);
+\foreach \x/\v in {0/0,1/10,10/100,11/110}{\draw[gray](\x,-.1)--(\x,.1)node[below=3pt]{\v};}
+\draw[blue,very thick](0,1.48)--(10,1.48)node[right]{Button};
+\draw[red,very thick](1,.6)--(11,.6)node[right]{Drive};
+\foreach \x/\y in {0/1.48,1/.6,10/1.48,11/.6}{\draw[gray,dashed](\x,.12)--(\x,\y);}
+\node[above]at(5,1.48){100 ms from pause};
+\node[above]at(6,.6){100 ms from onset};}
+\sepv
+A logger starts when the torque first changes. Both records claim to cover 100 ms. Calculate the torque at each endpoint.
+}{Time marks below the axis use milliseconds since the button. Complete the prediction on lab page 2 before advancing.}
+
+\slide{The extra ten milliseconds rescue the report}{
+Let $h$ be the time spent decaying. Integrating the unbalanced torque as in Chapter 21 gives
+\eqn{A=20\,2^{-h/50},\qquad D=\frac{20}{200}\left[h-\frac{50}{\ln 2}(1-2^{-h/50})\right].}
+\tab{lrrrl}{Read at & $h$ (ms) & $A$ (mN\,m) & $D$ (mrad) & Exact result\\\midrule
+100 ms & 90 & 5.7435 & 3.8581 & Effort fails\\
+110 ms & 100 & 5.0000 & 4.5899 & Both within limits\\}
+If only the second row survives, flag it as \hl{off-time}.
+}{The first row follows from the specified model. Reconstructing a missing physical measurement from a model would add an assumption. Record both clocks against the same reference.}
+
+\topic{The instruments}
+\slide{The two angle readings share a zero}{
+\widepair{At the button and the deadline the encoder reports
+\eqn{q_i=\theta_i+b+e_i.}
+The mounting offset $b$ is unknown but constant over one pause. Each read error obeys $|e_i|\le50\,\mu\mathrm{rad}$.
+\sepv
+For one run, $q_0=300$ and $q_{100}=4949$. Estimate the travel, and keep the offset in your algebra until it cancels.}
+{\photo{../Chapter01/rotary.jpg}\par{\footnotesize\color{gray}Rotary potentiometer, exposed\\Junkyardsparkle, CC0\par}}
+}{The image illustrates a rotary sensor. All error bounds are classroom assumptions. The torque channel has a separate absolute error bound of $100\,\mu\mathrm{N\,m}$.}
+\slide{Two errors can pull in opposite directions}{
+Subtract readings from the same installation.
+\eqn{\widehat D=q_{100}-q_0=D+e_{100}-e_0.}
+A high final reading and a low initial reading can enlarge the apparent travel by $100\,\mu\mathrm{rad}$. The opposite signs can hide just as much.
+\eqn{D\in[4649-100,4649+100]=[4549,4749]\ \mu\mathrm{rad}.}
+If the sensor slips, write $b_{100}-b_0$ in the difference. A bound of 80 on that change would widen the total allowance to 180.
+}{These are hard bounds. An argument about independent, zero-mean noise would need additional information. Repeating the measurement need not remove a slip.}
+
+\slide{When the reading is close to the limit}{
+An upper limit of 5000 applies to the physical quantity. For a reading $z$ with a guaranteed error of at most 100, examine $[z-100,z+100]$.
+\fig{
+\draw[faint,thick](.5,0)--(11,0);
+\draw[gray,dashed](7,0)--(7,2.42)node[above]{Limit};
+\foreach \v in {4700,4800,4900,5000,5100,5200}{\node[below]at({7+(\v-5000)*.018},0){\v};}
+\foreach \x/\y/\col/\txt in {5.2/2/blue/Pass,7/.25/gray/Open,9.16/1.12/red/Fail}{
+\draw[\col,line width=1.7pt](\x-1.8,\y)--(\x+1.8,\y);
+\fill[\col](\x,\y)circle(2.2pt);
+\node[\col,right]at(11.12,\y){\txt};}}
+Pass through 4900. Fail above 5100. At 5100 itself a true value of 5000 is still possible, so leave the case open.
+}{The 100-unit gap between the acceptance and tolerance limits is a guard band. Compare JCGM 106, section 8.3.2. Our exercise keeps an explicit unresolved region.}
+
+\slide{Two readings, one specification decision}{
+\tab{lrrll}{Run & Effort & Travel & Possible effort & R1 and R2\\\midrule
+Near & 4861 & 4649 & $[4761,4961]$ & Pass\\
+Edge & 4950 & 4900 & $[4850,5050]$ & Open\\
+Opposed & 5200 & 4380 & $[5100,5300]$ & Fail\\}
+One definite violation defeats the conjunction. Passing needs both upper bounds to fit. Every remaining timely case is open.
+\sepv
+For Edge, a torque of 4870 and one of 5030 could both give the reported number. Their physical verdicts disagree.
+}{Check the timestamp first. A record at 110 ms falls outside this three-way rule. The camera has a separate clock tied to the button.}
+
+\slide{Choose the next measurement}{
+On Edge the observed travel is 4900. Its largest possible value is exactly 5000. Repeating the angle measurement leaves the torque question untouched.
+\sepv
+Suppose a reference torque instrument on the \emph{same} event also reads 4950 with a guaranteed error of 30. Its interval is $[4920,4980]$. With compatible records, intersect the intervals.
+\sepv
+Now suppose it reads 5110 with the same allowance. No true value lies in both intervals. Investigate the records before pronouncing on the drive.
+}{Readings from different pauses may have different true values. Combining them as if they measured a single event would conceal the discrepancy.}
+
+\slide{A short review of the builder's evidence}{
+\rowx{The code}{Probe 5001 against a passing second channel. Keep the expected answer in the reviewer's own table.}
+\rowx{The clock}{Locate the marker for the button edge on an independent trace. Demand the sample at 100 ms from that marker.}
+\rowx{The sensors}{Separate a fixed offset, possible movement of the mount and the two read errors. Challenge each bound.}
+\sepv
+All three checks could succeed and still tell us very little about the bottom of the mug.
+}{Finish page 3. Preserve your original thresholds before opening the camera record.}
+
+\topic{The missing distance}
+\slide{The same angle gives two different drops}{
+Take a rigid arm initially horizontal. Mark a point a distance $L$ from the pivot. Let $D$ denote downward rotation in milliradians.
+\fig{
+\draw[gray,dashed](.2,2.30)--(9.6,2.30);
+\draw[ink,very thick](.2,2.30)--(9.5,.44);
+\draw[blue,->](2.6,2.30)arc(0:-11.31:2.4);
+\node[blue]at(3.38,2.72){$D/1000$ radians};
+\fill[ink](.2,2.30)circle(2pt)node[below]{Pivot};
+\node[ink]at(4.9,.87){$L$};
+\draw[red,<->](9.86,2.3)--(9.86,.44)node[midway,right]{$y$};
+\fill[red](9.5,.44)circle(2pt)node[below]{Mark};}
+\eqn{y=L\sin(D/1000)\quad\text{with }y,L\text{ in mm}.}
+}{The drawing exaggerates the angle. A level mug on a linkage can have a different path. State which point moves with the link before using the formula.}
+
+\slide{Move the mark and keep the drive trace}{
+Chapter 21 gives $A=4.86052\tq$ and $D=4.64880\mr$ for load 20, half-time 49 ms and immediate decay. Both pass.
+\tab{rrrl}{Radius (mm) & Drop (mm) & Margin to 0.90 mm & At the line\\\midrule
+180 & 0.8368 & $+0.0632$ & Clear\\
+210 & 0.9762 & $-0.0762$ & Crossed\\}
+Two marks on a single rigid arm let us isolate geometry. Moving a real load could change the drive torque too. For this comparison we keep the imposed torque fixed.
+}{Under the Chapter 21 law the drop grows monotonically. That assumption makes its endpoint sufficient for this particular trajectory.}
+
+\slide{Find the hidden length restriction}{
+Suppose the motion stays between 0 and 5 mrad throughout. On this interval sine increases. A sufficient radius limit for every such motion is
+\eqn{L\le \frac{0.90}{\sin(0.005)}\approx180.00075\ \mathrm{mm}.}
+At 210 mm the maximum allowable angle would have to be
+\eqn{1000\arcsin(0.90/210)\approx4.28573\ \mathrm{mrad}.}
+R2 by itself constrains just one instant. A compliant endpoint could follow a larger excursion.
+}{For this geometry $0\le x-\sin x\le x^3/6$ for small positive $x$. At 5 mrad and 210 mm the linear approximation overstates the drop by less than 0.005 micrometre.}
+
+\slide{A faster withdrawal cannot fix this geometry}{
+At load 20, immediate exponential decay and a fixed half-time $H$, the effort check requires $H\le50$ ms. Slower decay leaves less downward motion.
+\sepv
+So the smallest travel among designs that satisfy R1 occurs at $H=50$. From Chapter 21 it is $4.58989\mr$.
+\eqn{4.58989>4.28573\quad\Longrightarrow\quad
+y_{\min}\approx0.964\ \mathrm{mm}\quad(L=210\ \mathrm{mm}).}
+Any choice in this family misses at least one objective. One could bring the load closer or put support under the mug. Each changes the job.
+}{A different torque profile, a different starting orientation or a separate load path would need a fresh calculation. This proof rules out one family under stated conditions.}
+
+\topic{Between camera frames}
+\slide{Check the path without assuming the hinge model}{
+An independent side view tracks the vertical drop of the mark. In this exercise its time and position samples are exact. The camera may miss a reversal between frames.
+\tab{lrrrr}{Time from pause (ms)&0&50&90&100\\\midrule
+Near ($\mu$m)&0&255&704&837\\
+Sparse ($\mu$m)&0&255&---&837\\}
+The second record is a copy with one frame withheld. Give the same task verdict only if the remaining evidence warrants it.
+}{Work with an independent hard speed bound of $20\,\mu$m/ms in either direction. The largest slope between recorded points alone cannot establish that bound.}
+
+\slide{Two frames limit how high a peak could be}{
+Write $y_0,y_1$ for the drops at two frames separated by $T$ ms. At an intermediate time $s$ from the first frame, absolute speed at most $v$ implies
+\eqn{y(s)\le y_0+vs,\qquad y(s)\le y_1+v(T-s).}
+The first bound looks forward. The second counts how much distance the mark could cover returning to the last reading.
+\sepv
+Before combining them, check $|y_1-y_0|\le vT$. If this fails, the samples and the speed assumption cannot both describe the record.
+}{Here a peak means a maximum downward drop. We plot larger drops higher on the graph. Time, speed and the location of the tracked mark must use the same reference.}
+
+\slide{A sharp bound for one gap}{
+The tighter of the two ceilings is largest where they meet. For $v>0$ solve $y_0+vs=y_1+v(T-s)$.
+\eqn{s_*=\frac{y_1-y_0+vT}{2v},\qquad
+U=\frac{y_0+y_1+vT}{2}.}
+The consistency check puts $s_*$ inside the gap. A path rising at speed $v$ then returning at speed $v$ reaches $U$. A straight segment between frames reaches only the larger endpoint.
+\sepv
+Both are admissible if speed is the only restriction. If $v=0$, compatible readings are equal and the path is constant.
+}{A finite acceleration limit could rule out a sharp corner. We have assumed none. Take the largest gap bound to cover the whole track.}
+
+\slide{Two paths through the same frames}{
+\fig{
+\foreach \v in {300,600,900}{\draw[faint](0,{.003*\v})--(10,{.003*\v});\node[left]at(0,{.003*\v}){\v};}
+\draw[red,dashed](0,2.70)--(10,2.70)node[right]{Line};
+\draw[gray](0,0)--(10,0);
+\foreach \v in {0,25,50,75,100}{\node[below]at(.1*\v,0){\v};}
+\draw[blue,very thick](0,0)--(5,.765)--(10,2.511);
+\draw[red,very thick](5,.765)--(8.955,3.138)--(10,2.511);
+\foreach \x/\y in {0/0,5/.765,10/2.511}{\fill[ink](\x,\y)circle(2.3pt);}
+\node[red,above]at(8.955,3.138){1046};
+\node[above right]at(0,2.92){Drop ($\mu$m)};
+\node[right]at(10.42,-.23){ms};}
+The sparse record permits a peak at $89.55$ ms. A straight path also fits and stays clear. The right verdict is \hl{open}.
+}{Straight interpolation is a modeling choice. A video player can draw a smooth motion through every observation and still hide a possible crossing.}
+
+\slide{One more frame changes the verdict}{
+\tab{lrrr}{Gap (ms) & First drop & Last drop & Upper bound ($\mu$m)\\\midrule
+0--50 & 0 & 255 & 627.5\\
+50--90 & 255 & 704 & 879.5\\
+90--100 & 704 & 837 & 870.5\\}
+With the frame at 90 ms restored, all three upper bounds fit under 900. Near clears the line under the stated speed bound.
+\sepv
+Withdraw that bound. An observed crossing still counts. A finite set of clear samples now leaves room for an unobserved excursion.
+}{On paper, mark the time of the largest plausible excursion before asking for another frame. The value you obtain there determines whether the next decision is conclusive.}
+
+\slide{Write your decision before seeing the next job}{
+\rowx{The shop}{Record pass, fail, open or off-time for R1 and R2 together. Keep the channel intervals.}
+\rowx{The camera}{Record clear, crossed, open or conflict for the line. Preserve the highest observed drop even if the speed assumption conflicts with the frames.}
+\rowx{The task}{Say when the line matters. Name a circumstance in which you would change the rule. Decide who may authorize a new action.}
+}{Sign lab page 4. Give the builder only Brief.md and practice.csv. Open Trial.pdf and finish page 5 before slide 28.}
+\topic{After the independent trial}
+\slide{Four records from the second shop}{
+\tab{lrrll}{Run & Effort interval & Travel interval & R1 and R2 & Camera\\\midrule
+Elm & $[4800,5000]$ & $[4800,5000]$ & Pass & Crossed\\
+Ash & $[4950,5150]$ & $[4690,4890]$ & Open & Open\\
+Pine & $[5030,5230]$ & $[4270,4470]$ & Fail & Clear\\
+Oak & $[4570,4770]$ & $[4620,4820]$ & Off-time & Conflict\\}
+Elm meets both limits even at the tops of the intervals. Its last frame alone shows a drop of 948 micrometres. Pine reverses the pattern.
+\sepv
+If we stored only the overall decision to withhold approval, the two shops might attempt exactly the same repair.
+}{All interval values use micro-units. Oak's intervals apply at 110 ms. They cannot verify the 100 ms requirement.}
+
+\slide{The two missing answers on Ash}{
+One uncertainty concerns effort. A better torque reference might resolve it. Another concerns the path. The final camera gap allows
+\eqn{U=(260+840+20\cdot50)/2=1050\ \mu\mathrm m.}
+The peak could occur at $50+(1050-260)/20=89.5$ ms. Try an extra frame near that peak.
+\sepv
+At 90 ms, a reading of 700 would split the gap into bounds of 880 and 870. A reading of 920 would establish a crossing immediately.
+}{The two extra readings are hypothetical and individually compatible with the original frames. Neither repairs a weak torque measurement.}
+
+\slide{A contradiction in Oak's record}{
+Between 90 and 100 ms the camera reports a drop from 610 to 850 micrometres. The assumed maximum change is $20\cdot10=200$.
+\eqn{\frac{850-610}{100-90}=24\ \mu\mathrm m/\mathrm{ms}.}
+Audit the time base, pixel scale, tracked point and speed assumption. Keep the raw frames. The record could reveal a genuinely faster motion.
+\sepv
+Separately, the reported instrument sample is late. Reconstruct the button timestamp before asking for another R1 and R2 verdict.
+}{Raising the bound to 24 just to fit the record would make an unverified assumption look like an independent measurement.}
+
+\slide{Mara wants to put the mug down}{
+She now points at the second picture. The mug is over the padded landing area. She has deliberately selected \emph{Lower}.
+\sepv
+\emph{Here I want to reach the mark. Holding me above it would make me press the button again.}
+\sepv
+For the paper replay only, try a new criterion. The marked point must reach at least $900\,\mu$m of drop at the deadline. On this criterion Elm succeeds and Pine does not.
+}{These are new interpretations of the same recorded paths. No one operated a new controller. A mark on a drawing cannot establish contact, load transfer or a comfortable landing.}
+
+\slide{A revised brief needs a transition rule}{
+\rowx{Align}{Until an explicit change of intent, preserve clearance. A pause blocks new drive writes. Keep the button time visible.}
+\rowx{Lower}{A separate grant may start a new action. Agree on the intended landing point and on what will carry the load.}
+\rowx{Unknown}{An observation that the mug is over the pad indicates a location. It cannot tell us that the user has decided to lower it.}
+\sepv
+Carry the old tests forward for pauses. Define a fresh time origin and a separate set of tests for a new lowering action.
+}{A context label added after an unsuccessful test cannot erase that test. Preserve the original decision, conditions and the reason for the revision.}
+
+\slide{Give the reviewer a way to disagree}{
+Draw the approach, the moment just above the pad and the retreat. Cover the captions. Ask someone reviewing the sketch to mark the first instant at which downward travel would be welcome.
+\sepv
+Now draw the same approach followed by a change of mind. Include a person who wants to carry the mug away without setting it down.
+\sepv
+If the reviewer needs to ask who pressed what, the pictures have exposed an unresolved part of the design. Add the missing action to the record.
+}{For solo work, make the two drawings yourself and label the assumptions. A paper walkthrough can reveal a contradiction. It cannot stand in for evidence from intended users.}
+
+\slide{Return to the handrail}{
+\widepair{A screw capture test can remain useful after a bolt blocks access. It is the larger claim about completing the repair that needs another line of evidence.
+\sepv
+In the shop, keep the successful hinge test. Add the mug path and the action that put it there. Revisit the rule when a person wants to change direction.}
+{\photo{hubble.png}\par{\footnotesize\color{gray}STS-125, fourth spacewalk\\NASA\par}}
+}{For a review meeting, take one successful component test and name the earliest step in the surrounding task that it leaves unexamined.}
+
+\slide{The signature I would withhold}{
+\emph{I accept Elm's recorded R1 and R2 result. I decline the alignment claim because the last frame crosses the mark. I have no evidence of a controlled landing.}
+\sepv
+The operator asks to stop. The builder says the logger has been fixed and wants to resume. The trial chair has a green report for a different configuration.
+\sepv
+\hl{For Chapter 23}\quad Take the records, identify whose objection is still open, and propose who can halt, investigate and authorize another run.
+}{Use Review.md to mark the lab. All cases are synthetic. This chapter issues no clearance to connect a drive or test a device on a person.}
+\end{document}

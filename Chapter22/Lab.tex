@@ -1,0 +1,162 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 22 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{The line on the shelf}
+\tagg{8 points}Mara pauses while the mug is still moving toward the shelf. The shop shows her the torque and hinge travel. She draws a line at the bottom of the mug's permitted path. Work on paper or in simulation. Read slides 1--6.
+
+\sub{1 \quad Trace the job}
+Sketch the approach and the moment when the mug is over the shelf. Mark the pivot, the tracked point, the edge and what can carry the load. Add a third picture in which Mara changes her mind.
+\par\vspace{33mm}{\color{faint}\hrule}
+Write one sentence about the intended action in each picture. Circle an assumption you supplied yourself.
+\blank\blank
+
+\sub{2 \quad Name the reference}
+An uninterrupted pause starts at the local button. R1 requires upward torque at most 5 mN\,m at 100 ms. R2 requires downward hinge travel at most 5 mrad at that instant, measured from pause. The proposed alignment check C limits the drop of a mark on the mug to 900 micrometres throughout those 100 ms. Equality passes in all three checks.
+
+For each check name an instrument, the event that starts the clock and a single observation that could defeat the claim. Mark which check needs evidence between the endpoints.
+\blank\blank\blank
+
+\sub{3 \quad The test we forgot}
+Explain how the Hubble crew could encounter a problem even with a perfect screw capture plate. Give a corresponding example in which all three mug checks pass. Write one neutral question you could ask while reviewing a drawing of the task.
+\blank\blank\blank
+\run{22 \quad Verification and Validation \hfill A drawing can expose a missing step.}
+\newpage
+
+\head{LAB \quad / \quad 2 of 5}{The builder's first delivery}
+\tagg{8 points}Start at slide 7. Exact inputs $a,d$ are in $\mu$N\,m and $\mu$rad. The limit in each column is 5000. Assume the correct timestamp for questions 4 and 5.
+
+\sub{4 \quad Write the answers first}
+Fill the Required column before reading slide 8. Then evaluate the delivered comparison $B(z)=\lfloor(z+50)/100\rfloor$ with a displayed limit of 50. Compare two other mistakes, using strict inequalities on both channels and accepting if either exact check passes.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$a$ & $d$ & Required & Rounded & Strict & Either\\\midrule
+5000 & 5000 & \slot{19}&\slot{19}&\slot{19}&\slot{19}\\
+5001 & 4400 & \slot{19}&\slot{19}&\slot{19}&\slot{19}\\
+4400 & 5001 & \slot{19}&\slot{19}&\slot{19}&\slot{19}\\
+5050 & 4400 & \slot{19}&\slot{19}&\slot{19}&\slot{19}\\
+4400 & 4400 & \slot{19}&\slot{19}&\slot{19}&\slot{19}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{5 \quad Put the defect in a small box}
+Find the full interval of integer values just beyond the limit that would slip through rounding with the other channel at 4400. Choose two rows that distinguish the rounded rule from both the correct rule and the either-channel rule. Explain the value of testing the other channel separately.
+\blank\blank\blank
+
+\sub{6 \quad Two clocks}
+Read slides 9--10. At pause the load and torque are both 20 mN\,m. Decay starts after 10 ms with a half-time of 50 ms. Let $h$ be elapsed time since decay started. Use $r=2^{-h/50}$, $A=20r$ and $D=0.1[h-50(1-r)/\ln 2]$. For paper use $2^{-1.8}=0.287175$ and $\ln 2=0.693147$.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}\toprule
+Button clock & $h$ (ms) & $A$ (mN\,m) & $D$ (mrad) & Meets the two limits?\\\midrule
+100 ms &\slot{16}&\slot{22}&\slot{22}&\slot{32}\\
+110 ms &\slot{16}&\slot{22}&\slot{22}&\slot{32}\\\bottomrule
+\end{tabular}
+\end{center}
+What could you sign if the only supplied observation were the later one and the physical response law had never been measured?
+\blank\blank
+\run{22 \quad Verification and Validation \hfill Check slide 11 after predicting.}
+\newpage
+
+\head{LAB \quad / \quad 3 of 5}{What the instruments can settle}
+\tagg{8 points}Use slides 12--17. These are synthetic instrument records. The deadline is 100 ms from pause. Work in micro-units throughout this page.
+
+\sub{7 \quad A shared mounting error}
+The encoder reports $q_i=\theta_i+b+e_i$, with constant $b$ and $|e_i|\le50$. The torque reading has error at most 100. Near reports $q_0=300$, $q_{100}=4949$ and torque 4861. Derive both physical intervals. Recompute travel if the change in mounting offset has magnitude at most 80.
+\blank\blank\blank
+
+\sub{8 \quad Defend your acceptance limits}
+Give the largest reading that guarantees compliance and the smallest integer reading that proves failure for either channel under the original bounds. Classify each conjunction as pass, fail, open or off-time. All records start at the button. The camera is separate.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrlll@{}}\toprule
+Run & ms & Torque & $q_0$ & $q_{\rm end}$ & Torque range & Travel range & Verdict\\\midrule
+Near &100&4861&300&4949&\slot{24}&\slot{24}&\slot{19}\\
+Edge &100&4950&300&5200&\slot{24}&\slot{24}&\slot{19}\\
+Clock &110&5000&300&4890&\slot{24}&\slot{24}&\slot{19}\\
+Opposed &100&5200&300&4680&\slot{24}&\slot{24}&\slot{19}\\\bottomrule
+\end{tabular}
+\end{center}
+\blank\blank
+Give two possible true torques consistent with Edge that lead to different decisions.
+\blank
+
+\sub{9 \quad Spend one more measurement}
+Choose a reference measurement for Edge. It can measure the same event with a guaranteed torque error of 30. Explain what you would do with a reading of 4950. Repeat for 5110. State why the word \emph{same} matters here.
+\blank\blank\blank
+\run{22 \quad Verification and Validation \hfill Keep a contradiction visible.}
+\newpage
+\head{LAB \quad / \quad 4 of 5}{The distance the camera missed}
+\tagg{8 points}Read slides 18--24. Do the drawing before slide 25. Use the virtual line. The mug does not hit a physical obstacle.
+
+\sub{10 \quad Keep the same rotation}
+At a half-time of 49 ms, immediate decay and load 20, the exact model gives $A=4.86052$ mN\,m and $D=4.64880$ mrad. Calculate the drop $L\sin(D/1000)$ in mm at 180 and 210 mm. For paper use $\sin x\simeq x$. At 210 mm, can any constant half-time meet R1 and C if the smallest travel allowed by R1 is 4.58989 mrad? Name the assumption you would change first.
+\blank\blank
+
+\sub{11 \quad Draw two possible motions}
+The dots are exact camera frames. Absolute speed is at most $20\,\mu$m/ms. Draw a clear path and another that crosses 900. Derive the largest possible peak in the final gap and its time. Compare with the additional frame at $(90,704)$. Mark it and recalculate every gap bound.
+\begin{center}
+\begin{tikzpicture}[x=.118cm,y=.004cm,font=\footnotesize\sffamily]
+\foreach \x in {0,10,...,100}{\draw[faint](\x,0)--(\x,1100);\node[below]at(\x,0){\x};}
+\foreach \y in {0,100,...,1100}{\draw[faint](0,\y)--(100,\y);\node[left]at(0,\y){\y};}
+\draw[red,dashed,thick](0,900)--(100,900);
+\foreach \x/\y in {0/0,50/255,100/837}{\fill[blue](\x,\y)circle[radius=2pt];}
+\node[right]at(102,0){ms};\node[left]at(-7,1100){$\mu$m};
+\end{tikzpicture}
+\end{center}
+\blank\blank
+
+\sub{12 \quad Sign an alignment decision}
+Read through slide 27. Near has the restored frame. Far has the same instrument readings but drops 976 micrometres at 100 ms. Decide what you would accept for each. Name a task detail that would make you reconsider the line. Specify who may authorize a new action.
+\blank\blank
+\textsf{Reviewer}\quad\slot{45}\qquad\textsf{Date}\quad\slot{28}
+\run{22 \quad Verification and Validation \hfill Open Trial.pdf only after signing.}
+\newpage
+
+\head{LAB \quad / \quad 5 of 5}{Two uses of the same motion}
+\tagg{8 points}Use the upper half of the trial first. Assume the mug is still being aligned. Keep your original signature intact.
+
+\sub{13 \quad Audit the second shop}
+Use the intervals and gap rule from pages 3 and 4. For each run give two verdicts and the most useful observation or calculation behind them. Record any inconsistent inputs.
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}\toprule
+Run & R1 and R2 & Line check & Peak bound & Reason to act or wait\\\midrule
+Elm &\slot{22}&\slot{20}&\slot{20}&\slot{46}\\
+Ash &\slot{22}&\slot{20}&\slot{20}&\slot{46}\\
+Pine &\slot{22}&\slot{20}&\slot{20}&\slot{46}\\
+Oak &\slot{22}&\slot{20}&\slot{20}&\slot{46}\\\bottomrule
+\end{tabular}
+\end{center}
+For Ash choose the time of one extra camera frame. Give two possible values that would lead to different conclusions. Name a second independent check Ash needs.
+\blank\blank\blank
+
+\sub{14 \quad Open the task card}
+Uncover the lower half of the trial. Reinterpret Elm and Pine under the proposed lowering criterion. Which observations survive unchanged? Give one example of a real outcome that these records still cannot establish.
+\blank\blank\blank
+Write a revision to the builder's instructions. Preserve the old pause rule, state what authorizes a change of action, and propose a paper comparison that could make you withdraw your revision.
+\blank\blank\blank
+The operator asks to stop. The builder proposes to resume with a corrected logger. Record who may halt the run and whose evidence or authorization you would require to resume.
+\blank\blank
+\run{22 \quad Verification and Validation \hfill Finish slides 28--35 and mark with Review.md.}
+\end{document}

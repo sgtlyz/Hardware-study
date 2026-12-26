@@ -160,11 +160,19 @@ No purchase or registration is needed for the supplied exercises. The chapters a
 - **Slides 22–26.** [NIST/SEMATECH e-Handbook, §8.1.2.2, reliability or survival function](https://www.itl.nist.gov/div898/handbook/apr/section1/apr122.htm) and [NIST Dataplot, exact binomial limits](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm). Distinguish successful completion of a single specified demand from lifetime survival. Derive the one-sided zero-failure bound by inverting the probability of observing no failures. Decide when running the same model repeatedly gives no additional evidence.
 - **Slides 31–35.** Return to [Chapter 20](Chapter20/Review.md). The time of the software request and the onset of physical decay can differ. Move only that onset, then record the measurement that could disprove the assumed response law. Carry a separate question about the user's task into Chapter 22.
 
+## 22 · Verification and Validation
+
+- **Slides 1–6.** Read the opening paragraphs and process outputs in NASA's [Product Verification](https://www.nasa.gov/reference/5-3-product-verification/) and [Product Validation](https://www.nasa.gov/reference/5-4-product-validation/). Take the same video and write two different conclusions from it. One should refer to a requirement, the other to a stakeholder and an operating situation.
+- **Slides 2 and 34.** Read [NASA's preview of Hubble instrument repairs](https://science.nasa.gov/missions/hubble/nasa-hubble-instruments-slated-for-on-orbit-surgery/) and its [account of the STIS spacewalk](https://www.nasa.gov/image-article/final-hubble-servicing-mission/). Locate the step the crew had to complete before using the capture plate. Treat the stripped bolt as evidence about access. Identify the extra evidence a claim about retention would need.
+- **Slides 7–17.** JCGM 106:2012, [The role of measurement uncertainty in conformity assessment](https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf/fe9537d2-e7d7-e146-5abb-2649c3450b25?download=true), §8.3.2 and Figure 9. Compare a tolerance limit and an acceptance limit. We use guaranteed error bounds in a classroom model and allow an unresolved verdict. A standard uncertainty alone would need a different decision rule.
+- **Slides 18–27.** Try the paper plot before using the software. Our between-frame calculation makes a physical assumption about the fastest possible motion. Challenge the source of that bound, then identify which conclusions still follow from the samples alone.
+- **Slides 28–35.** MIT 16.842, [Session 9, Verification and Validation](https://ocw.mit.edu/courses/16-842-fundamentals-of-systems-engineering-fall-2015/resources/session-9-verification-and-validation/). Compare the lecture's treatment of testing and readiness review with your release decision. Replace a single readiness vote with two statements that name the configuration, evidence and unresolved risk. Carry the disputed authority to resume into Chapter 23.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 22–27.
+These are starting points for Chapters 23–27.
 
-- **V · Failure and responsibility.** Compare [NASA, verification](https://www.nasa.gov/reference/5-3-product-verification/) with [validation](https://www.nasa.gov/reference/5-4-product-validation/). Write two different tests for the same requirement.
+- **V · Failure and responsibility.** Return to the review record in [Chapter 22](Chapter22/Review.md). Name the people who can halt, investigate and authorize a new run.
 - **VI · Independent creation.** Use the [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) and the [Agent Skills specification](https://agentskills.io/specification) to separate a repeatable review procedure from the permissions a tool actually receives. Check current versions when implementing.
 
 [Course index](README.md)

@@ -61,6 +61,6 @@ The [reading guide](../Readings.md#21--robustness-and-reliability) pairs Stanfor
 - Slide 3 uses [Mug, American, 1800–1830](https://www.metmuseum.org/art/collection/search/5291), The Metropolitan Museum of Art, Gift of Robert Macauley Jackson, 1920, 20.109.8, public domain, [local image](../Chapter05/mug.jpg).
 - Slide 6 uses [Festo History Pneumatics](https://commons.wikimedia.org/wiki/File:Festo_History_Pneumatics.jpg) by Festo (Unternehmen), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [resized preview](../Chapter18/cylinder.jpg). We have no response data for the pictured cylinder.
 
-Carry one falsifiable requirement and one open question about Mara's task into Chapter 22, *Verification and Validation*.
+Carry one falsifiable requirement and one open question about Mara's task into [Chapter 22 · Verification and Validation](../Chapter22/README.md).
 
 [Chapter 20](../Chapter20/README.md) · [Lecture source](Reliability.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)
