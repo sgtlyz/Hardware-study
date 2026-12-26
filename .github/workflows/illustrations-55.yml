@@ -1,0 +1,18 @@
+name: Check the illustrated lectures
+on:
+  push:
+    branches: [fix/00-22-lecture-photographs]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/check_course.py
+      - name: Inspect the distribution of images
+        run: |
+          grep -hoE '\{[^{}]*\.(jpg|png)\}' Chapter*/*.tex | sort | uniq -c | sort -nr
