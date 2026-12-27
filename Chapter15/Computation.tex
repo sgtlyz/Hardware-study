@@ -447,4 +447,75 @@ If the display must remain live but a missing forecast is acceptable during an o
 \sepv
 Take one request and its reply to Chapter 16. The next calculation must account for time in both directions, including any wait before a byte leaves the board.
 }{Keep the release stamp, 20 ms limit and pause rule. Replacing the simulated delivery time with a communication path will spend some of the same budget.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{Forty milliseconds of work}
+% 35
+\slide{A graph with the right shape and wrong clock}{
+A motor trace shows 28 edges in one interval. At 40 ms that means nearly 35 rpm. At 45 ms it means about 31 rpm. The same count could trigger two different corrections.\sepv Open \texttt{Drive.ino}. Find the instant when the count and timestamp are copied together. Find when the row is actually printed.
+}{The serial line arrives after the motion. Use the timestamp in the row.}
+% 36
+\slide{Three clocks share the bench}{
+{\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrr@{}}\toprule Event&Time scale&Owner\\\midrule PWM carrier&62.5 microseconds&peripheral\\Encoder transition at 35 rpm&about 1.42 ms&shaft\\Nominal speed update&40 ms&control task\\\bottomrule\end{tabular}\par}\sepv A peripheral repeats its output while the control task waits. A delayed computation can leave the previous duty active.
+}{Ask which clock would stop if the main loop stalled.}
+% 37
+\slide{From a shaft turn to an interrupt}{
+The nominal count is $N=12(100.37)=1204.44$ per output revolution. At $v$ rpm the average edge rate is $Nv/60$.\eqn{f(35)=702.59\ {\rm Hz},\quad f(80)=1605.92\ {\rm Hz}}At 80 rpm the average gap is about 623 microseconds. Uneven phases and transient acceleration can give shorter gaps.
+}{The speed check occurs after counting. It does not guarantee a minimum spacing between interrupts.}
+% 38
+\slide{Read the quadrature sequence}{
+\fig{\foreach \x/\s in {0/00,2.6/01,5.2/11,7.8/10,10.4/00}\node[draw,minimum width=1cm] at (\x,0){\s};\foreach \x in {0,2.6,5.2,7.8}\draw[blue,->] (\x+.5,0)--++(1.6,0);\draw[red,->] (0,-.4)--(0,-1)--(5.2,-1)--(5.2,-.4);\node at (2.6,-1.4){two bits changed};}Neighboring states differ by one bit. The lookup table assigns a sign. A diagonal jump leaves the direction ambiguous and raises the illegal flag.
+}{A complete missed cycle can return to the same state undetected. Keep the independent shaft witness.}
+% 39
+\slide{A timing budget is a hypothesis}{
+Suppose the interrupt handler occupies 12 microseconds per edge. At 1606 edges/s it consumes roughly 1.93 percent of one second.\sepv That average hides a 900 microsecond interval with interrupts masked. Two transitions could occur before the next read. Measure long gaps as well as average occupancy.
+}{The 12 microseconds is a teaching assumption. Measure on the target before using it in a timing claim.}
+% 40
+\slide{Copy a coherent pair}{
+Read a counter just before an edge and a timestamp just after it. One interval loses a count and its neighbor gains one. A false speed oscillation appears.\sepv The sketch briefly holds the same lock as the interrupt while copying time, count and the illegal flag. Math and serial output stay outside that region.
+}{A volatile variable alone cannot make a group of reads simultaneous. Pending interrupts can still shift attribution.}
+% 41
+\slide{Unsigned time has a useful property}{
+Consider an 8-bit teaching timer. A start of 250 and end of 9 give $(9-250)\bmod256=15$ ticks. Plain signed ordering would call the end earlier.\sepv The sketch uses unsigned differences on a much wider timer. The reasoning assumes the elapsed interval is shorter than one complete wrap.
+}{Log relative times. A reset changes the clock origin and starts a new record.}
+% 42
+\slide{Estimate a speed over the interval}{
+Subtract cumulative ticks before dividing by elapsed seconds.\eqn{v_k=\frac{60(n_k-n_{k-1})}{1204.44(t_k-t_{k-1})}}One count over 40 ms contributes about 1.245 rpm. The result describes average travel between endpoints. During uniform acceleration it equals speed at the midpoint.
+}{The controller uses that estimate at the end of the interval, already about half a window later.}
+% 43
+\slide{A longer window trades delay for resolution}{
+{\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrr@{}}\toprule Window&One count&Average age at update\\\midrule 20 ms&2.49 rpm&10 ms\\40 ms&1.25 rpm&20 ms\\80 ms&0.62 rpm&40 ms\\\bottomrule\end{tabular}\par}\sepv The long window looks attractive on a quiet plot. A short reversal can disappear inside it. A change also alters the discrete controller.
+}{Only the middle nominal period belongs to the supplied firmware. Compare alternatives offline.}
+% 44
+\slide{A deadline in the source}{
+The main loop usually waits until 40000 microseconds have elapsed since the last accepted update. In \texttt{Control.h}, an interval below 40000 or above 45000 ends normal processing as LATE.\sepv A fresh release, fault or illegal edge is checked before that timing test. A fast release can therefore end a run between nominal ticks.
+}{Test 39999, 40000, 45000 and 45001 on separate fresh controller instances.}
+% 45
+\slide{Distinguish drift from a late interval}{
+A sequence of 44 ms intervals fits the accepted band. After ten intervals its end is 440 ms after start, 40 ms later than a rigid 25 Hz grid.\sepv The controller updates the previous timestamp to the observed time. Plot actual time on the horizontal axis. Counting rows alone distorts settling and the final error window.
+}{A passing deadline check gives a bound per interval. It cannot recover phase against an external clock.}
+% 46
+\slide{Why the log fits in memory}{
+The longest normal run reaches two seconds with at most 50 accepted 40 ms intervals. There is an initial row at zero. An early terminal event replaces the next update.\sepv The sketch reserves 55 rows. If a future edit halves the minimum interval, the same duration could need 101 rows. Recompute the bound before changing either constant.
+}{The firmware prints after disabling the drive. Streaming during the loop would introduce a new timing load.}
+% 47
+\slide{The control row faces forward}{
+For a row at $t_k$, the count summarizes the past. The newly computed duty applies to the following interval.\sepv {\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrr@{}}\toprule Time in ms&Total ticks&Duty for next interval\\\midrule 0&0&90\\40&8&119\\80&26&109\\\bottomrule\end{tabular}\par}\sepv The 8 ticks belong to the interval driven by 90. Fitting them to 119 would reverse cause and effect.
+}{Use \texttt{Workshop/replay.cpp} to follow the row convention before analyzing a real trace.}
+% 48
+\slide{Evidence a host cannot produce}{
+Build the unmodified sketch with the bench disabled. On the host inject a late record and trace the zero-duty decision. Neither step measures the time a real output takes to fall.\sepv Reserve independent traces for the hardware permit, driver sleep and shaft motion. Put the probe locations and the time base in the review plan.
+}{A timing trace must say which event starts the clock and which physical event ends it.}
+% 49
+\slide{A late row with plausible speed}{
+A trace has cumulative ticks $(0,28,56,84)$ at times $(0,40000,85000,130001)$ microseconds. Compute all three average speeds and identify the first interval the controller must reject.
+}{Assume normal tracking, permit held, no faults and legal edges. Use elapsed time between adjacent rows.}
+% 50
+\slide{The last microsecond matters}{
+{\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrrr@{}}\toprule Interval&Elapsed&Apparent rpm&Timing result\\\midrule 1&40000&34.87&accept\\2&45000&31.00&accept\\3&45001&31.00&LATE\\\bottomrule\end{tabular}\par}\sepv The final speeds round to the same hundredth. The third interval falls outside the implemented timing contract. Its apparent speed is a diagnostic calculation only.
+}{The controller exits before applying a correction for the third row.}
+% 51
+\slide{Two events in one snapshot}{
+Make the permit false at the last row. A running controller now records RELEASE because that condition is checked before timing. The anomalous interval still appears in the timestamps.\sepv A terminal label records the first rule taken. Preserve the raw clock and other witnesses to investigate concurrent events.
+}{Replaying the same timestamp on an already stopped instance will never test the other branch.}
 \end{document}

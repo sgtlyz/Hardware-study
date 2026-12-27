@@ -6,6 +6,10 @@ Commission two separate pin and power maps. Trace the ESP32 and bridge wiring ag
 
 Keep 14-interfaces with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
+**Two meanings of drive · [Slides 34–50](Interfaces.pdf#page=34) · [Lab page 6](Lab.pdf#page=6)**
+
+Trace the independent PWM bench and the follower bus on separate drawings. Label every conversion from software units to a physical observation. Pause on slide 48 and try the last lab page before reading the solution.
+
 There is a pale ring in the cardboard where the old washer sat. Mara has already put the pin back. On the laptop, a calculation started before the change has just finished.
 
 The number is right for the arm she took apart.

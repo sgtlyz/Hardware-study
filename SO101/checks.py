@@ -17,6 +17,19 @@ def load(name):
 
 def check():
     model, scene, arm, api = map(load, ("model.py","scene.py","cycle.py","adapter.py"))
+    # The added lecture calculations share only the URDF and the original replay data.
+    drills = load("drills.py")
+    poses = [model["solve"]([.28,.05,.12], list(map(math.radians, seed)))
+             for seed in ([0]*5,[10,-20,10,5,80])]
+    origins = [drills["check_columns"](q) for q in poses]
+    assert max(max(errors) for _, _, errors in origins) < 1e-7
+    assert round(math.dist(origins[0][0],origins[1][0])*1000, 4) == .4097
+    marks = [drills["forward"](q,[.02,0,0])[0] for q in poses]
+    assert round(math.dist(*marks)*1000, 4) == 24.7026
+    for offset in ([0]*3, [.01,-.02,.03]):
+        assert len(drills["forward"](poses[0],offset)[1]) == 5
+    subprocess.run([sys.executable, "-B", str(HERE/"drills.py")],
+                   check=True, stdout=subprocess.PIPE)
 
     def reject(fn,*args):
         try:

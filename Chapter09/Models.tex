@@ -333,4 +333,79 @@ A colleague responsible for a fixed display stand could reasonably stop at the p
 \sepv
 Next we will track where the energy goes between two positions and what the arm gives back on the return trip.
 }{Chapter 10 \quad / \quad Dynamics and Energy. Keep the time record beside the direction log. Each supports a different claim.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{Where the jaws land}
+% 31
+\slide{A dot on the wrist}{
+The pencil model discarded detail once we knew which motion mattered. Here even the word position needs a drawing. A dot on the wrist, the gripper origin and a foam contact follow different paths.\sepv Rotate a paper wrist about its center. The dot moves while the center stays still. Give the dot coordinates in a frame fixed to the tool.
+}{Start with the named frame. Add a measured tool offset only when there is evidence for it.}
+% 32
+\slide{Read the superscript first}{
+Write $^A p$ for point coordinates in frame $A$. The columns of $^A R_B$ are the axes of $B$ expressed in $A$. The vector $^A t_B$ locates its origin.\eqn{{}^A p={}^A R_B\,{}^B p+{}^A t_B}Subtract the origin and multiply by $R^T$ to undo the map. A direction gets rotated but has no origin to translate.
+}{Check $R^TR=I$ and $\det R=+1$ before trusting a fitted rotation.}
+% 33
+\slide{A ten millimetre offset turns with the tool}{
+\pair{The tool origin sits at $(80,30)$ mm in the base. Its $x$ axis points along base $y$. A dot at $(10,0)$ in the tool lands at $(80,40)$ in the base.}{\fig{\draw[->] (0,0)--(5,0) node[right]{$x$};\draw[->] (0,0)--(0,3) node[above]{$y$};\draw[dashed] (0,0)--(3.2,1.2);\draw[blue,->] (3.2,1.2)--(3.2,2.8) node[right]{$x_T$};\draw[blue,->] (3.2,1.2)--(1.6,1.2) node[above]{$y_T$};\fill[red] (3.2,1.6) circle (.09) node[right]{dot};}}
+}{Adding ten directly to base $x$ gives a 14.14 mm error. Both calculations used the correct wrist origin.}
+% 34
+\slide{Compose maps from right to left}{
+Put a 1 below point coordinates so the final column handles translation.\eqn{T=\begin{bmatrix}R&t\\0&1\end{bmatrix},\quad {}^B T_T={}^B T_S\,{}^S T_T}Multiplying the blocks gives $R_{BS}R_{ST}$ and $t_{BS}+R_{BS}t_{ST}$. The second offset turns with its parent. Reversing the factors generally changes the endpoint.
+}{Use a zero in the last entry for a direction. This cancels translation in the same multiplication.}
+% 35
+\slide{Two revolute joints on paper}{
+\pair{Let $a,b$ be lengths. Measure $q_1$ from horizontal and $q_2$ relative to the first link. The forearm points at $q_1+q_2$.}{\fig{\draw[->] (0,0)--(5,0);\draw[blue,ultra thick] (0,0)--(2.6,1.3) node[midway,above]{$a$}--(3.1,3.2) node[midway,left]{$b$};\draw[dashed] (2.6,1.3)--(4.5,2.25);\draw[red,->] (.95,0) arc(0:26.565:.95) node[right]{$q_1$};\draw[red,->] (3.32,1.66) arc(26.565:75:.805) node[above right]{$q_2$};\fill (3.1,3.2) circle (.09) node[right]{$p$};}}
+}{A photograph usually gives two absolute angles. Subtract the first to obtain the relative elbow reading.}
+% 36
+\slide{Differentiate the drawing}{
+With $c_{12}=\cos(q_1+q_2)$ and similarly for sine, add the two link vectors and differentiate with respect to each angle.\eqn{p=\begin{bmatrix}a c_1+b c_{12}\\a s_1+b s_{12}\end{bmatrix},\quad J=\begin{bmatrix}-a s_1-b s_{12}&-b s_{12}\\a c_1+b c_{12}&b c_{12}\end{bmatrix}}The first column rotates the entire chain. The second swings only the distal link. Each maps radians to length.
+}{The first-order prediction is $\Delta p\approx J\Delta q$. Recompute $J$ as the shape changes.}
+% 37
+\slide{One column without calculus}{
+A point at radius $r$ traces an arc. A positive turn gives tangent velocity, perpendicular to the radius with magnitude $r$ per radian. In space this becomes\eqn{J_{v,i}=\hat z_i\times(p-o_i),\qquad J_{\omega,i}=\hat z_i.}Express the joint origin $o_i$, unit axis and point in the same frame. A point on the axis has a zero linear column even when its orientation changes.
+}{Compare the roll column for a point on the axis and a jaw tip off the axis.}
+% 38
+\slide{Where motion disappears}{
+Expand the planar determinant. The terms in $b^2$ cancel.\eqn{\det J=ab(s_{12}c_1-c_{12}s_1)=ab\sin q_2}A straight elbow gives parallel columns. Both joints can move the wrist sideways. Neither can give it instantaneous axial speed. A bent pose restores the missing direction.
+}{The endpoint still moves inward to second order when a straight arm bends. Rank is a local statement.}
+% 39
+\slide{A ruler for poor conditioning}{
+In $J=U\Sigma V^T$, unit joint directions $v_i$ produce tool motions $\sigma_i u_i$. Inverting a component along $u_i$ divides by $\sigma_i$.\sepv A 1 mm correction along a direction with $\sigma=2$ mm/rad asks for 0.5 rad. Draw the result with forward kinematics before accepting such a large linear step.
+}{Combining orientation and translation in one norm requires a deliberate length scale.}
+% 40
+\slide{Two elbows reach the same mark}{
+Square and add the planar coordinates. The shoulder angle cancels.\eqn{c_2=\frac{x^2+y^2-a^2-b^2}{2ab},\quad q_2=\pm\arccos c_2}\eqn{q_1=\operatorname{atan2}(y,x)-\operatorname{atan2}(b s_2,a+b c_2)}A value of $c_2$ outside $[-1,1]$ beyond numerical error means the point is unreachable. Check each surviving sign for joint limits and clearance.
+}{At a folded equal-length origin the shoulder is undetermined. Handle this case before calling atan2.}
+% 41
+\slide{Read one row of the URDF}{
+Find a joint's parent, child, origin and axis. The fixed transform at zero carries the origin translation and roll, pitch and yaw. The five moving joints in our chain turn about local $z$.\eqn{T_i=T(t_i)\,R_z(y_i)R_y(p_i)R_x(r_i)\,R_z(q_i)}The last fixed transform takes the wrist to the gripper frame. The opening joint belongs to another branch.
+}{Keep the file version and zero convention with your calculation. A mechanical mark may use another zero.}
+% 42
+\slide{Why the code runs backward}{
+Open \texttt{SO101/model.py}. The position routine starts at the final origin, applies local motion, then roll, pitch, yaw and the offset. It visits the preceding parent next.\sepv This evaluates the rightmost matrix first. At five zero model angles the point is approximately $(391.361,-0.009,226.470)$ mm. Keep the slight lateral offset in a regression test.
+}{Run \texttt{python SO101/model.py} from the course root. This is an offline model check only.}
+% 43
+\slide{Test the derivative twice}{
+For an interior pose compute $[p(q+h e_i)-p(q-h e_i)]/(2h)$. Compare with the cross product column, then halve $h$.\sepv A centered difference has leading truncation error proportional to $h^2$ for a smooth chain. Too small a step magnifies roundoff. Near a bound take a legal one-sided step and label it.
+}{The solver uses a one-sided probe of $10^{-6}$ rad. Change the calculation for an independent check.}
+% 44
+\slide{A joint error becomes a tray error}{
+For small errors $e_q$, $e_p\simeq J e_q$. Joint covariance gives $\Sigma_p\simeq J\Sigma_qJ^T$. A common zero offset calls for correlated terms or a bias calculation.\sepv Compare the long axis of the uncertainty ellipse with the tray edge. Errors across the lip and along it have different consequences.
+}{Keep the same $J$. Its transpose will convert contact forces to joint moments.}
+% 45
+\slide{Check the five columns against the file}{
+Run \texttt{python SO101/drills.py arm}. At the first solution near $(280,50,120)$ mm the columns below give millimetres per radian.\sepv {\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrrrrr@{}}\toprule Component&Pan&Lift&Elbow&Flex&Roll\\\midrule $x$&49.92&3.55&$-103.26$&$-102.80$&1.49\\$y$&$-240.80$&0.74&$-21.40$&$-21.31$&$-7.76$\\$z$&0.00&$-215.52$&$-254.98$&$-119.98$&$-0.15$\\\bottomrule\end{tabular}\par}\sepv A 0.01 rad lift increment predicts about 2.16 mm downward. Check the sign with the URDF axes before looking at a rendering.
+}{The program composes frames from the base, then compares its cross products with finite differences of the tip-first routine.}
+% 46
+\slide{One right angle, two predictions}{
+Take $a=120$ mm, $b=80$ mm and $(q_1,q_2)=(0,90^\circ)$. Find the endpoint and both columns of the planar Jacobian. Predict the displacement for $(0.01,-0.02)$ rad.
+}{Draw the two tangents before multiplying. Label the units on each column.}
+% 47
+\slide{The elbow reverses part of the move}{
+The tip starts at $(120,80)$ mm. Turning the shoulder moves it left and up. A positive elbow turn moves it left only.\eqn{J=\begin{bmatrix}-80&-80\\120&0\end{bmatrix},\quad J\Delta q=\begin{bmatrix}0.8\\1.2\end{bmatrix}\ {\rm mm}}The forearm turns by $-0.01$ rad in the base. Direct substitution gives about $(0.794,1.196)$ mm of displacement.
+}{Subtract the original point before comparing the exact answer with the prediction.}
+% 48
+\slide{Straightening changes the test}{
+At $(0,0)$ the columns become $(0,200)$ and $(0,80)$ mm/rad. The same increments predict $(0,0.4)$ mm. Direct evaluation gives about $(-0.010,0.400)$ mm.\sepv The inward displacement survives even though both linear columns have zero horizontal component. An inverse solver will struggle with a horizontal correction here.
+}{Mark an elbow angle where your arm model should be relinearized before trusting a large correction.}
 \end{document}

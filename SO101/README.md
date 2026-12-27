@@ -8,6 +8,8 @@ TheRobotStudio, SO-101 follower. [Source and license](Sources.md). One follower 
 
 ## Where to start
 
+Use the [chapter and exercise guide](Study.md) to follow the mechanics, robot model, separate speed loop and handoff through the main lectures. The offline examples need only Python. The arm manual below covers assembly and physical reviews.
+
 Open [the introduction](../Chapter00/Introduction.pdf) at slide 2. Give an assistant the [hinge brief](../Workshop/README.md#the-first-fifteen-minutes). Keep the next observation private. Repeat this pattern from the first page of each chapter. For chapters 00–19 use the [general procedure](../Workshop/motion-review/SKILL.md), retaining its restrictions on device access. From 20 onward use the [pick review skill](pick-review/SKILL.md). The student, camera and physical witness remain separate sources of evidence.
 
 Read [Arm.pdf](Arm.pdf) with [Lab.pdf](Lab.pdf). Check [Parts.md](Parts.md) and the [quantity sheet](Parts.csv) before ordering. Then follow [Setup.md](Setup.md) and the [reviews](Reviews.md). The chapter lectures still use a wearable support to discuss goals and responsibility. Bring the engineering argument into the tabletop experiment. Never attach the powered rig to a person.

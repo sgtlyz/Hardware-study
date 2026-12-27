@@ -428,4 +428,75 @@ For the next design, place the release clock, ticket, display expiry and pause h
 \sepv
 Keep the 20 ms budget, the first counterexample that broke your design and one event trace that a replacement must handle.
 }{Chapter 15, Computation in the Physical World, asks where each job should run. No controller or powered device is connected to this exercise.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{Two meanings of drive}
+% 34
+\slide{Two motors on the same desk}{
+One motor exposes its terminals and two encoder channels. A follower joint exposes a connector and a named position through a bus. A request to increase the drive has a different meaning on each.\sepv Follow one increment from its code variable to the first observable physical change. Circle any controller that you cannot inspect.
+}{Draw two power maps. A shared laptop does not make the supplies interchangeable.}
+% 35
+\slide{Trace the independent rig}{
+\fig{\foreach \x/\t in {0/ESP32,3/DRV8833,6/motor,9/encoder}\node[draw,minimum width=20mm,minimum height=8mm] at (\x,0){\t};\foreach \x in {1,4,7}\draw[blue,->] (\x,0)--++(1,0);\draw[red,->] (9,-.4)--(9,-1.25)--(0,-1.25)--(0,-.4);\node[fill=white] at (4.5,-1.25){A and B edges};\draw[->] (3,1.35) node[above]{motor supply}--(3,.4);}PWM changes the bridge input. The encoder returns transitions. The hardware release path acts on the driver independently of the software speed estimate.
+}{Trace the exact power and release wiring in Workshop/Guide before any physical review.}
+% 36
+\slide{Read the pin map from the file}{
+{\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrr@{}}\toprule Signal on the specified Feather V2&GPIO&Direction at MCU\\\midrule Encoder A and B&27 and 33&in\\PWM and sleep control&26 and 32&out\\Hold and local start&19 and 14&in\\Fault indication&21&in\\\bottomrule\end{tabular}\par}\sepv Cross-check these constants in \texttt{Drive.ino}. Match the physical board labels and logic levels before making a connection.
+}{These are GPIO numbers for this specific sketch. Board header positions require the board drawing.}
+% 37
+\slide{An input needs a return path}{
+Draw the encoder supply loop. Then draw the current path when one signal changes level. Mark the receiving reference and any conductor it shares with motor current.\sepv For a teaching return resistance of 0.20 ohm, a 0.30 A change moves the reference by 60 mV. Inductance adds a term proportional to current slew.
+}{This calculation illustrates common impedance. Verify actual logic margins against the two devices.}
+% 38
+\slide{The release contact has two jobs}{
+A software input lets the log say RELEASE. A separate wired path must remove drive when the operator lets go even if the processor is busy.\sepv Cover the processor on your drawing. Follow the release path again. Mark what still acts, what can coast and where the supply can be isolated.
+}{Do the paper check with power absent. Follow the supervised guide for physical commissioning.}
+% 39
+\slide{A pulse train and its average}{
+\pair{At 16 kHz the carrier period is 62.5 microseconds. Around half duty, the active part occupies about 31 microseconds.}{\fig{\draw[->] (0,0)--(5.6,0);\foreach \x in {0,1.7,3.4}\draw[blue,thick] (\x,0)--++(0,1.6)--++(.85,0)--++(0,-1.6)--++(.85,0);\draw[red,dashed] (0,.8)--(5.1,.8) node[right]{mean};\draw[<->] (0,-.4)--(1.7,-.4) node[midway,below]{$T$};}}
+}{An 8-bit code is dimensionless. Recirculation, winding current and load determine the output.}
+% 40
+\slide{Inside a smart joint}{
+Draw a target register, local feedback controller, internal drive, motor, gear train and position sensor inside one boundary. A bus write changes the target. A later read returns a sampled observation.\sepv The outer program cannot assign the internal winding voltage from a named position. Its timing includes host, bus and local scheduling.
+}{This is a functional model. Confirm the actual operating mode and documented feedback fields for the installed revision.}
+% 41
+\slide{Identity before geometry}{
+The follower uses six matching drives. Label the physical joint, cable and expected bus identity together. Keep the vendor setup record and configuration revision.\sepv Imagine swapping the shoulder and wrist labels in a saved file. All six numbers could still be finite and inside a broad range. A coordinate check alone would miss the swap.
+}{Do identity work only under the upstream commissioning procedure. No live bus access is needed for this exercise.}
+% 42
+\slide{Four descriptions of one angle}{
+{\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrr@{}}\toprule Representation&Unit&Reference\\\midrule Device reading&counts&device zero\\Calibrated joint&degrees&calibration record\\URDF input&radians&model zero\\Tool prediction&mm&base frame\\\bottomrule\end{tabular}\par}\sepv For each conversion record direction, offset and scale. Write the inverse as well. A round trip can detect a units error while missing a common bad zero.
+}{The separate jaw field runs from 0 closed to 100 open in the course interface.}
+% 43
+\slide{A calibration written as an equation}{
+Let $c$ be counts, $c_0$ the count at a known mark, $s$ a sign and $k$ radians per count. Let $q_0$ be the corresponding model angle.\eqn{q=q_0+s k(c-c_0)}The second mark must be away from the first to determine sign and scale. A third mark can reveal wrap, nonlinearity or an incorrect identification.
+}{Use an unwrapped interval for this affine model. The values on the next page are invented.}
+% 44
+\slide{An apparently reasonable angle}{
+Suppose 1000 counts means $20^\circ$, and 1200 means $10^\circ$. The slope is $-0.05^\circ$ per count. At 1300 the prediction is $5^\circ$.\sepv A sign error would give $35^\circ$, which might still pass broad software limits. A witness mark near 1300 can reject that interpretation without relying on the same conversion.
+}{A model angle is a prediction to compare with a witness. Never copy this example into a calibration file.}
+% 45
+\slide{Look for the hidden state}{
+A position request can encounter local limits, a previous target, torque enable, filtering or a stale calibration. Log the requested value, the value returned as sent and the next observation.\sepv A discrepancy in the first pair implicates the command path. Agreement there with a persistent measurement difference points to a later stage or a bad witness.
+}{A transport reply cannot certify where the jaws are.}
+% 46
+\slide{The supply belongs to the revision}{
+Identify the exact follower variant and its matched supply from the kit record. Keep the independent motor supply on a separate drawing. Mark where laptop power ends and motor power begins.\sepv Check the connector orientation from the manufacturer's view. A drawing viewed through the back of a connector reverses the apparent pin order.
+}{With power absent compare both maps against the Workshop and SO101 parts records. Stop on a mismatch.}
+% 47
+\slide{A useful review photograph}{
+Place a revision card and a readable cable label next to the unpowered assembly. Photograph the connector face and the board orientation. Annotate the return, isolation point and signal reference.\sepv Ask a reviewer to trace a named signal from source to receiver without your narration. Record the first ambiguity and replace the drawing or label.
+}{Keep a separate photograph of mechanical support. An electrical diagram has no information about a falling link.}
+% 48
+\slide{Three units and a jaw}{
+A saved teaching record has shoulder value 30 degrees and jaw opening 30 on the course scale. Model zero is 10 degrees above the shoulder reading's zero, with matching direction. Find the model angle. Explain the jaw value.
+}{Work from a sketch of both zeros. Keep the two fields distinct.}
+% 49
+\slide{Equal numbers mean different things}{
+Subtract the model zero and convert units.\eqn{q=(30-10)\pi/180=0.3491\ {\rm rad}}The jaw value is 30 units along a normalized opening scale. It gives neither 30 degrees of rotation nor 30 mm of clearance. Measure the opening for the object at hand.
+}{A width calibration needs at least a physical reference and a convention for contact.}
+% 50
+\slide{Change the direction convention}{
+If the model axis points opposite to the measured positive axis while the model zero still occurs at a reading of 10 degrees, the same saved value maps to $-0.3491$ rad.\sepv Both conversions can round-trip through their own inverses. A second physical reference on the known side of zero distinguishes them.
+}{Give the assistant one mark for calibration and withhold the other as a test.}
 \end{document}

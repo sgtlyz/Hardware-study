@@ -6,6 +6,10 @@ Commission a bounded sorting brief with two stations and one tray. Keep a distra
 
 Keep 24-intent with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
 
+**A brief for one pick · [Slides 35–43](Intent.pdf#page=35) · [Lab page 6](Lab.pdf#page=6)**
+
+Write a job that an assistant can challenge. Give the reviewer a near miss that the text has to resolve without opening the route editor. Pause on slide 41 and try the last lab page before reading the solution.
+
 The technician has one retrieval left. Jo has a list of runs with high readings. Sam has a longer list of clips worth keeping. They were given exactly the same sentence.
 
 > Flag any alignment run where the cup dropped more than 900 micrometres. Use only the saved record.

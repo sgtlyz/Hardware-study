@@ -6,6 +6,10 @@ Request a method to separate base shift, joint offset and backlash. Measure a re
 
 Keep 11-backlash with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
 
+**What the data can identify · [Slides 33–49](Identification.pdf#page=33) · [Lab page 6](Lab.pdf#page=6)**
+
+Separate geometry, hysteresis and torque terms. Keep one pose untouched so a successful fit has to make a prediction. Pause on slide 47 and try the last lab page before reading the solution.
+
 The pencil support seems to have reversed direction. The mark on the arm has barely moved. Earlier that afternoon somebody changed the order in which the recorder reads two channels.
 
 Two decisions are waiting. The builder would like a better estimate of the friction at the pin. Mara would like to know whether the pencil went past the corner of her drawing. An extra line on the board might do more for her than another afternoon measuring the pin.

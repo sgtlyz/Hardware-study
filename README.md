@@ -10,6 +10,8 @@ That hinge opens a course about engineering decisions. The wearable support rema
 
 ## One arm and one independent motor experiment
 
+The [robotics reading guide](SO101/Study.md) takes you straight to the new material in each lecture and lab. Start with the original design case, then try the same idea on the table. In Chapter 13 two models of a grasp agree to within half a millimetre at the origin. A mark just 20 mm away lands almost 25 mm apart.
+
 [Build route and photograph](SO101/README.md) · [Arm lecture](SO101/Arm.pdf) · [Lab sheets](SO101/Lab.pdf) · [Combined shopping list](SO101/Parts.md) · [Six reviews](SO101/Reviews.md)
 
 | Chapters | What to build or test | Decision |
@@ -25,7 +27,7 @@ Allow **$232–323** before tax and shipping with a borrowed camera, shared inst
 
 ## Course map
 
-**All 27 chapters and six studio reviews are available.** Budget roughly 150–220 hours for the core plus 50–75 for the arm and the independent motor lab (200–295 total, excluding procurement and facility waits). You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+**All 27 chapters and six studio reviews are available.** Allow roughly 150–220 hours for the original cases, 20–30 for the robotics lectures and exercises, and 50–75 for the arm and independent motor lab. That is 220–325 hours in all, excluding sourcing, printing and facility waits. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 

@@ -6,6 +6,10 @@ Request a read-only comparison of the before and after frames. Manually check on
 
 Keep 25-vision with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
 
+**Nine windows in a photograph · [Slides 35–43](Tools.pdf#page=35) · [Lab page 6](Lab.pdf#page=6)**
+
+Reproduce the color decision with pencil and paper. Construct a false positive that survives all nine tests. Pause on slide 41 and try the last lab page before reading the solution.
+
 The assistant has found a frame where the cup was certainly too low. The arithmetic checks out. If the technician spends her only retrieval on that frame, she loses the view she asked for.
 
 Build a tool that can assess one row. Then stand on the other side of the call and try to discredit its evidence. By the end you should be able to explain why some replies deserve rejection even with a correct label, and why a different reply from the reference program might deserve full credit.

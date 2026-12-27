@@ -6,6 +6,10 @@ Request two interpretations of twelve counts per turn. Commission the guarded pu
 
 Keep 18-shaft with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
+**From current to shaft motion · [Slides 38–54](Actuation.pdf#page=38) · [Lab page 6](Lab.pdf#page=6)**
+
+Recover an operating point from two motor equations. Test the encoder convention against film before trusting any plotted rpm. Pause on slide 52 and try the last lab page before reading the solution.
+
 A drive passes the first demonstration. Then someone unplugs it and the arm makes exactly the same movement. The test fixture has been doing whatever work the drive left undone.
 
 Mara is lowering the weight of a mug onto a shelf. She wants the assistance to fade as the shelf takes the load. On this week's virtual bench we can measure how much help the drive actually supplies and how hard the fixture has to push back. A geared motor and a pneumatic cylinder each get a turn.

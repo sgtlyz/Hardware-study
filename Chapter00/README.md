@@ -8,6 +8,8 @@ Keep 00-brief with the assistant's [brief and reply](../Workshop/motion-review/S
 
 The [introduction](Introduction.pdf) follows a shop decision into the design of a wearable robot. It is the guide to the six studios and 27 chapters. Allow about 30 minutes including the first exchange. You can read it without any prior hardware experience.
 
+From Chapter 06, each lecture returns to the workbench after the design case. The [robotics guide](../SO101/Study.md) gives the page numbers and three short experiments you can run before buying parts. Leave the last two slides closed until you have tried the final lab page.
+
 | Slides | Work to do while reading |
 |---|---|
 | 1–4 | Pick the second angle you would test before a colleague removes the fixture. |

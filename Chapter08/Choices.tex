@@ -319,4 +319,47 @@ The first motion gives a direction. It hides the speed, joint play and delay bef
 Keep the raw letters, the measured dimensions and a sketch of the pivot. If convenient, take a side-on recording of the unloaded and loaded releases with a scale and time reference in view.\sepv
 In the next chapter we will decide which of those details belong in a model and which observation would expose a bad simplification.
 }{Project 01 \quad / \quad Keep the original geometry, the trial history and the decision to build, revise or wait.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{Choosing a transmission}
+% 31
+\slide{A cheap joint can cost a second build}{
+In the prototype review a replaceable part kept the cost of a wrong guess small. Apply that logic to a shoulder. A larger reduction might lift the load but miss the required move time.\sepv Start with an output point, 0.24 N m at 2 rad/s for a short move. Carry both coordinates through every choice. These are design examples for a separate joint.
+}{The SO-101 follower keeps its specified drives. This exercise explains the choices inside such a drive.}
+% 32
+\slide{Speed buys torque at a price}{
+Let $G=\omega_m/\omega_o>1$ and let $\eta$ be forward efficiency under load. Equating delivered power to a fraction of input gives\eqn{\tau_o\omega_o=\eta\tau_m\omega_m\quad\Longrightarrow\quad \tau_o=\eta G\tau_m.}At $G=20$ and $\eta=0.75$, 0.24 N m at 2 rad/s asks the motor for 0.016 N m at 40 rad/s.
+}{At rest both powers vanish. The calculation alone says nothing about sustained holding or backdriving.}
+% 33
+\slide{Teeth set the ratio}{
+\pair{An external pair rolls at equal pitch speed. With common module $m$, pitch diameter $d=mz$ follows tooth count $z$. The two gears turn in opposite directions.}{\fig{\draw[blue] (1,1) circle (.65);\draw[red] (3.6,1) circle (1.95);\fill (1,1) circle (.06) (3.6,1) circle (.06);\draw[->] (1.65,1)--(1.65,2.2) node[left]{$v$};\node at (1,.66){18};\node at (3.6,.55){54};\draw[<->] (1,-1.2)--(3.6,-1.2) node[midway,below]{$36m$};}}
+}{Pitch circles for an 18-tooth pinion and 54-tooth wheel. The center distance is half the sum of pitch diameters.}
+% 34
+\slide{A second stage costs more than space}{
+Two stages of 3 and 5 give $G=15$. At 90 percent per stage, combined efficiency is $0.9^2=0.81$. Two external meshes restore the original direction.\sepv A tangential force $F_t=2\tau/d$ acts at the pitch circle. At 0.12 N m and 24 mm diameter that is 10 N. Pass the reaction back to the bearing sketch in Chapter 06.
+}{For an ideal spur mesh with pressure angle $\phi$, the separating force has magnitude $F_t\tan\phi$.}
+% 35
+\slide{Backlash leaves a dead interval}{
+At a reversal the driving tooth crosses a gap before contacting the opposite flank. An output gap of $0.8^\circ$ at 160 mm radius spans roughly 2.23 mm.\sepv Draw two paths to the same target from opposite directions. Compare their endpoints with the scatter from repeated approaches on one side. A motor-side encoder can report agreement for both.
+}{A consistent final approach can improve repeatability while leaving absolute bias untouched.}
+% 36
+\slide{One order, two separate benches}{
+Inventory the follower kit against its exact bill. Count six matching follower servos, the interface, cables, supply, fasteners and printed pieces. Check what the seller actually includes.\sepv Keep the independent encoder motor, driver, current-limited supply and release circuit on their own list. Share measuring tools. Borrow a fixed camera before adding optics to the order.
+}{Use the priced lines in SO101 and Workshop. A missing cable can strand several finished assemblies.}
+% 37
+\slide{Assembly order follows access}{
+Lay the unpowered pieces on the drawing. Check the clamp and the route for each cable before closing a cover. Label the two ends of each cable on a photograph.\sepv Plan the vendor's one-at-a-time identity procedure before burying connectors. Stop at the bench review for powered work. A change to a printed part triggers a new clearance check.
+}{Leave the tool access envelope visible in the CAD assembly. Include a way to undo the last joint.}
+% 38
+\slide{Two reducers and one deadline}{
+A teaching motor can supply at most 0.020 N m below or at 50 rad/s. Reject speeds above 50. Compare reductions 12 and 24 at 75 percent efficiency for 0.24 N m at 2 rad/s. Which candidate remains?
+}{Treat the rectangular envelope as an assumption for this calculation. Real curves need a joint speed and torque check.}
+% 39
+\slide{One loses on torque, one nearly on speed}{
+{\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrrr@{}}\toprule Reduction&Motor speed&Required torque&Decision\\\midrule 12&24 rad/s&0.0267 N m&reject\\24&48 rad/s&0.0133 N m&candidate\\\bottomrule\end{tabular}\par}\sepv The second choice has only 2 rad/s of speed margin. Both would ask for 0.64 W of input mechanical power if they could reach the point.
+}{An input power comparison alone ranks these two designs as equal.}
+% 40
+\slide{A quicker move empties the shortlist}{
+At 2.2 rad/s output the second motor would need 52.8 rad/s. The first still misses torque. A third ratio must satisfy\eqn{0.24/(0.75\cdot0.020)\le G\le 50/2.2.}That gives 16 to 22.73. A ratio of 20 is worth checking against a real curve before buying anything.
+}{If acceleration consumes the torque margin, revise the move time or the load model.}
 \end{document}

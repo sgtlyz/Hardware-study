@@ -6,6 +6,10 @@ Request a gravity-moment estimate for a raised arm and a small foam cube. Derive
 
 Keep 10-moment with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
 
+**What the shoulder feels · [Slides 32–48](Energy.pdf#page=32) · [Lab page 5](Lab.pdf#page=5)**
+
+Derive the effort for a single link, then let the elbow move. Use the gripper Jacobian to check the sign of a payload moment. Pause on slide 46 and try the last lab page before reading the solution.
+
 Mara overshoots the corner of a window in her drawing. Getting the pencil back takes a quick reversal. The support had felt beautifully balanced while she paused. That test told her very little about the correction.
 
 **Start with [Energy.pdf](Energy.pdf) and [Lab.pdf](Lab.pdf).** You can do the whole chapter on paper with a calculator. A second route uses the [offline experiment](Bench.html) to change the packet positions, the placement error and the fraction of energy recovered on the return. No new spending, software installation or prior physical recording is required.

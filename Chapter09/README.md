@@ -6,6 +6,10 @@ Ask for a frame diagram from the supplied URDF. Hand-check one transform. Compar
 
 Keep 09-frames with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
 
+**Where the jaws land · [Slides 31–48](Models.pdf#page=31) · [Lab page 5](Lab.pdf#page=5)**
+
+Build a planar model by hand and follow a point through the supplied SO-101 chain. Keep a sketch showing which point each answer describes. Pause on slide 46 and try the last lab page before reading the solution.
+
 Mara can rest a pencil on the page. Halfway through a line she wants to bring it back. A counterweight that helped her hold still now has to change direction with her.
 
 **Open [Models.pdf](Models.pdf) and keep [Lab.pdf](Lab.pdf) beside it.** Try the two releases on slide 4 before reading ahead. You will decide how much of a drawing aid can be judged from the first movement of a strip of card.

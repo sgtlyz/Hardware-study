@@ -413,4 +413,79 @@ For a repeatable, known load, try passive compensation first. For a varying load
 \sepv
 The current model grants any correction between $-40$ and $+40$ immediately upon acceptance. The next chapter takes that convenience away.
 }{Keep the signed decision, first counterexample and revised brief together. Next comes Actuation and Physical Interaction.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{A path and a feedback law}
+% 38
+\slide{Where the reference comes from}{
+A controller can follow a bad request beautifully. The drawing aid needed a gentle reversal. A carried cube needs room above the tray before a transfer.\sepv Sketch a geometric path $q(s)$ with $0\le s\le1$. Then choose how the clock advances $s$. A gain cannot repair a geometric path through the rim.
+}{Keep the reference generator, tracking law and physical stop as separate decisions.}
+% 39
+\slide{A straight joint path can bow}{
+\pair{For a single 100 mm link moving from $-30^\circ$ to $30^\circ$, both endpoints have $x=86.6$ mm. At the joint midpoint $x=100$ mm.}{\fig{\draw[dashed] (3.46,-2)--(3.46,2);\draw[blue,very thick] (3.46,-2) arc(-30:30:4);\draw (0,0)--(3.46,2) (0,0)--(3.46,-2);\draw[red,->] (3.46,0)--(4,0) node[right]{13.4 mm};}}
+}{A lip between the chord and the arc defeats an endpoint-only clearance test.}
+% 40
+\slide{A cubic starts and ends at rest}{
+Set $u=t/T$ and write $s=a+bu+cu^2+du^3$. Position and zero slope at the start give $a=b=0$. At the end $c+d=1$ and $2c+3d=0$.\eqn{s=3u^2-2u^3,\qquad \dot s=6u(1-u)/T}Peak progress speed is $1.5/T$ at halfway. Endpoint acceleration has magnitude $6/T^2$ and jumps when joined to a hold.
+}{A smooth-looking position plot can hide a sudden acceleration change.}
+% 41
+\slide{Choose time from two limits}{
+For a displacement $\Delta q$, compare the cubic's peak speed and acceleration with positive limits.\eqn{T\ge\max\left(\frac{1.5|\Delta q|}{v_{\max}},\sqrt{\frac{6|\Delta q|}{a_{\max}}}\right)}For a 12 degree teaching move, 10 degrees/s and 30 degrees/s$^2$ give 1.8 s and 1.55 s. Use the larger lower bound across every participating joint.
+}{These teaching bounds are independent of the reviewed follower route.}
+% 42
+\slide{Remove acceleration jumps at a hold}{
+Impose zero endpoint acceleration too. The six boundary conditions give a quintic.\eqn{s=10u^3-15u^4+6u^5,\qquad ds/du=30u^2(1-u)^2}Peak normalized speed is 1.875. A 12 degree move in 1.8 s now needs 12.5 degrees/s. Smoother endpoints cost speed elsewhere.
+}{For a 10 degree/s limit this profile needs at least 2.25 s from speed alone.}
+% 43
+\slide{What the supplied route actually does}{
+Open \texttt{SO101/cycle.py}. Each segment uses linear joint interpolation. It chooses the largest step count needed by any field, at most 0.5 degree or one opening unit per nominal 50 ms sample.\sepv A 2.2 degree change needs five equal increments of 0.44 degree. Eight extra endpoint samples add 400 nominal milliseconds. The approach and grasp arm poses coincide.
+}{Do not describe this interpolator as a quintic. A changed route requires another physical review.}
+% 44
+\slide{The other loop has a speed target}{
+On the independent bench let $r$ be rpm, $y$ measured rpm, $e=r-y$ and $u_0$ a fixed-duty estimate. A proportional controller requests $u=u_0+K_p e$.\eqn{y=ku+d\quad\Longrightarrow\quad e=\frac{r-ku_0-d}{1+kK_p}}A positive plant gain makes proportional feedback reduce a constant mismatch. The residual generally survives at finite gain.
+}{This static calculation assumes an attainable operating point and no saturation.}
+% 45
+\slide{Why gain has a limit}{
+Use the local sampled plant $y_{k+1}=a y_k+b u_k$. Under proportional feedback a perturbation evolves with multiplier $a-bK_p$.\eqn{|a-bK_p|<1}For $a=0.7$ and $b=0.117$, $K_p=1$ gives 0.583. Excess gain can make successive corrections alternate and grow.
+}{This model neglects delay, clipping and quantization. A mathematical range never supersedes the firmware limits.}
+% 46
+\slide{Remember persistent error}{
+The integral term in the supplied controller already has units of duty counts. At a running tick propose\eqn{I^*=I_k+K_i e_k h_k,\qquad u^*=u_0+K_p e_k+I^*.}A persistent 2 rpm error with $K_i=4$ adds 0.32 count per 40 ms. Internal fractions accumulate even when rounded duty stays the same.
+}{An unsaturated steady integrator with nonzero gain needs zero mean error. A two-second run may end before that regime.}
+% 47
+\slide{A discrete stability check}{
+With $x_k=(\delta y_k,\delta I_k)$ measured before the update, the unconstrained linear perturbation follows\eqn{x_{k+1}=\begin{bmatrix}a-b(K_p+K_i h)&b\\-K_i h&1\end{bmatrix}x_k.}For $a=0.7,b=0.117,h=0.04,K_p=1,K_i=4$ the trace is 1.56428 and determinant 0.583. Both eigenvalues have magnitude below one.
+}{The update order matters. Using the previous integral in the command changes the matrix.}
+% 48
+\slide{When memory makes saturation worse}{
+The firmware freezes the proposed integral when $u^*>140$ with positive error or $u^*<0$ with negative error. It recomputes using retained memory and clips the result.\sepv With bias 135, $K_p=1$, $e=10$, $I=0$, $K_i=4$ and $h=0.04$, the proposal is 146.6. Memory stays zero. The output saturates at 140.
+}{A negative error can unwind stored positive memory. Trace both sign cases in Control.h.}
+% 49
+\slide{The derivative pays for every count}{
+A textbook term $K_d(e_k-e_{k-1})/h$ reacts to a setpoint jump. Using $-K_d(y_k-y_{k-1})/h$ removes that kick for derivative action.\sepv One extra count changes the 40 ms speed estimate by about 1.25 rpm. The raw derivative then changes by about 31 rpm/s. An adjacent count reversal can double that difference.
+}{The hardware comparison remains fixed, P and PI. Explore D only in a separate offline model.}
+% 50
+\slide{A filtered derivative has a cost}{
+Try $d_k=\alpha d_{k-1}+(1-\alpha)(y_k-y_{k-1})/h$. With $\alpha=0.8$, a 30 rpm/s spike first contributes 6 and then 4.8 if the next difference is zero.\sepv The spike shrinks but persists. Plot a real reversal beside a one-count glitch. A filter that erases one can delay the other.
+}{Declare the sample interval and the filter when comparing two PID calculations.}
+% 51
+\slide{Reconstruct three rows}{
+For \texttt{Workshop/synthetic.csv}, use target 35, bias 90, $K_p=1$, $K_i=4$ and 40 ms intervals. Convert differences of the cumulative count.\sepv {\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrrr@{}}\toprule End time&New ticks&Speed in rpm&Next duty\\\midrule 40 ms&8&9.96&119\\80 ms&18&22.42&109\\120 ms&22&27.40&105\\\bottomrule\end{tabular}\par}\sepv Keep full precision through each update. Round only the final command.
+}{The toy plant changes gain after 0.8 seconds. The control code sees counts, never the true plant gain.}
+% 52
+\slide{A disturbance in the middle of the replay}{
+\fig{\begin{scope}[x=4.7cm,y=.091cm]\fill[faint!45] (1.52,8) rectangle (2,39);\draw[->] (0,8)--(2.12,8) node[right]{s};\draw[->] (0,8)--(0,40) node[above]{rpm};\foreach \y in {10,20,30,35}{\draw[faint] (0,\y)--(2,\y);\node[left] at (0,\y){\y};}\foreach \x in {0,.4,.8,1.2,1.52,2}\node[below] at (\x,8){\x};\draw[dashed] (.8,8)--(.8,39);\draw[red,thick] plot coordinates {(0.04,9.963) (0.08,22.417) (0.12,27.399) (0.16,31.135) (0.20,34.871) (0.24,34.871) (0.28,36.116) (0.32,36.116) (0.36,37.362) (0.40,37.362) (0.44,36.116) (0.48,37.362) (0.52,37.362) (0.56,36.116) (0.60,37.362) (0.64,36.116) (0.68,36.116) (0.72,37.362) (0.76,36.116) (0.80,36.116) (0.84,33.626) (0.88,31.135) (0.92,29.889) (0.96,29.889) (1.00,29.889) (1.04,28.644) (1.08,29.889) (1.12,28.644) (1.16,29.889) (1.20,29.889) (1.24,28.644) (1.28,29.889) (1.32,31.135) (1.36,29.889) (1.40,29.889) (1.44,31.135) (1.48,29.889) (1.52,31.135) (1.56,31.135) (1.60,31.135) (1.64,31.135) (1.68,32.380) (1.72,31.135) (1.76,32.380) (1.80,31.135) (1.84,32.380) (1.88,32.380) (1.92,31.135) (1.96,32.380) (2.00,33.626)};\draw[blue,thick] plot coordinates {(0.04,9.963) (0.08,22.417) (0.12,27.399) (0.16,31.135) (0.20,34.871) (0.24,34.871) (0.28,36.116) (0.32,36.116) (0.36,37.362) (0.40,37.362) (0.44,36.116) (0.48,37.362) (0.52,37.362) (0.56,36.116) (0.60,37.362) (0.64,36.116) (0.68,36.116) (0.72,37.362) (0.76,36.116) (0.80,36.116) (0.84,34.871) (0.88,32.380) (0.92,33.626) (0.96,31.135) (1.00,32.380) (1.04,31.135) (1.08,32.380) (1.12,32.380) (1.16,31.135) (1.20,32.380) (1.24,32.380) (1.28,32.380) (1.32,32.380) (1.36,32.380) (1.40,32.380) (1.44,32.380) (1.48,33.626) (1.52,32.380) (1.56,32.380) (1.60,33.626) (1.64,33.626) (1.68,32.380) (1.72,33.626) (1.76,33.626) (1.80,33.626) (1.84,33.626) (1.88,32.380) (1.92,33.626) (1.96,34.871) (2.00,33.626)};\end{scope}}The toy slope falls from 0.39 after 0.8 s to \hl{0.32} or \hot{0.28}. Both curves use simulated count differences. Shading marks the scored intervals.
+}{Run \texttt{python SO101/drills.py motor}. Keep the step-like variation when comparing a prediction to encoder counts.}
+% 53
+\slide{A fourth row without the answer}{
+At 120 ms the cumulative tick count is 48. At 160 ms it is 73. Use $N=1204.44$, target 35 rpm, bias 90, $K_p=1$, $K_i=4$ and integral 7.235 counts at the start of the interval. Compute the next duty.
+}{Check for saturation before rounding. Treat the initial memory as a rounded teaching value.}
+% 54
+\slide{The duty falls as memory grows}{
+There are 25 new ticks. The speed estimate is 31.135 rpm, so the error is about 3.865 rpm. The proposed increment is $4(3.865)(0.04)=0.6184$.\eqn{u^*\simeq90+3.865+7.235+0.618=101.718}Memory grows while the proportional term falls faster. The unsaturated result rounds to 102, matching the fourth row.
+}{Read the following interval to study the effect of that command.}
+% 55
+\slide{Change the plant under the same code}{
+In a copy of \texttt{replay.cpp}, change the second plant slope from 0.32 to 0.28. Keep controller settings and scoring fixed. The synthetic final mean absolute error rises from about 1.58 to 3.14 rpm.\sepv At the weaker slope, maintaining 35 rpm would require about 125 duty counts in the toy steady model. Available range alone cannot guarantee timely convergence.
+}{This counterexample challenges a gain choice before the physical comparison. No replay value is a commissioned setting.}
 \end{document}

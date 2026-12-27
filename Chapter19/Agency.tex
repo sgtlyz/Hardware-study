@@ -381,4 +381,75 @@ For a stationary task, a passive support could carry the load without asking a c
 \rowx{Hand over}{Tell Mara which actions remain available to her, what she will see if the output is unknown and who is expected to support the load.}
 The Studio IV review starts in \hl{Project.md}. Write your prediction before opening the separate incident record.
 }{Next comes Failure as a Source of Knowledge. A discrepancy between the decision log and the physical state can tell us where to look first.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{Who can stop the loop}
+% 36
+\slide{A request, a permit and a drive}{
+A tilt reading proposes a speed. A human confirms a commissioned condition. A separate physical hold permits drive. Draw all three on the timeline.\sepv Erase the assistant's reply. The operator must still know how to isolate the rig. Erase the speed graph. The physical release must still act.
+}{The arm and the single motor use different hardware. A successful stop test transfers no qualification between them.}
+% 37
+\slide{A disabled boot is observable}{
+The delivered sketch sets \texttt{ENABLE\_BENCH} false. With the guide's isolation conditions in place the expected result is DISABLED and a parked program.\sepv Trace the path from reset through \texttt{off()} and \texttt{park()}. The controller object may contain a nonzero initial duty while no output is attached. Memory alone cannot establish drive.
+}{This is the baseline for a supervised review. Preserve the disabled source.}
+% 38
+\slide{Priorities inside tick}{
+First a stopped instance returns immediately. A running instance checks release, driver fault and illegal transition before elapsed time. Reverse travel, high speed and persistent quiet follow.\sepv The completion test follows those guards. Only a surviving TRACK tick updates the integral and duty. Show where a late sample on the nominal final tick goes.
+}{A run ending in LATE is incomplete even if the preceding rows look excellent.}
+% 39
+\slide{Controller memory after release}{
+For the replay plan the first 8 ticks give about 4.006 integral counts and duty 119. A release at 55 ms comes just 15 ms after the last update.\sepv The permit check fires before the period guard. The stop method sets both duty and integral to zero. A subsequent legal tick leaves the terminal state unchanged.
+}{Inspect both saved state and independent physical traces. An object reset on a host cannot establish a stopped shaft.}
+% 40
+\slide{The quiet timer has memory too}{
+With legal 40 ms intervals, counts of $0,0,1,0,0,0$ give accumulated quiet times of $40,80,0,40,80,120$ ms. The sixth tick reaches STILL.\sepv A single transition resets this timer. A noisy input could keep it from expiring. Compare actual motion to the counts and the independent release path.
+}{Inject these cases into a host copy only. Keep all physical safeguards intact.}
+% 41
+\slide{A trial ends at more than one time}{
+\fig{\draw[->] (0,0)--(11,0) node[right]{time};\foreach \x/\y/\t in {1/1/release,3/2/driver off,6/1/log entry,9/2/shaft still}{\draw[dashed] (\x,0)--(\x,\y);\node[above] at (\x,\y){\t};}\draw[blue,<->] (1,-.55)--(3,-.55);\draw[red,<->] (3,-.55)--(9,-.55);\node at (6,-.95){possible coast};}Measure contact release, electrical disable and remaining travel separately. The sketch illustrates one possible order. Synchronize the film with the electrical witness.
+}{The final encoder row may precede the end of coasting. Its timestamp cannot bound all remaining motion.}
+% 42
+\slide{Settle the comparison before tuning}{
+Use the fixed-duty evidence to establish an attainable bias at each speed. Keep that bias common to all three modes at that speed. Develop feedback at 20 rpm only.\sepv Before seeing 35 rpm tracking results, seal the gains, scoring window, exclusions and revision. The 35 rpm synthetic example is a software illustration. It supplies no commissioned setting.
+}{Preserve a development log separately from the comparison.}
+% 43
+\slide{Eighteen runs with a memory of order}{
+{\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrrr@{}}\toprule Target&Fixed&P&PI\\\midrule 20 rpm&3&3&3\\35 rpm&3&3&3\\\bottomrule\end{tabular}\par}\sepv Randomize the nine planned positions within each target and keep the original order. Cool and inspect between runs. Give every start an identifier. An abort stays in its assigned cell.
+}{Never fill a blank by quietly discarding a failed start. A revised build gets another series.}
+% 44
+\slide{The scoring window starts at an edge}{
+Let $S$ contain completed intervals with start time at least 1.5 s. Compute speed from each actual elapsed time.\eqn{{\rm MAE}=\frac1{|S|}\sum_{k\in S}|v_k-r|}On a 40 ms grid, the interval from 1.48 to 1.52 s is out. The first included interval starts at 1.52 s. Twelve intervals remain through 2.00 s.
+}{A completed run needs a valid terminal record. An abort receives no completed-run score.}
+% 45
+\slide{Bias can hide a poor controller}{
+A toy final window has signed errors $(-4,+4,-4,+4)$ rpm. Bias is zero and mean absolute error is 4 rpm. A second window at $(2,2,2,2)$ has bias and MAE of 2 rpm.\sepv Keep the peak over the complete run, saturation count and integrated turns beside the final score. A smooth endpoint can follow a bad start.
+}{The course target is at most 3 rpm final MAE with no early trip and an independent witness.}
+% 46
+\slide{A quieter plot may cost more effort}{
+Count how often the requested correction runs into a duty limit. Compare total variation $\sum|u_k-u_{k-1}|$ over the same active window.\sepv A PI trace can reduce average error while cycling at a limit. Repeated large changes may indicate quantization or delay. Review the current and thermal evidence before preferring that solution.
+}{Duty variation is a diagnostic. It gives no direct measurement of power or wear.}
+% 47
+\slide{The arm closes a different loop}{
+The host compares reported joint positions with earlier targets. An internal servo handles its own control. A camera and a reviewer decide whether the cube arrived.\sepv A wrist angle can track closely through an empty grasp. A successful delivery can coexist with poor tracking on one segment. Preserve both results with their time bases.
+}{Neither controller gains nor encoder scale from the independent rig apply to the follower.}
+% 48
+\slide{Permission while a call is blocked}{
+In the arm loop read the local permit before observing, before sending and after sending. Imagine a host call that blocks for 300 ms midway through a release.\sepv The next software check has yet to execute. The operator needs an independent means to handle loss of support and isolation. A Python exception alone provides no such hardware behavior.
+}{Test a delayed return with the fake robot. Never manufacture a live fault to illustrate this point.}
+% 49
+\slide{A controller worth keeping}{
+Compare complete tables at both targets. If fixed duty passes throughout with adequate margin, document what disturbance would justify feedback. If P passes where fixed fails, compare its behavior with PI on the sealed target.\sepv A gain chosen after seeing the test becomes a new design. Save the failed comparison before scheduling fresh validation.
+}{The most complex law has to earn its place through a measurable improvement.}
+% 50
+\slide{An excellent incomplete run}{
+At 35 rpm, fixed-duty final errors are 4.1, 4.5 and 4.0 rpm. P gives 2.6, 2.8 and 2.7. PI gives 1.0, 1.1 and a release at 1.7 s. All full runs have matching film. Which mode meets the target on all three starts?
+}{Assume the 20 rpm trials passed for all modes. Keep the aborted start visible.}
+% 51
+\slide{The denominator decides}{
+Fixed duty misses the 3 rpm target three times. P meets it on all three starts. PI has two completed passes and one incomplete run. Its average over completed trials alone would be 1.05 rpm.\sepv P is supported by this table. Keep the reason for release open until reviewed. The release might represent a correct protective action.
+}{A performance failure and a successful intervention can describe the same run.}
+% 52
+\slide{An independent witness can veto the result}{
+Imagine the third P run disagrees with shaft film beyond the declared timing and marking uncertainty. Keep its computed score but withhold its speed claim. No mode then has three fully supported passes.\sepv Check count convention, clock alignment and the shaft mark. Record a revised test after resolving the discrepancy.
+}{A decision can become less certain when a better witness arrives. Keep both records.}
 \end{document}

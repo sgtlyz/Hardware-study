@@ -375,4 +375,75 @@ I would keep a compact layout for the next reversal test. I would reopen that ch
 \rowx{Separate}{Keep P and Q as the original candidates. Mark any revision made after the reserved test. Name the source of return work and the assumed fate of arrival energy.}
 \rowx{Propose}{Pick a motion, an additional observation and the uncertainty that threatens to hide the difference. Say what you can learn even if the arm never crosses the mark.}
 }{Chapter 11 \quad / \quad Identification and Observability. A prediction can fail while several causes for the failure remain possible.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{What the shoulder feels}
+% 32
+\slide{An easy hold and a hard reversal}{
+Mara's balanced pencil still resisted a quick correction. A shoulder has the same problem. Put equal masses on opposite sides of a pivot. Their gravity moments cancel. Their contributions to rotational inertia add.\sepv Draw the two moments, then double both radii. Balance survives. Starting the same angular acceleration now takes four times as much torque from those masses.
+}{This is a paper experiment. Keep added test masses off the follower.}
+% 33
+\slide{Choose the angle before the sign}{
+\pair{Measure $q$ counterclockwise from horizontal. A center of mass at distance $r$ rises by $r\sin q$. Its horizontal lever arm is $r\cos q$.}{\fig{\draw[->] (0,0)--(5,0);\draw[blue,ultra thick] (0,0)--(4,2.5);\fill (2.4,1.5) circle (.12);\draw[red,->] (2.4,1.5)--(2.4,-.5) node[right]{$mg$};\draw[<->] (0,-.8)--(2.4,-.8) node[midway,below]{$r\cos q$};\draw[->] (1,0) arc(0:32:1) node[right]{$q$};}}
+}{Gravity acts clockwise at zero. The supporting torque there is positive.}
+% 34
+\slide{Collect kinetic and potential energy}{
+With centroidal inertia $I_c$, translation of the center adds $mr^2$ about the pivot. Let $I=I_c+mr^2$.\eqn{T=\tfrac12 I\dot q^2,\qquad V=mgr\sin q,\qquad L=T-V}An arbitrary constant in $V$ has zero derivative. A change from horizontal to vertical zero changes the trigonometric function and its sign.
+}{Use kilograms, metres and radians. Inertia in kg mm squared requires a factor of $10^{-6}$.}
+% 35
+\slide{Take the two derivatives}{
+For motor torque $\tau$ and viscous drag $-d\dot q$, write\eqn{\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=\tau-d\dot q.}The first derivative gives $I\ddot q$. The second contributes $+mgr\cos q$ after subtraction. Thus $\tau=I\ddot q+d\dot q+mgr\cos q$.
+}{At rest recover the moment diagram. With no drive the horizontal link accelerates downward.}
+% 36
+\slide{Check the result in watts}{
+Multiply the equation by $\dot q$. Recognize the two total derivatives.\eqn{\frac{d}{dt}(T+V)=\tau\dot q-d\dot q^2}The drag term cannot add energy for $d\ge0$. A simulated free link that gains energy with positive damping deserves a sign or integration check.
+}{Zero mechanical power at a hold can coexist with heating in a motor winding.}
+% 37
+\slide{Let the elbow move}{
+Use two massless links $a,b$ with point masses $m_1$ at the elbow and $m_2$ at the tip. Keep the angles from Chapter 09. Write $\omega=\dot q_1+\dot q_2$.\eqn{v_2^2=a^2\dot q_1^2+b^2\omega^2+2ab\cos q_2\,\dot q_1\omega}The cross term comes from the dot product of two tangent vectors. Folding the arm changes that product.
+}{A real distributed link needs its own center and rotational energy. This model exposes coupling with little algebra.}
+% 38
+\slide{Read off the inertia matrix}{
+Expand $2T=m_1a^2\dot q_1^2+m_2v_2^2=\dot q^TM\dot q$. Define $A=(m_1+m_2)a^2$, $B=m_2b^2$ and $D=m_2ab$.\eqn{M=\begin{bmatrix}A+B+2D\cos q_2&B+D\cos q_2\\B+D\cos q_2&B\end{bmatrix}}The coefficient of $\dot q_1\dot q_2$ in $2T$ counts the off-diagonal entry twice. A missing factor of two breaks the kinetic energy check.
+}{At a right angle $M_{12}=B$. Zero cross term in the geometry still leaves common rotation.}
+% 39
+\slide{The terms that survive at constant speed}{
+The first momentum is $M_{11}\dot q_1+M_{12}\dot q_2$. Differentiating its coefficients gives $-D\sin q_2(2\dot q_1\dot q_2+\dot q_2^2)$. The second equation also subtracts $\partial T/\partial q_2$.\eqn{h=D\sin q_2\begin{bmatrix}-2\dot q_1\dot q_2-\dot q_2^2\\\dot q_1^2\end{bmatrix}}Even a constant shoulder speed with a fixed bent elbow asks for an elbow moment.
+}{The vector $h$ collects velocity terms for this choice of coordinates.}
+% 40
+\slide{Add the two heights}{
+Take $V=g[(m_1+m_2)a\sin q_1+m_2b\sin(q_1+q_2)]$. The gradient is the gravity support vector.\eqn{G=g\begin{bmatrix}(m_1+m_2)a\cos q_1+m_2b\cos(q_1+q_2)\\m_2b\cos(q_1+q_2)\end{bmatrix}}In free space without drag the required drive is $M\ddot q+h+G$. At rest the second row sees only the distal lever arm.
+}{Try a vertical forearm. The elbow gravity term vanishes while the shoulder may still be loaded.}
+% 41
+\slide{The transpose comes from work}{
+A force $F$ exerted by the environment on the tool does work $F^T\delta p$. Substitute $\delta p=J\delta q$.\eqn{F^TJ\delta q=(J^TF)^T\delta q}Therefore $M\ddot q+h+G=\tau+J^TF$. For an extra downward load at rest the actuator adds $-J^TF$ to its previous support torque.
+}{Count a payload as a mass in the model or as an external load. Counting both doubles its contribution.}
+% 42
+\slide{What compensation leaves behind}{
+Imagine an ideal torque interface supplying $\hat G(q)$. With one link at rest and no friction, $I\ddot q=\hat G-G$. An underestimate makes the horizontal link fall.\sepv A 10 g omitted mass at 0.20 m horizontal reach creates 0.01962 N m of residual moment. The same omission on a vertical line through the pivot has no gravity moment.
+}{The course follower accepts position targets. This inverse dynamics exercise gives no torque command for it.}
+% 43
+\slide{Time scaling changes only some terms}{
+Traverse a path twice as slowly, with the same shape in normalized time. Velocity halves and acceleration falls to a quarter.\sepv {\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrr@{}}\toprule Contribution&Original&Slower\\\midrule Inertia and quadratic velocity&1&0.25\\Viscous drag&1&0.50\\Gravity at the same pose&1&1.00\\\bottomrule\end{tabular}\par}
+}{A slow move can spend longer holding a large moment. Estimate heating separately.}
+% 44
+\slide{Bound a missing center}{
+Suppose a 90 g assembly has a horizontal center somewhere from 70 to 100 mm beyond the pivot. Its static contribution lies between 0.0618 and 0.0883 N m.\sepv That interval alone is wider than the 10 g omission above. Mark which measurement would reduce the decision uncertainty most before refining a dynamics simulation.
+}{A printed part, attached cable and fasteners can change the first moment.}
+% 45
+\slide{Apply the model to one photograph}{
+Mark the shoulder axis and draw a vertical line through each estimated center. Measure perpendicular distances in a calibrated side view. Use signed distances for masses behind the axis.\sepv Compare the sum with a virtual-work calculation for the same pose. Record perspective and out-of-plane limitations. A coincident silhouette can hide a long depth offset.
+}{Do this with an existing still image or a drawing. A horizontal distance in an arbitrary view is insufficient.}
+% 46
+\slide{A cube farther from the shoulder}{
+A 40 g teaching mass sits at 0.10 m horizontal reach and then 0.20 m. Compute its added static shoulder moment in both poses at $g=9.81$ m/s$^2$. Find the added inertia if each radius equals that reach.
+}{Ignore the arm's own mass only for the incremental calculation. State what stays fixed.}
+% 47
+\slide{Two different scaling laws}{
+For the mass alone, $G=mgx$ and $I=mr^2$.\sepv {\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrr@{}}\toprule Reach&Support moment&Inertia\\\midrule 0.10 m&0.03924 N m&0.0004 kg m$^2$\\0.20 m&0.07848 N m&0.0016 kg m$^2$\\\bottomrule\end{tabular}\par}\sepv At 5 rad/s$^2$ positive acceleration the added inertial terms are 0.002 and 0.008 N m.
+}{Changing the arm's pose may also change its own inertia and gravity vector.}
+% 48
+\slide{Move the cube straight up on paper}{
+Hold horizontal reach at 0.10 m and raise the mass 0.10 m above the pivot height. The moment remains 0.03924 N m. The squared radius becomes 0.02 m$^2$ and the inertia doubles to 0.0008 kg m$^2$.\sepv A sketch of horizontal reach alone can predict a static hold while missing the cost of reversal.
+}{Use the same example to test an assistant's claim that payload moment always grows with distance.}
 \end{document}

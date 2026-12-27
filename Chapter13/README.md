@@ -6,6 +6,10 @@ Request a MuJoCo comparison at the same five angles. Check the model zero conven
 
 Keep 13-transfer with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
 
+**From a model to the table · [Slides 34–51](Simulation.pdf#page=34) · [Lab page 6](Lab.pdf#page=6)**
+
+Separate disagreement between two descriptions of the arm from disagreement with the bench. The first experiment runs without meshes or a physics engine. Pause on slide 49 and try the last lab page before reading the solution.
+
 The pencil reversed direction in two milliseconds. On the screen it looked quite ordinary. Then someone suggested changing the pin.
 
 Before ordering parts, calculate the torque that turn would take. Keep the same four coins from [Chapter 08](../Chapter08/Build.pdf). By the end of this chapter you will have two layouts that balance alike, three ways of predicting how far they fall and a reason to watch the clock in the corner of a video.

@@ -6,6 +6,10 @@ Ask for an inverse solution to a measured point. Try two seeds in the offline so
 
 Keep 12-ik with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
 
+**The age of a pose · [Slides 34–50](Estimation.pdf#page=34) · [Lab page 6](Lab.pdf#page=6)**
+
+Fuse a delayed position with a rate estimate. Carry the uncertainty into a choice between two inverse solutions. Pause on slide 48 and try the last lab page before reading the solution.
+
 Mara is finishing a window in a line drawing. At 25 ms the sensor has her pencil just short of the corner. The preview puts it on the far side. On the display, both numbers are labeled *position*.
 
 Start with [Estimation.pdf](Estimation.pdf) and [Lab.pdf](Lab.pdf). Set aside the separate trial sheet and the review until you have signed lab page 4. A pencil, a second sheet of paper and a calculator are enough. The entire chapter works offline. **New purchases cost $0.**

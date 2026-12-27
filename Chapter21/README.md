@@ -6,6 +6,10 @@ Commission a repeatability test. Remount the tray locator. Keep every approach, 
 
 Keep 21-repeat with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
 
+**After the tray is remounted · [Slides 36–41](Reliability.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+
+Separate a tight cluster from the wrong center. Treat the installation as a unit of replication. Pause on slide 39 and try the last lab page before reading the solution.
+
 The repair holds. Mara presses pause and no new command reaches the drive. Her mug is still a few centimetres from the shelf.
 
 One engineer wants the support to fade faster. A second points out that the mug has to go somewhere in the meantime. They agree to watch the next tenth of a second together. One will read the torque at the end. The other will measure how far the hinge has moved.

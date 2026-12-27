@@ -415,4 +415,75 @@ For a sinusoid at 5 Hz, a fixed 20 ms delay is one tenth of a cycle, or $36^\cir
 \sepv
 Take the delay trace, the missing updates and the local pause rule to Chapter 17. There the next observation will depend on what the controller did with this one.
 }{These are illustrative delays. We have tested one advisory exchange at a time. Repeated traffic, stability and actuator response remain open.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{A joint report in transit}
+% 36
+\slide{Six values on one line}{
+An application receives a dictionary with six joint names. It is easy to imagine a camera shutter going off inside the arm. A serial exchange may collect those values at six different times.\sepv Draw the earliest observation and the last response. The host timestamp can follow both by an unknown delay.
+}{A single host object gives no guarantee of simultaneous sampling.}
+% 37
+\slide{Pay for every bit}{
+For an illustrative asynchronous link with one start bit, eight data bits and one stop bit, each byte occupies ten bit periods.\eqn{t_{\rm wire}=10N/B}At one million bits per second, 14 bytes occupy 140 microseconds. Header, identity, length, payload and check bytes all belong in $N$.
+}{The numerical packets in this exercise are hypothetical. Use the installed protocol and a capture for a device budget.}
+% 38
+\slide{Leave time for the line to turn}{
+\fig{\draw[->] (0,0)--(11,0) node[right]{time};\foreach \x/\w/\t in {0/2/request,3/3/reply,7/2/request}\draw[draw=blue,fill=faint!35] (\x,.2) rectangle ++(\w,1) node[midway]{\t};\draw[<->] (2,1.5)--(3,1.5) node[midway,above]{turn};\draw[<->] (6,1.5)--(7,1.5) node[midway,above]{gap};}On a shared half-duplex line the transmitter must release it before the next talker begins. Processing and turnaround can exceed the data time.
+}{Mark separate ownership of transmit, receive and idle intervals.}
+% 39
+\slide{Sequential reads pay repeatedly}{
+Suppose every transaction carries an 8-byte request, a 10-byte response and 0.12 ms turnaround. At 1 Mbit/s the transaction takes $0.18+0.12=0.30$ ms.\sepv Six transactions take 1.80 ms before host scheduling. The first and last response completions differ by 1.50 ms. Neither number includes age inside a device.
+}{Estimate the additional host delay from recorded timestamps. Do not charge the same delay twice.}
+% 40
+\slide{A grouped request changes the budget}{
+A hypothetical grouped read uses a 14-byte request and six 10-byte replies. With six 0.12 ms gaps, it takes $0.74+0.72=1.46$ ms.\sepv Saving repeated requests helps bandwidth. All six values still require a common sampling mechanism to describe one instant. Check what each device actually latches.
+}{These counts illustrate accounting. They cannot be used to form real commands.}
+% 41
+\slide{Turn skew into position error}{
+At an angular speed bounded by $60^\circ$/s, 1.5 ms of skew permits $0.09^\circ$ of angular change. At 200 mm radius that is about 0.31 mm of arc.\sepv For several joints a conservative first-order bound sums $\|J_i\|\omega_{i,\max}\Delta t_i$. A bound based on tool speed alone can miss cancellation between joints.
+}{Only use speed bounds justified by the acquisition conditions.}
+% 42
+\slide{A check byte has a limited job}{
+A packet can arrive intact from the wrong joint, from an earlier request or in the wrong calibrated mode. Check the reply identity, expected length and documented status before interpreting its fields.\sepv An integrity check covers the representation it was computed over. A physically impossible value can have an entirely valid check byte.
+}{Preserve the original bytes or vendor record with the decoded data when available.}
+% 43
+\slide{The software boundary in cycle.py}{
+The vector helper demands exactly five named arm positions and \texttt{gripper.pos}. Values must be finite numbers. A Boolean, an extra time field or an omitted joint is rejected.\sepv The helper returns values in its own fixed field order. Reordering dictionary entries changes no joint assignments. Swapping values under two valid names can still pass.
+}{Keep timing metadata in an outer record. Field validation is only the first layer.}
+% 44
+\slide{A timestamp needs an owner}{
+In \texttt{run\_once}, the log's seconds value comes from a monotonic host clock sampled before the read. It identifies the start of a loop iteration.\sepv A driver could return a cached vector in 1 ms. The call would be fast even if the data were old. A source timestamp or fresh sequence requires explicit support outside the six fields.
+}{The delivered loop checks execution timing. It cannot certify sensor acquisition age by itself.}
+% 45
+\slide{Challenge a saved record}{
+Make an immutable copy of a synthetic observation. Remove \texttt{wrist\_roll.pos} from a working copy. Expect rejection by the vector helper.\sepv Restore it and move the acquisition time in an outer envelope backward by 0.2 s. The same vector passes. Require a separate monotonic sequence and maximum-age test in your offline reviewer.
+}{Reject unknown clock relationships. A host receive time cannot stand in for an unavailable acquisition time.}
+% 46
+\slide{Read versus write ambiguity}{
+A late read may leave the last state unknown. A timed-out write may already have reached its destination. Blindly repeating a relative motion after a lost acknowledgement could produce two moves.\sepv Mark the command outcome unknown, end this trial and preserve both records. Require the operator's recovery procedure and a fresh state before another trial.
+}{A timeout changes what we know. It does not prove that the shaft stopped.}
+% 47
+\slide{The budget spans the whole call}{
+The course loop checks time before sending, again after the call and between successive send checks. Nominal period is 50 ms. The separate gap test allows at most 100 ms between those checks.\sepv A read taking 39 ms and a send taking 14 ms already exceed the period. A late result after transmission cannot be retracted.
+}{A blocking call can outlive the software check. Local physical stopping remains independent.}
+% 48
+\slide{Compare against the previous request}{
+At the start of an iteration the new target has yet to leave the host. Compare the observation with the preceding accepted target. At the first and final checks the reference is rest.\sepv A 0.5 degree increment appears as an error if the analyst shifts the log by one row. Plot observed, requested and returned-as-sent series separately.
+}{The tight initial and final difference limit is one unit. Intermediate tracking uses three in the corresponding field units.}
+% 49
+\slide{Instrument the missing interval}{
+Attach time markers to a paper trace for acquisition if available, request start, read return, send return and observed physical response. Keep missing markers empty.\sepv Inject a delayed return in the fake device. Record whether a request had already been made when the loop stopped. Distinguish software refusal from measured removal of drive.
+}{Carry the unresolved acquisition age into the handoff as an explicit limitation.}
+% 50
+\slide{An old value delivered quickly}{
+A teaching bus sends six sequential reads. Each has 8 outgoing and 10 incoming bytes plus 0.12 ms turnaround. Use 8N1 at 1 Mbit/s. The host then queues the completed batch for 4 ms. Find the age of the earliest reply at use.
+}{Assume each sample is fresh at its own reply completion. State how changing that assumption affects the bound.}
+% 51
+\slide{The queue dominates the wire}{
+Each exchange takes 0.30 ms. Reply completions span five gaps, or 1.50 ms. At use the last reply is 4 ms old and the first is 5.50 ms old.\sepv The whole request-to-use interval is 5.80 ms. Charging that entire interval as the first reply's age would count the first transaction before the assumed sample.
+}{When acquisition occurs earlier inside a device, add that unknown age separately.}
+% 52
+\slide{A cached frame changes the verdict}{
+If the earliest reply actually contains a sample acquired 20 ms before its completion, that sample is 25.50 ms old. A 10 ms freshness requirement now fails despite unchanged wire times.\sepv A dropped field and a stale field need different witnesses. Preserve the six-field vector and the time envelope separately.
+}{The freshness limit in this exercise is illustrative. The actual integration needs its own justified bound.}
 \end{document}

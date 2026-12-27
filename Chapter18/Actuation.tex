@@ -404,4 +404,75 @@ The virtual fixture quietly accepted responsibility for the load. On a real arm 
 \sepv
 For Chapter 19 bring the pause time, gate request, delivered torque and the signed fixture contribution. Add one sentence about what should happen if the intended support is absent.
 }{Next comes Human--Machine Agency. Keep the original decision and its first counterexample beside any revised design.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{From current to shaft motion}
+% 38
+\slide{An invisible conversion}{
+A duty of 119 appeared in the controller log. It has no units of torque. Between that integer and a moving shaft sit a switching bridge, a winding, a rotor, a reduction and a load.\sepv Draw an observable beside each boundary. The independent rig sees counts and a supply display. Mark which quantities still require a model or an extra instrument.
+}{The smart joints hide more of this chain. Keep both sets of evidence separate.}
+% 39
+\slide{The winding pushes back}{
+A simple brushed motor satisfies\eqn{V=Ri+L\,di/dt+k_e\omega_m,\qquad \tau_e=k_t i.}The first term heats the winding, the second changes stored magnetic energy and the third is the speed-dependent back EMF. Positive rotation reduces current at the same applied voltage.
+}{Use motor-side angular speed in rad/s. Back EMF and torque constants match numerically in coherent SI units for this ideal conversion.}
+% 40
+\slide{Follow power through the equation}{
+Multiply by current and use $k_e=k_t$ in SI.\eqn{Vi=Ri^2+\frac{d}{dt}\left(\tfrac12 Li^2\right)+\tau_e\omega_m}At zero speed the last term vanishes. A stationary motor can still heat rapidly. A supply reading averaged over a switching interval may hide high winding currents.
+}{Analyze a blocked shaft on paper only. Never force a stall for this exercise.}
+% 41
+\slide{Why current changes before speed}{
+With speed temporarily fixed, the winding has time constant $L/R$. From zero current a constant net voltage produces\eqn{i(t)=\frac{V-k_e\omega_m}{R}(1-e^{-tR/L}).}Mechanical inertia responds to accumulated torque. A short pulse can change current considerably before the encoder registers the first edge.
+}{A zero-count observation has several explanations. A current limit or a disconnected encoder can look similar.}
+% 42
+\slide{A first-order speed model}{
+Take $J\dot\omega_m=k_t i-b\omega_m-\tau_L$. If winding dynamics are fast relative to the observation, substitute $i\simeq(V-k_e\omega_m)/R$.\eqn{J\dot\omega_m+(b+k_t k_e/R)\omega_m=k_tV/R-\tau_L}The extra damping comes from back EMF. The speed time constant depends on both mechanical and electrical parameters.
+}{The approximation can fail during switching and at the instant the drive changes.}
+% 43
+\slide{Intersect two curves}{
+\pair{At fixed voltage the ideal available torque falls with speed. A load line may rise with speed. Their intersection gives a steady point.}{\fig{\draw[->] (0,0)--(5,0) node[right]{$\omega$};\draw[->] (0,0)--(0,3.3) node[above]{$\tau$};\draw[blue,very thick] (0,3)--(4.5,0);\draw[red,very thick] (0,.5)--(4.5,2);\fill (2.5,1.333) circle (.09);\draw[dashed] (2.5,0)--(2.5,1.333)--(0,1.333);\node[red] at (4,2.35){load};\node[blue] at (1.7,2.8){motor};}}
+}{Below the intersection speed, positive net torque accelerates this model toward it. Saturation changes the curve.}
+% 44
+\slide{A gearbox reflects inertia}{
+Let $G=\omega_m/\omega_o$. Equate kinetic energy of a load $J_L$ seen from either shaft.\eqn{\tfrac12J_L\omega_o^2=\tfrac12(J_L/G^2)\omega_m^2}The load looks smaller at the motor. Looking back from the output, rotor inertia contributes $G^2J_m$. A large reduction can make manual motion feel resistant.
+}{This energy calculation assumes rigid gearing. Backlash and friction need their own treatment.}
+% 45
+\slide{What the catalog actually tells us}{
+The specified Pololu 5113 lists 130 rpm unloaded and 40 mA unloaded at 6 V. The stall current of 360 mA is extrapolated. All three describe stated test conditions.\sepv The supervised course starts with a different supply setting and current limit. Scaling the catalog speed by voltage alone discards friction, load and the current limit.
+}{Use Workshop/Parts and the exact revision. No catalog endpoint is a recommended test condition.}
+% 46
+\slide{Two limits with different meanings}{
+The sketch caps a command at 140 counts. The commissioning guide specifies a provisional 4.5 V supply with a 0.15 A current limit under supervision.\sepv One limits a switching request. The other constrains the supply under its own response dynamics. Neither measures instantaneous winding current during recirculation.
+}{Follow the full guide, including shielding, the wired release and isolation. The numerical examples do not change those settings.}
+% 47
+\slide{RMS current predicts copper loss}{
+A teaching current alternates between zero and 0.20 A for equal times. The mean is 0.10 A and the RMS value is 0.141 A.\eqn{P_{\rm copper}=R\,\overline{i^2}=R I_{\rm rms}^2}Using the square of the mean would underestimate loss by a factor of two. Winding inductance changes the actual waveform.
+}{These are hypothetical winding currents. Supply current alone does not reconstruct that waveform.}
+% 48
+\slide{One temperature, two time scales}{
+Let $\theta$ be winding temperature rise above ambient. A lumped model is $C_\theta\dot\theta=P-\theta/R_\theta$. At constant loss, equilibrium is $PR_\theta$ and the time constant is $R_\theta C_\theta$.\sepv A short run can end before the case warms. Repeated runs may start from a warmer state. Log pauses and initial conditions.
+}{Unknown thermal parameters preclude a continuous-duty rating from this model. Respect the supervised stop criteria.}
+% 49
+\slide{Decode the word count}{
+A quadrature cycle contains four legal transitions. Some specifications quote cycles per channel. Others quote transitions after decoding both channels.\sepv The specified encoder uses 12 counts per motor revolution counting both edges of both channels. The lookup table already counts those transitions. Multiplying by four again would divide inferred speed by four.
+}{Find the wording in the linked encoder specification before trusting the constant in the sketch.}
+% 50
+\slide{Count over a long enough arc}{
+The nominal reduction is 100.37 motor turns per output turn. Hence $N=1204.44$ transitions per output turn. An individual record has an integer count.\sepv For a witnessed half turn expect about 602 counts. Match film and encoder endpoints, accounting for exposure timing and the shaft mark. Track complete turns as well as final angle.
+}{A photograph at each end cannot distinguish half a turn from one and a half turns.}
+% 51
+\slide{Locate the disagreement}{
+If measured angle minus encoder angle reverses sign with approach, investigate lost motion. If the ratio stays near four across trials, revisit the decoding convention.\sepv If the discrepancy grows only at speed, examine missed transitions and film sampling. Preserve the original sign before taking absolute errors.
+}{A motor-side encoder can keep moving while play is taken up at the output.}
+% 52
+\slide{The missing factor of four}{
+A saved record contains 602 transitions over 0.90 s. A continuous view shows a half turn of the output. Compare 1204.44 and 4817.76 counts per output revolution. Compute angle and average speed under both conventions.
+}{The numbers are a diagnostic exercise. Use a marked shaft and a continuous time reference in the supervised trial.}
+% 53
+\slide{One convention survives the film}{
+{\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrr@{}}\toprule Counts per turn&Angle&Average speed\\\midrule 1204.44&179.93 degrees&33.32 rpm\\4817.76&44.98 degrees&8.33 rpm\\\bottomrule\end{tabular}\par}\sepv Use $\theta=360n/N$ and $v=60n/(N\Delta t)$. The first convention matches the observed half turn within ordinary film reading precision.
+}{The evidence checks the integrated scale under this condition. It says little about short-window ripple.}
+% 54
+\slide{The same angle with a shifted clock}{
+At 33.32 rpm, a 20 ms mismatch moves the inferred endpoint by about $4^\circ$. A single count corresponds to about $0.30^\circ$.\sepv Improving timestamp alignment may help much more than counting more edges. Record when the witness first sees the mark and when the encoder window actually opens.
+}{A witness can disagree through timing even when both scale factors are correct.}
 \end{document}

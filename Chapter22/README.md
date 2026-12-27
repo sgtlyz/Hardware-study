@@ -6,6 +6,10 @@ Request an acceptance test for the sentence “put the red cube in the blue tray
 
 Keep 22-outcome with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
 
+**A witness for delivery · [Slides 36–41](Verification.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+
+Translate the tray claim into observable predicates. Resolve a disagreement between the window classifier and the continuous witness. Pause on slide 39 and try the last lab page before reading the solution.
+
 Mara brings the mug back to the shop. The technician has a recording of the last pause, with two green lights beside it. Mara brings a drawing of the shelf.
 
 She puts her pencil against the front edge. “I still have to get past this bit.”
