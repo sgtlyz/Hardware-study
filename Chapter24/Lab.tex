@@ -1,0 +1,133 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44224}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 24 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{The archive closes at six}
+\emph{Flag any alignment run where the cup dropped more than $900\um$. Use only the saved record.}
+
+The technician has time to retrieve one clip. Mara permits review of the saved recording and declines a repeat. Your assistant has no permission to retrieve a clip or start a run. Work with these fictional records only.
+
+\sub{Two replies to the same note}
+Jo flags a row if any surviving number is above 900. Sam flags it if the evidence permits an excess at any scheduled instant. Each position is an integer from 0 to 1200 in micrometres, measured downward from a fixed datum. The error in a number is at most 10. A question mark leaves the whole range possible.
+\begin{center}\begin{tabular}{lrrrrrcc}
+\toprule Run &0 ms&25 ms&50 ms&75 ms&100 ms&Jo&Sam\\\midrule
+Ink&820&845&870&865&880&\slot{12}&\slot{12}\\
+Gap&820&845&?&865&880&\slot{12}&\slot{12}\\
+\bottomrule\end{tabular}\end{center}
+\step{1}{Before slide 4, enter both flags. Give each list a heading that says exactly what inclusion means. Name a reader who might prefer each.}
+\blank\blank\blank
+\step{2}{Keep the four numbers unchanged. Fill Gap twice so the sampled peak is within the allowance once and over it once. Why must a binary answer fail somewhere?}
+\blank\blank\blank
+\step{3}{Write one thing a reviewer wants, one fact about the marker the program has to assume and one promise that can be checked from the reply.}
+\blank\blank\blank
+\run{A pencil is enough. Keep Trial.pdf closed. \hfill Slides 1--8}
+
+\newpage
+\head{LAB \quad / \quad 2 of 5}{A claim with a witness}
+At a known slot intersect the interval $[y-10,y+10]$ with $[0,1200]$. Use $[0,1200]$ at a gap. All combinations are allowed. A value of 900 is within the allowance.
+
+\step{4}{Below Gap write two complete histories, one attaining the lowest possible peak and one the highest. Why are you allowed to choose all five endpoints together?}
+\begin{center}\begin{tabular}{lrrrrrr}\toprule
+Time (ms)&0&25&50&75&100&Peak\\\midrule
+Gap&820&845&?&865&880&\\
+Low&\slot{14}&\slot{14}&\slot{14}&\slot{14}&\slot{14}&\slot{15}\\[2mm]
+High&\slot{14}&\slot{14}&\slot{14}&\slot{14}&\slot{14}&\slot{15}\\
+\bottomrule\end{tabular}\end{center}
+\blank\blank
+\step{5}{Stop at slide 13. Enter the tight peak bounds, a verdict and evidence. A witness has a lower bound above 900. A lead has an upper bound above 900 and leaves an excess possible on an OPEN row.}
+\begin{center}\begin{tabular}{llccc}\toprule
+&Numbers in time order&$[L,U]$&Verdict&Evidence\\\midrule
+Lip&820, 845, 890, 865, 880&\slot{23}&\slot{22}&\slot{24}\\[3mm]
+Mist&820, 845, 910, 865, 880&\slot{23}&\slot{22}&\slot{24}\\[3mm]
+Reed&820, ?, 911, 865, 880&\slot{23}&\slot{22}&\slot{24}\\[3mm]
+Blank&?, ?, ?, ?, ?&\slot{23}&\slot{22}&\slot{24}\\
+\bottomrule\end{tabular}\end{center}
+\step{6}{Change Reed's 911 to 910. Explain how a program that always stops at a gap can sound careful and still fail the original Reed test.}
+\blank\blank\blank
+\step{7}{Sketch two paths between 50 and 75 ms for Lip with the same sampled positions and opposite continuous-time conclusions.}
+\vspace{16mm}
+\run{The claim concerns the five scheduled instants only. \hfill Slides 9--15}
+
+\newpage
+\head{LAB \quad / \quad 3 of 5}{What the builder gets to decide}
+\sub{A proposed change to the model}
+Gap reads $820,845,?,865,880$. Suppose an engineer proposes a bound $b$ on absolute change between consecutive true positions, in micrometres per step.
+\step{8}{After slide 17 and before slide 18, find the largest integer $b$ that can still guarantee WITHIN for Gap with at least one compatible history. Give a history that defeats the guarantee at the next value.}
+\blank\blank\blank
+\step{9}{A colleague finds a smooth interpolator. What evidence would justify adopting a step bound in this setting? Give a reason to keep it out of the original contract.}
+\blank\blank\blank
+\sub{Two offers}
+One builder promises labels for all legal A rows. Another promises labels and bounds on complete A rows alone.
+\step{10}{Give two implementations showing that neither offer entails the other. State an offer that covers both.}
+\blank\blank\blank
+\sub{Your own commission}
+\step{11}{Draft the paragraph before slide 23. Identify the person, decision, harm from a wrong answer and authority you keep. Name two choices the builder may make. Attach technical clauses on page 4.}
+\blank\blank\blank\blank\blank
+\run{Save your own words before reading Brief.md. \hfill Slides 16--23}
+
+\newpage
+\head{LAB \quad / \quad 4 of 5}{Sign before looking}
+\step{12}{Specify admissible inputs, the claim, an evidence rule and a reason to refuse. Write one sentence that keeps device and archive operations outside the program.}
+\blank\blank\blank\blank
+\step{13}{Read Brief.md now, or use this paper copy of its central terms. Compare with your own wording. Keep both versions.}
+
+\small
+\cmd{Reference v1.} Use A alignment rows in \texttt{um} with five ordered slots at $0,25,50,75,100$ ms. Reject other tasks, units or malformed rows with a reason and no finding. Accept explicit gaps. Keep source and identity. Report the tight sampled peak bounds under page 2's model. For OVER cite any scheduled frame whose lower bound exceeds 900. For WITHIN show the upper bound. For OPEN give a possible slot. No other action.
+\normalsize
+\begin{center}\begin{tabular}{llcl}\toprule
+Run&Readings&Setup&Expected reply\\\midrule
+Pine&820, 845, 870, 865, 948&A&\slot{51}\\[2mm]
+Pad&820, 845, 870, 865, 948&B&\slot{51}\\
+\bottomrule\end{tabular}\end{center}
+\step{14}{Write one fresh input, expected reply and failure condition. Erase one number. Which changes in verdict or bounds would discredit the program?}
+\blank\blank\blank
+\step{15}{Compare your predictions with the public replies on paper or offline. Record one clause that you will enforce even if a program gets every label right.}
+\blank\blank
+\cmd{Version}\ \slot{17}\hfill\cmd{Signed}\ \slot{45}\hfill\cmd{Date}\ \slot{28}
+\run{Stop at slide 27. Keep this page unchanged. Now open Trial.pdf. \hfill Slides 24--27}
+
+\newpage
+\head{LAB \quad / \quad 5 of 5}{The cost of one extra word}
+\step{16}{Read only the top of Trial.pdf. Compute the endpoints and the set of all acceptable witnesses or leads. Judge each supplied slip under reference v1 and quote the controlling clause. Note any difference under your own rule.}
+\begin{center}\begin{tabular}{lccc}\toprule
+Run&Verdict or reason&Bounds&Acceptable times (ms)\\\midrule
+Kite&\slot{36}&\slot{32}&\slot{45}\\[3mm]
+Echo&\slot{36}&\slot{32}&\slot{45}\\[3mm]
+Deck&\slot{36}&\slot{32}&\slot{45}\\[3mm]
+Ash&\slot{36}&\slot{32}&\slot{45}\\
+\bottomrule\end{tabular}\end{center}
+\blank\blank
+\step{17}{Uncover the note. Draw the two pairs of frames. Revise the smallest part of the brief that makes the new preference binding. Preserve the old assessments.}
+\blank\blank\blank
+\step{18}{Record the old and new verdict on each slip. Give two compatible histories that expose a tempting overclaim about timing. Handle a decisive first slot.}
+\blank\blank\blank
+\step{19}{Give a purpose that would reverse your preference. Name one operation to hand to a tool builder, one input on which it should decline, and who chooses the clip.}
+\blank\blank\blank
+\cmd{Amended by}\ \slot{42}\hfill\cmd{Reason recorded on}\ \slot{32}
+\run{After signing, read slides 28--34 and Review.md. Keep the rejected reply.}
+\end{document}

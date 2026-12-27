@@ -1,0 +1,61 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44224}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 24 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}\color{ink}\raggedright
+\head{INDEPENDENT TRIAL \quad / \quad 1 of 1}{Two slips in the archive}
+\tagg{Before reading}Sign lab page 4. Cover the section below the rule.
+
+\sub{A \quad / \quad The export}
+All rows use \texttt{um}. The times are in milliseconds. Apply the signed reference v1 from page 4 as well as your own rule. A question mark denotes a missing position in the export. The availability of the corresponding raw image is unknown.
+
+\begin{center}\begin{tabular}{llrrrrr}\toprule
+Run&Setup&0&25&50&75&100\\\midrule
+Kite&A&820&?&912&925&889\\
+Echo&A&850&891&870&888&866\\
+Deck&B&820&?&912&925&889\\
+Ash&A&840&863&874&890&879\\
+\bottomrule\end{tabular}\end{center}
+
+\sub{The returned slips}
+\begin{center}\begin{tabular}{lllr}\toprule
+Builder&Scope&Finding&Frame cited\\\midrule
+North&Kite, A, five slots&OVER, $[915,1200]\um$&50 ms\\
+West&Kite, A, five slots&OVER, $[915,1200]\um$&75 ms\\
+\bottomrule\end{tabular}\end{center}
+Both used reference v1. Neither took any other action. Judge each independently. If you reject one, quote the words it violated.
+
+\tagg{Pause}Complete question 16 on lab page 5. Initial here \slot{27}.
+
+\vspace{12mm}{\color{faint}\hrule height 1pt}\vspace{5mm}
+\sub{B \quad / \quad A note from the technician}
+\emph{The archive lets me retrieve just one pair. It gives me the frame you cite and the one immediately before it in this window. At the first slot I get only that frame. I want the approach to the earliest excess that a single frame proves. I will request the clip myself.}
+
+Keep the original ticket. Amend the requirement and evaluate the same two slips again. Say which observations are missing even if the revised tool performs perfectly.
+
+\run{Fictional records. No retrieval or contact with a participant. \hfill Questions 17--19}
+\end{document}

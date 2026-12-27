@@ -2347,6 +2347,116 @@ def check_responsibility():
         require("offer" not in run() and "8=start" in run("--reveal", "--case", "offer"), "Reveal")
     print(f"Chapter 23 clocks, {cases} orderings, practice and reserved files, tie priority and CLI OK.")
 
+def check_intent():
+    """Chapter 24. Compare both contracts with independent boundary and erasure checks."""
+    import itertools
+    import runpy
+    import subprocess
+    import sys
+    import tempfile
+
+    folder = ROOT / "Chapter24"
+    mod = runpy.run_path(str(folder / "assess.py"))
+    assess, read = mod["assess"], mod["read_rows"]
+    practice = read(folder / "practice.csv")
+    challenge = read(folder / "challenge.csv")
+    desk = (folder / "Bench.html").read_text(encoding="utf-8")
+    require(json.loads(re.search(r"const runs=(\[.*\]);", desk)[1]) ==
+            [",".join(row) for row in practice], "Archive desk differs from practice")
+    require(not any(row[0] in desk for row in challenge), "Archive desk discloses trial")
+    expected = {
+        "Ink": ("WITHIN", [870, 890]), "Gap": ("OPEN", [870, 1200]),
+        "Lip": ("WITHIN", [880, 900]), "Mist": ("OPEN", [900, 920]),
+        "Reed": ("OVER", [901, 1200]), "Pine": ("OVER", [938, 958]),
+        "Blank": ("OPEN", [0, 1200]), "Pad": ("REJECT", None),
+        "Kite": ("OVER", [915, 1200]), "Echo": ("OPEN", [881, 901]),
+        "Deck": ("REJECT", None), "Ash": ("WITHIN", [880, 900]),
+    }
+    require([r[0] for r in practice + challenge] == list(expected), "Archive row identity")
+    for row in practice + challenge:
+        saved = row[:]
+        for version, builder in itertools.product(("v1", "v2"), ("north", "west")):
+            a = assess(row, version, builder)
+            require((a["status"], a.get("peak_um")) == expected[row[0]], row[0])
+            if row[0] == "Kite":
+                require(a["witness_ms"] == (75 if (version, builder) == ("v1", "west") else 50),
+                        "Witness selection")
+        require(saved == row, "Archive row mutated")
+
+    # Compare against direct tests on reported values instead of reusing intervals().
+    grid = ("?", "0", "890", "891", "910", "911", "1200")
+    prefix = ["Fresh", "A", "um"]
+    count = 0
+    for slots in itertools.product(grid, repeat=5):
+        row = prefix + list(slots)
+        x = [None if v == "?" else int(v) for v in slots]
+        hits = [i for i, v in enumerate(x) if v is not None and v >= 911]
+        leads = [i for i, v in enumerate(x) if v is None or v > 890]
+        verdict = "OVER" if hits else "OPEN" if leads else "WITHIN"
+        for version, builder in itertools.product(("v1", "v2"), ("north", "west")):
+            a = assess(row, version, builder)
+            require(a["status"] == verdict, "Boundary error")
+            if hits:
+                i = hits[0] if version == "v2" or builder == "north" else max(hits, key=x.__getitem__)
+                require((a["witness_ms"], a["lower_um"]) == (25*i, x[i]-10), "Wrong witness")
+            elif leads:
+                require(a["lead_ms"] in [25*i for i in leads], "Unsupported lead")
+            require(("witness_ms" in a) == bool(hits) and ("lead_ms" in a) == (verdict == "OPEN"),
+                    "Evidence leaked across labels")
+        low, high = a["peak_um"]
+        for i in range(5):
+            if slots[i] != "?":
+                edited = row[:]
+                edited[i+3] = "?"
+                lo, hi = assess(edited)["peak_um"]
+                require(lo <= low <= high <= hi, "Erasure narrowed the peak")
+                count += 1
+    require(assess(prefix+["0"]*5)["peak_um"] == [0, 10], "Lower clipping")
+    require(assess(prefix+["1200"]*5)["peak_um"] == [1190, 1200], "Upper clipping")
+    for bad in ("-1", "01", " 5", "", "?", "1201", "5.0", "NaN", "1"*5000):
+        r = assess(prefix+[bad]*5)
+        require(r == dict(case="Fresh", reason="t0", status="REJECT") if bad != "?"
+                else r["status"] == "OPEN", "Malformed token or explicit gap")
+    for bad, why in [(practice[0][:-1], "fields"), (["!"]+practice[0][1:], "case"),
+                     (["X", "A", "mm"]+practice[0][3:], "unit"), (practice[-1], "setup")]:
+        reply = assess(bad)
+        require(reply["status"] == "REJECT" and reply["reason"] == why and len(reply) == 3,
+                "Invalid scope")
+    require(assess(challenge[0], "v3") == dict(case="Kite", status="REJECT", reason="version"),
+            "Unknown version fallback")
+    # Existence of a compatible trajectory under an added step constraint.
+    for b, expected_peak in [(0, None), (40, 895), (45, 900), (46, 901)]:
+        reachable = {}
+        for j, (lo, hi) in enumerate(mod["intervals"](practice[1])):
+            if not j:
+                reachable = {v: v for v in range(lo, hi+1)}
+                continue
+            nxt = {}
+            for v, peak in reachable.items():
+                for u in range(max(lo, v-b), min(hi, v+b)+1):
+                    nxt[u] = max(nxt.get(u, 0), peak, u)
+            reachable = nxt
+        require(max(reachable.values(), default=None) == expected_peak, "Step-bound sensitivity")
+    with tempfile.TemporaryDirectory() as wd:
+        path = Path(wd) / "fresh.csv"
+        header = ",".join(mod["HEADER"]) + "\n"
+        row = "Other,A,um,911,0,?,0,930\n"
+        for invalid in ("", header, "x,y\n"+row, header+row+row, header+'"unclosed\n'):
+            path.write_text(invalid, encoding="utf-8")
+            try:
+                read(path)
+            except (ValueError, csv.Error):
+                continue
+            raise ValueError("Malformed batch accepted")
+        path.write_text(header+row, encoding="utf-8")
+        def invoke(*args):
+            return subprocess.check_output([sys.executable, "-B", str(folder / "assess.py"), *args],
+                                           text=True, cwd=wd)
+        require("Kite" not in invoke() and "Kite" in invoke("--reveal"), "Reserved data handling")
+        out = json.loads(invoke("--file", str(path), "--version", "v2", "--builder", "west"))
+        require(out["witness_ms"] == 0 and path.read_text() == header+row, "Fresh file or time zero")
+    print(f"Chapter 24 verified {len(grid)**5} rows, {count} erasures, both briefs, archive and CLI.")
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -2375,3 +2485,4 @@ if __name__ == "__main__":
     check_reliability()
     check_verification()
     check_responsibility()
+    check_intent()

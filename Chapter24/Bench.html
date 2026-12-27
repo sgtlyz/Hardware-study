@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alignment archive · Hardware Systems 24</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#172f3d;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;max-width:1100px;padding:22px 30px}header{border-top:5px solid #1a4f62;border-bottom:1px solid #b5c5c9;padding:15px 0 19px;margin-bottom:22px}
+small,.cap{font:700 .77rem/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#24586a}
+h1,h2,p{margin:0 0 .6rem}h1{font:normal clamp(2rem,5vw,3.2rem)/1.16 Georgia,serif;margin-top:.35rem}h2{font:normal 1.65rem Georgia,serif}
+.grid{display:grid;grid-template-columns: minmax(265px, .8fr) minmax(0, 1.3fr);gap:28px}
+label{display:block;font-size:.87rem;font-weight:600;margin:12px 0 4px}
+input,textarea,select,button{font:inherit;border:1px solid #9aadb2;padding:.6rem;background:white;border-radius:4px;max-width:100%;color:inherit}
+input,textarea,select{width:100%}input,code{font-family:ui-monospace,monospace}input{font-size:.9rem}
+button{cursor:pointer;font-weight:600;padding:.55rem .8rem}button:hover{background:#d6e7e4}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #df9927}
+.primary{background:#185568;color:white;border-color:#185568}.primary:hover{background:#0b3948}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.75rem}.hint,footer{font-size:.86rem;color:#47606b;margin:.4rem 0}
+#report{background:white;border-top:3px solid #1a4f62;padding:20px;min-height:315px}
+#report p{overflow-wrap:anywhere}#error{color:#9b2e18}#status{font-size:1.8rem;margin:.6rem 0}#bounds{font:normal 1.2rem Georgia}
+svg{width:100%;display:block;height:auto}#evidence{border-left:3px solid #d38243;padding-left:12px;margin:.6rem 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:7px;border-bottom:1px solid #cedada;vertical-align:top;overflow-wrap:anywhere}
+.record{border-top:1px solid #9aadb2;margin-top:20px;padding-top:16px}
+.scroll{overflow-x:auto}td{min-width:110px;max-width:320px}footer{margin-top:2rem}
+@media(max-width:790px){.grid{grid-template-columns:1fr}main{padding:16px}#report{padding:12px}}
+@media print{button{display:none}.grid{display:block}tr{break-inside:avoid}}
+</style>
+<main>
+<header>
+<div class="cap">Hardware Systems &nbsp; / &nbsp; 24 &nbsp; &nbsp; · &nbsp; &nbsp; Studio VI</div>
+<h1>One missing frame</h1>
+<p>Decide what the five positions establish. Keep your first prediction when you change the brief.</p>
+</header>
+<div class="grid">
+<section>
+<h2>The export</h2>
+<label for="preset">Practice record</label>
+<select id="preset"></select>
+<label for="row">Case, setup, unit and five readings</label>
+<input id="row" autocomplete="off" spellcheck="false" aria-describedby="format">
+<div class="hint" id="format">Enter eight unquoted fields with commas. A · um · 0, 25, 50, 75, 100 ms. Use ? for a missing position.</div>
+<label for="version">Contract</label>
+<select id="version"><option value="v1">v1 · signed brief</option><option value="v2">v2 · after the trial</option><option value="v3">v3 · unknown version</option></select>
+<label for="guess">Your prediction and reason</label>
+<textarea id="guess" rows="2" maxlength="800" placeholder="Which answer would you accept?"></textarea>
+<div class="actions"><button id="run" class="primary">Record and compare</button><button id="erase">Erase one slot</button></div>
+<div class="hint">Erase the selected slot in a working copy. No file is edited.</div>
+<label for="slot">Slot to erase</label>
+<select id="slot"><option>0 ms</option><option>25 ms</option><option selected>50 ms</option><option>75 ms</option><option>100 ms</option></select>
+<p id="error" role="alert"></p>
+</section>
+<section id="report" aria-live="polite">
+<div class="cap" id="name">Awaiting a prediction</div>
+<h2 id="status">Five scheduled instants</h2>
+<p id="bounds">The allowance includes 900 µm.</p>
+<div id="plot"></div>
+<p id="evidence">Try Ink. Record your prediction. Erase 50 ms and predict the effect on both ends of the peak interval.</p>
+<p id="rivals"></p>
+<p id="decision" class="hint">The technician chooses the clip. No claim about motion between samples.</p>
+</section>
+</div>
+<section class="record">
+<h2>Decision record</h2>
+<p class="hint">Each entry preserves the input, version, prediction and replies. Export before closing the page. Nothing is saved automatically.</p>
+<div class="scroll"><table><thead><tr><th>Input</th><th>Prediction</th><th>Finding</th><th>Evidence</th></tr></thead><tbody id="history"></tbody></table></div>
+<div class="actions"><button id="save">Save JSON</button><button id="clear">Clear history</button></div>
+</section>
+<footer>Fictional archive · local calculation only · no network, device, retrieval or participant data. For the independent trial, finish the paper prediction first and then enter one row manually.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const runs=["Ink,A,um,820,845,870,865,880","Gap,A,um,820,845,?,865,880","Lip,A,um,820,845,890,865,880","Mist,A,um,820,845,910,865,880","Reed,A,um,820,?,911,865,880","Pine,A,um,820,845,870,865,948","Blank,A,um,?,?,?,?,?","Pad,B,um,820,845,870,865,948"];
+const times=[0,25,50,75,100], historyRows=[];
+function analyze(row,version,builder){
+  const validName=typeof row[0]==="string" && /^[A-Za-z][A-Za-z0-9_-]{0,31}$/.test(row[0]);
+  const reject=reason=>({case:validName?row[0]:null,status:"REJECT",reason});
+  if(!["v1","v2"].includes(version))return reject("version");
+  if(!["north","west"].includes(builder))return reject("builder");
+  if(row.length!==8||!row.every(x=>typeof x==="string"))return reject("fields");
+  if(!validName)return reject("case");
+  if(row[1]!=="A")return reject("setup");
+  if(row[2]!=="um")return reject("unit");
+  const lo=[],hi=[];
+  for(const [i,s] of row.slice(3).entries()){
+    if(s==="?"){lo.push(0);hi.push(1200)}
+    else if(/^(0|[1-9][0-9]{0,3})$/.test(s)&&Number(s)<=1200){
+      lo.push(Math.max(0,Number(s)-10));hi.push(Math.min(1200,Number(s)+10));
+    }else return reject("t"+times[i]);
+  }
+  const L=Math.max(...lo),U=Math.max(...hi);
+  const ans={case:row[0],setup:"A",version,slots_ms:times,peak_um:[L,U]};
+  if(L>900){
+    const i=version==="v1"&&builder==="west"?lo.indexOf(L):lo.findIndex(x=>x>900);
+    return {...ans,status:"OVER",witness_ms:times[i],lower_um:lo[i]};
+  }
+  if(U<=900)return {...ans,status:"WITHIN"};
+  return {...ans,status:"OPEN",lead_ms:times[hi.findIndex(x=>x>900)]};
+}
+function showPlot(values){
+  // Only validated numeric tokens and the literal missing marker reach this chart.
+  const x=i=>83+90*i;
+  const y=n=>208-n*0.15;
+  let s='<svg viewBox="0 0 520 272" role="img" aria-label="Vertical ranges at five scheduled times. The horizontal rule marks 900 micrometres.">';
+  for(const n of [0,300,600,900,1200]){
+    s+='<path stroke="'+(n===900?'#b24823':'#d8e1e2')+'" d="M45 '+y(n)+'H500"/><text x="39" text-anchor="end" y="'+(y(n)+4)+'" font-size="13">'+n+'</text>';
+  }
+  values.forEach((v,i)=>{
+    const a=v==="?"?0:Math.max(0,+v-10),b=v==="?"?1200:Math.min(1200,+v+10);
+    s+='<g fill="#183d4e" text-anchor="middle" font-size="14"><text x="'+x(i)+'" y="18">'+a+'–'+b+'</text><path stroke="'+(a>900?'#b24823':'#176575')+'" stroke-width="9" d="M'+x(i)+' '+y(a)+'V'+y(b)+'"/><text x="'+x(i)+'" y="232">'+times[i]+' ms</text><text x="'+x(i)+'" y="253">'+v+'</text></g>';
+  });
+  $("plot").innerHTML=s+"</svg>";
+}
+function put(id,value){$(id).textContent=value}
+function changed(){
+  put("error","");put("name","Working copy");put("status","Awaiting a prediction");
+  put("bounds","The allowance includes 900 µm.");put("plot","");put("rivals","");
+  put("evidence","Write a new prediction before comparing. Earlier entries stay below.");
+  $("guess").value="";
+}
+runs.forEach((s,i)=>$("preset").add(new Option(s.split(",")[0],String(i))));
+$("preset").add(new Option("Custom row","custom"));
+$("preset").onchange=()=>{const v=$("preset").value;if(v!=="custom")$("row").value=runs[+v];changed()};
+$("row").value=runs[0];
+$("row").oninput=()=>{$("preset").value="custom";changed()};
+$("version").onchange=changed;
+$("erase").onclick=()=>{
+  const row=$("row").value.split(",");
+  if(row.length!==8){put("error","A slot needs a full row of eight fields.");return}
+  row[3+$("slot").selectedIndex]="?";$("row").value=row.join(",");$("row").oninput();
+};
+$("run").onclick=()=>{
+  const prediction=$("guess").value.trim();
+  if(!prediction){put("error","Write a prediction first.");$("guess").focus();return}
+  const row=$("row").value.split(","),v=$("version").value;
+  const a=analyze(row,v,"north"),b=analyze(row,v,"west"),ok=a.status!=="REJECT";
+  put("error","");put("plot","");put("rivals","");
+  put("name",(a.case||"Row")+" · "+v+(ok?" · A · five samples":""));
+  put("status",a.status);
+  const bounds=ok?"Peak ["+a.peak_um.join(", ")+"] µm":"Declined · "+a.reason;
+  put("bounds",bounds);
+  let evidence="Correct the input or scope before asking for a finding.";
+  if(ok){
+    showPlot(row.slice(3));
+    if(a.status==="OVER")evidence="North cites "+a.witness_ms+" ms (lower bound "+a.lower_um+" µm). West cites "+b.witness_ms+" ms (lower bound "+b.lower_um+" µm).";
+    if(a.status==="WITHIN")evidence="Both reports bound every scheduled position by "+a.peak_um[1]+" µm.";
+    if(a.status==="OPEN")evidence="Both reports leave the question open. Check "+a.lead_ms+" ms. This slot permits an excess.";
+    const jo=row.slice(3).some(s=>s!=="?"&&+s>900);
+    put("rivals","Original lists · Jo "+(jo?"flags":"omits")+" · Sam "+(a.peak_um[1]>900?"flags":"omits")+". The bars show possible positions in µm. Readings are below the time labels.");
+  }
+  put("evidence",evidence);
+  historyRows.push({input:row,version:v,prediction,north:a,west:b});
+  const tr=$("history").insertRow();
+  for(const s of [v+" · "+row.join(","),prediction,a.status+" · "+bounds,evidence])tr.insertCell().textContent=s;
+  $("guess").value="";
+};
+$("save").onclick=()=>{
+  if(!historyRows.length){put("error","No decisions yet.");return}
+  const link=document.createElement("a");
+  const url=URL.createObjectURL(new Blob([JSON.stringify(historyRows,null,2)],{type:"application/json"}));
+  link.href=url;link.download="alignment-review.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$("clear").onclick=()=>{
+  if(historyRows.length && confirm("Remove every entry from this tab?")){historyRows.length=0;put("history","");changed()}
+};
+</script>
+</html>

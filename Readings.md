@@ -178,9 +178,16 @@ Follow one decision through three records. The builder can supply a better instr
 - **Slides 16–18.** [The Belmont Report](https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html), parts B.1 and C.1. Separate information, comprehension and a voluntary decision. Apply that distinction to the cost of the missed booking. The fictional rule in this chapter has no standing as a real research protocol.
 - **Slides 19–35.** Try [the replay](Chapter23/Bench.html) offline. A review number can reject a stale signature. It cannot certify a witness's location, the truth of an assertion or a person's choice. In [the studio review](Chapter23/Project.md), save the document that first persuaded you and explain the amendment on a separate page.
 
+## 24 · Expressing Engineering Intent
+
+- **Slides 2–8.** Pamela Zave and Michael Jackson, [Four Dark Corners of Requirements Engineering](https://www.pamelazave.com/4dc.pdf). Follow the lift example from the desired arrival to the motor actions the machine can actually control. For our camera, underline the observation shared by the program and the world. Circle the premise that would fail if the marker slipped.
+- **Slides 9–18.** Revisit [Chapter 04](Chapter04/README.md). Recover two different paths from the same samples, then change the question to a peak over five scheduled instants. The integer bounds, missing-frame rule and proposed step limit are original classroom assumptions. Write the evidence needed before importing any of them into a real review.
+- **Slides 19–24.** [MIT 6.102, Reading 5, Designing Specifications](https://web.mit.edu/6.102/www/sp26/classes/05-designing-specs/). Try the comparison of search procedures that may return different matching indices. Translate an index into the timestamp of a frame. Look for a client who cares which valid index is returned. Keep your example separate from the reserved exercise.
+- **Slides 25–34.** [NASA Systems Engineering Handbook, Appendix C](https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/), especially C.2. Check the party responsible, units, tolerances, assumptions and freedom of implementation in [your commission](Chapter24/Brief.md). A cleanly written sentence can still answer the wrong question. Preserve the original slips and date your change.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 24–27.
+These are starting points for Chapters 25–27.
 
 - **VI · Independent creation.** Use the [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) and the [Agent Skills specification](https://agentskills.io/specification) to separate a repeatable review procedure from the permissions a tool actually receives. Check current versions when implementing.
 

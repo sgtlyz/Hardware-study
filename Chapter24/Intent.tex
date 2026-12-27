@@ -1,0 +1,338 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 24 | Expressing Engineering Intent}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}24\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+
+\newcommand{\mr}{\,\mathrm{mrad}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\stripdata}[1]{\tab{lrrrrr}{Time (ms)&0&25&50&75&100\\\midrule #1}}
+\begin{document}
+\begin{frame}[plain]
+{\color{blue}\small HARDWARE SYSTEMS \quad / \quad 24}\par\vspace{4mm}
+\widepair{{\fontsize{22}{25}\selectfont\bfseries Expressing\\Engineering Intent\par}
+\vspace{4mm}Studio VI \qquad / \qquad The first commission\par\vspace{4mm}
+One bright marker disappears for a frame. A technician wants to know which recording to retrieve.\sepv
+Two people have already built the tool. Their lists differ.}
+{\photo{markers.png}\par{\footnotesize\color{gray}Motion capture demonstration\\T-tus, CC BY-SA 3.0\par}}
+\end{frame}
+
+\topic{The request}
+\slide{A note on the archive door}{
+\emph{Flag any alignment run where the cup dropped more than $900\um$. Use only the saved record.}
+\sepv
+Mara has gone home. She agreed to a review of the recording and declined a repeat. The technician has time to retrieve one clip before the archive closes.
+\sepv
+On the photograph, your eye can follow the dancer even when a bright point disappears. The archive assistant receives five numbers. It never sees the dancer, the shelf or the cup.
+}{The archive is fictional. The new records are synthetic. Mara's decision from Chapter 23 still stands. Keep the source files unchanged.}
+
+\slide{Two sensible lists}{
+\rowx{Jo}{I put a run on my list if a surviving reading exceeds 900. I can show you the reading behind every flag.}
+\rowx{Sam}{I put a run on mine if I cannot rule out an excess. I'd hate to lose the only clip that could settle it.}
+\stripdata{Ink ($\mu$m)&820&845&870&865&880\\
+Gap ($\mu$m)&820&845&\hot{?}&865&880\\}
+The camera reports downward position relative to a fixed datum. Each number can be off by up to $10\um$. A lost frame could hide any position from 0 to 1200.
+}{On lab page 1 predict both lists before turning the page. This window begins during alignment. Its first value need not be zero.}
+
+\slide{The missing frame changes the job}{
+\pair{\hl{Jo leaves both out.}\sepv
+Even Gap's largest surviving reading is only 880. Jo's list is a useful index into the numbers on disk.}
+{\hl{Sam keeps Gap.}\sepv
+The missing position could be 930. Sam's list is a reasonable way to retain material for investigation.}
+\sepv
+Sam cannot defend \emph{Gap went over}. Jo cannot defend \emph{Gap stayed within}. A flag has quietly become a claim about the cup.
+\sepv
+Give each list a heading you would trust on a printout.
+}{Ink's largest possible sampled value is 890. Sam can leave that one out too. Both lists are read-only.}
+
+\topic{What the machine can promise}
+\slide{The event at the finish line}{
+\widepair{Two runners arrive close together. Imagine that a timer reports the instant a beam breaks. The editor wants to know whose torso arrived first.\sepv
+Draw two finishes with the same first interruption. In one, a hand reaches the beam early.\sepv
+A faster clock can put more digits on the wrong event.}
+{\photo{beam.jpg}}
+}{Light beam timing at the 2007 Pan American Games, Andrew Hecker, public domain. The single-beam thought experiment is ours. The photograph does not describe the judging procedure.}
+
+\slide{Three statements to keep apart}{
+\rowx{Need $R$}{A reviewer should be able to defend every claim about the cup at the five scheduled instants. Keep inconclusive cases visible.}
+\rowx{Knowledge $K$}{The marker represents the cup bottom. The recorded times and datum are correct. Each valid reading has a hard error bound.}
+\rowx{Promise $S$}{Given a row, report the strongest supported conclusion about those five positions. Identify the evidence and decline an out-of-scope row.}
+\eqn{K\ \land\ S\ \Longrightarrow\ R}
+If the marker slides up the cup, which statement would you investigate first?
+}{Adapted from Zave and Jackson, Four Dark Corners of Requirements Engineering. This is an argument to establish. The letters alone prove nothing.}
+
+\slide{A demand no algorithm can meet}{
+\stripdata{Record&820&845&\hot{?}&865&880\\
+History I&820&845&850&865&880\\
+History II&820&845&930&865&880\\}
+A deterministic program gets the same bytes for both histories. It must give the same answer. The correct answers differ.\sepv
+Random choice can trade one error for another. It cannot promise a correct binary answer in both histories.
+}{You may request another observation, state an additional assumption, or change the requested answer. Record which choice you made. Positions in micrometres.}
+
+\slide{A narrower question still has teeth}{
+\fig{
+\draw[->,gray] (0,0)--(11,0) node[right]{ms};
+\draw[->,gray] (0,0)--(0,3.4) node[above]{drop};
+\draw[red,dashed] (0,2)--(10.5,2) node[right]{$900\um$};
+\draw[blue,very thick] (0,0.55)--(2.5,1.05)--(5,1.55)--(7.5,1.2)--(10,1.35);
+\draw[red,very thick] (5,1.55)--(6.25,3.0)--(7.5,1.2);
+\foreach \x/\y/\t in {0/0.55/0,2.5/1.05/25,5/1.55/50,7.5/1.2/75,10/1.35/100}{
+\fill[ink] (\x,\y) circle(2pt);\node[below] at (\x,0){\t};}
+\node[anchor=west,red] at (6.7,2.85){unobserved peak};
+}
+Five good readings can rule out an excess \hl{at those instants}. The red path still fits. It passes the line between frames.
+}{Both paths are schematic. The lab asks about the sampled peak. If the concern is contact anywhere along a path, bring the wider question back to the reviewer.}
+
+\topic{A decision that follows from the record}
+\slide{Write down the possible positions}{
+The exercise uses integer micrometres. True positions and reported numbers lie in $[0,1200]$. Every combination of allowed positions is admitted. There is no assumed speed limit.
+\eqn{I_i=[l_i,u_i]=
+\begin{cases}
+[\max(0,y_i-10),\,\min(1200,y_i+10)] & \text{reading }y_i,\\
+[0,1200] & \text{missing.}
+\end{cases}}
+For a reading of 5, the interval starts at zero. A missing value spans the whole range. Replacing it with zero would manufacture a measurement.
+}{A hard bound holds for every allowed error. A standard deviation of 10 would demand a different argument. The range and error bound are classroom assumptions.}
+
+\slide{How small could the peak have been?}{
+Let $x_i$ be the true position at instant $i$. Write $P=\max_i x_i$ for the sampled peak. For every compatible history,
+\eqn{L=\max_i l_i\quad\leq\quad P\quad\leq\quad\max_i u_i=U.}
+\pair{\hl{Attain the low end}\sepv
+Choose every $x_i=l_i$. The peak of that history is exactly $L$.}
+{\hl{Attain the high end}\sepv
+Choose every $x_i=u_i$. The peak of that history is exactly $U$.}
+\sepv
+We used the freedom to choose the positions together. A constraint linking two frames could remove one of these histories.
+}{A bound can be correct yet too loose to decide a case. Attainability tells us when we really have two competing histories.}
+
+\slide{Gap, worked by hand}{
+\stripdata{Reading&820&845&?&865&880\\
+Low&810&835&0&855&\hl{870}\\
+High&830&855&\hot{1200}&875&890\\}
+\eqn{870\um\leq P\leq1200\um}
+The two histories from slide 7 lie inside these bounds. One stays within the allowance. The other exceeds it. We can give the technician both examples and a place to look.
+}{Keep the units on the answer. Record the interval on lab page 2. The missing frame could settle the question if its recovered value were far enough from 900.}
+
+\slide{Three answers and a refusal}{
+\rowx{OVER}{Every compatible peak exceeds 900. This happens exactly when $L>900$. Cite a frame with $l_i>900$.}
+\rowx{WITHIN}{Every compatible peak is at most 900. This happens exactly when $U\leq900$. Report the common upper bound.}
+\rowx{OPEN}{There are histories on each side, $L\leq900<U$. Report the bounds and identify a slot where $u_i>900$.}
+\rowx{REJECT}{The request is outside the agreed format or task. Give the reason. Return no peak or witness.}
+}{OPEN is a finding about a valid row. REJECT is a refusal to interpret one. Neither is a recommendation to repeat a run.}
+
+\slide{A one-micrometre change}{
+\stripdata{Lip&820&845&890&865&880\\
+Mist&820&845&910&865&880\\
+Reed&820&?&911&865&880\\}
+\hl{Write the verdicts before reading further.}\sepv
+For each row give the two endpoints, a label and the shortest explanation that would survive a challenge. Then replace the 911 in Reed by 910.
+}{Lab page 2. Apply more than literally. Decide which row would expose a program that stops as soon as it encounters a question mark.}
+
+\slide{A gap can coexist with a decisive result}{
+\tab{llrl}{Run&Possible peak ($\mu$m)&Answer&Reason\\\midrule
+Lip&$[880,900]$&WITHIN&Equality is allowed.\\
+Mist&$[900,920]$&OPEN&900 is still possible.\\
+Reed&$[901,1200]$&OVER&50 ms alone is enough.\\}
+Reed's missing frame widens the peak interval. It cannot undo the lower bound at 50 ms. Changing the reading to 910 reopens the case.\sepv
+A policy of refusing every incomplete record would lose a sound conclusion here.
+}{A policy of always answering OPEN evades false claims by withholding useful ones. The brief needs a duty to answer when the evidence suffices.}
+
+\slide{What counts as a useful instrument}{
+\begin{center}\includegraphics[width=.60\linewidth,height=2.85cm,keepaspectratio]{gauge.jpg}\end{center}
+Read the two markings on the lower plug gauge. A machinist checking a limit can use it without learning the exact diameter.\sepv
+Our reviewer needs a defensible side of a boundary. The interval explains when a side is knowable.
+}{Plain and threaded plug gauges, Glenn McKechnie, CC BY-SA 3.0. The lower ends are marked 12.60 and 12.90 mm. No bore is shown or certified.}
+
+\topic{Changing a premise}
+\slide{A designer offers to fill in the gap}{
+\stripdata{Gap&820&845&?&865&880\\}
+Linear interpolation puts $855\um$ in the middle. The two neighboring readings pull the estimate toward the line between them.
+\sepv
+Draw a second curve through the four observed points that goes over 900 in the middle. For an animation the first curve might be a good choice. In the archive it could erase the reason for keeping a clip.
+\sepv
+\hl{Ask the builder}\quad Which physical assumption allowed you to clear this row?
+}{An estimate and a guarantee answer different questions. Save the original row and label any proposed reconstruction.}
+
+\slide{One premise that would change the verdict}{
+Suppose a separate test established that adjacent true positions differ by at most $40\um$. Now the lost value at 50 ms is constrained from two sides.
+\eqn{x_{50}\leq\min(855+40,\ 875+40)=895\um.}
+No other upper bound exceeds 890. The history $(820,855,895,865,880)$ obeys the new rule and attains 895.
+\sepv
+That is enough for WITHIN under the new premise. The original row still deserves OPEN under the original contract.
+}{The shop has supplied no such test. Do the sensitivity calculation on lab page 3. The time subscripts here are in milliseconds.}
+
+\slide{Find the exact point of disagreement}{
+Replace 40 by an integer step bound $b$ in micrometres. At $b=45$, the upper limit from the left is $855+45=900$. The sample still fits.
+\sepv
+At $b=46$, one compatible history becomes
+\eqn{(820,\ 855,\ \hot{901},\ 865,\ 880).}
+The history $(820,845,855,865,880)$ stays within and obeys both bounds. A one-unit relaxation has reopened the case.
+}{Always check that at least one history remains. Under a zero step bound even the first and last intervals are disjoint. Report an inconsistent model in that experiment.}
+
+\topic{Specifying the freedom to design}
+\slide{What the builder may choose}{
+A client can require evidence for OVER without dictating a search order. Let a \hl{witness} be a scheduled time at which the local lower bound already exceeds 900.
+\eqn{W(r)=\{t_i:l_i>900\}.}
+For an OVER row $r$ the first contract accepts any one element of $W(r)$. The builder could scan in time order or show the strongest reading.
+\sepv
+For OPEN, point to a slot that could exceed 900. Call this a \emph{lead} and leave the witness empty.
+}{An allowed choice has a precise test. An ambiguous flag does not. A valid reply always includes the row identity, units, scope and both peak bounds.}
+
+\slide{A specification orders the alternatives}{
+Think of a specification as the set of implementations that keep its promises. Let $\mathcal{I}(S)$ denote that set.
+\eqn{S_2\text{ implies }S_1\quad\Longrightarrow\quad
+\mathcal{I}(S_2)\subseteq\mathcal{I}(S_1).}
+\rowx{More inputs}{Require an answer on all legal rows, including rows with gaps. The builder loses the option to ignore incomplete files.}
+\rowx{Fewer outputs}{Require both bounds as well as the label. A label-only implementation drops out.}
+}{Adapted from MIT 6.102, Reading 5. Compare the guarantees on every old input and include side effects. Extra words alone tell you little about strength.}
+
+\slide{Two offers you cannot rank by strength}{
+\pair{\hl{Offer A}\sepv
+A label for every valid alignment row, including incomplete ones. No promised evidence.}
+{\hl{Offer B}\sepv
+A label and bounds for complete alignment rows. Silence is permitted on incomplete rows.}
+\sepv
+A label-only program meets A and fails B. A full reporter that skips Gap meets B and fails A.\sepv
+Sketch an offer that satisfies both. Then decide which further promise you would want if someone could overwrite the saved record.
+}{Both offers use the same three labels on valid inputs. Their duties outside those inputs are unspecified in this comparison.}
+
+\slide{The scope belongs in the test}{
+\tab{lll}{Field&Accept&Decline\\\midrule
+Setup&A, alignment&B, landing or unknown setup\\
+Units&\texttt{um}, integer micrometres&\texttt{mm}, unlabelled numbers\\
+Slots&Five positions or explicit \texttt{?}&A shifted or short row\\
+Value&0 through 1200&Negative, fractional or out of range\\}
+A missing position still has an address. A deleted column can shift every later address. Quietly padding the end fabricates a chronology.
+}{The five times are fixed by the header. No program can detect a dishonest header from the five values alone. Ask who checks the export.}
+
+\slide{The words to send to a builder}{
+\emph{I'm deciding which archived alignment clips deserve inspection. For each supplied A row, tell me what the five scheduled positions prove about a drop above 900 micrometres. Leave uncertainty visible.}
+\sepv
+\emph{Keep my file intact. Show me enough to dispute the answer. I will choose the clip, and Mara decides whether to return. Bring me one example that your method cannot settle.}
+\sepv
+Attach the field rules, error model, required replies and public tests. Leave the algorithm open.
+}{This paragraph explains the purpose. The attached rules make it testable. Draft your own version on page 3 before reading the supplied brief.}
+
+\slide{Ask for a disagreement before asking for code}{
+\rowx{First reply}{Have the assistant give two interpretations of the request and the smallest row that separates them. Get both predicted outputs.}
+\rowx{Your decision}{Choose the claim to put on record. Reject an assumption, give a reason and keep the rejected alternative.}
+\rowx{Second reply}{Ask for a read-only implementation and a reproducible example. Inspect the file operations as well as the arithmetic.}
+The choice between recovering a doubtful clip and documenting a proven excess remains with you.
+}{With no assistant, use Jo and Sam as the two replies. Use the provided reference only after making your own predictions.}
+
+\topic{An independent acceptance test}
+\slide{Make the test hostile to your own wording}{
+\rowx{Always OPEN}{Give it Lip. A cautious-sounding reply loses an answer the data support.}
+\rowx{Always interpolate}{Give it Gap. A tidy reconstruction suppresses a possible excess.}
+\rowx{Trust any unit}{Copy Pine and change only the unit tag to \texttt{mm}. The archive format has changed. The tool owes a refusal.}
+\rowx{Trust any setup}{Change A to B. The same numbers now describe a different task.}
+}{Keep one more test private. Give an expected result and a condition for rejection before looking at the implementation.}
+
+\slide{A test without a known peak}{
+Erase one reading by replacing it with \texttt{?}. The set of compatible histories grows. The lower peak bound cannot rise. The upper bound cannot fall.
+\eqn{L_{\rm erased}\leq L_{\rm original}\leq U_{\rm original}\leq U_{\rm erased}.}
+Thus OPEN must stay OPEN. OVER can become OPEN, but can never become WITHIN. Work out the third case.
+\sepv
+A program that always returns $[0,1200]$ also passes this check. Keep the endpoint tests.
+}{This is a relation between two runs. It makes an independent check possible without the original physical trace. Use it on page 4.}
+
+\slide{Commit the first brief}{
+\rowx{Keep}{Your dated wording, one ambiguity you resolved, an alternative you still permit and the authority you kept.}
+\rowx{Predict}{Give a fresh input and its expected output. Include one side effect that would make you reject a correct calculation.}
+\rowx{Inspect}{Run the practice records or use paper. Explain a disagreement with your prediction. Keep your first answer visible.}
+\hot{Stop here.} Sign lab page 4. Open Trial.pdf and complete page 5 before continuing.
+}{If you have your own implementation, save it unchanged. The final pages compare two replies and disclose the new request.}
+
+\topic{After the trial}
+\slide{Kite leaves room for two good answers}{
+\stripdata{Reading&820&?&912&925&889\\
+Low&810&0&\hl{902}&\hl{915}&879\\
+High&830&1200&922&935&899\\}
+Both replies report OVER with $[915,1200]\um$. One cites 50 ms and the other 75 ms. Each cites a lower bound above 900.\sepv
+The 50 ms reading proves an excess even though a different frame sets the reported lower bound on the peak.
+}{If your own first brief ruled out one reply, quote the sentence that did it. Keep that assessment separate from the supplied version 1.}
+
+\slide{The archive charges by the clip}{
+A retrieval includes the cited frame and its immediate predecessor. The technician now wants the approach to the \hl{earliest demonstrable excess}.\sepv
+\pair{\hl{Cite 50 ms}\sepv
+The requested pair covers 25 and 50 ms. The missing reading may still have a raw image.}
+{\hl{Cite 75 ms}\sepv
+The pair covers 50 and 75 ms. Both positions are already demonstrably beyond the line.}
+\sepv
+The receiving workflow has made a previously harmless choice expensive. Save the old replies before changing anything.
+}{Retrieval is a separate human action. The desk never fetches a clip. Missing data in an export do not establish that a raw image still exists.}
+
+\slide{Change one sentence}{
+\rowx{Version 1}{For OVER cite any scheduled frame whose lower bound exceeds 900.}
+\rowx{Version 2}{For OVER cite the \hl{earliest} scheduled frame whose lower bound exceeds 900.}
+\eqn{w\in W(r)\qquad\longrightarrow\qquad w=\min W(r)}
+The second contract is strictly stronger. Both work on the same inputs. A strongest-reading implementation can satisfy the first and fail the second on Kite.
+}{The algorithm, language and screen layout remain free. If the first frame is already decisive, cite 0 ms and report that there is no predecessor in this window.}
+
+\slide{The word first can still mislead}{
+Fill Kite's gap with 860 in one history and 930 in the other. Use the reported numbers unchanged everywhere else.
+\stripdata{I&820&860&912&925&889\\
+II&820&930&912&925&889\\}
+The earliest actual sampled excess moves from 50 to 25 ms. The earliest \emph{provable} one in the original export stays at 50 ms.
+}{The physical crossing could have been earlier still. A witness timestamp belongs to the evidence. It is not a timestamp for first contact.}
+
+\slide{An honest alternative to the amendment}{
+Suppose the archive is now paying for a still image to document the clearest excess. The technician wants the largest margin against a later calibration challenge.
+\eqn{w\in\operatorname*{arg\,max}_{t_i}\ (l_i-900)}
+On Kite, 75 ms leaves a margin of 15. The earlier frame leaves only 2. For that purpose I would retain the stronger picture.
+\sepv
+Write the sentence from the client that would make you reverse your choice.
+}{The comparison assumes an equal possible downward correction at each frame. A different error model would change the argument.}
+
+\slide{What to hand over to the next engineer}{
+\rowx{Operation}{Assess one supplied row under an explicit contract version. Return a scoped finding with evidence or a reason to decline.}
+\rowx{Failure to keep}{Send the same row under an unknown version. A tool that silently chooses its favorite rule may return a persuasive but unusable answer.}
+\rowx{Work outside}{No file search, archive retrieval, device command, consent inference or change to the original record.}
+}{Chapter 25 will turn this operation into a callable tool. Keep the data contract, both versions of the decision and one test the builder has never seen.}
+
+\slide{The note that goes back on the door}{
+\emph{Kite has two frames that establish an excess. Please retrieve the pair ending at 50 ms if it exists. Mark the earlier frame as missing in the export.}
+\sepv
+\emph{We still do not know when the cup first crossed the line. Mara agreed to a review of this recording. She declined another session.}
+\sepv
+Underline the calculation, the request and the decision made by someone else. Only the first belongs in the tool's reply.
+}{Use Review.md to grade your submission. Save both briefs and the clip decision. Reading guide and photographic credits are in the chapter folder.}
+\end{document}
