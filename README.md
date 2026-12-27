@@ -12,7 +12,7 @@ This is the first of a series of decisions about a wearable robot. You will foll
 
 ## Course map
 
-The six studios contain 27 chapters. **Chapters 01–23 and the first five studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+The six studios contain 27 chapters. **Chapters 01–24 and the first five studio reviews are available.** The remaining entries describe planned work. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 
@@ -80,9 +80,11 @@ Keep the four-coin arm for [the timing experiment](Chapter10/Lab.pdf). If you ar
 
 Hand over an AI-assisted prototype, a reusable procedure, a test someone else can run and a record of your decisions.
 
+Start with [the archive commission](Chapter24/Intent.pdf). Give two builders the same incomplete record. Decide which differences in their replies matter before asking either builder to change the program.
+
 | Chapter | Design task |
 |---|---|
-| 24 · Expressing Engineering Intent | Write a brief that leaves design freedom and names its limits. |
+| [24 · Expressing Engineering Intent](Chapter24/README.md) | Write a brief that leaves design freedom and names its limits. |
 | 25 · Designing AI Engineering Tools | Expose one useful operation and specify how it can fail. |
 | 26 · Skills, MCP and Reusable Engineering Workflows | Separate a repeatable review procedure from tool permissions. |
 | 27 · Independent Capstone Project | Defend a prototype against a new case chosen by a reviewer. |

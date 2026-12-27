@@ -46,4 +46,4 @@ For a fresh file use `python replay.py --file copy.csv --trace`. See the [event 
 
 Copies from Wikimedia Commons are scaled to fit. The [reading guide](../Readings.md#23--safety-ethics-and-responsibility) distinguishes historical evidence, ethical principles and the policy invented here.
 
-[Chapter 22](../Chapter22/README.md) · [Lecture source](Responsibility.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)
+[Chapter 22](../Chapter22/README.md) · [Continue to Chapter 24](../Chapter24/README.md) · [Lecture source](Responsibility.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)
