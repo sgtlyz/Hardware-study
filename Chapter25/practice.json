@@ -1,0 +1,12 @@
+[
+  {"request":{"id":"P1","args":{"row":["Oak","A","um","828","911","?","952","882"],"version":"v2"}},"reply":{"id":"P1","result":{"case":"Oak","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[942,1200],"status":"OVER","witness_ms":75,"lower_um":942}}},
+  {"request":{"id":"P2","args":{"row":["Oak","A","um","828","911","?","952","882"],"version":"v1"}},"reply":{"id":"P2","result":{"case":"Oak","setup":"A","version":"v1","slots_ms":[0,25,50,75,100],"peak_um":[942,1200],"status":"OVER","witness_ms":75,"lower_um":942}}},
+  {"request":{"id":"P3","args":{"row":["Oak","A","um","828","911","?","952","882"],"version":"v2"}},"reply":{"id":"P3","result":{"case":"Oak","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[942,1200],"status":"OVER","witness_ms":25,"lower_um":901}}},
+  {"request":{"id":"P4","args":{"row":["Bay","A","um","820","845","?","865","880"],"version":"v2"}},"reply":{"id":"P4","result":{"case":"Bay","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[870,1200],"status":"OPEN","lead_ms":50}}},
+  {"request":{"id":"P5","args":{"row":["Oak","A","um","828","911","?","952","882"],"version":"v3"}},"reply":{"id":"P5","result":{"case":"Oak","status":"REJECT","reason":"version"}}},
+  {"request":{"id":"P6","args":{"row":["Bay","A","um","820","845","?","865","880"],"version":"v2"}},"reply":null},
+  {"request":{"id":"P7","args":{"row":["Oak","A","um","828","911","?","952","882"],"version":"v2"}},"reply":{"id":"P3","result":{"case":"Oak","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[942,1200],"status":"OVER","witness_ms":25,"lower_um":901}}},
+  {"request":{"id":"P8","args":{"row":["Oak","A","um","828","911","?","952","882"],"version":"v2"}},"reply":{"id":"P8","result":{"case":"Oak","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[942,1200],"status":"OVER","witness_ms":"25","lower_um":901}}},
+  {"request":{"id":"P9","args":{"row":["Cap","A","um","820","845","890","865","880"],"version":"v2"}},"reply":{"id":"P9","result":{"case":"Cap","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[880,900],"status":"WITHIN"}}},
+  {"request":{"id":"P10","args":{"row":["Oak","A","um","828","911","?","952","882"]}},"reply":null}
+]

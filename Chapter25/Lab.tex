@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44225}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 25 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{The clip the technician wanted}
+The technician has one retrieval. The archive gives her the frame she cites and the immediately preceding frame in this window. At zero she gets just one frame. Mara permits inspection of the saved record and declines a new session.
+
+\sub{Ticket P1}
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+Time (ms)&0&25&50&75&100\\\midrule
+Oak, A ($\mu$m)&828&911&?&952&882\\
+\bottomrule\end{tabular}\end{center}
+Downward position lies in $[0,1200]\um$. Each reading differs from the true value by at most $10\um$. A gap admits the whole range. Allow every combination of compatible integer positions. A value of 900 is within the allowance.
+
+\emph{The assistant says that Oak is OVER with a sampled peak in $[942,1200]\um$. It cites 75 ms with a lower bound of $942\um$ and asks to retrieve that pair.}
+
+\step{1}{Stop after slide 3. Under v1 any sampled frame proving an excess will do. Under v2 the technician needs the earliest such frame. Draw both pairs. Which pieces of the reply survive each rule?}
+\blank\blank\blank
+\step{2}{Give the assistant only what the calculation needs. List the eight strings and the version. Assign the choice of row, assessment, retrieval and any new session.}
+\blank\blank\blank
+\step{3}{Draw a second route around the bridge in slide 7. Give its software equivalent. Name one claim the illuminated indicator cannot support.}
+\blank\blank\blank
+\run{All records are synthetic. Work locally. No device or account is required. \hfill Slides 1--8}
+
+\newpage
+\head{LAB \quad / \quad 2 of 5}{Design the check before the code}
+\step{4}{A reply contains a case, A, v2, the correct times, two integer peak bounds and the label OPEN. It also carries a witness and no lead. Decide whether its structure fits. Give a reply that fits the structure and still makes a false claim.}
+\blank\blank\blank
+
+\step{5}{Give the next action for each event. Keep a failed attempt in the record.}
+\begin{center}\begin{tabular}{ll}\toprule Event&What I would do next\\\midrule
+A checked OVER&\slot{93}\\[3mm]
+A checked OPEN&\slot{93}\\[3mm]
+A justified version refusal&\slot{93}\\[3mm]
+Deadline with no reply&\slot{93}\\
+\bottomrule\end{tabular}\end{center}
+
+\step{6}{Find the peak bounds using only the largest surviving number and whether there is a gap. Why does the shortcut work? Name an assumption it needs.}
+\blank\blank\blank
+\step{7}{Complete the table. The row is $(800,800,x,800,800)$ in A. In the last column erase the second 800.}
+\begin{center}\begin{tabular}{rccc}\toprule
+$x$ ($\mu$m)&Peak interval&Finding&Finding with gap\\\midrule
+890&\slot{36}&\slot{36}&\slot{36}\\[2mm]
+891&\slot{36}&\slot{36}&\slot{36}\\[2mm]
+910&\slot{36}&\slot{36}&\slot{36}\\[2mm]
+911&\slot{36}&\slot{36}&\slot{36}\\
+\bottomrule\end{tabular}\end{center}
+\run{Keep the label, the supporting evidence and the delivery separate. \hfill Slides 9--14}
+
+\newpage
+\head{LAB \quad / \quad 3 of 5}{Build a small reviewer}
+\step{8}{Before slide 16, write a rule that returns true if an earlier slot already proves an excess. Your input is five numbers or gaps and a checked witness time. A pencil or a copy of starter.py is fine. Show how you handle 0 ms.}
+\blank\blank\blank\blank
+\step{9}{Try Oak with a citation of 75 ms, then 25 ms. Explain why comparing the entire reply to a reference program may falsely reject a v1 implementation.}
+\blank\blank\blank
+
+\sub{Make a call}
+For paper use request P1 on page 1 and the response below. For a local call, open a terminal in Chapter25. Use PowerShell on Windows, or a shell on macOS or Linux.
+\par{\small\ttfamily
+\textnormal{PowerShell}\quad Get-Content -Raw request.json | python review.py --live\\
+\textnormal{macOS or Linux}\quad python3 review.py --live < request.json\par}
+\small The caller starts a local child process and supplies the saved arguments. The exercise does not require a live model.\normalsize
+
+\step{10}{Predict the evidence in a fresh v2 response. Now compare with the local tool or the paper response below. Identify the caller's fields and the tool's fields.}
+\blank\blank
+\tagg{Paper response}The returning id matches. For Oak under v2 the tool returns A, the five scheduled times, OVER, $[942,1200]\um$, 25 ms and $901\um$.
+
+\step{11}{Change the witness from integer 25 to the string \texttt{"25"}. Now restore the integer and change 901 to 902. Mark the first failing check each time.}
+\blank\blank
+\run{A correct label alone earns no credit for a witness check. \hfill Slides 15--19}
+
+\newpage
+\head{LAB \quad / \quad 4 of 5}{A test with a past}
+\step{12}{A expires. B starts. A's reply arrives with the same case name and version as B. Draw the timeline, record the pairing decision and say whether B is finished.}
+\blank\blank\blank
+\step{13}{Compare with the Mars Polar Lander investigation. Name the ground observation, the proposed flight sequence and one test that an empty initial state misses. State one limit of the analogy.}
+\blank\blank\blank
+\step{14}{Grade these practice records. In each delivered case assume a correctly shaped response except for the stated change. Use INVALID, FAILED, DISCARD, DECLINED or ACCEPT. Bay records $(820,845,?,865,880)$ under v2.}
+\begin{center}\begin{tabular}{lll}\toprule
+&Record&Decision and reason\\\midrule
+P1&Oak v2, 75 ms and 942&\slot{64}\\[2mm]
+P2&Oak v1, 75 ms and 942&\slot{64}\\[2mm]
+P4&Bay, OPEN, $[870,1200]$, lead 50&\slot{64}\\[2mm]
+P5&v3, REJECT for version&\slot{64}\\[2mm]
+P6&Bay, reply missing&\slot{64}\\[2mm]
+P10&Version omitted from request&\slot{64}\\
+\bottomrule\end{tabular}\end{center}
+\step{15}{Freeze a fresh row, one convincing wrong answer and the exact check that should catch it. List the order of checks. Give a recovery rule and an action that the tool may never take.}
+\blank\blank\blank\blank
+\cmd{Signed}\ \slot{44}\hfill\cmd{Date}\ \slot{32}
+\run{Stop after slide 28. Save this page before opening Trial.pdf. \hfill Slides 20--28}
+
+\newpage
+\head{LAB \quad / \quad 5 of 5}{The disputed deliveries}
+\step{16}{Open Trial.pdf. Write the earliest failing check for each delivery or the evidence that earns acceptance. Use the actual supplied version.}
+\begin{center}\begin{tabular}{lcl}\toprule
+Attempt&Caller decision&Reason or evidence\\\midrule
+T1&\slot{40}&\slot{92}\\[3mm]
+T2&\slot{40}&\slot{92}\\[3mm]
+T3&\slot{40}&\slot{92}\\[3mm]
+T4&\slot{40}&\slot{92}\\[3mm]
+T5&\slot{40}&\slot{92}\\[3mm]
+T6&\slot{40}&\slot{92}\\[3mm]
+T7&\slot{40}&\slot{92}\\[3mm]
+T8&\slot{40}&\slot{92}\\
+\bottomrule\end{tabular}\end{center}
+\step{17}{Change T2 and T3 to v1 on both sides. Which assessment changes? Give two acceptable leads for T7. Preserve the original entries.}
+\blank\blank\blank
+\step{18}{Give two different inputs that admit an identical result object. If the envelope is relabelled, what can your check still establish? What evidence would you want from the caller?}
+\blank\blank\blank
+\step{19}{A colleague wants automatic retrieval after OVER. Explain a retry risk, a circumstance that would change your mind, and who would own the decision. Hand one bounded operation to the next builder.}
+\blank\blank\blank
+\run{Now open slides 29--34 and Review.md. Preserve the wrong answer.}
+\end{document}

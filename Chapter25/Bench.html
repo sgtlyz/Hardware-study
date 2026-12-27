@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The late reply · Hardware Systems 25</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#112f40;background:#f5f3eb;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:22px 32px}header{border-top:5px solid #1e5a6d;padding:12px 0}
+h1,h2,p{margin:0 0 .6rem}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(2.1rem,5vw,3rem)}h2{font-size:1.6rem}
+small,.cap{font:700 .78rem ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#226074}
+.panel{background:white;padding:18px 24px;border-top:3px solid #206277;margin-bottom:20px}
+.grid{display:grid;grid-template-columns: minmax(260px,1fr) minmax(0,1.6fr);gap:26px}
+svg{width:100%;display:block}label{display:block;margin:.7rem 0 .24rem;font-size:.89rem;font-weight:600}
+button,select,textarea{font:inherit;padding:.55rem;border-radius:4px;border:1px solid #98adb7;color:inherit;background:white;width:100%}
+button{font-weight:bold;background:#1a576e;color:white;cursor:pointer;width:auto;padding:.6rem .93rem}
+button:hover{background:#12394b}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #df952f}
+.hint,footer{color:#415d6c;font-size:.86rem}#error{color:#a13014;margin:6px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{text-align:left;border-bottom:1px solid #c9d6d7;padding:.55rem .42rem}
+th{font-size:.81rem;color:#2a5364}td{vertical-align:top}#readings td:nth-child(3),#readings td:nth-child(2){background:#e6f1f0}
+#conclusion{margin:1rem 0;border-left:3px solid #bd542f;padding-left:.8rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}summary{cursor:pointer;color:#245870}footer{border-top:1px solid #bbcbcd;padding-top:14px;margin-top:18px}
+#log{padding-left:1.4rem;overflow-wrap:anywhere}#log li{padding:.5rem 0;border-bottom:1px solid #cfdddf}
+@media(max-width:760px){main{padding:14px}.grid{grid-template-columns:1fr}.panel{padding:14px}.timeline{min-width:675px}}
+</style>
+<main>
+<header><div class="cap">Hardware Systems &nbsp; / &nbsp; 25 &nbsp; · &nbsp; Studio VI</div>
+<h1>The late reply</h1>
+<p>A timed out at 40 ms. B is waiting. A delivery arrives at 60 ms.</p></header>
+<div class="panel scroll">
+<div class="cap">Caller clock &nbsp; / &nbsp; milliseconds</div>
+<svg class="timeline" viewBox="0 0 930 134" role="img" aria-label="A expires at 40, B starts at 45, a late reply arrives at 60. B's deadline is 95.">
+<g font-size="14" font-family="system-ui" fill="#153e50">
+<path stroke="#ccdadb" d="M82 35H886M82 91H886"/>
+<path stroke="#1e5a6d" stroke-width="4" d="M82 35H362M397 91H747"/>
+<path stroke="#b4542d" stroke-width="3" stroke-dasharray="6 5" d="M362 35H502"/>
+<text x="6" y="40">Call A</text><text x="6" y="96">Call B</text>
+<text x="82" y="23">0 · sent</text><text x="362" y="23" text-anchor="middle">40 · expired</text>
+<text x="502" y="23" fill="#a74020">60 · A arrives</text>
+<text x="397" y="117" text-anchor="middle">45 · sent</text><text x="747" y="117" text-anchor="middle">95 · deadline</text>
+<path stroke="#b4542d" stroke-dasharray="3 4" d="M502 35V92"/><circle cx="502" cy="35" r="6" fill="#b4542d"/>
+<circle id="dot" cx="607" cy="91" r="6" fill="#1e5a6d"/><text id="label" x="607" y="75" text-anchor="middle">75 · B arrives</text>
+</g></svg></div>
+<div class="grid">
+<section><h2>The next attempt</h2>
+<label for="change">B's copy of Oak</label>
+<select id="change"><option value="earlier">25 ms reading falls to 910</option><option value="local">25 ms reading rises to 912</option><option value="silent">0 ms reading rises to 829</option><option value="same">Identical input</option></select>
+<label for="tag">Id printed on A's late delivery</label>
+<select id="tag"><option>A</option><option>B</option></select>
+<label for="arrival">B's own delivery on the caller clock</label>
+<select id="arrival"><option value="75">75 ms · on time</option><option value="95">95 ms · exactly on deadline</option><option value="96">96 ms · late</option></select>
+<label for="guess">Which checks will catch the old reply?</label>
+<textarea id="guess" rows="2" maxlength="500" placeholder="Predict before comparing."></textarea>
+<button id="run">Compare three callers</button>
+<p id="error" role="alert"></p>
+</section>
+<section class="panel" aria-live="polite">
+<div class="cap">Camera clock &nbsp; / &nbsp; Oak · v2</div>
+<div class="scroll"><table id="readings"><thead><tr><th>µm at</th><th>0 ms</th><th>25 ms</th><th>50 ms</th><th>75 ms</th><th>100 ms</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">Both replies say OVER with a peak of [942, 1200] µm. A cites 25 ms with a local lower bound of 901 µm. An excess requires a lower bound above 900.</p>
+<div class="scroll"><table><thead><tr><th>Caller checks</th><th>At 60 ms</th><th>Outcome for B</th></tr></thead><tbody id="answers"></tbody></table></div>
+<p id="conclusion">A program can keep the last result in memory. Decide whether it belongs to B.</p>
+<details id="pair"><summary>Inspect B's request and the late delivery</summary><pre id="packet"></pre></details>
+</section></div>
+<h2>Saved predictions in this tab</h2>
+<ol id="log"></ol>
+<button id="save">Save record as JSON</button>
+<footer>Offline teaching simulation. All rows and times are fictional. Deadlines are inclusive. The three callers stop at their first accepted delivery. A closed request keeps its original decision. No retrieval or physical action takes place. Save your record before closing.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), journal=[];
+function addRow(id,values){
+ const r=$(id).insertRow();
+ for(const s of values)r.insertCell().textContent=s;
+}
+function model(change,id,arrival){
+ const a=[828,911,"?",952,882],b=a.slice();
+ if(change==="earlier")b[1]=910;
+ if(change==="local")b[1]=912;
+ if(change==="silent")b[0]=829;
+ const request={id:"B",args:{row:["Oak","A","um",...b.map(String)],version:"v2"}};
+ const result={case:"Oak",setup:"A",version:"v2",slots_ms:[0,25,50,75,100],peak_um:[942,1200],status:"OVER",witness_ms:25,lower_um:901};
+ const reply={id,result};
+ const reason=id!=="B"?"wrong id":b[1]<911?"no local proof":b[1]-10!==901?"wrong bound":"";
+ const own=b[1]>=911?25:75;
+ const end=arrival<=95?"B at "+own+" ms":"FAILED at deadline";
+ const decisions=[["Next arrival","Take A","A at 25 ms"],
+ ["Match id",id==="B"?"Take A":"Discard · wrong id",id==="B"?"A at 25 ms":end],
+ ["Id and evidence",reason?"Discard · "+reason:"Take A",reason?end:"A at 25 ms"]];
+ return {a,b,request,reply,arrival,reason,own,decisions};
+}
+function read(){return model($("change").value,$("tag").value,Number($("arrival").value))}
+function reset(){
+ const m=read(),x=82+m.arrival*7;
+ $("label").setAttribute("x",x);$("dot").setAttribute("cx",x);$("label").textContent=m.arrival+" · B arrives";
+ $("rows").textContent="";addRow("rows",["A",...m.a]);addRow("rows",["B",...m.b]);
+ $("answers").textContent="";$("guess").value="";$("error").textContent="";
+ $("conclusion").textContent="At 60 ms the late delivery carries id "+m.reply.id+". Predict which callers take it. A and B in the last column identify the source of the accepted answer. Witness times use the camera clock.";
+ $("packet").textContent=JSON.stringify({request:m.request,reply:m.reply},null,2);
+}
+for(const id of ["change","tag","arrival"])$(id).onchange=reset;
+$("run").onclick=()=>{
+ const prediction=$("guess").value.trim();
+ if(!prediction){$("error").textContent="Keep a prediction first.";$("guess").focus();return}
+ const m=read();$("error").textContent="";$("answers").textContent="";
+ for(const line of m.decisions)addRow("answers",line);
+ $("conclusion").textContent=m.reason?
+ "The final caller discards A for B ("+m.reason+"). "+(m.arrival<=95?"B supplies its own witness at camera time "+m.own+" ms.":"B misses its deadline. Keep the failed attempt."):
+ "The late answer also fits B. Neither the printed id nor the arithmetic tells you which invocation produced it. Preserve the original dispatch and delivery history.";
+ journal.push({prediction,...m});
+ const item=document.createElement("li");item.textContent=prediction+" · B = "+m.b.join(", ")+". Returned id "+m.reply.id+". Final caller · "+m.decisions[2][2];$("log").append(item);$("guess").value="";
+};
+$("save").onclick=()=>{
+ if(!journal.length){$("error").textContent="No records yet.";return}
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(journal,null,2)],{type:"application/json"}));
+ a.href=url;a.download="late-reply.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+reset();
+</script></html>
