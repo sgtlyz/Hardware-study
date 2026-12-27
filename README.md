@@ -6,13 +6,23 @@ A hinge is clamped at 90°. Someone plugs in a recorder. The screen now says 72�
 
 This is the first of a series of decisions about a wearable robot. You will follow a measurement from a workbench into a motion record, then design a support, model its behavior and decide how much authority to give a controller. You will also commission work from an AI assistant and check it with evidence you kept out of its instructions.
 
-**Start with [00 · The Nature of Engineering](Chapter00/Introduction.pdf)**, then open [01 · Measurement and Reality](Chapter01/README.md). The introduction takes about 25 minutes. The first studio can be completed on paper or with the included offline exercises. The examples use synthetic data. Claims about real performance require separate bench evidence.
+**Start with [00 · The Nature of Engineering](Chapter00/README.md).** On slide 2 ask an assistant for competing explanations. Keep a second angle private. Every chapter opens with a specific commission, an independent check and a record to save. The [first exchange](Workshop/README.md) takes about 15 minutes and needs no equipment.
 
-**Starting next term?** Nothing to buy or install in advance. Keep the folders together and start with the introduction. When you reach Chapter 08, save the sketch and the unedited release log with your rig. Chapter 09 also has a fresh paper case if you come back to the project after a break.
+## The motion bench
+
+The recommended build runs alongside all six studios. Open the [workshop lecture](Workshop/Studio.pdf), [bench guide](Workshop/Guide.pdf) and [cost and equipment check](Workshop/Parts.md) before committing to hardware.
+
+| When | What you make | What can go wrong |
+|---|---|---|
+| 01–13 | Loaded divider, hand-tilted sensor cradle, a fit coupon and a calibrated angle recorder | Replacing a cable changes the zero more than filtering helps. |
+| 14–19 | A separate guarded gearmotor with encoder, local controls and a speed loop | An apparently excellent fit uses the wrong shaft for its units. |
+| 20–27 | A two-speed demonstration driven by reviewed recordings, a replaceable signal harness and an offline review tool | A new installation makes a perfectly good speed reading the wrong cue. |
+
+[Six workshop reviews](Workshop/Reviews.md) add physical evidence to the original studios. The [AI procedure](Workshop/motion-review/SKILL.md) works in ordinary chat. Keep devices under local human control. The paper route and supplied replays remain available without buying equipment. Label unbuilt work clearly. The powered rig never attaches to the arm or a person.
 
 ## Course map
 
-**All 27 chapters and six studio reviews are available.** Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+**All 27 chapters and six studio reviews are available.** Budget roughly 150–220 hours for the core plus 40–60 for the workshop (190–280 total, excluding procurement and facility waits). You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 

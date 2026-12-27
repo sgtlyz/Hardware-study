@@ -209,3 +209,7 @@ Follow one decision through three records. The builder can supply a better instr
 - **Slides 29–36.** The [MIT 2.72 manual lathe project](https://ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/pages/projects/) assigns subsystems and budgets and brings them together in one machine. Borrow its separation of responsibilities. In a solo project, hand your [installation instructions](Chapter27/Handoff.md) to a second reader or try them again after a break. Keep a missing instruction as evidence for a revision.
 
 [Studio VI defense](Chapter27/StudioReview.md) · [Course index](README.md)
+
+## Motion bench · a measurement that can survive another operator
+
+Read [MIT 2.017J, Lab 4, Motor Control](https://ocw.mit.edu/courses/2-017j-design-of-electromechanical-robotic-systems-fall-2009/6a08e813874b2ea03bf9e4f4e12647b5_MIT2_017JF09_lab4.pdf) before Chapter 17. Follow the separation of encoder measurement and motor control. Redraw the counting convention for this gearbox. Use the [board-specific references](Workshop/Parts.md) for our electrical connections. The [workshop lecture](Workshop/Studio.pdf) derives the sample interval, speed estimate and limited controller from the new rig.

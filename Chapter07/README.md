@@ -1,5 +1,11 @@
 # 07 · Materials and Physical Constraints
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Ask for a cradle and plug clearance from measured dimensions. Model it in SOLIDWORKS. Cut or print a coupon, try the plug and revise a dimension.
+
+Keep 07-fit with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 2](../Workshop/Reviews.md#review-2) lists what to carry forward.
+
 The arm clears the post at both ends of its travel. In the middle, it jams. Your first assembly for **Project 01 · Passive Arm Support** starts with that mistake. Keep the failed version long enough to explain why a quick review would have missed it.
 
 Open [the 31-slide lecture](Materials.pdf) and [the illustrated SOLIDWORKS workshop](SolidWorks.pdf) side by side. Set aside about five to seven hours over two or three sittings if this is your first assembly. You will finish with an editable link, a three-part fit study, a drawing and a decision about what to try next.

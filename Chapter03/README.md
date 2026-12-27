@@ -1,5 +1,11 @@
 # 03 · Signals, Noise and Information
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Commission a causal smoother for a slow sweep. Film a short reversal and time how late it appears in the estimate.
+
+Keep 03-turn with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 1](../Workshop/Reviews.md#review-1) lists what to carry forward.
+
 A motion log records four positive speeds and then one negative speed. The person preparing a demonstration would like to smooth the trace. The colleague investigating a possible snag wants the exact moment the sign changed.
 
 Start with [Signals.pdf](Signals.pdf). The first nine slides use averages and the uncertainty ideas from Chapter 2. Slides 10–13 introduce a rotating vector. Its horizontal coordinate is a cosine. If complex numbers are new, draw the five arrows on slide 11 first.

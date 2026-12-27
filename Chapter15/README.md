@@ -1,5 +1,11 @@
 # 15 · Computation in the Physical World
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request a timing budget. Compile the disabled sketch and test a late tick on the host. Reserve the scope check for commissioning.
+
+Keep 15-deadline with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+
 The laptop goes quiet eight milliseconds into Mara’s rehearsal. A green number stays on the screen. Beside the arm, she presses Pause. The number stays green.
 
 In [Chapter 14](../Chapter14/README.md) we wrote down exactly when to take that number away. Now we have to put the rule on a machine that will still be running when the time comes.

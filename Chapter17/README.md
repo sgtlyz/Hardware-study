@@ -1,5 +1,11 @@
 # 17 · Feedback and Control
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request P gains from a synthetic step. Work through three intervals by hand. Change plant gain in a replay copy and repeat.
+
+Keep 17-gain with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+
 At 320 ms Mara's mark is inside the limit. At 340 ms it is back inside. Between those readings the hinge has time to travel almost another milliradian. The inspection sheet has no box for that part of the motion.
 
 Open [Feedback.pdf](Feedback.pdf) and [Lab.pdf](Lab.pdf). Keep a pencil handy. This is a 400 ms experiment with a simulated hinge. The printed records are enough to complete it. You can also run it on a laptop, offline, without buying or installing anything.

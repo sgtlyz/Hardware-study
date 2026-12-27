@@ -1,5 +1,11 @@
 # 14 · Abstraction and Decomposition
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Ask for a net table by board ID. With power absent trace encoder ground and motor leads separately. Check the connector view.
+
+Keep 14-continuity with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+
 There is a pale ring in the cardboard where the old washer sat. Mara has already put the pin back. On the laptop, a calculation started before the change has just finished.
 
 The number is right for the arm she took apart.

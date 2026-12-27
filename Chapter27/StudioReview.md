@@ -1,5 +1,7 @@
 # Studio VI review · The last five minutes
 
+For the [motion bench](../Workshop/Reviews.md#review-6), substitute the harness drawing, pose log and speed trace for the loose-lead card. Let the reviewer choose the unpowered remount. Only the designated operator may commission a run. Score the same ten rows below.
+
 Give the reviewer the short [reproduction card](Handoff.md) before the presentation. Let them set up the prototype from the instructions. Count the first intervention. Keep the setup outside the five minutes.
 
 | Time | Designer | Reviewer |

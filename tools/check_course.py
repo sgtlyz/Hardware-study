@@ -55,6 +55,7 @@ def check_files():
                 if cell["cell_type"] == "code":
                     compile("".join(cell["source"]), str(file), "exec")
     print(f"{len(illustrations)} distinct lecture image files.")
+    docs.extend((ROOT / "Workshop").rglob("*.md"))
     for doc in docs:
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
             if link.startswith(("https://", "http://", "#", "mailto:")):
@@ -2506,3 +2507,5 @@ if __name__ == "__main__":
     check_engineering_tools()
     check_workflows()
     check_capstone()
+    import runpy
+    runpy.run_path(str(ROOT / "Workshop" / "checks.py"))["check"]()

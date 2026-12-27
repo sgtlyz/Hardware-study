@@ -1,0 +1,174 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | WORKSHOP | The motion bench}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}WORKSHOP\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+
+\newcommand{\mr}{\,\mathrm{mrad}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}
+\topic{A record for the next shift}
+\slide{The cable came back on the wrong side}{
+\pair{A technician replaces the lead on a small angle fixture. The leaf rests against its stop. A speed cue that used to be slow now runs fast.
+\sepv
+Start with the parts you can touch. A cable turns a corner, a thin leaf bends and the sensor rotates relative to the stop.}{
+\fig{\draw[gray,very thick] (-.4,0)--(5.2,0);
+\draw[blue,line width=3pt] (0,.2)--(4.6,2.5);
+\draw[gray,dashed] (0,.2)--(4.6,3.1);
+\draw[blue,fill=white] (0,.2) circle(.14);
+\draw[fill=cyan,rotate around={26.56:(2,1.2)}] (2,1.2) rectangle (3,1.55);
+\draw[red,very thick] (2.65,1.9) .. controls (4.2,4.8) and (5,2) .. (4.8,.15);
+\node[red] at (3,3.7) {replacement lead};
+\draw[ink] (3.8,0)--(3.8,2.1);
+\node[below] at (3.8,0) {stop};\node[above] at (.6,1) {hinge};}}
+}{The symptom is a case for investigation. No measured result is implied. Write two explanations before requesting a repair.}
+
+\slide{The first correction costs one resistor}{
+\pair{A regulated $3.30$ V source drives two equal $10\,\mathrm{k}\Omega$ resistors. A third connects across the lower resistor. Use an ideal meter first.
+\eqn{V_0=1.65\ \mathrm V,\quad R_s=5\ \mathrm{k}\Omega}
+\eqn{V=1.65\,\frac{10}{5+10}=1.10\ \mathrm V}}{
+\fig{\draw[ink] (0,3.7)--(0,3.3) (0,2.4)--(0,1.4) (0,.5)--(0,0)--(3,0)--(3,.5) (0,1.9)--(3,1.9)--(3,1.4);
+\foreach \x/\y in {0/2.4,0/.5,3/.5}{\draw[blue] (\x-.21,\y) rectangle ++(.42,.9);}
+\node[left] at (-.3,2.85) {$R_u$};\node[left] at (-.3,.95) {$R_d$};
+\node[right,red] at (3.3,.95) {load};
+\node[above] at (0,3.7) {3.30 V};\fill (0,1.9) circle(2pt);
+\node[above] at (1.6,1.9) {midpoint};\node[below] at (1.5,0) {return};}}
+}{Use the meter input resistance in parallel with the external load. These values describe the lab divider, a different circuit from the opening hinge.}
+
+\topic{An angle worth using}
+\slide{Gravity gives us one reference}{
+\pair{Set the board flat with $+z$ up. Rotate about $y$ in the direction that makes $a_x$ positive. At rest,
+\eqn{a_x=g\sin\theta,\quad a_z=g\cos\theta.}
+The ratio removes a common scale factor. Unequal offsets and a crooked mount remain.}{
+\fig{\draw[gray,->] (0,0)--(4,0) node[right]{level};
+\draw[blue,->] (0,0)--(3.3,1.9) node[right]{$+x$};
+\draw[blue,->] (0,0)--(-1.5,2.6) node[above]{$+z$};
+\draw[ink,->,very thick] (0,0)--(0,3.1) node[above]{$g$};
+\draw[gray,dashed] (-1.34,2.33)--(0,3.1)--(1.34,.77);
+\draw[red,->] (1.5,0) arc(0:30:1.5);
+\node[red] at (2,.45) {$\theta$};}}
+}{A stationary accelerometer reports specific force. Board tilt and translational acceleration can produce similar readings during a sweep.}
+
+\slide{A precise answer can travel poorly}{
+\rowx{Fit once}{Subtract the median flat angle from each new median of $\operatorname{atan2}(a_x,a_z)$. Leave the calibration fixed when you change the cable.}
+\rowx{Test twice}{In one illustrative burst the readings span $0.4^\circ$. On remount the median shifts $3.1^\circ$. A tighter average hides the most expensive error.}
+\rowx{Try a repair}{Move the cable anchor onto the stationary base. Repeat the same two placements. Keep the first record even if the repair looks excellent.}
+}{For a moving leaf, integrate a signed gyro rate over the measured interval. Check the drift against a fresh pause before trusting that estimate.}
+
+\slide{Leave space for an undecided pose}{
+\fig{\foreach \a/\b/\t in {0/2/hold,2/4/slow,4/7/hold,7/9/fast,9/10/hold}{
+\draw[gray] (\a,0) rectangle (\b,.7);
+\node at ({(\a+\b)/2},.35) {\t};}
+\foreach \x in {0,2,4,7,9,10}{\node[below] at (\x,0) {\pgfmathparse{int(5*\x)}\pgfmathresult$^\circ$};}
+\draw[red,very thick,|-|] (3.4,1.15)--(4.2,1.15) node[right] {$19^\circ\pm2^\circ$};}
+A point estimate of $19^\circ$ suggests 20 rpm. The reference interval reaches $21^\circ$, where the slow cue no longer applies. Withhold motion.
+\sepv
+Our rule accepts $10$ to $20^\circ$ or $35$ to $45^\circ$, endpoints included. The whole independent interval must fit the same band as the estimate.
+}{These are deliberately chosen exercise bands. The software proposes a number. The reviewer checks the interval.}
+
+\topic{A moving shaft}
+\slide{A factor of four, then a factor of a hundred}{
+\fig{\foreach \x/\t in {0/00,1/01,2/11,3/10,4/00}{\node at (1.2*\x+.6,2.2){\t};}
+\draw[blue,thick] (0,1.1)--(2.4,1.1)--(2.4,1.75)--(4.8,1.75)--(4.8,1.1)--(6,1.1);
+\draw[red,thick] (0,0)--(1.2,0)--(1.2,.65)--(3.6,.65)--(3.6,0)--(6,0);
+\node[left] at (0,1.45){A};\node[left] at (0,.3){B};
+\node[right,align=left] at (6.6,1.15){One rising A edge\\Four state changes\\A two-bit jump loses order};}
+Counting every change on both channels yields 12 counts per motor turn. With this gearbox, the average output count is
+\eqn{C=12(100.37)\simeq1204.44\quad\text{counts per output turn}.}
+}{The printed ratio is rounded. Film the actual output. Counting rising A edges alone would give only about 301 counts per output turn.}
+
+\slide{Choose a window before choosing a gain}{
+\pair{In $40$ ms the counter advances by 16. The speed estimate is an average over that interval.
+\eqn{\hat v=\frac{60\Delta n}{C\Delta t}\simeq19.93\ \mathrm{rpm}}
+An extra count changes this by about $1.25$ rpm.}{
+\tab{rr}{Window & rpm per count\\\midrule
+10 ms & 4.98\\
+40 ms & 1.25\\
+100 ms & 0.50\\}
+A longer window improves resolution and postpones detection of a change.}
+}{Compute with elapsed time. If an interval takes 44 ms and the calculation assumes 40 ms, the reported speed is 10 percent too high.}
+
+\slide{Prove a way out before a way in}{
+\fig{\node[draw,minimum width=2.4cm] (vm) at (0,1.9) {VM supply};
+\node[draw] (sw) at (3.3,1.9) {master};
+\node[draw,minimum height=1.3cm] (br) at (7,1.2) {driver};
+\node[draw] (m) at (10.4,1.2) {shaft};
+\node[draw] (cpu) at (0,.1) {GPIO 32};\node[draw] (hold) at (3.3,.1) {hold contact};
+\draw[->,red] (vm)--(sw);\draw[->,red] (sw)-|(br);
+\draw[->,blue] (cpu)--(hold);\draw[->,blue] (hold)-|(br) node[pos=.26,below]{SLP};
+\draw[->] (br)--(m);}
+Opening the master removes the supply path. Releasing the spring contact pulls sleep low even if firmware stops responding. Neither action forces a rotating shaft to stand still instantly.
+}{Measure enable release at the pin and coast in the film. Neither trace alone answers both questions. This is a functional diagram.}
+
+\topic{Feedback}
+\slide{Start with a fixed command}{
+\rowx{Two points}{Suppose commands 80 and 100 give 24 and 32 rpm in repeated trials. The local slope is $0.4$ rpm per command count. These numbers are illustrative.}
+\rowx{Interpolation}{A target of 30 rpm suggests $80+(30-24)/0.4=95$. Use the same arithmetic on measured points bracketing a permitted target.}
+\rowx{Limits}{A stalled start, a flat slope or a target outside the observed range breaks this argument. Keep those results in the table.}
+}{The workshop commands only 20 or 35 rpm in full trials. Entering a target in fixed mode records a comparison value and leaves duty fixed.}
+
+\slide{Make the integrator answer for its memory}{
+\eqn{e_k=r-\hat v_k,\qquad I^*=I_k+K_i e_k\Delta t,\qquad u^*=b+K_p e_k+I^*}
+For $b=130$, $K_p=1$, $I_k=5$ and $e_k=8$, the proportional term and existing memory already request 143. The command ceiling is 140.
+\sepv
+Freeze the integral when a new increment would push farther beyond a bound. Permit an increment that helps the command return. Clear memory at shutdown.
+}{Command counts run from 0 to 140 on an 8-bit scale. The ceiling limits duty. It cannot measure shaft torque or winding current.}
+
+\slide{A run can end well and start badly}{
+\pair{The supplied synthetic run targets 35 rpm. The first interval misses by about 25 rpm. The final-window mean absolute error is about 1.58 rpm.
+\sepv
+Which result matters depends on when the technician must read the cue.}{
+\fig{\draw[->] (0,0)--(5.9,0) node[below]{s};
+\draw[->] (0,0)--(0,3.8) node[above]{rpm};
+\draw[gray,dashed] (0,2.8)--(5.4,2.8);
+\node[left] at (0,2.8){35};
+\draw[blue,thick] plot coordinates {(0.108,0.797) (0.216,1.793) (0.324,2.192) (0.432,2.491) (0.540,2.790) (0.648,2.790) (0.756,2.889) (0.864,2.889) (0.972,2.989) (1.080,2.989) (1.188,2.889) (1.296,2.989) (1.404,2.989) (1.512,2.889) (1.620,2.989) (1.728,2.889) (1.836,2.889) (1.944,2.989) (2.052,2.889) (2.160,2.889) (2.268,2.790) (2.376,2.590) (2.484,2.690) (2.592,2.491) (2.700,2.590) (2.808,2.491) (2.916,2.590) (3.024,2.590) (3.132,2.491) (3.240,2.590) (3.348,2.590) (3.456,2.590) (3.564,2.590) (3.672,2.590) (3.780,2.590) (3.888,2.590) (3.996,2.690) (4.104,2.590) (4.212,2.590) (4.320,2.690) (4.428,2.690) (4.536,2.590) (4.644,2.690) (4.752,2.690) (4.860,2.690) (4.968,2.690) (5.076,2.590) (5.184,2.690) (5.292,2.790) (5.400,2.690)};
+\draw[red,|-|] (4.05,.35)--(5.4,.35);
+\node[below] at (4.05,0){1.5};\node[below] at (5.4,0){2.0};}}
+}{Synthetic plant, 50 intervals. The gain drops after 0.8 s. The plot uses the exported integer counter deltas.}
+
+\topic{Handing it over}
+\slide{The second installation decides the claim}{
+\rowx{Reviewer}{Pick a hidden stop and route the cable. Record the protractor interval before seeing the program's proposed speed.}
+\rowx{Operator}{Hold on disagreement. For an accepted pose, prepare the reviewed target with power isolated. Run only under the original bench conditions.}
+\rowx{Builder}{Give the reviewer the raw files, units, connector map and one revision. Explain how a strong speed result can accompany a useless cue.}
+}{Return to the original cable change. State one observation that would persuade you to keep a printed scale instead.}
+\end{document}

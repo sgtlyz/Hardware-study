@@ -1,5 +1,11 @@
 # 19 · Human–Machine Agency
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request PI gains from fixed-duty runs alone. Freeze gains and compare fixed, P and PI in mixed order at a withheld speed. Test early release separately.
+
+Keep 19-tracking with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+
 Mara presses pause while lowering a mug. The word *Paused* appears. Twenty milliseconds later the support starts lifting harder. The builder points to a graph. The mug stayed closer to its mark than in any of the other trials.
 
 Here you get the graph, the button history and the record of each decision at the drive. Keep the three beside each other. By the end you should be able to specify who can resume assistance, prove a small claim about that permission and tell Mara what the machine is still doing while the screen says *Paused*.

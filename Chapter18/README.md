@@ -1,5 +1,11 @@
 # 18 · Actuation and Physical Interaction
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Ask for two interpretations of 12 counts per turn. Follow the guide through pulse and fixed duty. Count shaft turns independently.
+
+Keep 18-turns with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+
 A drive passes the first demonstration. Then someone unplugs it and the arm makes exactly the same movement. The test fixture has been doing whatever work the drive left undone.
 
 Mara is lowering the weight of a mug onto a shelf. She wants the assistance to fade as the shelf takes the load. On this week's virtual bench we can measure how much help the drive actually supplies and how hard the fixture has to push back. A geared motor and a pneumatic cylinder each get a turn.

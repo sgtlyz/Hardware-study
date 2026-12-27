@@ -1,5 +1,11 @@
 # 25 · Designing AI Engineering Tools
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request a speed summary from one pasted log. Recompute a 40 ms speed and final-window error by hand. Change a timestamp in a copy.
+
+Keep 25-audit with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 6](../Workshop/Reviews.md#review-6) lists what to carry forward.
+
 The assistant has found a frame where the cup was certainly too low. The arithmetic checks out. If the technician spends her only retrieval on that frame, she loses the view she asked for.
 
 Build a tool that can assess one row. Then stand on the other side of the call and try to discredit its evidence. By the end you should be able to explain why some replies deserve rejection even with a correct label, and why a different reply from the reference program might deserve full credit.

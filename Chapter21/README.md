@@ -1,5 +1,11 @@
 # 21 · Robustness and Reliability
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Ask for a repeatability claim from three runs. Repeat after a fresh installation and keep failures in the denominator.
+
+Keep 21-repeat with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 5](../Workshop/Reviews.md#review-5) lists what to carry forward.
+
 The repair holds. Mara presses pause and no new command reaches the drive. Her mug is still a few centimetres from the shelf.
 
 One engineer wants the support to fade faster. A second points out that the mug has to go somewhere in the meantime. They agree to watch the next tenth of a second together. One will read the torque at the end. The other will measure how far the hinge has moved.

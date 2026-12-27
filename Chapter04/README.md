@@ -1,5 +1,11 @@
 # 04 · Sampling and Reconstruction
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request downsampling with timestamps. Shift the start by one sample and check for a lost reversal.
+
+Keep 04-phase with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 1](../Workshop/Reviews.md#review-1) lists what to carry forward.
+
 A strobe flashed 25 times a second as a ball bounced. The photograph records positions. Any curve through them is partly our own work.
 
 Open [Sampling.pdf](Sampling.pdf). This chapter follows a small hinge oscillation from a clocked voltage reading to a reconstructed motion. The two candidate frequencies are 8 Hz and 42 Hz. All three runs are synthetic.

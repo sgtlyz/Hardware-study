@@ -1,5 +1,7 @@
 # Studio V review · The second signature
 
+**[Motion bench · review 5](../Workshop/Reviews.md#review-5)** adds a failure record, independent stop test and withheld installation. A replay can support the analysis. Reserve physical claims for observations you made.
+
 The shop has a corrected logger and two reports. The chair asks you to sign a sentence for the next team.
 
 > The pause worked, so we can book the next session.

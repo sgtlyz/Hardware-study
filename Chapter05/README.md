@@ -1,5 +1,11 @@
 # 05 · Needs and Specifications
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Ask for two uses of a speed cue. Weigh a wrong fast cue against a missed cue and pick a pose that should yield no command.
+
+Keep 05-cue with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 2](../Workshop/Reviews.md#review-2) lists what to carry forward.
+
 Mara reaches for a mug. She lets go of the switch halfway there. The prototype finishes the reach and the team counts a success.
 
 Start with **[the 31-slide lecture](Needs.pdf)** and keep [the lab](Lab.pdf) beside it. This chapter opens Studio II. Chapter 4 taught us how much motion a record could establish. Here an accurate record still leaves room for disagreement about what the machine should do.
