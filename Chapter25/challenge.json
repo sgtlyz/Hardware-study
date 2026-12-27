@@ -1,0 +1,10 @@
+[
+  {"request":{"id":"T1","args":{"row":["Dock","A","um","911","?","925","925","890"],"version":"v2"}},"reply":{"id":"T1","result":{"case":"Dock","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[915,1200],"status":"OVER","witness_ms":0,"lower_um":901}}},
+  {"request":{"id":"T2","args":{"row":["Dock","A","um","910","?","925","925","890"],"version":"v2"}},"reply":{"id":"T2","result":{"case":"Dock","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[915,1200],"status":"OVER","witness_ms":0,"lower_um":901}}},
+  {"request":{"id":"T3","args":{"row":["Dock","A","um","910","?","925","925","890"],"version":"v2"}},"reply":{"id":"T3","result":{"case":"Dock","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[915,1200],"status":"OVER","witness_ms":75,"lower_um":915}}},
+  {"request":{"id":"T4","args":{"row":["Dock","A","um","910","?","925","925","890"],"version":"v2"}},"reply":{"id":"T4","result":{"case":"Dock","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[915,1200],"status":"OVER","witness_ms":50,"lower_um":915}}},
+  {"request":{"id":"T5","args":{"row":["Dock","A","um","910","?","925","925","890"],"version":"v2"}},"reply":null},
+  {"request":{"id":"T6","args":{"row":["Dock","A","um","910","?","925","925","890"],"version":"v2"}},"reply":{"id":"T5","result":{"case":"Dock","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[915,1200],"status":"OVER","witness_ms":50,"lower_um":915}}},
+  {"request":{"id":"T7","args":{"row":["Dock","A","um","910","?","890","890","890"],"version":"v2"}},"reply":{"id":"T7","result":{"case":"Dock","setup":"A","version":"v2","slots_ms":[0,25,50,75,100],"peak_um":[900,1200],"status":"OPEN","lead_ms":50}}},
+  {"request":{"id":"T8","args":{"row":["Dock","A","um","910","?","925","925","890"],"version":"v3"}},"reply":{"id":"T8","result":{"case":"Dock","status":"REJECT","reason":"version"}}}
+]

@@ -2457,6 +2457,11 @@ def check_intent():
         require(out["witness_ms"] == 0 and path.read_text() == header+row, "Fresh file or time zero")
     print(f"Chapter 24 verified {len(grid)**5} rows, {count} erasures, both briefs, archive and CLI.")
 
+def check_engineering_tools():
+    import runpy
+
+    runpy.run_path(str(ROOT / "Chapter25" / "checks.py"))["check"]()
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -2486,3 +2491,4 @@ if __name__ == "__main__":
     check_verification()
     check_responsibility()
     check_intent()
+    check_engineering_tools()

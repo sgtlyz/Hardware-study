@@ -1,0 +1,353 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 25 | Designing AI Engineering Tools}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}25\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+
+\newcommand{\mr}{\,\mathrm{mrad}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\stripdata}[1]{\tab{lrrrrr}{Time (ms)&0&25&50&75&100\\\midrule #1}}
+\begin{document}
+\begin{frame}[plain]
+{\color{blue}\small HARDWARE SYSTEMS \quad / \quad 25}\par\vspace{4mm}
+\widepair{{\fontsize{22}{25}\selectfont\bfseries Designing AI\\Engineering Tools\par}
+\vspace{4mm}Studio VI \qquad / \qquad One call\par\vspace{4mm}
+The technician has one clip left in her allowance. Her assistant has found a reading that proves the cup went too low.\sepv
+The frame on the ticket will cost her the view she wanted.}
+{\photo{exam.png}\par{\footnotesize\color{gray}Recorder examination, NTSB\\Public domain in the US\par}}
+\end{frame}
+
+\topic{The ticket on the desk}
+\slide{A convincing reply}{
+\stripdata{Oak ($\mu$m)&828&911&?&952&882\\}
+\hl{Ticket P1}\quad Alignment, v2. Peak between 942 and $1200\um$. OVER. Retrieve the pair ending at 75 ms. The reading there proves at least $942\um$ of drop.
+\sepv
+Each surviving reading is accurate to within $10\um$. The lost slot could contain anything from 0 to $1200\um$. The allowance includes $900\um$.
+}{The retrieval request is the assistant's wording. The tool can supply evidence only. Use lab page 1. All shop records and dialogue are fictional.}
+
+\slide{The price of the wrong frame}{
+The technician gets the cited frame and its immediate predecessor. She needs the approach to the earliest excess that a single reading proves.
+\fig{
+\foreach \x/\t/\v in {0/0/828,2.4/25/911,4.8/50/?,7.2/75/952,9.6/100/882}{
+\draw[faint,fill=blue!4] (\x,.2) rectangle ++(1.7,1.0);
+\node at (\x+.85,.7){\large\v};\node[above] at (\x+.85,1.28){\t\ ms};}
+\draw[blue] (0,.05)--(0,-.2)--(4.1,-.2)--(4.1,.05);
+\draw[red] (4.8,.05)--(4.8,-.2)--(8.9,-.2)--(8.9,.05);
+\node[blue] at (2.05,-.55){pair ending at 25};
+\node[red] at (6.85,-.55){pair ending at 75};
+}
+Version 1 accepts any frame that proves an excess. Version 2 asks for the earliest such frame. Mark the lines you could sign under each version.
+}{Predict before slide 4. A missing number in the export leaves the availability of the original picture unknown. A request is outside the tool's authority.}
+
+\slide{Right number, wrong citation}{
+\rowx{Local fact}{At 75 ms the lower bound is $952-10=942$. The assistant can defend this arithmetic.}
+\rowx{Earlier fact}{At 25 ms the lower bound is $911-10=901$. The earliest provable excess is already on the page.}
+\rowx{Consequence}{Under v1 both citations qualify. Under v2, citing 75 loses the pair that includes 0 ms.}
+The same label and the same peak survive the correction. A test of the label alone would pass both replies.
+}{Keep the ticket. Record which field you dispute. A witness time says when the recording proves an excess, even if the actual crossing was earlier.}
+
+\topic{Drawing the boundary}
+\slide{An operation small enough to inspect}{
+\fig{
+\foreach \x/\txt in {0/technician,4.3/caller,8.6/tool}{
+\draw[blue,rounded corners=2pt] (\x,0) rectangle ++(2.5,1.1);
+\node at (\x+1.25,.55){\txt};}
+\draw[->] (2.55,.8)--(4.25,.8) node[midway,above]{row};
+\draw[->] (6.85,.8)--(8.55,.8) node[midway,above]{arguments};
+\draw[<-] (2.55,.25)--(4.25,.25) node[midway,below]{review};
+\draw[<-] (6.85,.25)--(8.55,.25) node[midway,below]{result};
+}
+The technician selects the export. The caller checks the proposed arguments, assigns an identifier and checks the reply. The tool assesses one supplied row.
+\sepv
+The assistant can propose a call or explain a finding. The technician still controls the archive. Mara's decision about another session remains hers.
+}{Write the name of the person or program that owns each arrow. In this exercise the caller is a local Python program. No account or model is required.}
+
+\slide{What the argument lets you do}{
+\rowx{Five numbers}{A copy of a row is sufficient for this calculation. Record identity, setup, units and the rule travel with it.}
+\rowx{A file name}{Now somebody has to locate a file, choose a revision and decide which rows to expose. Two calls may see different bytes.}
+\rowx{A device handle}{Now a request can depend on the live state of a device. That requires a new argument about authority and side effects.}
+The archive already has the row. What benefit would justify either expansion?
+}{A path is data. Authority to open it comes from the host. Our function takes no path and makes no archive request.}
+
+\slide{Read the light on the bridge}{
+\widepair{Find the indicator marked \emph{Wrt Block}. Sketch the path through this device. Now add a second route to the storage medium.\sepv
+Even if this path blocks every write, the second route is a separate question.\sepv
+A tool description has the same limit. Read the implementation and inspect the access its host actually has.}
+{\photo{bridge.jpg}}
+}{Tableau forensic bridge, Tony Webster, CC BY-SA 2.0. The photograph shows the indicator. It cannot establish the behavior of either path.}
+
+\slide{The smallest useful call}{
+\hl{Function}\quad \texttt{assess\_alignment(row, version)}
+\sepv
+\texttt{row = ["Oak","A","um","828","911","?","952","882"]}\\[1.6mm]
+\texttt{version = "v2"}
+\sepv
+The eight strings preserve the export exactly. The first three identify the case, the task and the unit. The next five positions correspond to 0, 25, 50, 75 and 100 ms.
+\sepv
+Leave out the version and the caller stops. Send the explicit string \texttt{"v3"} and the tool has enough information to refuse that version.
+}{In the chapter folder, request.json carries these arguments inside a call envelope. The older practice runner's default would silently settle a choice that belongs to the client.}
+
+\topic{Four different ways to come back}
+\slide{A result has a shape}{
+A result for Oak might read as follows. The braces and field names are part of the interface.
+\sepv
+{\small\ttfamily
+\{ "case":"Oak", "setup":"A", "version":"v2",\\
+\quad "slots\_ms":[0,25,50,75,100], "peak\_um":[942,1200],\\
+\quad "status":"OVER", "witness\_ms":75, "lower\_um":942 \}\par}
+\sepv
+The witness is a scheduled time. The local bound is an integer. All the expected keys are present. We have just described the bad reply from page 1.
+}{The descriptor contains separate schemas for the function arguments and the result. The outer id belongs to the caller. Examine descriptor.json alongside this slide.}
+
+\slide{Choose fields by the claim}{
+\tab{lll}{Status&Required support&Field to leave out\\\midrule
+WITHIN&Peak interval&Witness\\
+OVER&Interval, witness and local bound&Lead\\
+OPEN&Interval and a possible slot&Witness\\
+REJECT&Usable case name or null, reason&All measurements\\}
+Each of the first three results includes case, A, version and the five times. A lead identifies a slot that could be over. A witness proves an excess.
+\sepv
+If a tool says OPEN and attaches a witness, ask which of its claims it wants you to believe.
+}{The descriptor's oneOf requires exactly one matching branch. A closed key set rules out a surprise instruction such as an extra retrieval command.}
+
+\slide{Silence says nothing about the cup}{
+\rowx{WITHIN or OVER}{A completed analysis has settled the sampled question. Inspect the evidence before recording the finding.}
+\rowx{OPEN}{A completed analysis still admits two histories. A better observation might distinguish them.}
+\rowx{REJECT}{The tool has explained why the supplied request falls outside its remit. Reconsider the task, units or version.}
+\rowx{No delivery}{There is no result to interpret. Retain the failed attempt. Even an entirely decisive row can lose its reply.}
+}{On lab page 2, write the next action for each. The caller also distinguishes a malformed request before dispatch from a damaged or unconvincing delivery.}
+
+\slide{A plausible repair that fabricates evidence}{
+Bay has readings $(820,845,?,865,880)$. The last successful reply was OPEN. The next attempt times out. The assistant offers to reuse the previous label.
+\sepv
+\pair{\hl{If it writes OPEN}\sepv
+The log now claims a second analysis ran to completion. An operator may spend the next hour trying to recover a frame.}
+{\hl{If it writes FAILED}\sepv
+The missing delivery remains visible. Someone can inspect the call path before deciding whether to try again.}
+\sepv
+A cached analysis can be useful when its origin and scope are explicit. Count it as the old analysis.
+}{A deadline belongs to an attempt. Elapsed time supplies no new position measurement.}
+
+\topic{Checking an answer independently}
+\slide{A second route to the peak}{
+The producer builds an interval per slot, then takes maxima. A reviewer can start with $m$, the greatest surviving reading. Set $m=0$ when all five are missing.
+\eqn{L=\max(0,m-10),\qquad
+U=\begin{cases}1200&\text{any gap},\\\min(1200,m+10)&\text{otherwise.}\end{cases}}
+Why does the shortcut work? Both clipping functions preserve order. A missing slot contributes 0 at the low end and 1200 at the high end.
+}{This derivation uses a common error bound and independent choices of positions. Give one change to the camera model that would break the shortcut.}
+
+\slide{Reduce the label to two cut points}{
+The raw numbers are integers. The first lower bound strictly above 900 comes from 911. The largest upper bound that fits comes from 890.
+\eqn{m\geq911\ \Rightarrow\ \text{OVER}\qquad
+m\leq890\ \land\ \text{no gap}\ \Rightarrow\ \text{WITHIN}}
+All remaining legal rows are OPEN. The order of checks matters. A gap cannot cancel a decisive reading elsewhere.
+\sepv
+Use 890, 891, 910 and 911 as four separate tests. State which of them an equality error could misclassify.
+}{This is a second implementation of the same contract. It can catch a coding mistake. It cannot detect a mistaken 900 in the contract itself.}
+
+\slide{A witness must survive two tests}{
+Let $j$ index the cited frame. First establish that it exists, has a reading and carries the claimed lower bound.
+\eqn{y_j\geq911,\qquad \text{reported lower}=y_j-10}
+Version 2 adds a condition on the entire prefix.
+\eqn{\forall\,i<j:\quad y_i\text{ is missing}\quad\text{or}\quad y_i\leq910.}
+A lost reading in that prefix leaves the physical history open. It cannot serve as evidence that an earlier sample was over.
+}{The prefix excludes the chosen frame. At 0 ms there is no earlier slot to check. Try lab question 8 and starter.py before turning the page.}
+
+\slide{Five lines in the reviewer's notebook}{
+{\ttfamily\small
+i = TIMES.index(when)\\
+for value in values[:i]:\\
+\quad if value is not None and value >= 911:\\
+\qquad return True\\
+return False\par}
+\sepv
+Here True means \hl{an earlier provable witness exists}. For a v2 claim this is grounds to discard the citation. Apply this to Oak, first at 75 ms and then at 25.
+\sepv
+If the earlier reading is 910, the real value might still be 920. Explain why the loop correctly ignores it.
+}{The function assumes a well-formed row and a separately checked local bound. See review.py for the checks that make this small loop meaningful.}
+
+\slide{The reference result is too strict a judge}{
+Suppose the reference code always scans left to right. A second builder always picks the strongest witness allowed by the brief.
+\stripdata{Oak&828&911&?&952&882\\}
+Under v1 the reference says 25 and the second builder says 75. Exact equality would reject a good implementation. Under v2 the same discrepancy matters.
+\sepv
+Test membership in the permitted set. Use equality only for fields whose values the contract fixes.
+}{This also applies to OPEN. If two slots could independently exceed the line, either may be a valid lead.}
+
+\slide{The shape check has a job of its own}{
+\rowx{A string}{\texttt{"25"} may read naturally on screen. A program expecting an integer might sort it as text. Reject the type change.}
+\rowx{A Boolean}{In Python, \texttt{False == 0} is true. A set membership test alone could turn a Boolean into the first scheduled time. Check the type first.}
+\rowx{Two keys}{A parser may collapse repeated names. Reject duplicates while decoding, before a dictionary has hidden the disagreement.}
+}{The local Python checks require integer tokens. The JSON Schema integer type also accepts a number like 25.0 with no fractional part. Document this additional local convention.}
+
+\topic{Which attempt supplied this evidence?}
+\slide{A name that stays, a number that changes}{
+\rowx{Case}{Oak identifies a recording. A corrected export can retain that name. Compare the supplied values on every call.}
+\rowx{Version}{v2 identifies the rule for interpreting those values. It can be used for thousands of recordings.}
+\rowx{Attempt}{P3 identifies one dispatch in this exercise. A retry gets a fresh identifier. Keep the original request beside it.}
+The local wrapper encloses the arguments in \texttt{id} and \texttt{args}. The returning envelope contains \texttt{id} and \texttt{result}. The function sees only the arguments.
+}{The caller owns uniqueness. The small single-call example has no durable registry. A matching id alone cannot prove where a result came from.}
+
+\slide{The late answer}{
+\fig{
+\draw[->,gray] (.1,2.95)--(11.8,2.95) node[right]{time};
+\foreach \x/\lab in {1/send A,4/expire A,6/send B,8.6/reply A,11/reply B}{
+\draw[gray] (\x,2.85)--(\x,3.05);\node[above] at (\x,3.12){\lab};}
+\draw[blue,->] (1,2.3)--(4,2.3);\draw[red,dashed,->] (4,2.3)--(8.6,2.3);
+\node[below,red] at (6.3,2.3){late for A};
+\draw[blue,->] (6,1.12)--(11,1.12) node[midway,below]{B awaits its own delivery};
+\draw[red,dotted] (8.6,2.85)--(8.6,1.18);
+}
+At the fourth mark, a reply is on the desk and B is waiting. If the desk always takes the next arrival, it can attach A's answer to B.
+\sepv
+Give A a failed-at-deadline entry. Preserve its late arrival separately. Leave B unresolved until its own delivery or deadline.
+}{This is a replay of a possible asynchronous client. The supplied live runner waits for one child process at a time. It does not implement an asynchronous queue.}
+
+\slide{A signal from an earlier phase}{
+\widepair{During ground tests of Mars Polar Lander, deploying a landing leg could produce a transient touchdown indication.\sepv
+A pulse can be real while its interpretation is wrong. Mark two events that might produce the same indication. Which part of the flight would distinguish them?}
+{\photo{lander.jpg}}
+}{NASA, KSC-98PC-1610, 1998. The photograph shows preparation before encapsulation. It does not show the electrical transient. Source for the test evidence is the JPL review board report.}
+
+\slide{What the board could infer}{
+In the board's most probable scenario, software retained a spurious indication from deployment. When touchdown logic became active at about 40 m, the stored indication could have ended thrust early.
+\sepv
+\hl{Observed on the ground}\quad Deployment could generate a sufficiently long signal.\sepv
+\hl{Reconstructed for the flight}\quad A retained indication led to an early shutdown. The board ranked this explanation. The test did not observe the lost vehicle's final sequence.
+}{JPL, Report on the Loss of the Mars Polar Lander and Deep Space 2 Missions, terminal descent assessment, PDF page 37. Keep the two kinds of evidence separate.}
+
+\slide{A test with a past}{
+\pair{\hl{Run A}\sepv
+Start with an empty flag. Enable the decision. Supply no current event. The decision stays quiet.}
+{\hl{Run B}\sepv
+Supply a pulse while the decision is disabled. Remove it. Enable the decision with the same current input as A.}
+\sepv
+A test starting at enable time cannot distinguish the two histories. Explain what the result of B would tell you about retained state.
+\sepv
+Back at the archive, use a delayed old reply in place of the earlier pulse.
+}{This two-run experiment is a classroom model. Identity checks help with delayed replies. An id check alone would not solve a physical sensor problem.}
+
+\topic{Build the caller}
+\slide{Put each failure on the correct side}{
+\rowx{INVALID}{The caller stops before dispatch. A required field is missing or has the wrong type.}
+\rowx{FAILED}{Keep the attempt id and cause of a timeout or process failure.}
+\rowx{DISCARD}{The envelope, id, shape or evidence fails a check. Keep the disputed reply.}
+\rowx{DECLINED}{The refusal gives the correct reason for declining the row or version.}
+\rowx{ACCEPT}{The evidence supports WITHIN, OVER or OPEN.}
+}{These are local caller decisions. Only the last two admit the tool's account. They do not confer permission to fetch a clip.}
+
+\slide{Follow one request through the code}{
+\rowx{Before}{Open request.json and predict the reply. In review.py, admissible checks the two outer keys and the argument types.}
+\rowx{During}{The caller starts tool.py and sends one object on standard input. The child calls the earlier calculation with an explicit version.}
+\rowx{After}{inspect compares the id before looking at the shape. meaning reads the retained request and challenges each factual claim.}
+\sepv
+In a terminal inside Chapter25, run \texttt{python review.py}. That command inspects saved practice replies. Use the live command on lab page 3 to start a fresh calculation.
+}{The live child loads fixed course code from Chapter24. The request supplies no program names, files to open or device handles. Keep the chapter folders together.}
+
+\slide{A repair that deserves a second look}{
+A builder proposes the following change after seeing a bad witness.\sepv
+\emph{If the selected frame is wrong, use the reference frame and keep the original ticket marked accepted.}
+\sepv
+The resulting numbers may be right. The log now credits the first implementation with a decision it never made. A future reviewer loses the very example that exposed the defect.
+\sepv
+Write two entries. Keep the failed comparison intact. Give a corrected attempt a new id and a reason for the change.
+}{Changing a rule, repeating a calculation and editing an old report are three different operations. Our reviewer performs only a comparison.}
+
+\slide{Choose a test the builder has not seen}{
+\rowx{One edit}{Lower a decisive earlier value by one unit. Keep a later, larger witness. Decide which fields can stay the same and which must change.}
+\rowx{One bad reply}{Keep the correct units, scope, peak and label. Change only a field whose meaning depends on the row. Predict the failed check.}
+\rowx{One failure}{Have the replay deliver nothing. State how you would distinguish a second attempt from the first.}
+Keep the private input, expected reply and reason away from the builder. Grade the response against your rule.
+}{A check is independent to the extent that it can fail differently. Identify the uncertainty assumption your checker still shares with the producer.}
+
+\slide{Sign the review plan}{
+\rowx{Save}{The call, the expected evidence, a prohibited action and your private test. Keep the actual output beside the prediction.}
+\rowx{Choose}{Write the order in which you will examine a reply. Say what happens to an old reply that arrives while another call is waiting.}
+\rowx{Limit}{Name one fact about the original camera that even a perfect tool cannot certify.}
+\hot{Stop here.} Sign lab page 4. Open Trial.pdf and fill in page 5 before continuing.
+}{Leave the reserved JSON, the worked review and the handoff closed until you have made the eight decisions.}
+
+\topic{After the independent trial}
+\slide{Two exports, identical peaks}{
+\stripdata{Dock, T1&\hl{911}&?&925&925&890\\
+Dock, T2&\hot{910}&?&925&925&890\\}
+Both peaks lie in $[915,1200]\um$. Both are OVER under v2. The original witness at zero proved at least 901. The corrected first reading allows a true position of exactly 900.
+\sepv
+A fresh envelope around yesterday's citation still fails the local test. The case name, version and peak could not expose the change.
+}{T1 is acceptable. Discard T2. A changed input can leave the headline intact and invalidate the evidence beneath it.}
+
+\slide{An excellent second choice}{
+\rowx{T3}{At 75 ms, $925-10=915$. The cited reading works in isolation. At 50 ms another 925 already proved the excess.}
+\rowx{T4}{The frame at 50 ms works. Neither the reading of 910 at 0 ms nor the gap at 25 ms proves an earlier excess.}
+\rowx{Challenge}{Switch the request and the response to v1, preserving everything else. T3 now meets the witness rule. T2 still cites a frame that proves too little.}
+}{Record T3 as DISCARD for the prefix check. T4 is ACCEPT OVER. Keep the original version in the historical entries.}
+
+\slide{A failure is still part of the record}{
+\rowx{T5}{No reply. Mark FAILED. Nothing has established an OPEN result for this attempt.}
+\rowx{T6}{The arrival says T5. Preserve it as late evidence for the original attempt. Discard it for T6, even if all the numbers suit T6.}
+\rowx{T7}{The cited lead is 890 at 50 ms. Its upper bound is exactly 900. OPEN is right but the lead is useless. At 0 or 25 ms an excess is possible.}
+\rowx{T8}{The explicit v3 request received a correct version refusal. Mark DECLINED and leave the version choice with the reviewer.}
+}{Discarding the late arrival for T6 does not close an asynchronous wait for T6. The replay grades the offered pairing.}
+
+\slide{A blind spot you should keep}{
+Imagine the export changes from 828 to 829 at a slot that has no effect on the peak or the earliest witness. A reply computed on the old row may be mathematically valid for the new row.
+\sepv
+The reviewer can establish \hl{compatibility} with the current request. It cannot establish \hl{provenance} from the numbers alone.
+\sepv
+If a client needs a record of which bytes were actually processed, preserve the supplied snapshot and the execution record at a trusted boundary. State who can alter each.
+}{The caller in this chapter is a teaching example. It has no persistent identity service or protected audit store.}
+
+\slide{When a second tool is worth having}{
+A colleague proposes a separate operation to retrieve two frames. It would save a walk to the archive. It would also consume the team's only retrieval.
+\sepv
+For this shop I would keep the decision with the technician. A different shop might provide a preview that spends no credit and exposes only the chosen case. I would review its permission and failure behavior separately.
+\sepv
+Sketch what could go wrong if a caller repeats a paid retrieval after a lost reply.
+}{A second calculation on an unchanged copy has different consequences from a second external action. First establish whether the original action took effect.}
+
+\slide{One operation to carry into Chapter 26}{
+\hl{For the builder}\quad Supply the operation, its schemas, the error convention and a reproducible example. Give the builder the public failure that most surprised you.
+\sepv
+\hl{For the reviewer}\quad Retain the challenge, the original bad answer and a recovery rule. Specify the decision that still requires the technician.
+\sepv
+A procedure can tell an assistant when to propose a call. The host still determines which operations it can invoke.
+}{Use Handoff.md after marking the lab. Chapter 26 will separate a reusable review procedure from the tools the host exposes.}
+\end{document}

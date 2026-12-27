@@ -47,4 +47,4 @@ The two implementations share an error model. Neither can check that a marker st
 
 The photographs come from Wikimedia Commons. The last two are reduced-resolution copies. The [reading guide](../Readings.md#24--expressing-engineering-intent) connects the exercise to Zave and Jackson, MIT 6.102 and NASA's requirements checklist.
 
-[Chapter 23](../Chapter23/README.md) · [Lecture source](Intent.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)
+[Chapter 23](../Chapter23/README.md) · [Continue to Chapter 25](../Chapter25/README.md) · [Lecture source](Intent.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)

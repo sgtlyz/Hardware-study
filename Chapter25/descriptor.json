@@ -1,0 +1,241 @@
+{
+  "name": "assess_alignment",
+  "description": "Assess five recorded alignment positions under an explicit brief. No retrieval, actuation or continuous-motion claims.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "row": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "row",
+      "version"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "case": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+          },
+          "setup": {
+            "const": "A"
+          },
+          "version": {
+            "enum": [
+              "v1",
+              "v2"
+            ]
+          },
+          "slots_ms": {
+            "const": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          },
+          "peak_um": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1200
+            }
+          },
+          "status": {
+            "const": "WITHIN"
+          }
+        },
+        "required": [
+          "case",
+          "setup",
+          "version",
+          "slots_ms",
+          "peak_um",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "case": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+          },
+          "setup": {
+            "const": "A"
+          },
+          "version": {
+            "enum": [
+              "v1",
+              "v2"
+            ]
+          },
+          "slots_ms": {
+            "const": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          },
+          "peak_um": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1200
+            }
+          },
+          "status": {
+            "const": "OVER"
+          },
+          "witness_ms": {
+            "enum": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          },
+          "lower_um": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1200
+          }
+        },
+        "required": [
+          "case",
+          "setup",
+          "version",
+          "slots_ms",
+          "peak_um",
+          "status",
+          "witness_ms",
+          "lower_um"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "case": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+          },
+          "setup": {
+            "const": "A"
+          },
+          "version": {
+            "enum": [
+              "v1",
+              "v2"
+            ]
+          },
+          "slots_ms": {
+            "const": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          },
+          "peak_um": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1200
+            }
+          },
+          "status": {
+            "const": "OPEN"
+          },
+          "lead_ms": {
+            "enum": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ]
+          }
+        },
+        "required": [
+          "case",
+          "setup",
+          "version",
+          "slots_ms",
+          "peak_um",
+          "status",
+          "lead_ms"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "case": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,31}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "const": "REJECT"
+          },
+          "reason": {
+            "enum": [
+              "version",
+              "fields",
+              "case",
+              "setup",
+              "unit",
+              "t0",
+              "t25",
+              "t50",
+              "t75",
+              "t100"
+            ]
+          }
+        },
+        "required": [
+          "case",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  }
+}

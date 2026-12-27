@@ -185,9 +185,17 @@ Follow one decision through three records. The builder can supply a better instr
 - **Slides 19–24.** [MIT 6.102, Reading 5, Designing Specifications](https://web.mit.edu/6.102/www/sp26/classes/05-designing-specs/). Try the comparison of search procedures that may return different matching indices. Translate an index into the timestamp of a frame. Look for a client who cares which valid index is returned. Keep your example separate from the reserved exercise.
 - **Slides 25–34.** [NASA Systems Engineering Handbook, Appendix C](https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/), especially C.2. Check the party responsible, units, tolerances, assumptions and freedom of implementation in [your commission](Chapter24/Brief.md). A cleanly written sentence can still answer the wrong question. Preserve the original slips and date your change.
 
+## 25 · Designing AI Engineering Tools
+
+- **Slides 1–8.** Return to [the archive handoff](Chapter24/Handoff.md). Cross out every operation that would require a path, a camera or a retrieval credit. Compare the remaining call with the signature in [tool.py](Chapter25/tool.py). The local teaching wrapper starts one Python process. There is no live service.
+- **Slides 9–18.** Read [Understanding JSON Schema on objects](https://json-schema.org/understanding-json-schema/reference/object) and [numeric types](https://json-schema.org/understanding-json-schema/reference/numeric). Locate required fields, extra keys and integer constraints in [the descriptor](Chapter25/descriptor.json). Test a plausible citation that fits those constraints but fails the brief. Compare the duplicate member example with [RFC 8259, section 4](https://www.rfc-editor.org/rfc/rfc8259#section-4).
+- **Slides 13–18 and 27–32.** [MIT 6.102, Reading 2, Testing](https://web.mit.edu/6.102/www/sp26/classes/02-testing/). Use the partition and boundary exercises to design tests for earlier witnesses. Partition the cited slot, the prefix and the delivery separately. A reference program can select one valid answer even when a second answer deserves credit.
+- **Slides 19–23.** Read the terminal descent assessment on PDF page 37 of the JPL review board's [Report on the Loss of the Mars Polar Lander and Deep Space 2 Missions](https://assets.science.nasa.gov/content/dam/science/psd/solar/internal_resources/details/original/3338_mpl_report_1.pdf#page=37). Separate the deployment tests from the scenario the board judged most probable. Our late-reply exercise borrows the timing question. Its software and records are fictional.
+- **Slides 24–34.** Compare the [caller](Chapter25/review.py) with [the next handoff](Chapter25/Handoff.md) after completing the independent trial. List the checks performed on a delivery and the claims that would still need an execution record.
+
 ## Further reading for the remaining chapters
 
-These are starting points for Chapters 25–27.
+These are starting points for Chapters 26–27.
 
 - **VI · Independent creation.** Use the [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) and the [Agent Skills specification](https://agentskills.io/specification) to separate a repeatable review procedure from the permissions a tool actually receives. Check current versions when implementing.
 
