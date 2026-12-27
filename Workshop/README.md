@@ -1,5 +1,7 @@
 # The motion bench
 
+**[Current SO-101 route](../SO101/README.md).** Use the first exchange below, the divider on page 1 and pages 3–5 of [Guide.pdf](Guide.pdf), the [controller replay](replay.cpp) and [review 4](Reviews.md#review-4). The IMU card and the two-speed demonstration below form the original alternative project. Use the [combined budget](../SO101/Parts.md) once.
+
 A technician replaces a sensor lead. The fixture still rests against the same stop. Yesterday's slow cue now comes out fast. By the end of the course you should be able to follow that change from a physical reference through the program to a moving shaft, and to decide if a printed scale would have served the technician better.
 
 ## The first fifteen minutes

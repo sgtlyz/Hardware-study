@@ -1,5 +1,7 @@
 # Six reviews for the motion bench
 
+For the current course use [the six SO-101 reviews](../SO101/Reviews.md). Review 4 below is also the motor requirement for that route. The other five reviews here cover the original bench.
+
 Start a [record](Record.md) at every change. Use **replay**, **bench** or **independent** for each claim. Reserve independent for another person's reproduction. Choose limits before observing a run. The limits below are teaching targets that you may tighten with a written reason. A failed target starts a revision. Missing equipment leaves the corresponding test open.
 
 ## Review 1

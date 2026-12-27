@@ -1,10 +1,10 @@
 # 14 · Abstraction and Decomposition
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
 
-Ask for a net table by board ID. With power absent trace encoder ground and motor leads separately. Check the connector view.
+Commission two separate pin and power maps. Trace the ESP32 and bridge wiring against the [motor guide](../Workshop/Guide.pdf) and the follower bus against the arm manual. Check both with power absent.
 
-Keep 14-continuity with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+Keep 14-interfaces with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
 There is a pale ring in the cardboard where the old washer sat. Mara has already put the pin back. On the laptop, a calculation started before the change has just finished.
 

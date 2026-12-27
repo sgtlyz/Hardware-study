@@ -1,10 +1,10 @@
 # 22 · Verification and Validation
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Find a failed grasp**
 
-Request separate tests of speed and cue readability. Reserve an ambiguous tilt. Check refusal. Compare a printed cue with recorded motor footage.
+Request an acceptance test for the sentence “put the red cube in the blue tray.” Challenge a trial with correct joint positions and a cube outside the tray.
 
-Keep 22-utility with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 5](../Workshop/Reviews.md#review-5) lists what to carry forward.
+Keep 22-outcome with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
 
 Mara brings the mug back to the shop. The technician has a recording of the last pause, with two green lights beside it. Mara brings a drawing of the shelf.
 

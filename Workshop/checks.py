@@ -73,7 +73,7 @@ def check():
         assert pdf.startswith(b"%PDF-") and b"%%EOF" in pdf[-1024:]
     for i in range(28):
         s = (HERE.parent / f"Chapter{i:02}" / "README.md").read_text(encoding="utf-8")
-        assert s.count("../Workshop/motion-review/SKILL.md") == 1 and f"Keep {i:02}-" in s
+        assert s.count("../Workshop/motion-review/SKILL.md" if i < 20 else "../SO101/pick-review/SKILL.md") == 1 and f"Keep {i:02}-" in s
     assert "constexpr bool ENABLE_BENCH = false;" in (HERE / "Drive/Drive.ino").read_text()
     print("Workshop verified. 28 handoffs, pose selection, speed metrics, 12 rejected logs, withheld and granted stdio. Hardware untested.")
 

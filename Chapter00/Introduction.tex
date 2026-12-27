@@ -93,9 +93,9 @@ A sensor may move relative to its mounting. A change of direction can be a delib
 {\credit{https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html}{inertial sensor breakout} The board is an illustration. No purchase is required.}
 
 \slide{What a prototype can establish}{
-\pair{\photo{motor.png}}{You will design a support, compare physical and learned models, and simulate a closed loop. Later, a reviewer will introduce faults and a new task.
+\pair{\photo{motor.png}}{The wearable support is our design case. You will build an SO-101 arm for tabletop sorting and investigate speed feedback on a separate motor.
 \sepv
-A simulated drive lets us explore an idea cheaply. A bench test can tell us about a particular assembly. Neither establishes that people benefit from wearing it.}}
+A simulated grasp predicts a motion. Film the real pick to check where the cube lands. Keep that result separate from any claim about helping a wearer.}}
 {\credit{https://www.sparkfun.com/metal-gearmotor-with-encoder-12v-9-7-1.html}{gearmotor with encoder} No powered trials on people are part of the coursework.}
 
 \topic{The course map}
@@ -165,12 +165,12 @@ I will choose a third recording to test the design.
 \rowx{The interface}{A skill can describe a review procedure. A tool exposed through MCP can return a named log. Reading that log, moving hardware and approving a report are separate permissions.}
 }{In Studio I you can inspect every supplied record offline. Designing reusable tools and procedures is the subject of Studio VI.}
 
-\topic{The motion bench}
-\slide{One fixture over a semester}{
-\rowx{I and II}{Measure a divider under load. Seat an inertial sensor on a moving card. Try to reproduce the angle after the plug has been moved.}
-\rowx{III and IV}{Test an angle estimate against a protractor. At a supervised bench, count encoder edges and close a speed loop on a separate, guarded shaft.}
-\rowx{V and VI}{Map a stationary angle to a proposed speed. Check it by hand before a local trial. Hand over a replaceable cable and a case where motion should be withheld.}
-}{The Workshop folder contains a lecture, a build guide and six reviews. Keep the four-coin arm passive throughout.}
+\topic{One arm and one separate motor}
+\slide{A red cube and a blue tray}{
+\rowx{I and II}{Compare a display with an independent reference. Assemble one SO-101 follower and design a tray locator you can remove and replace.}
+\rowx{III and IV}{Predict a jaw position, then check it against the desk. On a separate motor, count encoder edges and compare fixed duty, P and PI.}
+\rowx{V and VI}{Let a camera select one of two measured stations. Review the proposed route before a supervised pick. Test a shifted tray and a scene in which the arm must stay still.}
+}{Use the SO101 folder for the primary build. Workshop guide pages 3--5 cover the separate motor lab. The wearable support stays a passive design case.}
 
 \slide{A useful disagreement}{
 An assistant reads the specification of 12 counts per revolution and predicts one turn for every twelve edges.
@@ -193,7 +193,7 @@ Sketch the current path. Make one prediction before opening the test data. Put a
 \sepv
 You can work on paper. The optional notebooks use Python. Keep each one beside its data files.}
 {\vtitle{Plan your time}
-Allow 4--5 hours for Chapter 1, split across two sittings. The core takes an estimated 150--220 hours. Reserve another 40--60 for the motion bench.
+Allow 4--5 hours for Chapter 1, split across two sittings. The core takes an estimated 150--220 hours. Reserve 50--75 more for one follower and the motor lab.
 \sepv
 Start with algebra. Later chapters introduce calculus, probability, complex numbers and linear algebra as the work calls for them.}}
 {All 27 chapters and six studio reviews are available. In Chapter 27, hand your prototype to a reviewer for a fresh test.}

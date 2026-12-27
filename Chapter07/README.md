@@ -1,10 +1,10 @@
 # 07 · Materials and Physical Constraints
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Build and calibrate one follower**
 
-Ask for a cradle and plug clearance from measured dimensions. Model it in SOLIDWORKS. Cut or print a coupon, try the plug and revise a dimension.
+Request a removable tray locator and a camera keep-out. Model the locator in SOLIDWORKS. Fit a full-size coupon beside the printed follower base. Measure drift after reclamping.
 
-Keep 07-fit with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 2](../Workshop/Reviews.md#review-2) lists what to carry forward.
+Keep 07-locator with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
 
 The arm clears the post at both ends of its travel. In the middle, it jams. Your first assembly for **Project 01 · Passive Arm Support** starts with that mistake. Keep the failed version long enough to explain why a quick review would have missed it.
 

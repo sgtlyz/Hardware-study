@@ -1,10 +1,10 @@
 # 09 · Modeling Physical Systems
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Predict where the gripper will land**
 
-Request gravity projections. Check both axis signs at a fresh protractor angle before accepting an offset correction.
+Ask for a frame diagram from the supplied URDF. Hand-check one transform. Compare the predicted gripper frame against a physical pointer at two poses before claiming a fingertip position.
 
-Keep 09-gravity with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 3](../Workshop/Reviews.md#review-3) lists what to carry forward.
+Keep 09-frames with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
 
 Mara can rest a pencil on the page. Halfway through a line she wants to bring it back. A counterweight that helped her hold still now has to change direction with her.
 

@@ -1,10 +1,10 @@
 # 26 · Skills, MCP and Reusable Engineering Workflows
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Defend a camera-guided pick**
 
-Commission a review with the local teaching adapter. Compare a withheld grant with one granted record. Challenge a file-path request.
+Give the assistant a pair of released observations from the [scene exercise](../SO101/cases.json). Compare a withheld and a granted inline review. Challenge a request for a port or a movement command.
 
-Keep 26-permission with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 6](../Workshop/Reviews.md#review-6) lists what to carry forward.
+Keep 26-grant with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
 
 The morning shift left a five-frame record of a cup beside a shelf. The technician has moved to another desk. Her assistant can still read the instructions. The button that used to fetch a clip is gone.
 

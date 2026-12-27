@@ -1,6 +1,6 @@
 # Studio IV review · A second lift
 
-**[Motion bench · review 4](../Workshop/Reviews.md#review-4)** adds a guarded fixed-duty run, a controller comparison and a stop trace. A replay can support the analysis. Reserve physical claims for observations you made.
+**[Primary build · Close the loop on a separate motor](../SO101/Reviews.md#review-4).** Submit this review for the SO-101 course. Use the worked case below to rehearse the argument or as the original independent exercise. [Previous motion bench route](../Workshop/Reviews.md#review-4).
 
 The mug is still above the shelf when Mara presses pause. She feels the help fade. Then it comes back. The person who wrote the controller has a clean test report and can reproduce every one of its numbers.
 

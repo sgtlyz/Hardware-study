@@ -1,0 +1,192 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44227}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad SO-101 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}
+\raggedright
+\head{1 / 6 \quad 01--06}{Put the task on the table}
+\tagg{Brief}An operator sets one red foam cube on either of two pads. A single SO-101 follower must pick it up, release it inside a blue tray and return to a supported rest. A person authorizes a single reviewed route. The camera may propose a station or decline.
+
+\sub{Before ordering}
+\step{01}{Run the opening hinge exchange and the divider exercise. Draw a table with columns for a requested angle, a transmitted value, a reported position and a physical witness. Identify which column can establish that an object left a pad.}
+\step{02}{Tape out a trial scene. Keep room for the base, cables, table clamps, camera and a barrier outside the entire swept volume. Mark both approach corridors. A stationary hand-held paper mock-up can reject an impossible layout.}
+\step{03}{Select a light foam cube narrower than the measured jaw opening. Choose a tray with room to withdraw. Sketch a chute serving one fixed pad. Write the condition under which moving the second pad justifies an arm.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[ink,rounded corners] (0,0) rectangle (11,4.4);
+\foreach \x in {1.1,9.9}{\foreach \y in {.66,3.74}{\fill[green!45!black] (\x-.13,\y-.13) rectangle ++(.26,.26);}}
+\foreach \x/\t in {2.75/A,5.5/B}{\draw[gray,thick] (\x,2.2) circle(.68);\node[below] at (\x,1.5){pad \t};}
+\draw[blue,thick,fill=blue!10] (6.85,.98) rectangle (9.65,3.42);
+\foreach \x in {7.15,8.25,9.35}{\fill[blue] (\x,2.2) circle(.08);}
+\node[blue] at (8.25,2.8){tray};
+\draw[fill=red,draw=red] (2.4,1.85) rectangle ++(.7,.7);
+\node[gray] at (5.5,4.85){Fixed camera crop, no physical scale};
+\end{tikzpicture}
+\end{center}
+\sub{Reserve the witness}
+Use an overhead recording with an unobstructed view or a second borrowed phone for the side view. Verify continuous visibility of the original cube through release. Keep hands and the camera out of the swept area. Set a two-second dwell after withdrawal. A still image of red inside the tray can hide a substitution.
+
+\tagg{Record}Pad dimensions \slot{18} mm \quad Cube width \slot{18} mm \quad Jaw gap \slot{18} mm
+
+Proposed rejection condition \slot{95}
+\run{The physical route requires a verified table, supervisor and independent means of removing motor power. Complete the offline route first if access is pending.}
+
+\newpage
+\head{2 / 6 \quad 06--08}{Print, identify and assemble}
+\tagg{Revision}Use the follower print set and the matched component list in Parts.md. Follow the linked manufacturer's illustrations and current equipment rules during assembly. Do not buy the leader mix.
+
+\sub{First article and locator}
+\step{01}{Slice the upstream printer test and one mating feature first. The project's starting point is PLA+, a 0.4 mm nozzle, 0.2 mm layers and 15 percent infill. Inspect bore clearance, horn seating and fastener grip. Reject a forced fit. Print the remaining follower set only after correcting the coupon.}
+\step{02}{Use the Chapter 07 SOLIDWORKS workflow to make a tray locator. Dimension the tray from one long edge and a short end stop. Add separate parameters for wall thickness and clearance. Print a corner coupon. Measure five reseatings and retain the largest shift. Check that neither jaws nor wires sweep through the stops.}
+\sub{One servo at a time}
+Verify the port and supply against the official setup guide. Use the commands in Setup.md. Label one loose motor at a time, following the prompt for its name. Confirm the ID by reading it back. Disconnect motor power before changing leads. Keep loose horns clear.
+\begin{center}
+\begin{tabular}{@{}clll@{}}\toprule
+ID & Location & Expected field & Check\\\midrule
+1 & base & \texttt{shoulder\_pan.pos} & \slot{22}\\
+2 & shoulder & \texttt{shoulder\_lift.pos} & \slot{22}\\
+3 & elbow & \texttt{elbow\_flex.pos} & \slot{22}\\
+4 & wrist bend & \texttt{wrist\_flex.pos} & \slot{22}\\
+5 & roll & \texttt{wrist\_roll.pos} & \slot{22}\\
+6 & gripper & \texttt{gripper.pos} & \slot{22}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{03}{Isolate power. Follow the illustrated follower order from base to jaw. Inspect screw length and horn seating at each link. Leave slack through the usable range. Clamp the base twice. Establish a supported rest for loss of torque.}
+\step{04}{Under supervision, perform the official calibration with the same arm ID. Check middle references and ranges. Save the calibration, date and joint labels. After replacement of a servo or horn, withdraw every old route pending calibration and a fresh sweep.}
+\run{A powered connection can enable torque. Review the full procedure before plugging in. Keep the independent stop accessible from outside the motion area.}
+
+\newpage
+\head{3 / 6 \quad 09--13}{Test a point before trusting a grasp}
+\sub{Compute one transform by hand}
+The URDF specifies distances in metres and angles in radians. For a local joint, rotate by $q$ around local $z$. Apply the fixed origin roll, pitch and yaw in that order, then add the origin translation. Start with a point at the tool origin and work toward the base. Use the same rule for the fixed final offset with $q=0$.
+
+\begin{center}\small\ttfamily
+python -B model.py\\
+python -B model.py --xyz-mm 280 50 120\\
+python -B model.py --xyz-mm 280 50 120 --deg 10 -20 10 5 80
+\end{center}
+\step{01}{Record both wrist angles. Draw the finger direction that each solution might imply. Distinguish a point tolerance from a feasible approach. These commands have no device connection.}
+\step{02}{In the upstream MuJoCo scene use the new-calibration follower and the same five model angles. Apply them by joint name in simulation. Compare the gripper-frame origin in the base frame. If the frame is absent, apply the same fixed offset from the gripper link. Include a screenshot with the chosen origin.}
+\step{03}{At the bench use a visible reference on the fixed jaw and the table datum. Estimate the offset between them and the model frames. Use two poses to check units, signs and offsets. Reserve a third pose. Joint readings alone cannot establish the external reference.}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Pose & Model xyz, mm & Witness xyz, mm & Residual, mm\\\midrule
+Near & \slot{35}&\slot{35}&\slot{22}\\
+Far & \slot{35}&\slot{35}&\slot{22}\\
+Reserved & \slot{35}&\slot{35}&\slot{22}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{A reach budget}
+At $250$ mm radius a one-degree error costs about $4.4$ mm. Add measured locator shift, contact offset uncertainty and approach spread as a conservative bound. Compare it with the one-sided jaw margin $(w_{\rm open}-w_{\rm cube})/2$. Reject equality. Inspect orientation and vertical clearance separately.
+
+\tagg{Counterexample}A slow approach from one direction can hide backlash. Repeat the reference from the other side without changing the calibration.
+\run{No command should be copied from this model to the arm. The experiment must establish the map between hardware and model coordinates.}
+
+\newpage
+\head{4 / 6 \quad 14--19}{Measure the loop you cannot see in a servo}
+\tagg{Required}Park and isolate the SO-101. Move to the independent ESP32, Adafruit 3297 and Pololu 5113 bench. Use Workshop/Guide.pdf pages 3--5 for the complete wiring and supervised commissioning sequence. Never connect that driver to the follower bus.
+
+\sub{Reproduce the algorithm}
+Use Workshop/README.md to replay the three controller settings. The encoder produces 12 counts per motor turn with both edges of both channels. Verify that the first row interval of the supplied recording yields
+\[
+v=\frac{60\cdot 8}{12\cdot100.37\cdot0.040}=9.96\ \mathrm{rpm}.
+\]
+The command stored at the end of the interval acts on the next one. Recover the first proportional correction by hand and explain why a late tick is rejected.
+
+\sub{Record independent observations}
+\step{01}{Inspect the off state, hold contact, master disconnect and guarded pulse in order. Capture the sleep signal on the scope with the motor disconnected. During approved tests film the marked output shaft. Compare the encoder total with video turns.}
+\step{02}{Bracket each target using measured fixed duty. Set gains using 20 rpm only. Freeze them before attempting 35 rpm. Use three repeats of each setting at each speed, in mixed order. Enter the worst final-window mean absolute error and the number of trips.}
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+& 20 rpm error & Trips & 35 rpm error & Trips\\\midrule
+Fixed & \slot{23}&\slot{18}&\slot{23}&\slot{18}\\
+P & \slot{23}&\slot{18}&\slot{23}&\slot{18}\\
+PI & \slot{23}&\slot{18}&\slot{23}&\slot{18}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{03}{Record early release separately from the tracking trials. If a target cannot be bracketed within the commissioning limits, stop and submit that reason. Preserve the trial denominator. Test faults on the host rather than making a live jam.}
+\sub{Return to the arm}
+Trace one command through requested angle, returned command, observed angle and object displacement. Identify a failure in the last column that the first three cannot reveal.
+\run{The full motor review is Workshop/Reviews.md, review 4. Changing the arm's position gains is outside this exercise.}
+
+\newpage
+\head{5 / 6 \quad 20--25}{Teach two routes and hide one scene}
+\sub{Locate nine windows}
+Use a fixed, unmirrored image crop at least 200 pixels on each side. Fractions start at the upper left, with $x$ right and $y$ down. Mark the actual workspace from a stationary overhead view. Move the camera until both pads are reachable with clearance.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Feature & $x$ fraction & $y$ fraction\\\midrule
+Four green reference patches & 0.10 and 0.90 & 0.15 and 0.85\\
+White pads A and B & 0.25 and 0.50 & 0.50\\
+Blue tray side marks & 0.65 and 0.85 & 0.50\\
+Blue tray center & 0.75 & 0.50\\\bottomrule
+\end{tabular}
+\end{center}
+Each square extends about 2.2 percent of the shorter image dimension from its center in each direction. Cover it with a uniform patch. The example requires at least 80 percent agreement. A single red pad, a white second pad and a clear blue tray can nominate a route. Check an empty scene, glare and a shifted tray before connecting any hardware.
+\begin{center}\small\ttfamily
+python -B scene.py\\
+python -B scene.py before.jpg\\
+python -B scene.py before.jpg after.jpg
+\end{center}
+\sub{Freeze the paths}
+\step{01}{Use Setup.md and an approved local teaching procedure to record two paths. Start and finish in the same supported rest. Approach above the selected pad. Lower, close, lift clear, transfer, lower, open, withdraw and park. Measure jaw limits on foam and leave clearance from hard stops.}
+\step{02}{Check each intermediate position in simulation and then with the supervisor using a cleared empty station. Preserve a record of the actual sweep and camera view. Reject any path that depends on the exact timing of an unmeasured grasp.}
+\step{03}{Record source station, fixture version, arm ID, route revision and calibration with each attempt. If the route, scene or fixture changes after the image, discard the proposal. Never use a color test to determine whether a person is present.}
+\run{A held result cannot initiate a trial. Inspect between the windows. An obstruction can leave all nine colors unchanged.}
+
+\newpage
+\head{6 / 6 \quad 26--27}{Leave the next operator a test}
+\tagg{Commission}Give the reviewer your station geometry, accepted limits, read-only skill and refusal rule. Keep the order of the scenes private. Isolate the rig before every placement. Use the four challenge scenes with the motion output disconnected.
+
+\sub{Before a live attempt}
+The designated operator verifies fresh images, one valid route, current calibration, a clear barrier and an independent stop. Check supported rest, cable routing and camera registration. Log requested, transmitted and measured positions. Observe from outside the swept area. On any unexpected movement, trip, lost permit or communication fault, use the physical stop procedure and end the session pending review.
+
+\sub{Ten first attempts}
+Assign three red cubes at A and three at B, one at a time, in mixed order. For the holds, use an empty scene, two red cubes, a shifted tray exposing a side window and a covered green marker. Save the first response to each scene. Number attempts in actual run order.
+
+\begin{center}
+\begin{tabular}{@{}lcccl@{}}\toprule
+ID & Scene & Proposal & Result & Record or hold reason\\\midrule
+01 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+02 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+03 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+04 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+05 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+06 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+07 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+08 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+09 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+10 & \slot{18} & \slot{20} & \slot{19} & \slot{50}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Make a narrow claim}
+Require five successful deliveries of six, with at least two per station and four correct holds. An unplanned move blocks acceptance. Keep failures in the record. A later revision earns a separate trial series.
+
+\tagg{Decision}What changed after watching the first failure? \slot{55}
+\run{Use the Chapter 27 defense and Handoff.md. No paper exercise, frame pair or simulator establishes a physical pick.}
+\end{document}

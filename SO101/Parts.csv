@@ -1,0 +1,22 @@
+group,id,item,qty,unit_low_usd,unit_high_usd,basis,chapters
+bench,5900,"Adafruit ESP32 Feather V2 with headers",1,20.95,20.95,catalog,01-19
+bench,stock,"Data cable, divider, pulls, breadboard, jumpers, pointer, paper and tape",1,8.00,18.00,allowance,01-19
+arm,C001,"Feetech STS3215 7.4 V, 1:345, follower",6,13.89,13.89,upstream,05-08
+arm,controller,"Compatible USB TTL Feetech bus controller",1,10.60,10.60,upstream,05-08
+arm,USB,"USB-C data lead pack (two)",1,7.00,7.00,upstream,05-08
+arm,supply,"Matched 5 V follower supply for this revision",1,10.00,10.00,upstream,05-08
+arm,clamps,"Two table clamps (one pair)",1,5.00,5.00,upstream,05-08
+arm,tools,"Phillips #0 and #1 set",1,6.00,6.00,upstream,05-08
+arm,print,"PLA+ allowance including coupon and one small reprint",1,10.00,30.00,allowance,05-08
+arm,fixture,"Spare screws and bus leads, locator, camera bracket, foam blocks and tray",1,8.00,18.00,allowance,05-08
+arm,isolate,"Separate DC disconnect and barrier stock with shop materials",1,10.00,25.00,allowance,05-08
+motor,5113,"Pololu LP 6 V encoded motor 100.37:1",1,25.00,40.00,allowance,14-19
+motor,4762,"Side encoder six-wire cable",1,2.00,5.00,allowance,14-19
+motor,1089,"Extended bracket pair",1,5.00,8.00,allowance,14-19
+motor,3297,"Adafruit DRV8833 breakout",1,5.95,5.95,catalog,14-19
+motor,guard,"DC disconnect, NO two-pole HOLD, START, terminals, solder, wire, base and clear cover",1,15.00,30.00,allowance,14-19
+loan,camera,"Fixed color camera (required, on loan)",1,0.00,0.00,borrow,05-27
+option,camera,"USB webcam if no suitable loan",1,20.00,40.00,allowance,05-27
+option,4438,"LSM6DSOX for original tilt card",1,11.95,11.95,catalog,extension
+option,4401,"QT cable for original tilt card",1,1.25,1.25,catalog,extension
+option,harness,"Service harness, perfboard and pigtails for legacy extension",1,5.00,18.00,allowance,extension

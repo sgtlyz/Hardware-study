@@ -1,0 +1,141 @@
+{
+  "left": [
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "red",
+      "B": "white",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "blue"
+    }
+  ],
+  "right": [
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "white",
+      "B": "red",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "blue"
+    }
+  ],
+  "empty": [
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "white",
+      "B": "white",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "blue"
+    }
+  ],
+  "two": [
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "red",
+      "B": "red",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "blue"
+    }
+  ],
+  "shifted": [
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "red",
+      "B": "white",
+      "rimL": "white",
+      "rimR": "blue",
+      "tray": "blue"
+    }
+  ],
+  "covered": [
+    {
+      "nw": "unknown",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "red",
+      "B": "white",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "blue"
+    }
+  ],
+  "occupied": [
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "red",
+      "B": "white",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "red"
+    }
+  ],
+  "placed": [
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "red",
+      "B": "white",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "blue"
+    },
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "white",
+      "B": "white",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "red"
+    }
+  ],
+  "missed": [
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "white",
+      "B": "red",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "blue"
+    },
+    {
+      "nw": "green",
+      "ne": "green",
+      "sw": "green",
+      "se": "green",
+      "A": "white",
+      "B": "white",
+      "rimL": "blue",
+      "rimR": "blue",
+      "tray": "blue"
+    }
+  ]
+}

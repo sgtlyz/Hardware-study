@@ -1,6 +1,6 @@
 # Studio I · A record another person can challenge
 
-**[Motion bench · review 1](../Workshop/Reviews.md#review-1)** adds a reference angle, a stationary capture and a blind check. A replay can support the analysis. Reserve physical claims for observations you made.
+**[Primary build · Separate a reading from an observation](../SO101/Reviews.md#review-1).** Submit this review for the SO-101 course. Use the worked case below to rehearse the argument or as the original independent exercise. [Previous motion bench route](../Workshop/Reviews.md#review-1).
 
 The prototype team has noticed a tremor in a tabletop fixture. The display shows a gentle swing. Before the next design review the team wants to know whether the fixture is following an 8 Hz drive or vibrating at 42 Hz. The choice will affect the next test they schedule. Nobody has worn the device.
 

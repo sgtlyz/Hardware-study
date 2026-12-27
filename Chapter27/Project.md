@@ -1,6 +1,6 @@
 # Studio VI · A prototype another person can challenge
 
-**[Motion bench · review 6](../Workshop/Reviews.md#review-6)** adds a serviceable signal harness, a layout review and an unfamiliar pose. Use the bench handoff in place of the passive build below if you chose this route. Keep the same 40-point defense. A replay can support the analysis. Reserve physical claims for observations you made.
+**[Primary build · Defend a camera-guided pick](../SO101/Reviews.md#review-6).** Submit this review for the SO-101 course. Use the worked case below to rehearse the argument or as the original independent exercise. [Previous motion bench route](../Workshop/Reviews.md#review-6).
 
 Someone will inherit the part you make. At the end of the project they should be able to install it, repeat one claim and tell you when to stop using it. Choose the job before deciding what to build.
 

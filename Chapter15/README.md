@@ -1,10 +1,10 @@
 # 15 · Computation in the Physical World
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
 
-Request a timing budget. Compile the disabled sketch and test a late tick on the host. Reserve the scope check for commissioning.
+Ask for a timing budget for encoder interrupts and PWM. Compile the disabled motor sketch. Test a late sample on the host and reserve a scope trace for commissioning.
 
-Keep 15-deadline with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+Keep 15-timing with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
 The laptop goes quiet eight milliseconds into Mara’s rehearsal. A green number stays on the screen. Beside the arm, she presses Pause. The number stays green.
 

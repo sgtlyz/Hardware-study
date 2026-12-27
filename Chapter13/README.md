@@ -1,10 +1,10 @@
 # 13 · Simulation and Reality
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Predict where the gripper will land**
 
-Request simulated tilt with bias and a timing gap. Test a fresh mounting. Retain the worst residual before permitting cue selection.
+Request a MuJoCo comparison at the same five angles. Check the model zero convention, hold out one station and report model-to-bench error with units.
 
-Keep 13-residual with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 3](../Workshop/Reviews.md#review-3) lists what to carry forward.
+Keep 13-transfer with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
 
 The pencil reversed direction in two milliseconds. On the screen it looked quite ordinary. Then someone suggested changing the pin.
 

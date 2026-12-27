@@ -1,10 +1,10 @@
 # 00 · The Nature of Engineering
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Separate a reading from an observation**
 
-Open [slide 2](Introduction.pdf) with your assistant. A hinge locked at 90° reads 72° as soon as a recorder is connected. Send the [opening brief](../Workshop/README.md#the-first-fifteen-minutes) and keep your second angle private. Sign a prediction before slide 3.
+A locked hinge reads 72° at a 90° stop. Send the [first brief](../Workshop/README.md#the-first-fifteen-minutes) after slide 2. Reserve a second angle. Later, apply the same test to the gap between a commanded pose and the place where a cube actually lands.
 
-Keep 00-brief with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 1](../Workshop/Reviews.md#review-1) lists what to carry forward.
+Keep 00-brief with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
 
 The [introduction](Introduction.pdf) follows a shop decision into the design of a wearable robot. It is the guide to the six studios and 27 chapters. Allow about 30 minutes including the first exchange. You can read it without any prior hardware experience.
 
@@ -14,7 +14,7 @@ The [introduction](Introduction.pdf) follows a shop decision into the design of 
 | 5–8 | Identify one measurement assumption and one choice about whose needs matter. |
 | 9–14 | Follow your own project through each of the six design reviews. |
 | 15–16 | Underline a decision you would keep for yourself in the sample brief. |
-| 17–18 | Separate the evidence from the tilt card, motor and final handoff. |
+| 17–18 | Follow one SO-101 pick and distinguish it from the separate motor experiment. |
 | 19–20 | Write down what another person should be able to reproduce. |
 
 Keep the prediction from slide 2 for [Chapter 01](../Chapter01/README.md). The [reading guide](../Readings.md) pairs the chapters with particular sections of courses, textbooks and standards. The [course index](../README.md) links all six studio reviews. Keep your original prediction for [the final defense](../Chapter27/StudioReview.md).

@@ -1,10 +1,10 @@
 # 12 · Estimation and Prediction
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Predict where the gripper will land**
 
-Ask for a causal estimate from gyro and acceleration. Hide the final pause. Compare drift and settling with a frame reference.
+Ask for an inverse solution to a measured point. Try two seeds in the offline solver. Keep a case where position agrees but jaw orientation makes a grasp impossible.
 
-Keep 12-settle with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 3](../Workshop/Reviews.md#review-3) lists what to carry forward.
+Keep 12-ik with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
 
 Mara is finishing a window in a line drawing. At 25 ms the sensor has her pencil just short of the corner. The preview puts it on the far side. On the display, both numbers are labeled *position*.
 

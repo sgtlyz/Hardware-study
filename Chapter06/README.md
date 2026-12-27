@@ -1,10 +1,10 @@
 # 06 · Form, Function and Structure
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Build and calibrate one follower**
 
-Request a wedge and a hinge. Try both in scrap. Reverse the cable route and measure which reference moves.
+Have the assistant trace weight and cable loads through the five axes and gripper. Check each interface against the follower assembly and photograph the first printed fit coupon.
 
-Keep 06-datum with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 2](../Workshop/Reviews.md#review-2) lists what to carry forward.
+Keep 06-axis with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
 
 Leave a spring lamp unplugged overnight. In the morning the shade is still where you left it. That is a lovely feature in a lamp. Mara has just let go of a switch to change the direction of a reach, and we need to decide how much of that persistence she would want in an arm support.
 

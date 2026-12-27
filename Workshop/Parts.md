@@ -1,5 +1,7 @@
 # Feasibility and purchasing gates
 
+**Buying for the single-arm course?** Use [the combined list](../SO101/Parts.md). These prices cover the earlier tilt and speed bench alone. Its B items remain required. The IMU, QT cable and C harness are optional for the SO-101 project. Do not add both totals.
+
 Prices in US dollars are planning figures for one rig. Board figures are catalog snapshots. The ranges are allowances for one-off purchases, spare material and local variation. Verify the exact board revision, availability and cart total before ordering. A listing is no promise of stock.
 
 | Stage | Quantity and specification | USD | Basis |

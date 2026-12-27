@@ -1,6 +1,6 @@
 # Studio III review · A new pin for Mara's drawing board
 
-**[Motion bench · review 3](../Workshop/Reviews.md#review-3)** adds the remount challenge and two speed bands. A replay can support the analysis. Reserve physical claims for observations you made.
+**[Primary build · Predict where the gripper will land](../SO101/Reviews.md#review-3).** Submit this review for the SO-101 course. Use the worked case below to rehearse the argument or as the original independent exercise. [Previous motion bench route](../Workshop/Reviews.md#review-3).
 
 Mara has borrowed a straightedge. It works along the outside of a window in her drawing. Now she needs to lift her pencil, move it into the middle of the window and draw the latch. The builder offers a counterweighted support. Another person will put it together next week.
 

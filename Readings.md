@@ -213,3 +213,9 @@ Follow one decision through three records. The builder can supply a better instr
 ## Motion bench · a measurement that can survive another operator
 
 Read [MIT 2.017J, Lab 4, Motor Control](https://ocw.mit.edu/courses/2-017j-design-of-electromechanical-robotic-systems-fall-2009/6a08e813874b2ea03bf9e4f4e12647b5_MIT2_017JF09_lab4.pdf) before Chapter 17. Follow the separation of encoder measurement and motor control. Redraw the counting convention for this gearbox. Use the [board-specific references](Workshop/Parts.md) for our electrical connections. The [workshop lecture](Workshop/Studio.pdf) derives the sample interval, speed estimate and limited controller from the new rig.
+
+## One follower · transferring a grasp between stations
+
+Use Lynch and Park's [Modern Robotics, Chapter 4](https://modernrobotics.northwestern.edu/chapters/chapter4/) for forward kinematics. Assign frames to an actual shoulder and wrist before examining the supplied joint transforms. Compare [Section 6.2 on numerical inverse kinematics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/) with the position-only iteration in [model.py](SO101/model.py). Two seeds may place one point together while leaving the fingers in different orientations. Measure the cost of that distinction on a foam cube.
+
+Read the [upstream documents and calibration notes](SO101/Sources.md) with the [studio reviews](SO101/Reviews.md). Use the original motor laboratory to examine a lower level of control than the follower's position interface exposes.

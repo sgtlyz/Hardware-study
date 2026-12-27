@@ -1,0 +1,170 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | SO-101 | One arm, one pick}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}SO-101\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+
+\newcommand{\mr}{\,\mathrm{mrad}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}
+\topic{A decision at the table}
+\slide{One arm, one pick}{
+\pair{The red cube starts on either of two pads. A camera sees the pads and a blue tray. A technician chooses whether to run one recorded route.
+\sepv
+The arm returns to rest with every joint near its target. The cube is still on the pad. Which record could reveal that failure?}{\photo{Follower.jpg}}
+}{SO-101 follower photograph by TheRobotStudio. Apache 2.0. Source, revision and license in Sources.md.}
+
+\slide{Decide what counts before moving}{
+\rowx{Request}{Place the red foam cube in the blue tray. Leave it there after the gripper withdraws.}
+\rowx{Competing aim}{A fast pass under good light gives a convincing demonstration. A careful system also declines a scene it cannot interpret.}
+\rowx{Witness}{Keep a continuous side view. Require the original cube to rest fully inside the tray for two seconds after release. Preserve every attempt.}
+}{A passive chute may win if every object starts in one place. A movable source gives the arm a reason to exist.}
+
+\topic{One follower}
+\slide{Six motors, five axes and a jaw}{
+\fig{\draw[gray,thick] (-.4,0)--(10,0);
+\draw[blue,line width=4pt] (.7,0)--(.7,1.1)--(3.4,3.2)--(6.4,2)--(7.6,2);
+\foreach \x/\y/\n in {.7/.18/1,.7/1.1/2,3.4/3.2/3,6.4/2/4,7.6/2/5}{
+\draw[draw=ink,fill=white] (\x,\y) circle(.25) node[text=ink] {\n};}
+\draw[red,line width=2pt] (7.9,2)--(8.3,2.46)--(9.05,2.46) (7.9,2)--(8.3,1.54)--(9.05,1.54);
+\node[red] at (8.7,2) {6};
+\node[gray] at (4,0.5){schematic side view};}
+Pan, lift, elbow flexion, wrist flexion and roll orient the gripper. Motor 6 changes the opening. A free rigid-body pose imposes six coordinates before grasp width enters the problem.
+}{Constrain the task. Check position first, then approach direction and clearance. A position solution can put a jaw through the table.}
+
+\slide{The first printed part is a test}{
+\pair{A connector fits the drawing. Then the cable turns a corner. Its bend pushes the tray against the locator, moving the target every time a technician reconnects it.}{
+\fig{\draw[fill=blue!10] (0,0) rectangle (4,2.5);
+\draw[fill=gray!20] (1,1.5) rectangle (3.1,2.15);
+\draw[fill=white] (3.1,1.65) rectangle (4.4,2);
+\draw[thick,red] (4.4,1.82) .. controls (5.6,1.82) and (5,.6) .. (5.6,.6);
+\draw[gray,dashed] (4.7,.1)--(4.7,2.85);
+\node[above] at (4.25,2.83){locator};
+\node at (2,.72){fit coupon};}}
+\sepv
+Print a single interface and measure the inserted plug. Anchor the lead to the fixed side. Repeat the test with the same route and a different operator.
+}{Keep the first failed dimension with the revision. A printed part earns its place by changing a measurement.}
+
+\topic{Frames and reach}
+\slide{The gripper frame is a point we chose}{
+For a revolute joint, the parent-to-child transform first locates the joint frame, then rotates about its local axis.
+\eqn{T_i=T_{\mathrm{origin},i}\,R_z(q_i),\qquad T_{0g}=T_1T_2T_3T_4T_5 T_{\mathrm{fixed}}.}
+The included URDF uses local $z$ axes. Its fixed final transform selects a gripper frame. For an offset $d$ measured in that frame, the contact estimate is
+\eqn{p_{\mathrm{contact}}=p_g+R_gd.}
+}{A change of wrist orientation rotates the offset. A constant adjustment in desk coordinates works only over a restricted set of poses.}
+
+\slide{What the model says at zero}{
+\rowx{Prediction}{For five zero angles the included model places the gripper-frame origin near $(391.36,-0.01,226.47)$ mm in the base frame.}
+\rowx{Comparison}{The model uses a specific virtual zero. A calibration record, a desk reference and a visible pointer are needed to compare a measured pose with it.}
+\rowx{One trap}{The sixth field spans 0 to 100 from closed to open in the selected driver. The simulation describes a rotating jaw. An opening of 40 is not 40 degrees.}
+}{This software fixture is never a recommended powered pose. In the upstream simulation even the base collision meshes are omitted.}
+
+\slide{A small residual can leave the wrist wrong}{
+For a three-coordinate point and five arm angles, take a damped step toward the target $p^*$.
+\eqn{\Delta q=J^\top(JJ^\top+\lambda^2 I)^{-1}(p^*-p(q))}
+\tab{lrr}{Target $(280,50,120)$ mm & Point error & Wrist roll\\\midrule
+Seed A, all zero & about 0.43 mm & $-0.003$ rad\\
+Seed B, roll starts at $80^\circ$ & about 0.07 mm & $1.308$ rad\\}
+}{Computed with model.py. Test a jaw direction, not just a point. Local failure from one seed does not establish global unreachability.}
+
+\slide{Reach changes the price of a small error}{
+\pair{At a horizontal radius of $0.25$ m, a pan error of one degree alone shifts a point by about $4.4$ mm.
+\eqn{\delta s\simeq r\,\delta\theta}
+At the same reach, even a $20$ g object adds about $0.049$ N m of static shoulder moment.}{
+\fig{\draw[->,gray] (0,0)--(5.4,0);
+\draw[blue,line width=2pt] (0,0)--(4.5,0);
+\draw[red,dashed] (0,0)--(4.37,1.1);
+\draw[red,<->] (4.5,0) arc(0:14:4.5);
+\draw[fill=white] (0,0) circle(.14);
+\draw[->,ink,thick] (4.5,0)--(4.5,-1.6) node[below]{$mg$};
+\node[above] at (1.8,.65){angle enlarged};
+\node[below] at (2,0){radius $r$};}}
+}{Add the links' own weights, inertia, friction and heating before drawing load conclusions. The example is a calculation, not a payload rating.}
+
+\topic{Feedback at two levels}
+\slide{Open the loop on a different motor}{
+\rowx{SO-101}{The host requests joint positions. The bus reports positions. A smart servo performs local control. An acknowledged command still leaves a grasp unobserved.}
+\rowx{Motor lab}{Move to the separate ESP32 rig. Compute output speed from encoder counts. Test fixed duty, proportional feedback and PI against the same disturbance.}
+\rowx{Transfer}{Take the timing, saturation and evidence questions back to the arm. Its inputs, limits and gains have different units. Keep the power paths separate.}
+}{Read Workshop/Studio.pdf and use Guide.pdf pages 3--5. The motor exercise remains an independent requirement.}
+
+\slide{A passing gain set meets a new plant}{
+\tab{lrr}{Final-window mean absolute error & Gain 0.32 & Gain 0.28\\\midrule
+Fixed duty & 6.25 rpm & 9.78 rpm\\
+Proportional & 4.70 rpm & 7.60 rpm\\
+Proportional and integral & 1.58 rpm & 3.14 rpm\\}
+The same gains that pass a 3 rpm target in the first simulation miss it in the second. The peak error is about 25 rpm in both cases.
+}{Host replay with a 35 rpm request. Values describe a synthetic change in plant gain after 0.8 seconds. Preserve the real bench results separately.}
+
+\topic{A measured choice}
+\slide{Give the camera a small job}{
+\fig{\draw[ink,rounded corners] (0,0) rectangle (10,3.5);
+\foreach \x in {1,9}{\foreach \y in {.525,2.975}{\fill[green!45!black] (\x-.11,\y-.11) rectangle ++(.22,.22);}}
+\draw[gray] (2.5,1.75) circle(.52) (5,1.75) circle(.52);
+\fill[red] (2.2,1.45) rectangle ++(.6,.6);
+\draw[blue,fill=blue!12,thick] (6.2,.94) rectangle (8.8,2.56);
+\foreach \x in {6.5,7.5,8.5}{\fill[blue] (\x,1.75) circle(.08);}
+\node[below] at (2.5,1.13){A};\node[below] at (5,1.13){B};\node[below] at (7.5,.94){tray};}
+Check four green registration marks, two white pickup pads and three tray windows. A single red pad with the rest of the pattern intact nominates one recorded route.
+}{The camera chooses a station in a fixed crop. It cannot rule out an obstacle between sampled windows. Inspect the complete scene.}
+
+\slide{Record the sweep, not just the endpoints}{
+\rowx{Approach}{From supported rest, move above the selected pad. Approach along a tested path. Pause the arm while the jaw closes.}
+\rowx{Carry}{Lift clear before crossing the table. Inspect intermediate poses, cable sweep and the tray rim. Lower and release with the arm stationary.}
+\rowx{Return}{Withdraw and park. Compare requested, transmitted and observed positions. Keep the film running through the two-second witness interval.}
+}{Interpolation limits a numerical step. A measured path, independent isolation and an operator outside the swept area remain necessary.}
+
+\topic{Independent review}
+\slide{A clean trace and a failed pick}{
+\pair{\hl{Controller log}\sepv
+The jaw closed. The wrist reached the tray. All recorded positions stayed within the agreed tolerance.}{
+\hot{Independent film}\sepv
+The cube slid from the fingers during the lift. A red reflection appeared in the tray window.}
+\sepv
+Re-run the color check on the saved frames. Try a matte liner. Decide whether the first problem to fix belongs to grasp geometry, the witness or both.
+}{Illustrative counterexample. A camera vote can support a hypothesis. Keep the first failed run in the score.}
+
+\slide{The next operator gets the last word}{
+\rowx{Six picks}{Three placements per station. Keep every failure. Aim for five correct deliveries out of six, with at least two at each station.}
+\rowx{Four holds}{No target, two targets, shifted tray and hidden reference. Require four refusals. An unexpected movement stops the session.}
+\rowx{One revision}{Repeat the failed condition after a single change. Hand over the correction and the remaining uncertainty.}
+}{These are teaching thresholds. Ten trials support a demonstration under stated conditions. They cannot establish reliability in a new setting.}
+\end{document}

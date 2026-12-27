@@ -1,10 +1,10 @@
 # 11 · Identification and Observability
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Predict where the gripper will land**
 
-Request a way to separate mount bias from a crooked stop. Reverse a shim and record what remains unidentifiable.
+Request a method to separate base shift, joint offset and backlash. Measure a reference from opposite approaches. Keep a third pose out of the fit.
 
-Keep 11-shim with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 3](../Workshop/Reviews.md#review-3) lists what to carry forward.
+Keep 11-backlash with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
 
 The pencil support seems to have reversed direction. The mark on the arm has barely moved. Earlier that afternoon somebody changed the order in which the recorder reads two channels.
 
