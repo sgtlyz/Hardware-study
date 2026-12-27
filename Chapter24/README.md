@@ -1,10 +1,10 @@
 # 24 · Expressing Engineering Intent
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Defend a camera-guided pick**
 
-Request two designs including a printed cue. Freeze cost, bands and refusal cases before exposing a new pose.
+Commission a bounded sorting brief with two stations and one tray. Keep a distractor and a no-move case private. State what changes would invalidate the recorded routes.
 
-Keep 24-intent with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 6](../Workshop/Reviews.md#review-6) lists what to carry forward.
+Keep 24-intent with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
 
 The technician has one retrieval left. Jo has a list of runs with high readings. Sam has a longer list of clips worth keeping. They were given exactly the same sentence.
 

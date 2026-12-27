@@ -1,10 +1,10 @@
 # 16 · Communication and Timing
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
 
-Commission a parser using CSV headings and units. Delete an interior row in a copy and check that both parsers refuse to score it.
+Request a decoder for an observation carrying five angles and a jaw value. Delete a key and change a timestamp in copies. Check refusal and preserve one full original record.
 
-Keep 16-gap with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+Keep 16-bus with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
 Mara finds a curious line in the rehearsal log. The controller sent one more byte than it did on the last run. The laptop finished four milliseconds later. Sending the byte took a tenth of a millisecond.
 

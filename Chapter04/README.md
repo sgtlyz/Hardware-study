@@ -1,10 +1,10 @@
 # 04 · Sampling and Reconstruction
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Separate a reading from an observation**
 
-Request downsampling with timestamps. Shift the start by one sample and check for a lost reversal.
+Ask for two ways to timestamp camera and joint observations. Remove a sample in a copy. Show how a plausible position can be paired with the wrong image.
 
-Keep 04-phase with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 1](../Workshop/Reviews.md#review-1) lists what to carry forward.
+Keep 04-clock with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
 
 A strobe flashed 25 times a second as a ball bounced. The photograph records positions. Any curve through them is partly our own work.
 

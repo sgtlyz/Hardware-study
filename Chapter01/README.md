@@ -1,10 +1,10 @@
 # 01 · Measurement and Reality
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Separate a reading from an observation**
 
-A voltmeter becomes a branch of the circuit as soon as you connect it. Give your assistant the two-resistor divider from [lab page 2](Lab.pdf), the supply voltage and the meter range. Ask for the current paths and a prediction. Reserve the third load and compare the measured supply and midpoint voltages with your own calculation.
+Ask the assistant to draw the meter branch in the [divider experiment](Lab.pdf). Reserve a third load. Keep a separate column for each predicted value, measured value and displayed value. Use that convention for servo telemetry.
 
-Keep 01-divider with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 1](../Workshop/Reviews.md#review-1) lists what to carry forward.
+Keep 01-divider with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
 
 The recorder says 72°. An independent fixture holds the joint at 90°. If we can reproduce the voltage right down to the millivolt, there is still a question about what we have measured.
 

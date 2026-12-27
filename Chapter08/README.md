@@ -1,10 +1,10 @@
 # 08 · Trade-offs and Design Decisions
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Build and calibrate one follower**
 
-Ask how sensor mass could change the four-coin release. Test a dummy mass. Keep the real sensor on a separate leaf and the arm passive.
+Ask for an assembly order using a single follower. Check the six IDs against their physical locations, finish assembly and calibration under supervision and retain one fit correction. Use the passive arm case for the trade-off argument.
 
-Keep 08-mass with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 2](../Workshop/Reviews.md#review-2) lists what to carry forward.
+Keep 08-assembly with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
 
 A coin at the end of a cardboard strip drops when you let go. Three coins on the short end can lift it again. Build the arm, then see whether you can predict how far the stack must move when the load changes position.
 

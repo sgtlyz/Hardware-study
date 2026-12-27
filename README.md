@@ -4,25 +4,28 @@
 
 A hinge is clamped at 90°. Someone plugs in a recorder. The screen now says 72°. Before replacing a sensor or correcting a line of code, it helps to draw the circuit that came into existence when the plug went in.
 
-This is the first of a series of decisions about a wearable robot. You will follow a measurement from a workbench into a motion record, then design a support, model its behavior and decide how much authority to give a controller. You will also commission work from an AI assistant and check it with evidence you kept out of its instructions.
+That hinge opens a course about engineering decisions. The wearable support remains our recurring design case. On the bench you will build **one SO-101 follower**, then ask it to pick a red foam cube from either of two marked stations and leave it in a blue tray. A second experiment exposes a speed loop that the arm's smart servos usually conceal.
 
-**Start with [00 · The Nature of Engineering](Chapter00/README.md).** On slide 2 ask an assistant for competing explanations. Keep a second angle private. Every chapter opens with a specific commission, an independent check and a record to save. The [first exchange](Workshop/README.md) takes about 15 minutes and needs no equipment.
+**Start with [00 · The Nature of Engineering](Chapter00/README.md).** On slide 2 send the [first brief](Workshop/README.md#the-first-fifteen-minutes) to an assistant. Keep the next angle private. Each chapter opens with one commission and a check you own. You need no equipment for that exchange.
 
-## The motion bench
+## One arm and one independent motor experiment
 
-The recommended build runs alongside all six studios. Open the [workshop lecture](Workshop/Studio.pdf), [bench guide](Workshop/Guide.pdf) and [cost and equipment check](Workshop/Parts.md) before committing to hardware.
+[Build route and photograph](SO101/README.md) · [Arm lecture](SO101/Arm.pdf) · [Lab sheets](SO101/Lab.pdf) · [Combined shopping list](SO101/Parts.md) · [Six reviews](SO101/Reviews.md)
 
-| When | What you make | What can go wrong |
+| Chapters | What to build or test | Decision |
 |---|---|---|
-| 01–13 | Loaded divider, hand-tilted sensor cradle, a fit coupon and a calibrated angle recorder | Replacing a cable changes the zero more than filtering helps. |
-| 14–19 | A separate guarded gearmotor with encoder, local controls and a speed loop | An apparently excellent fit uses the wrong shaft for its units. |
-| 20–27 | A two-speed demonstration driven by reviewed recordings, a replaceable signal harness and an offline review tool | A new installation makes a perfectly good speed reading the wrong cue. |
+| 01–04 | Divider, pointer and timestamped observations | Which evidence can contradict the display? |
+| 05–08 | Printed SO-101 follower, camera fixture and SOLIDWORKS tray locator | Can the next person replace the tray reliably? |
+| 09–13 | Forward and inverse kinematics, a simulated pose and a measured reference | Does the model place the jaw where the cube sits? |
+| 14–19 | [Separate ESP32, encoder and guarded motor](Workshop/Guide.pdf), fixed duty, P and PI | Which errors can a better controller correct? |
+| 20–23 | Two source positions, vision checks, fault rehearsal and a replacement fixture | When should the operator withhold motion? |
+| 24–27 | Supervised single-arm sorting, skill and read-only evidence review | Did the registered cube reach the tray on unfamiliar trials? |
 
-[Six workshop reviews](Workshop/Reviews.md) add physical evidence to the original studios. The [AI procedure](Workshop/motion-review/SKILL.md) works in ordinary chat. Keep devices under local human control. The paper route and supplied replays remain available without buying equipment. Label unbuilt work clearly. The powered rig never attaches to the arm or a person.
+Allow **$232–323** before tax and shipping with a borrowed camera, shared instruments and low-cost printing. Buy in stages. A camera purchase adds an estimated $20–40. The [original tilt and motor bench](Workshop/README.md) and the paper route remain available separately. A replay supports analysis. Physical completion requires physical observations. No leader arm, human attachment or live AI motor access.
 
 ## Course map
 
-**All 27 chapters and six studio reviews are available.** Budget roughly 150–220 hours for the core plus 40–60 for the workshop (190–280 total, excluding procurement and facility waits). You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+**All 27 chapters and six studio reviews are available.** Budget roughly 150–220 hours for the core plus 50–75 for the arm and the independent motor lab (200–295 total, excluding procurement and facility waits). You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 
@@ -39,7 +42,7 @@ The recommended build runs alongside all six studios. Open the [workshop lecture
 
 Propose two ways to help the same person. Include a simpler alternative and say whose work becomes harder in each design.
 
-**Project 01 · Passive Arm Support** begins in Chapter 07. Build the first three parts with [the SOLIDWORKS workshop](Chapter07/SolidWorks.pdf) or investigate the same fit problem in [the offline experiment](Chapter07/Bench.html). In Chapter 08, [build a tabletop arm](Chapter08/Build.pdf) with scrap card and four coins. The [Studio II review](Chapter08/Project.md) takes a fit check and a measured release log into the design decision.
+The parallel case study **Project 01 · Passive Arm Support** begins in Chapter 07. Build the first three parts with [the SOLIDWORKS workshop](Chapter07/SolidWorks.pdf) or investigate the same fit problem in [the offline experiment](Chapter07/Bench.html). In Chapter 08, [build a tabletop arm](Chapter08/Build.pdf) with scrap card and four coins. The [Studio II review](Chapter08/Project.md) takes a fit check and a measured release log into the design decision.
 
 | Chapter | Design task |
 |---|---|
@@ -90,7 +93,7 @@ Keep the four-coin arm for [the timing experiment](Chapter10/Lab.pdf). If you ar
 
 Hand over an AI-assisted prototype, a reusable procedure, a test someone else can run and a record of your decisions.
 
-[Studio VI review](Chapter27/Project.md) · Choose your own mechanism, revisit the tabletop arm or [build the loose-lead fixture](Chapter27/Build.pdf) from scrap. Keep an unfamiliar installation for the [final defense](Chapter27/StudioReview.md).
+[Studio VI review](Chapter27/Project.md) · Hand the single-arm station to a reviewer. Use the [loose-lead fixture](Chapter27/Build.pdf) for the paper rehearsal. Keep an unfamiliar installation for the [final defense](Chapter27/StudioReview.md).
 
 Start with [the archive commission](Chapter24/Intent.pdf). Give two builders the same incomplete record. Decide which differences in their replies matter before asking either builder to change the program.
 

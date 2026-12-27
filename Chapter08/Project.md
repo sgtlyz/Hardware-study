@@ -1,6 +1,6 @@
 # Studio II review · A support that lets go
 
-**[Motion bench · review 2](../Workshop/Reviews.md#review-2)** adds a fabricated cradle, a changed dimension and two mounting trials. A replay can support the analysis. Reserve physical claims for observations you made.
+**[Primary build · Build and calibrate one follower](../SO101/Reviews.md#review-2).** Submit this review for the SO-101 course. Use the worked case below to rehearse the argument or as the original independent exercise. [Previous motion bench route](../Workshop/Reviews.md#review-2).
 
 Bring a physical build or a clearly labelled paper study to the review. Your colleague should be able to reconstruct the choice even if they disagree with it.
 

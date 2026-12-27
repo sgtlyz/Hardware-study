@@ -1,10 +1,10 @@
 # 17 · Feedback and Control
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
 
-Request P gains from a synthetic step. Work through three intervals by hand. Change plant gain in a replay copy and repeat.
+Ask for candidate gains using fixed-duty observations alone. Compute three intervals yourself. Vary plant gain in a copy of the C++ replay before proposing a physical setting.
 
-Keep 17-gain with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+Keep 17-gain with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
 At 320 ms Mara's mark is inside the limit. At 340 ms it is back inside. Between those readings the hinge has time to travel almost another milliradian. The inspection sheet has no box for that part of the motion.
 

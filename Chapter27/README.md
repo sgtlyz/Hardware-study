@@ -1,18 +1,22 @@
 # 27 · Independent Capstone Project
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Defend a camera-guided pick**
 
-Request a service note and KiCad map. Let a reviewer remount the sensor and choose an unseen pose. Check the harness and record a revision or hold.
+Commission the handoff for one SO-101 follower. Give the reviewer two unseen cube placements and ambiguous scenes. Reproduce the entire cycle, defend the failures and deliver a revised fixture or brief.
 
-Keep 27-transfer with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 6](../Workshop/Reviews.md#review-6) lists what to carry forward.
+Keep 27-pick with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
 
-The demonstration went smoothly. Then the next technician put the lead back a little differently. Halfway along the track a loose loop caught the corner of the carriage.
+The arm reports that it reached the tray. The film shows a cube perched on the rim. Keep both records for the reviewer.
 
-Build something a second person can set up and challenge. Choose the [integrated motion bench](../Workshop/Reviews.md#review-6), the [loose-lead fixture](Build.pdf), return to the tabletop arm from Chapter 8 or bring a small mechanism of your own. Leave a record of an assumption you had to change. A well-supported decision to hold a design can earn full credit.
+Build something a second person can set up and challenge. For the primary project follow [one follower, one pick](../SO101/README.md), [the trial sheet](../SO101/Lab.pdf) and [review 6](../SO101/Reviews.md#review-6). Use the [same defense](StudioReview.md) for all routes.
+
+## Alternative projects
+
+In the following case, a technician replaces a lead and a loose loop catches the corner of the carriage. Choose the [integrated motion bench](../Workshop/Reviews.md#review-6), the [loose-lead fixture](Build.pdf), return to the tabletop arm from Chapter 8 or bring a small mechanism of your own. Leave a record of an assumption you had to change. A well-supported decision to hold a design can earn full credit.
 
 Start with [Capstone.pdf](Capstone.pdf), [the project](Project.md) and [Lab.pdf](Lab.pdf). Budget 8–12 hours across four sittings. For the passive worked route, use paper, scrap card, a short cord, removable tape, a ruler and a pencil. Added cost is zero if these are already on hand. No model subscription, electronics, machine shop, human testing or CAD license is required. The separate paper route covers the analysis and rehearsal. Mark the physical build outstanding until you have made one.
 
-## Study route
+## Passive case study
 
 | Sitting | Work | Keep |
 |---|---|---|

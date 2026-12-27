@@ -1,10 +1,10 @@
 # 20 · Failure as a Source of Knowledge
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Find a failed grasp**
 
-Request a fault tree for a shaft coasting after shutdown. Inject a sign error and frozen counts separately on the host. Scope sleep release with the motor disconnected.
+Ask for a fault tree for an empty grasp. Remove a camera frame in replay, compare three plausible causes and locate one that joint angles alone cannot distinguish.
 
-Keep 20-fault with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 5](../Workshop/Reviews.md#review-5) lists what to carry forward.
+Keep 20-fault with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
 
 A repair ticket comes in with a familiar complaint. Mara pressed pause. The support eased off and then began to help again. The shop has seen this once already. The first technician found that the control process forgot the pause when it restarted.
 

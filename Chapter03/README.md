@@ -1,10 +1,10 @@
 # 03 · Signals, Noise and Information
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Separate a reading from an observation**
 
-Commission a causal smoother for a slow sweep. Film a short reversal and time how late it appears in the estimate.
+Request a causal smoother for a filmed hand sweep of the pointer. Hide one short reversal and time how late it appears. Preserve the raw frames for comparison with a wrist trace.
 
-Keep 03-turn with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 1](../Workshop/Reviews.md#review-1) lists what to carry forward.
+Keep 03-turn with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
 
 A motion log records four positive speeds and then one negative speed. The person preparing a demonstration would like to smooth the trace. The colleague investigating a possible snag wants the exact moment the sign changed.
 

@@ -1,10 +1,10 @@
 # 05 · Needs and Specifications
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Build and calibrate one follower**
 
-Ask for two uses of a speed cue. Weigh a wrong fast cue against a missed cue and pick a pose that should yield no command.
+Commission two ways to get a red foam cube into a blue tray. Include a passive chute. Define a false move and a failed release from the operator's point of view.
 
-Keep 05-cue with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 2](../Workshop/Reviews.md#review-2) lists what to carry forward.
+Keep 05-need with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
 
 Mara reaches for a mug. She lets go of the switch halfway there. The prototype finishes the reach and the team counts a success.
 

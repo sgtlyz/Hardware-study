@@ -1,10 +1,10 @@
 # 02 · Calibration and Uncertainty
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Separate a reading from an observation**
 
-Request calibration from the first mounting. Compare drift after remounting with the spread of 50 readings at one stop.
+Ask for a joint-zero error budget. Use a paper pointer and protractor until the arm is built. Measure the same stop after remounting and reserve one reading to challenge the proposed offset.
 
-Keep 02-zero with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 1](../Workshop/Reviews.md#review-1) lists what to carry forward.
+Keep 02-zero with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
 
 The shop fitted a new stop. The arm now opens four degrees farther, according to a pair of sensors that the technician took off and put back on overnight. By Friday someone will have to decide what to write in the report.
 

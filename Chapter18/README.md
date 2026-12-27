@@ -1,10 +1,10 @@
 # 18 · Actuation and Physical Interaction
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
 
-Ask for two interpretations of 12 counts per turn. Follow the guide through pulse and fixed duty. Count shaft turns independently.
+Request two interpretations of twelve counts per turn. Commission the guarded pulse and fixed-duty tests. Compare the encoder integral with a film of the marked shaft.
 
-Keep 18-turns with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+Keep 18-shaft with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
 A drive passes the first demonstration. Then someone unplugs it and the arm makes exactly the same movement. The test fixture has been doing whatever work the drive left undone.
 

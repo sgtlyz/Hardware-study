@@ -1,10 +1,10 @@
 # 21 · Robustness and Reliability
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Find a failed grasp**
 
-Ask for a repeatability claim from three runs. Repeat after a fresh installation and keep failures in the denominator.
+Commission a repeatability test. Remount the tray locator. Keep every approach, missed pick and refusal. Report spread separately from systematic placement error.
 
-Keep 21-repeat with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 5](../Workshop/Reviews.md#review-5) lists what to carry forward.
+Keep 21-repeat with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
 
 The repair holds. Mara presses pause and no new command reaches the drive. Her mug is still a few centimetres from the shelf.
 

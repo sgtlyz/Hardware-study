@@ -1,10 +1,10 @@
 # 23 · Safety, Ethics and Responsibility
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[SO-101](../SO101/README.md) · Find a failed grasp**
 
-Ask for restart conditions. Trace the stop with power removed. Rehearse who isolates, investigates and permits another trial.
+Ask for stop and restart rules. With energy isolated, rehearse loss of support and a shifted clamp. Name who inspects the arm and who can permit a fresh cycle.
 
-Keep 23-hold with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 5](../Workshop/Reviews.md#review-5) lists what to carry forward.
+Keep 23-stop with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
 
 At 3:20 Mara puts the mug down. She is willing to let the team inspect the saved trace. She is done for the day. The technician has a fix and the chair has a booking until four.
 

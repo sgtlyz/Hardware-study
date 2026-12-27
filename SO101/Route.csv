@@ -1,0 +1,13 @@
+phase,shoulder_pan.pos,shoulder_lift.pos,elbow_flex.pos,wrist_flex.pos,wrist_roll.pos,gripper.pos
+low,,,,,,
+high,,,,,,
+rest,,,,,,
+above,,,,,,
+approach,,,,,,
+grasp,,,,,,
+lift,,,,,,
+transfer,,,,,,
+lower,,,,,,
+release,,,,,,
+retreat,,,,,,
+park,,,,,,

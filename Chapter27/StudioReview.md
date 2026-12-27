@@ -1,5 +1,7 @@
 # Studio VI review · The last five minutes
 
+For the **[SO-101 defense](../SO101/Reviews.md#review-6)**, give the reviewer the [transfer record](../SO101/Handoff.md). Substitute the tray locator, recorded pick and ten-attempt ledger for the passive fixture. Require the separate motor comparison as part of the model and evidence discussion. Score the same ten rows. A reviewer selects a scene while the power is isolated. Only the designated operator may run a cleared route.
+
 For the [motion bench](../Workshop/Reviews.md#review-6), substitute the harness drawing, pose log and speed trace for the loose-lead card. Let the reviewer choose the unpowered remount. Only the designated operator may commission a run. Score the same ten rows below.
 
 Give the reviewer the short [reproduction card](Handoff.md) before the presentation. Let them set up the prototype from the instructions. Count the first intervention. Keep the setup outside the five minutes.

@@ -1,10 +1,10 @@
 # 19 · Human–Machine Agency
 
-**First handoff · [Motion bench](../Workshop/README.md)**
+**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
 
-Request PI gains from fixed-duty runs alone. Freeze gains and compare fixed, P and PI in mixed order at a withheld speed. Test early release separately.
+Request a comparison of fixed, P and PI at the second speed. Freeze settings before testing. Measure release separately. Explain what the SO-101 position interface hides from this test.
 
-Keep 19-tracking with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+Keep 19-loop with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
 Mara presses pause while lowering a mug. The word *Paused* appears. Twenty milliseconds later the support starts lifting harder. The builder points to a graph. The mug stayed closer to its mark than in any of the other trials.
 
