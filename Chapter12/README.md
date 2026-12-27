@@ -1,5 +1,11 @@
 # 12 · Estimation and Prediction
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Ask for a causal estimate from gyro and acceleration. Hide the final pause. Compare drift and settling with a frame reference.
+
+Keep 12-settle with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 3](../Workshop/Reviews.md#review-3) lists what to carry forward.
+
 Mara is finishing a window in a line drawing. At 25 ms the sensor has her pencil just short of the corner. The preview puts it on the far side. On the display, both numbers are labeled *position*.
 
 Start with [Estimation.pdf](Estimation.pdf) and [Lab.pdf](Lab.pdf). Set aside the separate trial sheet and the review until you have signed lab page 4. A pencil, a second sheet of paper and a calculator are enough. The entire chapter works offline. **New purchases cost $0.**

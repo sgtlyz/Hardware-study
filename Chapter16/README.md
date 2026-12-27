@@ -1,5 +1,11 @@
 # 16 · Communication and Timing
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Commission a parser using CSV headings and units. Delete an interior row in a copy and check that both parsers refuse to score it.
+
+Keep 16-gap with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 4](../Workshop/Reviews.md#review-4) lists what to carry forward.
+
 Mara finds a curious line in the rehearsal log. The controller sent one more byte than it did on the last run. The laptop finished four milliseconds later. Sending the byte took a tenth of a millisecond.
 
 Keep the [Chapter 15](../Chapter15/README.md) decision on the desk. The controller owns the only live display and keeps the release stamp. The laptop does the arithmetic. This leaves 10 ms for both directions of the trip, including the time spent waiting for someone to read the request.

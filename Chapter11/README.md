@@ -1,5 +1,11 @@
 # 11 · Identification and Observability
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request a way to separate mount bias from a crooked stop. Reverse a shim and record what remains unidentifiable.
+
+Keep 11-shim with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 3](../Workshop/Reviews.md#review-3) lists what to carry forward.
+
 The pencil support seems to have reversed direction. The mark on the arm has barely moved. Earlier that afternoon somebody changed the order in which the recorder reads two channels.
 
 Two decisions are waiting. The builder would like a better estimate of the friction at the pin. Mara would like to know whether the pencil went past the corner of her drawing. An extra line on the board might do more for her than another afternoon measuring the pin.

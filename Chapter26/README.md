@@ -1,5 +1,11 @@
 # 26 · Skills, MCP and Reusable Engineering Workflows
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Commission a review with the local teaching adapter. Compare a withheld grant with one granted record. Challenge a file-path request.
+
+Keep 26-permission with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 6](../Workshop/Reviews.md#review-6) lists what to carry forward.
+
 The morning shift left a five-frame record of a cup beside a shelf. The technician has moved to another desk. Her assistant can still read the instructions. The button that used to fetch a clip is gone.
 
 You will repeat the review in three settings, trace one real local tool call and decide what the technician should do with her last retrieval. By the end, you should be able to move a procedure to another workspace and say precisely which guarantees made the trip.

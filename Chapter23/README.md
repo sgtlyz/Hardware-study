@@ -1,5 +1,11 @@
 # 23 · Safety, Ethics and Responsibility
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Ask for restart conditions. Trace the stop with power removed. Rehearse who isolates, investigates and permits another trial.
+
+Keep 23-hold with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 5](../Workshop/Reviews.md#review-5) lists what to carry forward.
+
 At 3:20 Mara puts the mug down. She is willing to let the team inspect the saved trace. She is done for the day. The technician has a fix and the chair has a booking until four.
 
 Open [Responsibility.pdf](Responsibility.pdf) and [Lab.pdf](Lab.pdf). Bring two sheets of paper or a notebook. A pencil is enough. All arm records and meetings in the shop are fictional. Nothing here requires a purchase, personal data, a device, or a trial with a person.

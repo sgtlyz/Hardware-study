@@ -1,5 +1,7 @@
 # Studio IV review · A second lift
 
+**[Motion bench · review 4](../Workshop/Reviews.md#review-4)** adds a guarded fixed-duty run, a controller comparison and a stop trace. A replay can support the analysis. Reserve physical claims for observations you made.
+
 The mug is still above the shelf when Mara presses pause. She feels the help fade. Then it comes back. The person who wrote the controller has a clean test report and can reproduce every one of its numbers.
 
 You have one review meeting. Bring a recommendation for the next **simulated** trial and a short explanation Mara could challenge. Allow 60–120 minutes. Submit two pages and your dated prediction. The paper route carries full credit. Leave the [incident record](Incident.md) closed until you have made the prediction below.

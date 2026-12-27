@@ -1,0 +1,199 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44227}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad WORKSHOP \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}
+\raggedright
+\head{1 / 6 \quad Chapters 01--04}{Build a reference you can move}
+\tagg{First exchange}Ask for a circuit sketch on day one. Keep one load and one angle private. Save the first proposal before correcting its current path.
+
+\sub{A divider on the teaching bench}
+Use the supervised procedure in Chapter 01, Lab page 2. Measure the supply for each trial. For two nominal $10\,\mathrm{k}\Omega$ resistors, predict $V=V_sL/[2(5\,\mathrm{k}\Omega+L)]$, where $L$ combines the meter and external load in parallel. With the output off, change the load. Repeat the first reading last. Keep this circuit separate from the Feather.
+
+\sub{A hand-operated leaf}
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.80cm,>=stealth]
+\draw[line width=2pt,ink] (0,0)--(9,0);
+\draw[blue,line width=2pt] (1,0)--(7.93,4);
+\draw[thick,fill=white] (1,0) circle(.13);
+\draw[gray,dashed] (1,0)--(8,0);
+\draw[red,->] (3.5,0) arc(0:30:2.5);
+\node[red] at (3.9,.68){$\theta$};
+\draw[fill=blue!12,rotate around={30:(4.5,2)}] (4.5,2) rectangle ++(1.8,.6);
+\draw[thick,red] (4.3,2.4) .. controls (3.1,2.6) and (1.5,4.1) .. (.6,.2);
+\node[above] at (2,3.2){slack loop};
+\node[below] at (1,0){tape hinge};
+\draw[ink,fill=faint] (6,0)--(6,2.85)--(7.3,0)--cycle;
+\node[right] at (7.3,1){removable wedge};
+\draw[<-] (5.3,2.8)--(5,4.1) node[above]{IMU};
+\node[right,align=left] at (9.4,3.3){Start with a $100\times50$ mm leaf.\\Use a stiff card or thin plate.\\Keep the connector clear.};
+\node[right,align=left] at (9.4,.18){Zero on the flat base.\\Read the leaf at the pivot.};
+\end{tikzpicture}
+\end{center}
+\step{01}{Mount the sensor on insulating spacers with $+z$ up and its $y$ axis parallel to the hinge. Keep the processor stationary beside the hinge. With USB disconnected, join the QT sockets. Leave the motor stage entirely disconnected.}
+\step{02}{Select Adafruit ESP32 Feather V2 in Arduino IDE with the Espressif 3.x core. Install Adafruit LSM6DS and its Unified Sensor and BusIO dependencies. Log versions. Upload \texttt{Tilt/Tilt.ino}. Open a 115200 baud terminal.}
+\step{03}{At rest send a lower-case \texttt{c}. Copy the header and 50 rows to \texttt{zero.csv}. Repeat at a known incline in \texttt{pose.csv}. If $a_x$ falls on raising the leaf, isolate USB and reverse the board in its plane. Recheck the flat reference.}
+\step{04}{For motion analysis only, make a separate copy of the sketch with 250 samples. Start at rest, sweep slowly, turn back and pause. Film the visible terminal cue with the leaf. These moving records do not enter the static selector.}
+\run{Keep the unedited capture, a photo of board axes, meter range and the prediction you signed.}
+
+\newpage
+\head{2 / 6 \quad Chapters 05--13}{Carry a calibration through a remount}
+\sub{An editable cradle in SOLIDWORKS}
+\step{01}{Measure the board, hole centers and inserted plug. In a new part set millimeters. On the Top Plane sketch a reference rectangle equal to the board envelope. Dimension the plug projection and cable bend separately.}
+\step{02}{Offset the perimeter by an initial 3 mm. Extrude a 3 mm base. Locate two fastener centers from the same datum. Cut measured clearance holes. Provide insulating spacers under the board and access to the release grip.}
+\step{03}{Insert the leaf, board envelope and cradle into an assembly. Fix the base and add a concentric hinge mate and an axial location. Add an angle limit of $0$ to $50\dg$. Inspect intermediate positions and both cable routes for interference.}
+\step{04}{Print a dimensioned face at 1:1 with a 50 mm check bar. Measure the bar. Cut a card coupon or fabricate a first print. Try the actual plug with power removed. Revise one dimension, rebuild and repeat. Mark flexible cable clearance as a physical check.}
+
+\sub{Estimate and challenge}
+Run in the Workshop directory. Acceleration is in $\mathrm{m/s^2}$, gyro rate in rad/s and timestamps in microseconds.
+\begin{center}\small\texttt{python -B review.py bench pose zero.csv pose.csv}\end{center}
+
+The script subtracts the flat median from the new median angle. It checks time gaps, acceleration norm, transverse acceleration, positive vertical projection, gyro rate and angular spread. A slow in-plane acceleration can still fool it. Check the stop independently.
+
+For the moving sweep, estimate the sign of $g_y$ from a known turn. Integrate signed rate after subtracting the stationary mean. Compare against the final stop. A one-second integration of a $0.02$ rad/s bias alone leaves about $1.15\dg$ of error.
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Reference & First mount & Remount & Worst error & Cue or hold\\\midrule
+$15\dg$ & \slot{24} & \slot{24} & \slot{24} & \slot{24}\\
+$27\dg$ & \slot{24} & \slot{24} & \slot{24} & \slot{24}\\
+$40\dg$ & \slot{24} & \slot{24} & \slot{24} & \slot{24}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\tagg{Decision}Keep three bursts per cell. Include the scale uncertainty. Repeat without re-zeroing. If the new reference fails, revisit the fixture before changing the filter.
+\run{Leave the four-coin arm passive. Moving the board onto that arm changes the experiment.}
+
+\newpage
+\head{3 / 6 \quad Chapters 14--16}{Trace the current with both supplies absent}
+Use only the Feather V2, Adafruit 3297 and Pololu 5113 with 4762 cable. Work with a supervisor. Remove USB, motor supply and the tilt assembly before changing wires. No batteries, body contact, driven arm or live rewiring.
+
+\sub{Power and independent controls}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.83cm,>=stealth]
+\draw[red,thick] (0,3)--(3,3) (4,3)--(11,3);
+\draw[red,thick] (3,3)--(3.85,3.4);
+\node[left] at (0,3){VM+};\node[right] at (11,3){VMotor};
+\node[above] at (3.5,3.45){master};
+\draw[blue,thick] (0,1.6)--(3,1.6)--(3.85,2) (4,1.6)--(11,1.6);
+\node[left] at (0,1.6){D32};\node[right] at (11,1.6){SLP};
+\draw[blue,thick] (0,0)--(3,0)--(3.85,.4) (4,0)--(6,0);
+\node[left] at (0,0){MO};\node[right] at (6,0){GND};
+\draw[dashed] (3.5,.25)--(3.5,1.8);
+\node[right] at (3.8,.85){two poles, one spring};
+\draw[ink] (9,1.6)--(9,1.1) (8.8,.3) rectangle (9.2,1.1) (9,.3)--(9,0)--(10,0);
+\fill (9,1.6) circle(2pt);
+\node[right] at (10,0){GND};\node[right] at (9.2,.8){$10\,\mathrm{k}\Omega$};
+\end{tikzpicture}
+\end{center}
+Run the supply return directly to driver GND. Join logic GND there. Power the Feather only over USB. Connect both unused B inputs and AIN2 to GND. Leave B outputs open. Add $10\,\mathrm{k}\Omega$ from AIN1 to GND. Keep motor current out of the breadboard and USB ground path.
+
+\sub{Wiring ledger}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Source & Destination & Power-off check\\\midrule
+A0 / GPIO26 & AIN1 & PWM, external pull-down\\
+D32 / GPIO32 & hold pole 1 to SLP & external pull-down at SLP\\
+MO / GPIO19 & hold pole 2 to GND & normally open, internal pull-up\\
+D14 / GPIO14 & START button to GND & normally open, internal pull-up\\
+MI / GPIO21 & FLT & external $10\,\mathrm{k}\Omega$ to 3V\\\midrule
+1 green / 4 blue & GND / Feather 3V & encoder return / supply\\
+2 white / 3 yellow & D33 / D27 & channel B / A\\
+5 black / 6 red & AOUT2 / AOUT1 & M2 / M1, neither grounded\\\bottomrule
+\end{tabular}\end{center}
+The six numbered wires belong to the motor cable. Trace pin 1 against the manufacturer's drawing. Terminate the free ends on an insulated strip, secure the cable and check continuity. Leave the motor leads isolated for the first logic test.
+
+\tagg{Hold}If SLP can float high, either pole is bridged, VM reaches a logic pin or the master cannot be reached without crossing the rig, stop and correct the wiring.
+\run{Record the independent pin check and photograph both ends. A black motor wire is not ground.}
+
+\newpage
+\head{4 / 6 \quad Chapters 17--18}{Commission one short pulse}
+\tagg{Before power}Obtain the bench supervisor's check. Bolt down the bracket. Secure all leads clear of the shaft. With the motor isolated, add a contrasting paint mark on the shaft end. Fit a fixed clear cover over the entire motor. Use no wheel, lever, suspended mass or body load.
+
+\sub{A \quad No motor connected}
+\step{01}{Insulate the free motor leads separately. With VM isolated, verify and upload \texttt{Drive/Drive.ino} with \texttt{ENABLE\_BENCH = false}. Check that SLP and AIN1 stay low through reset. If they rise, isolate and diagnose.}
+\step{02}{With the supply disconnected from the driver, have the supervisor set a regulated supply to 4.5 V and 0.15 A current limit. Verify settings by the instrument procedure. Turn the output off before connecting. This commissioning limit is provisional. Stored energy and PWM recirculation can still deliver transient current.}
+\step{03}{With power absent, verify that releasing HOLD opens both contacts. Use a meter to trace the master disconnect. Confirm that pressing START alone cannot feed SLP. Scope ground clips go only to the agreed circuit ground. Neither output is a scope ground.}
+\step{04}{With VM isolated and the supervisor present, enable a copy of the sketch for \texttt{PULSE} only. Open the serial monitor before applying VM. Release both buttons at boot. After READY, enable the supply and close the master. Hold the spring switch, then tap START within 30 seconds.}
+\step{05}{Confirm SLP rises before the 16 kHz PWM. With no encoder motion expect STILL after about 120 ms. Repeat with an early release. Observe SLP falling at the pin. Capture the PWM stop separately. Test the master with no motor and check that VM decays. Never restore power with HOLD pressed.}
+
+\sub{B \quad First movement}
+\step{06}{Release HOLD, open the master, turn off the supply and wait for VM to discharge. Disconnect USB. Recheck polarity and connect the motor leads. Close the guard. Repeat the sequence using the original pulse setting of 80/255. Film from outside.}
+\step{07}{At the first unexpected motion, current limiting, noise, heating, trip or failure to turn, release HOLD and isolate VM. The shaft may coast. Wait for rest before inspection. Do not keep pulsing a stationary motor. No automatic retries.}
+\step{08}{If counts are negative, investigate the cable order and verify the direction on film. Change the sign convention only after independent confirmation. Record the reason. A clean pulse ends near 160 ms. It cannot establish sustained tracking.}
+\run{One attempt per reset. Isolate VM before every reset, upload, serial reconnection or adjustment.}
+
+\newpage
+\head{5 / 6 \quad Chapters 18--23}{Give feedback a fair comparison}
+\tagg{Gate}Continue only after a clean pulse, a verified stop path and an approved setup. Use the same isolation sequence on every attempt. Keep the guard in place. Motor power and human permission remain local.
+
+\sub{Collect the baseline}
+Select \texttt{FIXED} in the plan. Log nominal target, integer bias, zero gains and the actual supply settings. The first fixed run uses the successful pulse bias. It ends at the first scheduled check at or after two seconds. Allow cooling and inspect after every attempt.
+
+With supervision vary bias in small steps within the tested region. Stop on any trip. Measure two speeds that bracket each target. Interpolate bias from the measured slope $s=\Delta v/\Delta b$. If a target cannot be bracketed without hitting a limit, leave it uncommissioned. Raising the voltage or ceiling changes the experiment.
+
+Film the marked end and a synchronized start cue. Count turns including the final fraction up to the logged cutoff. Report frame uncertainty and exclude subsequent coast. Compare with $n/1204.44$. Reconcile any mismatch before closing the loop.
+
+\sub{Change one parameter}
+\step{P}{Use \texttt{TRACK} with the accepted bias and $K_i=0$. For a first offline trial, try $K_p=0.2/s$ with $s>0$. Replay the observed lag and a lost interval. The slope alone cannot establish stability. Review the candidate before a physical trial.}
+\step{PI}{Try a small integral increment in replay, for example $K_i=K_p/(2\,\mathrm{s})$. Compare ringing, saturation and final error. The implementation rejects gains outside $0\le K_p\le2$ and $0\le K_i\le8$. These are exercise bounds, not stability guarantees.}
+\step{Audit}{The first CSV row sets duty. Each later row reports cumulative counts and the command for the next interval. A final zero is a command, not a speed sample. Use actual elapsed times. Do not integrate after a stop.}
+
+\begin{center}\small\texttt{python -B review.py bench speed run.csv}\end{center}
+\sub{Understand a refusal}
+\texttt{LATE} means a sampling interval outside 40--45 ms. \texttt{EDGE} is an illegal transition. \texttt{STILL} sees 120 ms of zero increments. \texttt{FAST} sees over 80 rpm averaged over an interval. \texttt{REVERSE} sees a negative increment. \texttt{FAULT} reports the bridge pin. \texttt{RELEASE} records loss of HOLD. Any trip ends the run.
+
+These checks miss some short faults and a stalled processor cannot enforce its deadline. Keep the independent hardware controls. Test timing failures in the host replay only.
+\run{Keep every attempt. Compare fixed duty, P and PI at each speed using the review sheet.}
+
+\newpage
+\head{6 / 6 \quad Chapters 24--27}{Build the part someone else must replace}
+\sub{A replaceable encoder connection}
+Move only the four encoder signals onto a keyed removable connection. Keep the motor wires on the original insulated terminals. With power isolated, build the first version on perfboard with pre-crimped pigtails and strain relief. Mark pin 1 at both ends. No motor power on this board.
+
+\begin{center}
+\begin{tabular}{@{}clll@{}}\toprule
+J1 to J2 & Signal & 4762 wire & Destination\\\midrule
+1 to 1 & GND & 1 green & logic ground\\
+2 to 2 & 3V3 & 4 blue & Feather 3V\\
+3 to 3 & ENC\_A & 3 yellow & GPIO27\\
+4 to 4 & ENC\_B & 2 white & GPIO33\\\bottomrule
+\end{tabular}
+\end{center}
+\tagg{Watch the view}J1 and J2 are new four-pin connectors. Their numbering differs from the motor plug. Draw the mating face, then the solder side. Trace each conductor end to end and test every other pair for shorts with both ends unplugged.
+
+\sub{Turn the wiring ledger into a board}
+\step{01}{In KiCad draw two four-pin connectors and four named nets. Match footprints to the actual series, pitch, mating direction and pin-one mark. Run ERC. Explain each warning. Print both footprints at 1:1 and lay the real parts on top.}
+\step{02}{Update the PCB from the schematic. Set fabrication rules from the chosen process. Draw a closed Edge.Cuts outline from measured clearance. Place plugs with room for fingers and strain relief. Route the four nets and add labelled test pads.}
+\step{03}{Run DRC and inspect the 3D connector access. Export the schematic, fabrication plots and drills. Open the plots in a viewer and compare each net with the working perfboard. Record what remains unbuilt. Ordering boards is optional.}
+
+\sub{The unfamiliar test}
+Return to the tilt configuration with VM and driver disconnected. Have a reviewer choose the stops. Release a proposed 20 rpm only for $10$--$20\dg$ and 35 rpm only for $35$--$45\dg$. Require the whole reference interval to lie within the same band. Otherwise record HOLD.
+
+Only after review, isolate and change back to the drive configuration. Repeat the commissioning checks for the changed harness. Manually set the reviewed target and its validated bias. Keep a pose ID with each drive log. Give the next operator the drawings, raw files, a refused case and a simpler printed alternative.
+\run{A working cable, a checked layout and a fabricated PCB are three separate claims.}
+\end{document}

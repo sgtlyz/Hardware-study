@@ -1,5 +1,11 @@
 # 22 · Verification and Validation
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request separate tests of speed and cue readability. Reserve an ambiguous tilt. Check refusal. Compare a printed cue with recorded motor footage.
+
+Keep 22-utility with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 5](../Workshop/Reviews.md#review-5) lists what to carry forward.
+
 Mara brings the mug back to the shop. The technician has a recording of the last pause, with two green lights beside it. Mara brings a drawing of the shelf.
 
 She puts her pencil against the front edge. “I still have to get past this bit.”

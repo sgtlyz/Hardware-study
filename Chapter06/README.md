@@ -1,5 +1,11 @@
 # 06 · Form, Function and Structure
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request a wedge and a hinge. Try both in scrap. Reverse the cable route and measure which reference moves.
+
+Keep 06-datum with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 2](../Workshop/Reviews.md#review-2) lists what to carry forward.
+
 Leave a spring lamp unplugged overnight. In the morning the shade is still where you left it. That is a lovely feature in a lamp. Mara has just let go of a switch to change the direction of a reach, and we need to decide how much of that persistence she would want in an arm support.
 
 Open the **[33-slide lecture](Structure.pdf)** and the [four-page lab](Lab.pdf). Allow about four hours in two sittings. You can do the whole chapter with paper, a ruler and a calculator. The fixture and the records are fictional. Keep the exercise off the body.

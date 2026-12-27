@@ -1,5 +1,11 @@
 # 13 · Simulation and Reality
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request simulated tilt with bias and a timing gap. Test a fresh mounting. Retain the worst residual before permitting cue selection.
+
+Keep 13-residual with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 3](../Workshop/Reviews.md#review-3) lists what to carry forward.
+
 The pencil reversed direction in two milliseconds. On the screen it looked quite ordinary. Then someone suggested changing the pin.
 
 Before ordering parts, calculate the torque that turn would take. Keep the same four coins from [Chapter 08](../Chapter08/Build.pdf). By the end of this chapter you will have two layouts that balance alike, three ways of predicting how far they fall and a reason to watch the clock in the corner of a video.

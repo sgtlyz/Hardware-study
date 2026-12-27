@@ -1,5 +1,11 @@
 # 01 · Measurement and Reality
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+A voltmeter becomes a branch of the circuit as soon as you connect it. Give your assistant the two-resistor divider from [lab page 2](Lab.pdf), the supply voltage and the meter range. Ask for the current paths and a prediction. Reserve the third load and compare the measured supply and midpoint voltages with your own calculation.
+
+Keep 01-divider with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 1](../Workshop/Reviews.md#review-1) lists what to carry forward.
+
 The recorder says 72°. An independent fixture holds the joint at 90°. If we can reproduce the voltage right down to the millivolt, there is still a question about what we have measured.
 
 Start with [the illustrated lecture](Measurement.pdf). Give yourself 4–5 hours over two sittings. You need a pencil and algebra. A derivative appears in two of the design problems. The optional bench extension is separate from the no-purchase route.

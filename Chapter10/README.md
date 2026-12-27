@@ -1,5 +1,11 @@
 # 10 · Dynamics and Energy
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Ask for a time prediction from one release. Locate the first divergent interval in a second video frame by frame.
+
+Keep 10-cycle with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 3](../Workshop/Reviews.md#review-3) lists what to carry forward.
+
 Mara overshoots the corner of a window in her drawing. Getting the pencil back takes a quick reversal. The support had felt beautifully balanced while she paused. That test told her very little about the correction.
 
 **Start with [Energy.pdf](Energy.pdf) and [Lab.pdf](Lab.pdf).** You can do the whole chapter on paper with a calculator. A second route uses the [offline experiment](Bench.html) to change the packet positions, the placement error and the fraction of energy recovered on the return. No new spending, software installation or prior physical recording is required.

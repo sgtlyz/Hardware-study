@@ -1,5 +1,11 @@
 # 09 · Modeling Physical Systems
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request gravity projections. Check both axis signs at a fresh protractor angle before accepting an offset correction.
+
+Keep 09-gravity with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 3](../Workshop/Reviews.md#review-3) lists what to carry forward.
+
 Mara can rest a pencil on the page. Halfway through a line she wants to bring it back. A counterweight that helped her hold still now has to change direction with her.
 
 **Open [Models.pdf](Models.pdf) and keep [Lab.pdf](Lab.pdf) beside it.** Try the two releases on slide 4 before reading ahead. You will decide how much of a drawing aid can be judged from the first movement of a strip of card.

@@ -1,10 +1,16 @@
 # 27 · Independent Capstone Project
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request a service note and KiCad map. Let a reviewer remount the sensor and choose an unseen pose. Check the harness and record a revision or hold.
+
+Keep 27-transfer with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 6](../Workshop/Reviews.md#review-6) lists what to carry forward.
+
 The demonstration went smoothly. Then the next technician put the lead back a little differently. Halfway along the track a loose loop caught the corner of the carriage.
 
-Build something a second person can set up and challenge. Choose the [loose-lead fixture](Build.pdf), return to the tabletop arm from Chapter 8 or bring a small mechanism of your own. Leave a record of an assumption you had to change. A well-supported decision to hold a design can earn full credit.
+Build something a second person can set up and challenge. Choose the [integrated motion bench](../Workshop/Reviews.md#review-6), the [loose-lead fixture](Build.pdf), return to the tabletop arm from Chapter 8 or bring a small mechanism of your own. Leave a record of an assumption you had to change. A well-supported decision to hold a design can earn full credit.
 
-Start with [Capstone.pdf](Capstone.pdf), [the project](Project.md) and [Lab.pdf](Lab.pdf). Budget 8–12 hours across four sittings. For the worked route, use paper, scrap card, a short cord, removable tape, a ruler and a pencil. Added cost is zero if these are already on hand. No model subscription, electronics, machine shop, human testing or CAD license is required. The separate paper route covers the analysis and rehearsal. Mark the physical build outstanding until you have made one.
+Start with [Capstone.pdf](Capstone.pdf), [the project](Project.md) and [Lab.pdf](Lab.pdf). Budget 8–12 hours across four sittings. For the passive worked route, use paper, scrap card, a short cord, removable tape, a ruler and a pencil. Added cost is zero if these are already on hand. No model subscription, electronics, machine shop, human testing or CAD license is required. The separate paper route covers the analysis and rehearsal. Mark the physical build outstanding until you have made one.
 
 ## Study route
 

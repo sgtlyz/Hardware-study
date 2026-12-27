@@ -1,5 +1,11 @@
 # 20 · Failure as a Source of Knowledge
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request a fault tree for a shaft coasting after shutdown. Inject a sign error and frozen counts separately on the host. Scope sleep release with the motor disconnected.
+
+Keep 20-fault with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 5](../Workshop/Reviews.md#review-5) lists what to carry forward.
+
 A repair ticket comes in with a familiar complaint. Mara pressed pause. The support eased off and then began to help again. The shop has seen this once already. The first technician found that the control process forgot the pause when it restarted.
 
 Someone has penciled the same explanation onto the new ticket. This time the record that identified the writer is missing.

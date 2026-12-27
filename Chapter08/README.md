@@ -1,5 +1,11 @@
 # 08 · Trade-offs and Design Decisions
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Ask how sensor mass could change the four-coin release. Test a dummy mass. Keep the real sensor on a separate leaf and the arm passive.
+
+Keep 08-mass with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 2](../Workshop/Reviews.md#review-2) lists what to carry forward.
+
 A coin at the end of a cardboard strip drops when you let go. Three coins on the short end can lift it again. Build the arm, then see whether you can predict how far the stack must move when the load changes position.
 
 **Start with [Build.pdf](Build.pdf).** If you have ten minutes, a pencil, stiff card, tape and four matching coins, try page 7. If you have a split pin, build the upright rig on pages 3–6. Both versions are unpowered tabletop mechanisms for dummy loads. Neither carries a person or supports an arm.

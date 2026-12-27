@@ -1,5 +1,11 @@
 # 02 · Calibration and Uncertainty
 
+**First handoff · [Motion bench](../Workshop/README.md)**
+
+Request calibration from the first mounting. Compare drift after remounting with the spread of 50 readings at one stop.
+
+Keep 02-zero with the [assistant's brief and reply](../Workshop/motion-review/SKILL.md), the original observation and your decision. [Review 1](../Workshop/Reviews.md#review-1) lists what to carry forward.
+
 The shop fitted a new stop. The arm now opens four degrees farther, according to a pair of sensors that the technician took off and put back on overnight. By Friday someone will have to decide what to write in the report.
 
 Start with **[the 38-slide lecture](CalibrationSlides.pdf)**. Keep [the seven-page case sheet](Calibration.pdf) beside it. The two use the same shop log. Slide numbers below refer to the lecture and page numbers refer to the case sheet.
