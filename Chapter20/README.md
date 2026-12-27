@@ -6,6 +6,10 @@ Ask for a fault tree for an empty grasp. Remove a camera frame in replay, compar
 
 Keep 20-fault with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
 
+**An empty grasp · [Slides 36–41](Failure.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+
+Use the arm log to locate the last point of agreement. Design an observation that distinguishes an early miss from a drop. Pause on slide 39 and try the last lab page before reading the solution.
+
 A repair ticket comes in with a familiar complaint. Mara pressed pause. The support eased off and then began to help again. The shop has seen this once already. The first technician found that the control process forgot the pause when it restarted.
 
 Someone has penciled the same explanation onto the new ticket. This time the record that identified the writer is missing.

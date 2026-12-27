@@ -466,4 +466,47 @@ Keep those two loads separate for the next design review.}
 Keep the movable cup as a rival. Which page position or change of routine would make you reconsider?\sepv
 A force diagram gives no load rating. Name the missing dimensions and material data.}{\centering\includegraphics[width=.96\linewidth,height=3.65cm,keepaspectratio]{joint.jpg}\par\smallskip{\small Find the pin axis. Where does the load enter the frame?\par}}
 }{Door hinge, Santeri Viinam\"aki, CC BY-SA 4.0. \quad Chapter 07\enspace / \enspace Materials and Physical Constraints.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{The fixture and the arm}
+% 34
+\slide{A second drawing of the same lift}{
+In the drawing aid we could make a hand feel light while the hinge worked hard. Set the arm beside it. A cube rests on the tray, then hangs from two jaws.\sepv Sketch both instants. Cross out the table reaction under the cube as it clears the tray. Add the two friction forces at its sides. The bench now supports that weight through the arm clamp.
+}{Draw the boundary around the cube first. Enlarge it to include the arm only after balancing the cube.}
+% 35
+\slide{How hard must the jaws squeeze?}{
+\pair{\fig{\fill[faint!40] (1,0) rectangle (3,2);\draw (1,0) rectangle (3,2);\draw[blue,->] (0,1)--(1,1) node[midway,above]{$N$};\draw[blue,->] (4,1)--(3,1) node[midway,above]{$N$};\draw[red,->] (2,1)--(2,-.5) node[right]{$mg$};\foreach \x in {1,3}\draw[->] (\x,1)--(\x,2.5) node[above]{$f$};}}{Each dry contact supplies at most $\mu N$ of upward force in a simple friction model.\eqn{2\mu N\ge m(g+a_z)}For a 40 g teaching block, $\mu=0.4$ and zero acceleration, each side needs at least 0.49 N.}
+}{This is a lower bound under symmetric contact. It gives no allowable crush force for foam.}
+% 36
+\slide{A grip can have no feasible setting}{
+Suppose a coupon creases above 0.65 N per side. A clean pair of pads admits a narrow band from 0.49 to 0.65 N in the example.\sepv Dust halves the assumed coefficient. Now the lower bound is 0.98 N. Increasing squeeze alone cannot satisfy both requirements. Change the pad, support the object from below or change the task.
+}{A jaw opening in software does not measure either normal force.}
+% 37
+\slide{Cut just behind the tool}{
+\pair{Take a transverse load $F$ at distance $e$ beyond the outer support. Model two bearings as points at $0$ and $b$.}{\fig{\draw[very thick] (0,1)--(5.5,1);\foreach \x/\t in {0.5/A,3/B}{\draw[blue] (\x,1) circle (.23);\node at (\x,1.55){$\t$};}\draw[red,->] (5.3,1)--(5.3,-.25) node[right]{$F$};\draw[<->] (.5,.2)--(3,.2) node[midway,below]{$b$};\draw[<->] (3,.2)--(5.3,.2) node[midway,below]{$e$};}}
+}{This sketch represents a candidate shaft support. The bearing layout inside a purchased servo needs separate evidence.}
+% 38
+\slide{Why the inner reaction points down}{
+With upward reactions positive, take moments about $A$ and balance vertical forces.\eqn{R_B b=F(b+e),\qquad R_A+R_B=F}\eqn{R_A=-Fe/b,\qquad R_B=F(1+e/b)}The shaft would tip about $B$. The inner bearing opposes that rotation. Its seat must transfer a force in the opposite direction from the outer seat.
+}{Doubling the span halves the couple forces. The direct load still has to go somewhere.}
+% 39
+\slide{From shaft to printed wall}{
+A pin bearing on a wall of thickness $t$ and hole diameter $d$ gives an average projected pressure $p=F/(td)$. For 8 N, 2 mm and 4 mm, $p=1$ MPa.\sepv The hole may ovalize. A thin ligament may tear to the edge. Layers may separate at a corner. Mark the section for each failure on a sketch before choosing a material value.
+}{A projected area estimate has no information about the peak at a sharp corner.}
+% 40
+\slide{Locating the tray without a fight}{
+\pair{Three separated pads support the tray. A round pin fixes two in-plane translations. A second pin in a slot blocks yaw while allowing a small change in spacing.}{\fig{\draw (0,0) rectangle (5,2.5);\foreach \x/\y in {.4/.4,4.6/.4,2.5/2.1}\fill[faint] (\x,\y) circle (.2);\draw[blue] (1,1.3) circle (.23);\draw[blue,rounded corners=5pt] (3.1,1.07) rectangle (4.5,1.53);\fill (1,1.3) circle (.13) (3.8,1.3) circle (.13);\draw[red,->] (3.8,1.8)--(4.65,1.8);}}
+}{Aim the slot along the line joining the pins. A clamp seats the tray against the supports.}
+% 41
+\slide{A bearing seat lifts}{
+A downward 3 N tool load acts 40 mm beyond bearing B. The distance from A to B is 20 mm. Ignore shaft weight. Find both signed reactions on the shaft. Which part of the housing must resist lift?
+}{Include a dimensioned free body. State which body each arrow acts on.}
+% 42
+\slide{The housing sees the opposite pair}{
+About A the tool contributes 180 N mm clockwise. B must push up with 9 N. Vertical balance leaves a downward reaction of 6 N at A.\sepv At A the shaft pushes up on the housing. A loose top cap there could open while the lower support at B appears perfectly seated.
+}{A single reading of 3 N at the tool would miss the 9 N reaction.}
+% 43
+\slide{A shorter nose or a wider base}{
+Halving the overhang to 20 mm gives $(-3,6)$ N. Doubling the span to 40 mm produces the same pair.\sepv Shortening the nose saves bending moment at B, from 120 to 60 N mm. Moving A back leaves 120 N mm there. Choose between them after marking the reach you would lose.
+}{Keep the moment diagram beside the reaction table when the designs appear tied.}
 \end{document}

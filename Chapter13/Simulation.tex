@@ -424,4 +424,79 @@ A range from 1.6 to 2.2 mm cannot settle the 1.90 mm decision. Preserve that ran
 \rowx{Withhold}{When the assumptions are unverified, report that the setting needs inspection. A simulated flag alone cannot authorize motion on a person.}
 For Mara I would keep the guide while testing the next joint. I would still consider G for interpolation on A at station B.
 }{Finish the Studio III review in Project.md. Chapter 14 asks how to express these limits at an interface so another component cannot quietly lose them.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{From a model to the table}
+% 34
+\slide{A simulation can pass the wrong test}{
+The pencil reversal looked plausible until a different pin mattered. For a gripper, replaying the same animation twice can hide an equally important decision. The simulated cube might be attached to the jaw by construction.\sepv Inspect what can slip, rotate and fall. A model that removes all three possibilities cannot test whether the grasp survives a transfer.
+}{Start with geometry. Add contact only after an independent point check.}
+% 35
+\slide{Three witnesses, three claims}{
+{\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lrr@{}}\toprule Witness&Observable&Open question\\\midrule URDF chain&Frame at given angles&Assembly zero\\Physics model&Motion under assumptions&Contact parameters\\Bench witness&This build on this trial&Other builds\\\bottomrule\end{tabular}\par}\sepv Compare the first two at prescribed angles before comparing a trajectory. Otherwise tracking error and a wrong frame can cancel.
+}{Record configuration, units, origin and time with every observation.}
+% 36
+\slide{Make a geometry fixture}{
+Print the all-zero endpoint from \texttt{SO101/model.py}. Then change only shoulder pan by $10^\circ$ in the offline model. Compare the distance to the pan axis at both positions.\sepv A rotation preserves that distance and the coordinate along the axis. If either changes beyond rounding, inspect which axis, origin and point were used.
+}{The model zero is a mathematical test. The physical arm has a separate startup procedure.}
+% 37
+\slide{A small inverse residual can lie}{
+For two seeds reaching $(280,50,120)$ mm, save the full joint vectors. Construct a point 20 mm off the roll axis in the tool frame.\sepv For two otherwise identical poses differing by $75^\circ$ of roll, the point separation is $2(20)\sin(37.5^\circ)\approx24.4$ mm. A frame origin may barely move.
+}{The chord formula isolates roll. Use both full transforms for the actual solutions.}
+% 38
+\slide{Twenty millimetres off center}{
+Run \texttt{python SO101/drills.py arm}. Mark the local point $(20,0,0)$ mm. Compare the two solutions using their complete rotations.\sepv \fig{\foreach \y/\t/\len/\x in {1/origin/0.082/0.41,0/mark/4.94/24.70}{\node[left] at (0,\y){\t};\draw[faint] (0,\y-.20)--(5.1,\y-.20);\fill[blue] (0,\y-.15) rectangle (\len,\y+.15);\node[right] at (\len+.1,\y){\x\ mm};}}\smallskip Add \texttt{--offset-mm 0 0 0} and both distances coincide. Predict what changes when the mark moves to the other side of the tool.
+}{Distances compare the two model solutions with each other. The mark is an illustrative offset, independent of a measured jaw tip.}
+% 39
+\slide{Match the files first}{
+The local new-calibration URDF supplies transforms. For the optional MuJoCo comparison fetch the complete matching simulation folder pinned in \texttt{SO101/Sources.md}. Keep its mesh paths intact.\sepv Check the zero convention in each file. A middle-of-range joint and a horizontal-zero joint may have different numbers for the same pose. Compare names and axes before subtracting angles.
+}{Keep the jaw coordinate separate from the five arm angles and the normalized opening used by the host.}
+% 40
+\slide{A static MuJoCo comparison}{
+Load the matching XML with \texttt{MjModel.from\_xml\_path}. Allocate \texttt{MjData}. Resolve each scalar hinge by name and use its position address in \texttt{qpos}.\sepv Set the matched pose in radians. Call \texttt{mj\_forward} and read a verified site or body transform. Express the same gripper point relative to the same base as the URDF calculation.
+}{A fixed frame may need an explicit local offset. Joint indices, position addresses and actuator indices can differ.}
+% 41
+\slide{Take a step only after the pose agrees}{
+Save the initial state and controls. For the dynamic comparison apply the declared simulated input and call \texttt{mj\_step} over equal durations. Record time and refresh derived geometry at each reported state.\sepv Compare an unforced run with one using the supplied actuator model. An initialized target of zero can pull the arm away from the test pose.
+}{Prescribing every position during replay bypasses dynamics. It can still test geometry.}
+% 42
+\slide{A numerical source of energy}{
+For $\ddot x=-\omega^2x$ take explicit Euler. With $x'=x+hv$ and $v'=v-h\omega^2x$, the cross terms cancel.\eqn{E'=(1+h^2\omega^2)E,\qquad E=(v^2+\omega^2x^2)/2}The exact oscillator conserves energy. This discretization grows even with perfect physical parameters.
+}{This example diagnoses an integration choice. Check the actual simulator settings separately.}
+% 43
+\slide{Refine the time step}{
+Hold duration, initial state and input history fixed. Run at $h,h/2,h/4$. Sample a common event such as peak jaw penetration or release time.\sepv {\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lr@{}}\toprule Teaching step&Peak overlap\\\midrule 4 ms&1.8 mm\\2 ms&1.1 mm\\1 ms&1.0 mm\\\bottomrule\end{tabular}\par}\sepv The result is less sensitive at the finer settings. Comparison with a physical observation remains open.
+}{Contact events may change order as the step shrinks. Inspect the sequence as well as the peak.}
+% 44
+\slide{Contact starts at the collision shape}{
+\pair{A rounded visual fingertip can have a box for collision. A mesh can even lack a participating collision partner.}{\fig{\draw[blue,very thick,rounded corners=12pt] (0,0) rectangle (2.4,2.5);\draw[red,dashed] (0,0) rectangle (2.4,2.5);\draw[ink] (2.4,2.18) rectangle (3.8,3.58);\draw[->] (4.7,1.25)--(2.42,2.47);\node at (4.5,.85){corner};}}
+}{Inspect collision geometry, filtering and actual contact pairs. A clean render cannot establish clearance at the table.}
+% 45
+\slide{Sliding is a competing prediction}{
+In a simple Coulomb picture, $|f_t|\le\mu f_n$. With $f_n=1$ N and required tangential force 0.45 N, $\mu=0.6$ admits sticking while 0.3 does not.\sepv Keep solver settings fixed and bracket friction with plausible values. If the verdict flips, measure friction or revise the grasp before reporting a result.
+}{Friction, softness and contact geometry can compensate for each other in a fitted simulation.}
+% 46
+\slide{Separate registration from prediction}{
+Measure one fixed offset on station A. For a translation-only correction $\hat t=y_A-p_A$, predict $\hat y_B=p_B+\hat t$.\sepv Inspect three components of $y_B-\hat y_B$ before taking a norm. A yaw error often gives lateral residuals that grow with distance. A constant base shift tends to cancel.
+}{A single point cannot determine a free rotation and translation. Declare any fixed orientation assumption.}
+% 47
+\slide{A small rotation masquerades as a shift}{
+\pair{A fixture rotates about A by $1^\circ$. A point 200 mm away moves about 3.49 mm sideways even though A still agrees.}{\fig{\draw[blue] (0,0)--(5,0);\draw[red] (0,0)--(4.9,1);\fill (0,0) circle (.1) node[left]{A};\draw[<->] (5,0)--(5,1) node[midway,right]{$e$};\node at (2.5,-.35){200 mm};\node at (2.5,1.4){angle enlarged};}}
+}{Mark a second reference far from A. Once used to calibrate yaw it can no longer serve as the blind witness.}
+% 48
+\slide{A transfer report with a short memory}{
+Freeze a version, two seeds, a point definition, a calibration set and an unseen station. Carry one predicted failure into the trial. Save an image scale and a signed residual.\sepv An unexplained slip belongs in the report even if the next attempt works. Separate changes to solver parameters from changes to the printed fixture.
+}{With no physical observation, label the evidence model-to-model only. Leave the bench column blank.}
+% 49
+\slide{A fits perfectly}{
+Along one axis the model predicts 80 mm at A and 240 mm at B. A witness gives 83 mm at A. Freeze a translation-only correction and predict B. Open a second record reading 247 mm at B. Evaluate a 3 mm tolerance.
+}{Use observed minus predicted for residuals. The A and B data are a teaching example.}
+% 50
+\slide{Four millimetres remain}{
+The correction is $+3$ mm. The blind prediction is 243 mm. The residual is $247-243=+4$ mm, outside the stated tolerance.\sepv Refitting a line through both points would produce slope $164/160=1.025$ and intercept 1 mm. It would remove both residuals and consume the only test point.
+}{Treat that line as a hypothesis for a new station. The original failed prediction stays on record.}
+% 51
+\slide{A third station breaks a tie}{
+At model coordinate 400 mm, the original shift predicts 403 mm and the fitted line predicts 411 mm. An independent witness can separate those predictions if its uncertainty is small enough.\sepv Scale, rotation projected onto one axis and reach-dependent deflection could all mimic a slope. Change view or load before naming the source.
+}{A useful next experiment changes the prediction of one explanation more than the others.}
 \end{document}

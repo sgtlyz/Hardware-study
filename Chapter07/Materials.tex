@@ -356,4 +356,47 @@ Keep the authority to change the cover, the acceptable deflection and the task w
 \rowx{For the reviewer}{Include one overlap result, a later clearance measurement, both force diagrams and a case that surprised you. Label each item as predicted or observed.}
 \rowx{For Chapter 08}{Keep the alternative and the unanswered question. List the missing bearing, spring, attachment and cover before planning what to fabricate.}
 }{Project 01 continues with trade-offs and a tabletop prototype plan.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{A fit you can measure}
+% 32
+\slide{The expensive part of a cheap print}{
+The bracket in the first exercise had to survive a load. A removable locator has a second job. After lunch someone else must be able to reseat the tray in the same place.\sepv Print a small strip with the same wall, hole orientation and bed contact as the proposed part. Keep the tray model on screen until the strip has earned a full print.
+}{An offcut, a borrowed pin and a ruler can reveal binding. Reserve numerical fit claims for suitable gauges.}
+% 33
+\slide{A dimension needs two limits}{
+For a pin diameter $D_p$ and bore $D_h$, define diametral clearance $C=D_h-D_p$.\eqn{C_{\min}=D_{h,\min}-D_{p,\max}\qquad C_{\max}=D_{h,\max}-D_{p,\min}}A negative lower limit permits interference. A positive upper limit permits play. When both are possible, the nominal drawing hides an assembly lottery.
+}{The center can drift by $C/2$ in a round, rigid pair. Reversal between opposite walls can use the full clearance.}
+% 34
+\slide{The second locator changes the error}{
+\pair{A round pin acts as pivot. Motion $s$ across a distant slot rotates the tray by about $s/L$ radians. A target $r$ away then moves by $rs/L$.}{\fig{\draw[blue,thick] (0,0)--(5,0);\draw[red] (0,0)--(5,.85);\draw (0,0) circle (.14);\draw[<->] (3,0)--(3,.51) node[above]{$s$};\draw[<->] (0,-.55)--(3,-.55) node[midway,below]{$L$};\draw[<->] (0,-1.25)--(5,-1.25) node[midway,below]{$r$};\fill[red] (5,.85) circle (.09);}}
+}{The angle is exaggerated. Add translation at the round pin separately, including its contribution to relative motion.}
+% 35
+\slide{Build a coupon in SOLIDWORKS}{
+Sketch a $50\times18$ mm rectangle on the Top Plane. Fix its center at the origin and extrude 4 mm. Draw three circles on the top face with centers 14 mm apart on the long centerline.\sepv Dimension the diameters 4.10, 4.25 and 4.40 mm. Cut through all. Rebuild and check that moving a diameter leaves the center spacing unchanged.
+}{Use a separate file for this teaching coupon. Preserve the upstream arm geometry.}
+% 36
+\slide{The assembly can hide the play}{
+Insert a measured pin and ground the coupon in a new assembly. Add a concentric mate, then suppress it. A concentric mate silently centers the pin.\sepv Create two configurations with axes offset by half the measured clearance in opposite directions. Inspect a section through the axis. Keep the two screenshots at identical scale.
+}{Geometric interference in a rigid CAD model cannot predict insertion force in a printed part.}
+% 37
+\slide{Check both ends of the bore}{
+An entry chamfer may accept a pin that stops halfway. Try a known straight gauge from each face without forcing it. Record the largest passing and smallest failing sizes.\sepv A pass at 4.00 mm and a failure at 4.10 mm bracket the functional opening for that gauge. A caliper across the mouth can disagree if the bore tapers.
+}{Write down the print orientation, gauge uncertainty and where the pin stopped.}
+% 38
+\slide{Bearing seats have two interfaces}{
+Trace shaft to inner ring, rolling elements to outer ring, and outer ring to housing. A retaining shoulder controls axial location. A fit controls radial freedom.\sepv For a purchased bearing, look up the seat recommendation for the actual rotating load and housing. Plastic may creep under sustained pressure. A sliding locator coupon cannot qualify that seat.
+}{Preserve a load path through the ring being fitted. Treat any service inside a sealed drive as outside this exercise.}
+% 39
+\slide{A pin fits but the tray wanders}{
+A pin measures 3.98 to 4.00 mm. A coupon bore measures 4.12 to 4.22 mm. Assume ideal cylinders. Find the smallest clearance and largest one-sided center error. Can the pair guarantee a 0.10 mm radial allowance?
+}{Use extreme combinations. Nominal dimensions alone cannot settle this decision.}
+% 40
+\slide{The worst center lies 0.12 mm away}{
+The tight pair gives $4.12-4.00=0.12$ mm diametral clearance. The loose pair gives $4.22-3.98=0.24$ mm. Its center can travel 0.12 mm from nominal.\sepv Every pair slides in the ideal model. Some pairs exceed the radial allowance even before the slot contributes yaw.
+}{An observed easy fit answers only the assembly question.}
+% 41
+\slide{A larger baseline buys room}{
+With a fixed pivot and 0.08 mm transverse displacement at a slot 40 mm away, a point 100 mm from the pivot moves about 0.20 mm. At 80 mm spacing that falls to 0.10 mm.\sepv The wider baseline buys angular accuracy. It leaves the original round-pin clearance untouched. Revisit the datum before promising total accuracy.
+}{Compare a reseated tray against a fixed scale. Repeating measurements without reseating misses this source of variation.}
 \end{document}

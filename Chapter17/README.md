@@ -6,6 +6,10 @@ Ask for candidate gains using fixed-duty observations alone. Compute three inter
 
 Keep 17-gain with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
+**A path and a feedback law · [Slides 38–55](Feedback.pdf#page=38) · [Lab page 6](Lab.pdf#page=6)**
+
+Derive a smooth reference and inspect the independent motor controller one sample at a time. Test derivative action only in analysis or simulation. Pause on slide 53 and try the last lab page before reading the solution.
+
 At 320 ms Mara's mark is inside the limit. At 340 ms it is back inside. Between those readings the hinge has time to travel almost another milliradian. The inspection sheet has no box for that part of the motion.
 
 Open [Feedback.pdf](Feedback.pdf) and [Lab.pdf](Lab.pdf). Keep a pencil handy. This is a 400 ms experiment with a simulated hinge. The printed records are enough to complete it. You can also run it on a laptop, offline, without buying or installing anything.

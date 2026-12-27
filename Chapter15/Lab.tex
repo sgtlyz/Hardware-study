@@ -172,4 +172,21 @@ Give your verdict for the signed design. State which promise fails first if you 
 Suppose a remote calculation takes 8 ms on the host. Set aside 2 ms for all other local work on that path. How much of the original budget remains for both directions of communication together? Name a delay you cannot estimate from this experiment.
 \blank
 \run{Now continue at slide 30. Compare your paper ledger with Review.md. The reference program uses only the Python standard library.}
+
+\clearpage
+\head{SO-101 \quad / \quad Independent work}{A late row with plausible speed}
+\sub{Use the actual clock}
+A trace has cumulative ticks $(0,28,56,84)$ at times $(0,40000,85000,130001)$ microseconds. Compute all three average speeds and identify the first interval the controller must reject.
+
+{\small\itshape Assume normal tracking, permit held, no faults and legal edges. Use elapsed time between adjacent rows.\par}
+\blank\blank
+\sub{Evidence to keep}
+Tabulate interval length, tick difference, average speed and decision. State which row supplied the duty for each completed interval. Keep all raw timestamps.
+\blank\blank\blank
+\sub{Change one condition}
+Replay the final row with the permit false as well. Predict the first terminal reason and identify the evidence needed to diagnose the other condition.
+\blank\blank
+\vfill{\color{faint}\hrule}\vspace{1mm}
+{\small\sffamily\color{blue}Work offline. Keep your prediction before asking an assistant to critique it.\\
+Check your reasoning against slides 50--51. Label assumptions and observations separately.\par}
 \end{document}

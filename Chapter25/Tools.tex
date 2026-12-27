@@ -350,4 +350,43 @@ Sketch what could go wrong if a caller repeats a paid retrieval after a lost rep
 \sepv
 A procedure can tell an assistant when to propose a call. The host still determines which operations it can invoke.
 }{Use Handoff.md after marking the lab. Chapter 26 will separate a reusable review procedure from the tools the host exposes.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{Nine windows in a photograph}
+% 35
+\slide{A tiny instrument with a fixed view}{
+\pair{The exercise samples nine squares in a registered overhead crop. Four green patches check the corners. Two blue patches watch the tray. The remaining three ask what appears at A, B and the tray center.}{\fig{\draw (0,0) rectangle (6,3.5);\foreach \x in {.6,5.4}\foreach \y in {.525,2.975}\fill[green!50!black] (\x,\y) circle (.12);\draw[blue,thick] (3.65,1.05) rectangle (5.35,2.45);\foreach \x in {3.9,5.1}\fill[blue] (\x,1.75) circle (.11);\foreach \x/\t in {1.5/A,3/B,4.5/T}\node[draw,minimum size=5mm] at (\x,1.75){\t};}}
+}{Normalized layout from SO101/scene.py. Physical color patches must cover the windows after registration.}
+% 36
+\slide{Reconstruct a square}{
+Coordinates use the cropped image with origin at the upper left. At $640\times480$, A at $(0.25,0.50)$ becomes $(160,240)$. The half-width is $\lfloor0.022(480)\rfloor=10$.\sepv The loops include both ends, so $x=150,\ldots,170$ and $y=230,\ldots,250$ give 441 pixels. A one-pixel indexing error changes the vote at a boundary.
+}{The implementation applies photo orientation before RGB conversion. Check the crop after that operation.}
+% 37
+\slide{Classify one pixel exactly}{
+White requires all channels at least 150 with spread at most 40. Red requires $R\ge130$ and $R-\max(G,B)\ge60$.\sepv For $(170,110,100)$ the red margin is exactly 60. Change green to 111 and the value becomes unknown. A visually similar shade can cross a hard threshold.
+}{Green needs at least 100 and a lead of 35. Blue needs at least 110 and a lead of 45. Inspect the exact branch order.}
+% 38
+\slide{A vote has a sharp edge}{
+For a $21\times21$ square the minimum count is $\lceil0.8(441)\rceil=353$. A red count of 352 yields no red label.\sepv A shadow crossing the window can change hundreds of pixels together. Treating every pixel as an independent trial would grossly overstate confidence. A window vote is a spatial rule.
+}{If the winning label is unknown, the result remains unknown even with overwhelming agreement.}
+% 39
+\slide{From labels to a candidate}{
+After the corners and rim pass, use the tuple $(A,B,\mathrm{tray})$.\sepv {\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lr@{}}\toprule Tuple&Interpretation\\\midrule red, white, blue&A candidate\\white, red, blue&B candidate\\white, white, red&check tray\\anything else&hold\\\bottomrule\end{tabular}\par}\sepv A tray pattern has meaning only in sequence with a valid initial view. No branch grants motion.
+}{Use the saved cases to reproduce a decision before comparing your own photos.}
+% 40
+\slide{Try to fool the instrument}{
+Use a copy of an image or a paper mask with output disconnected. Put a red card over the A window, leaving all checks visible. A thin card can have the same sampled colors as foam.\sepv Prepare a second case with a real cube whose visible face is darkened by shadow. Record the false positive and false negative separately.
+}{A fixed view can fail by appearance and by geometry. Changing a threshold may trade one error for the other.}
+% 41
+\slide{A smaller crop changes the vote}{
+A $400\times300$ crop uses the same normalized centers and half-width rule. Find the center of B at $(0.50,0.50)$, the number of sampled pixels and the minimum count needed for red. Decide the result for 135 red pixels.
+}{Assume the other pixels are white and all registration windows pass. Pad A is white and the tray center is blue.}
+% 42
+\slide{The 136th pixel decides}{
+B is centered at $(200,150)$. The half-width is $\lfloor6.6\rfloor=6$. The square holds $13^2=169$ pixels and at least $\lceil135.2\rceil=136$ must agree.\sepv With 135 red, B is unknown and the scene holds. Reclassifying one white pixel as red crosses the threshold and produces candidate B.
+}{Record vote counts along with categorical labels when diagnosing borderline images.}
+% 43
+\slide{A covered corner wins over the vote}{
+Keep all 136 red pixels but replace one green corner label with unknown. Registration now fails and the scene holds.\sepv A smaller camera shift could leave every corner green. Measure the displacement of a ruler mark and compare it to the tightest allowed fixture margin. Broad color patches can mask a real shift.
+}{One successful registration pattern gives limited evidence about alignment. Keep the original frame.}
 \end{document}

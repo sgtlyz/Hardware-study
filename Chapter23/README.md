@@ -6,6 +6,10 @@ Ask for stop and restart rules. With energy isolated, rehearse loss of support a
 
 Keep 23-stop with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
 
+**After a stop · [Slides 36–41](Responsibility.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+
+Rehearse the handoff on an isolated, supported rig. Assign responsibility for restoring the fixture and authorizing a fresh trial. Pause on slide 39 and try the last lab page before reading the solution.
+
 At 3:20 Mara puts the mug down. She is willing to let the team inspect the saved trace. She is done for the day. The technician has a fix and the chair has a booking until four.
 
 Open [Responsibility.pdf](Responsibility.pdf) and [Lab.pdf](Lab.pdf). Bring two sheets of paper or a notebook. A pencil is enough. All arm records and meetings in the shop are fictional. Nothing here requires a purchase, personal data, a device, or a trial with a person.

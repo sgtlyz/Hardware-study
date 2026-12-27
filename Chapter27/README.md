@@ -6,6 +6,10 @@ Commission the handoff for one SO-101 follower. Give the reviewer two unseen cub
 
 Keep 27-pick with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
 
+**The next operator · [Slides 37–45](Capstone.pdf#page=37) · [Lab page 7](Lab.pdf#page=7)**
+
+Score a shuffled ten-trial series. Keep physical performance, quality of evidence and independent reproduction as separate conclusions. Pause on slide 43 and try the last lab page before reading the solution.
+
 The arm reports that it reached the tray. The film shows a cube perched on the rim. Keep both records for the reviewer.
 
 Build something a second person can set up and challenge. For the primary project follow [one follower, one pick](../SO101/README.md), [the trial sheet](../SO101/Lab.pdf) and [review 6](../SO101/Reviews.md#review-6). Use the [same defense](StudioReview.md) for all routes.

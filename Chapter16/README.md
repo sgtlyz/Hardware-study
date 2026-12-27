@@ -6,6 +6,10 @@ Request a decoder for an observation carrying five angles and a jaw value. Delet
 
 Keep 16-bus with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
+**A joint report in transit · [Slides 36–52](Communication.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+
+Budget a shared bus, then corrupt one saved observation. Separate the properties checked by the course adapter from those a hardware integration must still supply. Pause on slide 50 and try the last lab page before reading the solution.
+
 Mara finds a curious line in the rehearsal log. The controller sent one more byte than it did on the last run. The laptop finished four milliseconds later. Sending the byte took a tenth of a millisecond.
 
 Keep the [Chapter 15](../Chapter15/README.md) decision on the desk. The controller owns the only live display and keeps the release stamp. The laptop does the arithmetic. This leaves 10 ms for both directions of the trip, including the time spent waiting for someone to read the request.

@@ -337,4 +337,75 @@ The reversal alarm has a rival explanation. With the reference held still, a cha
 For the next fixture test I would ask for a signed displacement with a known zero, its time stamp and a view of the packet centre. Those three details make different doubts answerable.\sepv
 Chapter 12 will ask what we can say about the state now, what we expect next and when to withhold the sign of a correction.
 }{Carry forward the two timing clocks, the unknown offset, the frozen test result and the proposed error budget. Keep human use outside the claims.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{What the data can identify}
+% 33
+\slide{The same miss on every trip}{
+A pencil trace can repeat perfectly and still run beside the line. Imagine the gripper stopping 3 mm to the right on every trip to A. A shifted base and an angular offset can both produce this result.\sepv Changing the pose is more useful than collecting a hundred more samples at A. Draw the direction in which each explanation predicts the next miss.
+}{Use stored or supervised observations. The numbers here are synthetic.}
+% 34
+\slide{Fit the simplest competing stories}{
+Project position error onto one measured axis. Let $r_i$ be the signed sensitivity in mm/rad from the Jacobian. Let $s_i$ be the final approach sign.\eqn{y_i=c+r_i\delta+s_i b+\epsilon_i}The constant $c$ represents a translation. A small zero error $\delta$ moves each pose differently. A symmetric direction effect has half-width $b$.
+}{This local model neglects changes in load and compliance. Give them a rival test.}
+% 35
+\slide{Pair the directions before fitting}{
+At one pose use both approach signs under comparable conditions.\eqn{\bar y_i=(y_i^++y_i^-)/2=c+r_i\delta,\quad (y_i^+-y_i^-)/2=b}Averaging cancels an odd effect in the ideal model. A changing half-width warns that a single backlash term may be inadequate.
+}{Taking all positive approaches first would confound warm-up with direction.}
+% 36
+\slide{Rank has a physical meaning}{
+Every row of the fitting matrix is $(1,r_i,s_i)$. If $r_i=100$ throughout, adding 1 mm to $c$ and subtracting 0.01 rad from $\delta$ leaves every prediction unchanged.\sepv Changing direction recovers $b$ but cannot separate the other two. Reposition the witness so the sensitivity changes appreciably.
+}{Ask for a nonzero vector $v$ with $Xv=0$. Its entries name the invisible trade.}
+% 37
+\slide{A poor baseline amplifies noise}{
+Two paired means give $\hat\delta=(\bar y_2-\bar y_1)/(r_2-r_1)$. Suppose the difference carries 0.2 mm uncertainty.\sepv {\centering\small\renewcommand{\arraystretch}{1.35}\begin{tabular}{@{}lr@{}}\toprule Sensitivity separation&Angular uncertainty\\\midrule 10 mm/rad&0.020 rad\\100 mm/rad&0.002 rad\\\bottomrule\end{tabular}\par}\sepv A full-rank fit can still be too uncertain for the tray margin.
+}{Compare singular values after scaling columns to plausible parameter changes.}
+% 38
+\slide{Use the extra rows honestly}{
+Minimize the squared residual for measurements of comparable quality. With known independent standard deviations $\sigma_i$, divide each row and its observation by $\sigma_i$.\eqn{\hat\theta=\arg\min_\theta\sum_i ((y_i-X_i\theta)/\sigma_i)^2}Solve the scaled system by QR or SVD. Inspect small singular values before interpreting coefficients.
+}{A fitted residual at a training pose is an optimistic estimate of performance elsewhere.}
+% 39
+\slide{Gravity and drag in one row}{
+For a teaching joint with measured applied torque, use the single-link equation away from rest.\eqn{\tau=I\ddot q+d\dot q+k\cos q+f_c\operatorname{sgn}(\dot q),\qquad k=mgr}Build a row from acceleration, speed, geometry and direction. Each column multiplies one unknown. At zero speed dry friction can balance a range of torques.
+}{Neither a PWM count nor a follower position target supplies this torque measurement.}
+% 40
+\slide{Separate even and odd terms}{
+At one angle compare two constant speeds of the same magnitude $v$ in opposite directions. The ideal mean gives $k\cos q$. The half-difference gives $dv+f_c$.\sepv At $v=1,3$ rad/s let the half-differences be 0.03 and 0.05 N m. Their slope is 0.01 N m s/rad. The intercept is 0.02 N m.
+}{One speed magnitude cannot tell viscous and Coulomb friction apart.}
+% 41
+\slide{Recover inertia from a matched pair}{
+Compare records at matched angle and velocity but different accelerations. The other three terms cancel in the model.\eqn{I=(\tau_2-\tau_1)/(\ddot q_2-\ddot q_1)}A 0.012 N m difference over 4 rad/s$^2$ gives 0.003 kg m$^2$. Inspect whether the torque sensor and acceleration estimate refer to the same instant.
+}{Matching the commanded speed leaves actual speed as an uncontrolled difference.}
+% 42
+\slide{Differentiation charges a noise penalty}{
+With equally spaced independent position noise of variance $\sigma^2$, a second difference uses coefficients $(1,-2,1)/h^2$.\eqn{{\rm Var}(\hat a)=6\sigma^2/h^4}Halving $h$ multiplies variance by sixteen at fixed per-sample noise. A denser record can give a worse raw acceleration estimate.
+}{Adjacent differences reuse measurements. Treating all rows as independent exaggerates precision.}
+% 43
+\slide{Integrate over a window instead}{
+From $I\ddot q=\tau-d\dot q-k\cos q-f_c\,s$, integrate between two times.\eqn{I\Delta\dot q=\int\tau\,dt-d\Delta q-k\int\cos q\,dt-f_c\int s\,dt}Endpoint speed still needs estimation. A wide window can also hide a short reversal. Compare two window lengths on the same held-out segment.
+}{This form trades a second derivative for time alignment and integration assumptions.}
+% 44
+\slide{The motor bench offers another model}{
+Without measured torque, fit a sampled speed response $v_{k+1}=a v_k+b u_k+c$ to fixed-duty runs with known intervals.\sepv For a stable positive first-order pole, $\tau_m=-h/\log a$ and static slope $b/(1-a)$. A single settled duty cannot identify a transient or separate slope from offset.
+}{An effective duty-to-speed gain belongs to that supply, load and sampling convention.}
+% 45
+\slide{Read a residual as a clue}{
+\pair{\fig{\draw[->] (0,1.5)--(5.3,1.5) node[right]{pose};\draw[->] (0,0)--(0,3.2) node[above]{mm};\foreach \x/\y in {1/.4,2/.6,3/.8,4/1.2}{\fill[blue] (\x,{1.5+\y}) circle (.08);\fill[red] (\x,{1.5-\y}) circle (.08);}}}{Blue and red mark opposite approaches after a geometry fit. Their mean stays near zero. Their separation grows with pose.\sepv A constant direction term cannot explain that fan. Test an interaction with load or reach.}
+}{A residual plot can suggest several causes. Vary one condition before assigning blame.}
+% 46
+\slide{Seal a prediction}{
+Choose the third pose before fitting. Keep its two observations out of an assistant's prompt. Save predicted error, units, acceptable discrepancy and one rival explanation.\sepv Reveal both measurements together. A failed prediction stays in the record. Once used for revision, that pose belongs to development and needs a fresh successor.
+}{A random split of adjacent video frames would leak nearly identical conditions into both sets.}
+% 47
+\slide{A zero error or a loose base}{
+At $r=50$ mm/rad, signed errors from positive and negative approaches are 2.0 and 1.0 mm. At $r=150$ they are 3.0 and 2.0 mm. Estimate $c,\delta,b$ and predict both errors at $r=200$.
+}{Treat the numbers as exact for the first pass. Preserve the signs.}
+% 48
+\slide{Two averages and a slope}{
+Paired means are 1.5 and 2.5 mm. Both half-differences are 0.5 mm.\eqn{\delta=(2.5-1.5)/100=0.010\ {\rm rad},\quad c=1.5-50\delta=1.0\ {\rm mm}}At 200 mm/rad the predicted mean is 3 mm. The two predictions are 3.5 and 2.5 mm.
+}{The estimated direction term describes observations. It does not isolate a particular gear.}
+% 49
+\slide{Open the third envelope}{
+Suppose the held-out observations are 4.1 and 1.9 mm. The average is exactly right. The signed residuals are $+0.6$ and $-0.6$ mm.\sepv The direction half-width has grown to 1.1 mm. Keep the original prediction visible. Test another pose at similar sensitivity but different load to separate two explanations.
+}{A report containing only average error would certify the wrong model.}
 \end{document}

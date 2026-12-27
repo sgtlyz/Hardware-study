@@ -6,6 +6,10 @@ Give the assistant a pair of released observations from the [scene exercise](../
 
 Keep 26-grant with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
 
+**Permission for one record · [Slides 33–41](Workflow.pdf#page=33) · [Lab page 6](Lab.pdf#page=6)**
+
+Run the local teaching adapter twice. Read the trace and locate exactly where the two exchanges diverge. Pause on slide 39 and try the last lab page before reading the solution.
+
 The morning shift left a five-frame record of a cup beside a shelf. The technician has moved to another desk. Her assistant can still read the instructions. The button that used to fetch a clip is gone.
 
 You will repeat the review in three settings, trace one real local tool call and decide what the technician should do with her last retrieval. By the end, you should be able to move a procedure to another workspace and say precisely which guarantees made the trip.

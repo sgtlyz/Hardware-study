@@ -6,9 +6,13 @@ Request a removable tray locator and a camera keep-out. Model the locator in SOL
 
 Keep 07-locator with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
 
+**A fit you can measure · [Slides 32–41](Materials.pdf#page=32) · [Lab page 5](Lab.pdf#page=5)**
+
+Model a removable locator in SOLIDWORKS and test its fit before committing to a full print. Pause on slide 39 and try the last lab page before reading the solution.
+
 The arm clears the post at both ends of its travel. In the middle, it jams. Your first assembly for **Project 01 · Passive Arm Support** starts with that mistake. Keep the failed version long enough to explain why a quick review would have missed it.
 
-Open [the 31-slide lecture](Materials.pdf) and [the illustrated SOLIDWORKS workshop](SolidWorks.pdf) side by side. Set aside about five to seven hours over two or three sittings if this is your first assembly. You will finish with an editable link, a three-part fit study, a drawing and a decision about what to try next.
+Open [the 41-slide lecture](Materials.pdf) and [the illustrated SOLIDWORKS workshop](SolidWorks.pdf) side by side. Set aside about five to seven hours over two or three sittings if this is your first assembly. You will finish with an editable link, a three-part fit study, a drawing and a decision about what to try next.
 
 ## In the studio
 

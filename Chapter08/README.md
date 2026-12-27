@@ -6,6 +6,10 @@ Ask for an assembly order using a single follower. Check the six IDs against the
 
 Keep 08-assembly with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
 
+**Choosing a transmission · [Slides 31–40](Choices.pdf#page=31) · [Lab page 5](Lab.pdf#page=5)**
+
+Compare two reductions on paper, then plan a low-cost build that keeps both the arm and the independent motor experiment intact. Pause on slide 38 and try the last lab page before reading the solution.
+
 A coin at the end of a cardboard strip drops when you let go. Three coins on the short end can lift it again. Build the arm, then see whether you can predict how far the stack must move when the load changes position.
 
 **Start with [Build.pdf](Build.pdf).** If you have ten minutes, a pencil, stiff card, tape and four matching coins, try page 7. If you have a split pin, build the upright rig on pages 3–6. Both versions are unpowered tabletop mechanisms for dummy loads. Neither carries a person or supports an arm.

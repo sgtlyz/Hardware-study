@@ -148,4 +148,21 @@ Offer a second design at the original bit rate. Give its period and worst age. C
 Propose a bench test that could disprove a queue or timing assumption. Name the physical event and the software event you would compare. If a 5 Hz sinusoid is delayed by 12 ms or 20 ms, what is the phase lag in each case? Explain why the fraction of timely responses loses this information.
 \blank\blank\blank
 \run{Continue with slides 31--35 and Review.md. No actuator or wearable is needed.}
+
+\clearpage
+\head{SO-101 \quad / \quad Independent work}{An old value delivered quickly}
+\sub{Draw one complete exchange}
+A teaching bus sends six sequential reads. Each has 8 outgoing and 10 incoming bytes plus 0.12 ms turnaround. Use 8N1 at 1 Mbit/s. The host then queues the completed batch for 4 ms. Find the age of the earliest reply at use.
+
+{\small\itshape Assume each sample is fresh at its own reply completion. State how changing that assumption affects the bound.\par}
+\blank\blank
+\sub{Evidence to keep}
+Give the time for one byte, a complete transaction and all six transactions. Mark earliest and latest acquisition under the stated assumption. Separate total latency from skew.
+\blank\blank\blank
+\sub{Change one condition}
+Suppose the first value was cached for another 20 ms. Compare its age with a 10 ms teaching limit. Decide which check can reveal it.
+\blank\blank
+\vfill{\color{faint}\hrule}\vspace{1mm}
+{\small\sffamily\color{blue}Work offline. Keep your prediction before asking an assistant to critique it.\\
+Check your reasoning against slides 51--52. Label assumptions and observations separately.\par}
 \end{document}

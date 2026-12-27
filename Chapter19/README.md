@@ -6,6 +6,10 @@ Request a comparison of fixed, P and PI at the second speed. Freeze settings bef
 
 Keep 19-loop with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
 
+**Who can stop the loop · [Slides 36–52](Agency.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+
+Design an eighteen-run comparison and audit a release that arrives between two scheduled updates. Keep the motion decision separate from the performance score. Pause on slide 50 and try the last lab page before reading the solution.
+
 Mara presses pause while lowering a mug. The word *Paused* appears. Twenty milliseconds later the support starts lifting harder. The builder points to a graph. The mug stayed closer to its mark than in any of the other trials.
 
 Here you get the graph, the button history and the record of each decision at the drive. Keep the three beside each other. By the end you should be able to specify who can resume assistance, prove a small claim about that permission and tell Mara what the machine is still doing while the screen says *Paused*.

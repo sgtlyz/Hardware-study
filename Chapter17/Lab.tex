@@ -148,4 +148,21 @@ For \emph{tie}, find the request arriving at 80 ms and the final angle. Decide w
 Write two sentences. State exactly what you will keep or withdraw. Then name an assumption about the actuator that Chapter 18 should test and the signals to compare.
 \blank\blank
 \run{17 \quad Feedback and Control \hfill Finish with slides 33--37 and Review.md. Record your score out of 40.}
+
+\clearpage
+\head{SO-101 \quad / \quad Independent work}{A fourth row without the answer}
+\sub{Audit a controller update}
+At 120 ms the cumulative tick count is 48. At 160 ms it is 73. Use $N=1204.44$, target 35 rpm, bias 90, $K_p=1$, $K_i=4$ and integral 7.235 counts at the start of the interval. Compute the next duty.
+
+{\small\itshape Check for saturation before rounding. Treat the initial memory as a rounded teaching value.\par}
+\blank\blank
+\sub{Evidence to keep}
+Tabulate speed, error, trial integral, unrounded command and final duty. Explain why the duty can fall while the integral grows. Verify against the saved row only after calculating.
+\blank\blank\blank
+\sub{Change one condition}
+Change the second synthetic gain to 0.28 in a separate replay. Estimate the steady duty for 35 rpm and compare the final error with the original.
+\blank\blank
+\vfill{\color{faint}\hrule}\vspace{1mm}
+{\small\sffamily\color{blue}Work offline. Keep your prediction before asking an assistant to critique it.\\
+Check your reasoning against slides 54--55. Label assumptions and observations separately.\par}
 \end{document}

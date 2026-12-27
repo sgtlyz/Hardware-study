@@ -382,4 +382,75 @@ Mara might instead prefer a quiet display while aligning the first edge and no l
 \sepv
 For Chapter 13 keep the model, the packet log and a forecast that failed. Change one assumption about motion at a time and see which success depends on it.
 }{Lab page 5. Separating the preview from the estimate is a design proposal. A working display and a study of its use remain open.}
+
+% SO-101. Numeric exercises use teaching data unless a file is named.
+\topic{The age of a pose}
+% 34
+\slide{A pose with three times}{
+The pencil preview used a future position. A robot screen can make an older error look equally convincing. A camera exposes at 100 ms, a host receives the image at 145 ms and the planner uses it at 160 ms.\sepv At 50 mm/s a point moves 3 mm during those 60 ms. Transport delay explains only part of the displacement.
+}{Mark acquisition, receipt and use on one clock before computing age.}
+% 35
+\slide{A state that can travel}{
+Use a position and speed along one tray axis. Between observations take constant speed as the mean prediction.\eqn{x=\begin{bmatrix}p\\v\end{bmatrix},\quad F(h)=\begin{bmatrix}1&h\\0&1\end{bmatrix},\quad \hat x^-=F\hat x^+}An observation of position uses $H=(1,0)$. A separately measured rate would use $(0,1)$.
+}{Use actual elapsed time in seconds when speed is in mm/s.}
+% 36
+\slide{How uncertainty travels}{
+Write the new error as $F e+w$. If the process perturbation is independent of the old error with covariance $Q$, then\eqn{P^-=FP^+F^T+Q.}In particular $P^-_{pp}=P_{pp}+2hP_{pv}+h^2P_{vv}+Q_{pp}$. Speed uncertainty becomes position uncertainty. A shared history can make the cross term large.
+}{The entries of $P$ carry different units. A position variance belongs in squared millimetres.}
+% 37
+\slide{Give acceleration somewhere to go}{
+For one unknown acceleration drawn independently per interval, $w=Ga$, where $G=(h^2/2,h)^T$.\eqn{Q=\sigma_a^2 GG^T=\sigma_a^2\begin{bmatrix}h^4/4&h^3/2\\h^3/2&h^2\end{bmatrix}}Both components reflect the same acceleration. A continuous white acceleration model gives different powers of $h$ after integration.
+}{Record which noise model you mean before comparing estimates at two sample rates.}
+% 38
+\slide{Choose the weight by minimizing error}{
+For independent unbiased estimates, combine a prior and an observation with weights $1-K$ and $K$. The variance is\eqn{V(K)=(1-K)^2P^-+K^2 R.}Differentiate and set the result to zero. Then $K=P^-/(P^-+R)$. A precise measurement gets more weight because its variance sits in the denominator.
+}{A biased camera can be very repeatable. A small $R$ alone cannot remove its bias.}
+% 39
+\slide{The innovation corrects two quantities}{
+Predict the reading, then form the discrepancy and its variance.\eqn{\nu=z-H\hat x^-,\qquad S=HP^-H^T+R}\eqn{K=P^-H^TS^{-1},\qquad\hat x^+=\hat x^-+K\nu}With a position sensor the speed gain is $P^-_{vp}/S$. A position surprise corrects speed only when their errors are correlated.
+}{A duplicated frame is the same observation. A second update would count its information twice.}
+% 40
+\slide{Keep the covariance after correction}{
+The corrected error combines $(I-KH)e^-$ with measurement noise weighted by $K$. Independence yields\eqn{P^+=(I-KH)P^-(I-KH)^T+KRK^T.}This Joseph form makes both contributions explicit. Check symmetry and nonnegative diagonal entries after each operation. A negative variance signals a broken update.
+}{For the optimal linear gain the shorter expression $(I-KH)P^-$ agrees in exact arithmetic.}
+% 41
+\slide{One position reading can change speed}{
+Use $P^-=\left(\begin{smallmatrix}4&6\\6&25\end{smallmatrix}\right)$ and $R=5$ in consistent mm and second units. A sensor reads 3 mm ahead of prediction.\eqn{S=9,\qquad K=(4/9,6/9)^T}Position advances $4/3$ mm. Speed increases by 2 mm/s. The posterior speed variance falls from 25 to $25-36/9=21$.
+}{Repeat with zero cross covariance. The same surprise now leaves speed alone.}
+% 42
+\slide{Update at the exposure time}{
+\fig{\draw[->] (0,0)--(11,0) node[right]{ms};\foreach \x/\t/\a in {1/100/expose,7/145/receive,9/160/use}{\draw (\x,.16)--(\x,-.15) node[below]{\t};\node at (\x,.55){\a};}\draw[blue,->] (7,1)--(1,1) node[midway,above]{restore};\draw[red,->] (1,-.85)--(9,-.85) node[midway,below]{correct, replay};}Restore the prior at exposure, incorporate the reading once and replay later inputs and observations in time order. A late reading may fall outside the retained history.
+}{When time alignment cannot be reconstructed, mark the evidence unavailable for a fresh decision.}
+% 43
+\slide{A consistency check before tuning}{
+For a scalar reading examine $d^2=\nu^2/S$. A 6 mm residual with $S=4$ mm$^2$ gives 9. A long run of positive residuals also matters even when each is small.\sepv Plot signed innovations against time and approach direction. A fixed delay often creates opposite signs on return paths.
+}{A statistical flag asks for investigation. The physical permission rule remains separate.}
+% 44
+\slide{Two measurements that share a source}{
+Estimate speed from $(z_k-z_{k-1})/h$ and also feed in $z_k$ as position. With independent sample noise $R$ their simultaneous noise covariance is $R/h$.\sepv Fusing them as independent makes the reported uncertainty misleading. Use position alone with a dynamic model or account for shared and temporal errors.
+}{A differentiated sensor channel is particularly tempting when the displayed speed looks smooth.}
+% 45
+\slide{An estimate becomes an inverse problem}{
+At the current model point set $e=p_{\rm target}-p(q)$. Penalize large angle increments while reducing the linearized residual.\eqn{\min_d\ \|Jd-e\|^2+\lambda^2\|d\|^2}The normal equation gives $(J^TJ+\lambda^2I)d=J^Te$. The smaller task-space solve is $d=J^T(JJ^T+\lambda^2I)^{-1}e$.
+}{The damping term sets a tradeoff in length per radian. It cannot decide tool orientation.}
+% 46
+\slide{Read the limits of the solver}{
+In \texttt{model.py} each singular direction receives gain $\sigma/(\sigma^2+\lambda^2)$ with $\lambda=0.01$ m/rad before clipping. Each component is then bounded to 0.12 rad and projected into its limits.\sepv The loop tests a 0.5 mm residual for up to 150 iterations. Clipping changes the optimizer's step. Failure from one seed cannot prove global impossibility.
+}{Numerical tolerance measures the computed point. Camera, calibration and contact error still matter.}
+% 47
+\slide{One point, two wrist angles}{
+Run \texttt{python SO101/model.py --xyz-mm 280 50 120}. Repeat with \texttt{--deg 10 -20 10 5 80}. The final wrist rolls differ by about $75^\circ$ while both points pass.\sepv Sketch a narrow slot aligned with the first jaw orientation. Add enough jaw width for the second orientation to strike its lip. State what geometry you would need to check this on the real fixture.
+}{These are seeds and model solutions only. The course routes require separate witnessed poses.}
+% 48
+\slide{A late mark on a moving target}{
+At exposure the predicted position is 42 mm with variance 9 mm$^2$. An independent reading gives 46 mm with variance 3 mm$^2$. Speed is known to be 20 mm/s. Estimate position now, 80 ms later.
+}{Assume constant known speed and zero added process noise. Report the posterior variance as well as the mean.}
+% 49
+\slide{Correct first, then carry forward}{
+The gain is $9/(9+3)=0.75$. The corrected exposure position is $42+0.75(46-42)=45$ mm. The variance becomes $(1-0.75)9=2.25$ mm$^2$.\sepv Known motion adds 1.6 mm with no new uncertainty under these assumptions. The current mean is 46.6 mm.
+}{Comparing the old observation to a current prior instead gives 45.4 mm. The 1.2 mm error equals gain times ignored travel.}
+% 50
+\slide{If the speed is uncertain}{
+Let the corrected speed have independent standard deviation 5 mm/s. Prediction adds $0.08^2\cdot25=0.16$ mm$^2$, giving 2.41 mm$^2$.\sepv A target band only 1 mm wide now deserves scrutiny even if inverse kinematics gives a residual of 0.1 mm. Calculate the margin on the axis that matters to the grasp.
+}{Revisit the zero cross-covariance assumption before carrying the result to a real trace.}
 \end{document}
