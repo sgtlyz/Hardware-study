@@ -56,4 +56,4 @@ The browser simulates two overlapping histories. The Python live command is sync
 
 All three photographs are reduced-resolution copies from Wikimedia Commons.
 
-[Chapter 24](../Chapter24/README.md) · [Lecture source](Tools.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)
+[Chapter 24](../Chapter24/README.md) · [Chapter 26](../Chapter26/README.md) · [Lecture source](Tools.tex) · [Lab source](Lab.tex) · [Trial source](Trial.tex) · [Course map](../README.md)

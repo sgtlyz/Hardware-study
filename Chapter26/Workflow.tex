@@ -1,0 +1,315 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 26 | Skills, MCP and Reusable Engineering Workflows}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}26\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+
+\newcommand{\mr}{\,\mathrm{mrad}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\newcommand{\stripdata}[1]{\tab{lrrrrr}{Time (ms)&0&25&50&75&100\\\midrule #1\\}}
+\begin{document}
+\topic{The second workspace}
+\slide{Skills, MCP and Reusable Engineering Workflows}{
+\pair{\photo{checklist.jpg}}{A checklist travels well. The equipment, the crew and the authority to use it may change at the next desk.\sepv
+Our technician has moved a review to a second computer. She still has one chance to retrieve a clip. She wants to keep it.}
+}{Steve Jurvetson, Apollo 17 Lunar Surface Checklist, CC BY 2.0. The archive case is fictional.}
+
+\slide{The next shift inherits a strip of numbers}{
+Mara agreed to an inspection of saved material. She declined another session. Setup A recorded a cup beside a shelf.
+\stripdata{Quay, drop ($\mu$m)&820&910&914&940&?}
+A retrieval gives the frame at the requested time and its predecessor, if one exists. The technician wants to see the approach to the first drop we can establish above $900\um$.
+\sepv
+\hl{Write down a time now.} Leave room to change it.
+}{The camera sampled every 25 ms. A question mark denotes a missing reading in the export.}
+
+\slide{A ten-micrometre margin changes the clip}{
+Each reading $x$ restricts the drop to $[x-10,x+10]$, clipped to $[0,1200]$. Treat a missing observation as the entire range.
+\stripdata{Lower end ($\mu$m)&810&900&904&930&0\\Upper end ($\mu$m)&830&920&924&950&1200}
+At 25 ms, a drop of exactly 900 still fits. At 50 ms the least possible drop is 904. Under rule v2, propose a pair ending at \hl{50 ms}.
+}{A pair ending at 75 ms gives the strongest lower bound but loses the approach from 25 ms.}
+
+\slide{Three different statements about one motion}{
+\rowx{Peak}{Take the maximum of each row of bounds. The sampled peak lies in $[930,1200]\um$. The gap leaves its upper end open to 1200.}
+\rowx{Citation}{The first sample guaranteed above 900 occurs at 50 ms. Its own lower bound is $904\um$.}
+\rowx{Onset}{A drop of 901 at 25 ms fits the strip. So does 899. Even perfect readings at five instants would leave room for motion between them.}
+}{Recommend a pair. Leave the actual crossing time unresolved.}
+
+\slide{The same sentence at two desks}{
+\pair{\hl{Desk A}\sepv
+\emph{Please review Quay under v2.}\sepv
+The host can inspect the catalog. It exposes no operation to the assistant.}
+{\hl{Desk B}\sepv
+\emph{Please review Quay under v2.}\sepv
+The host permits one call to assess a supplied row. It has no archive connection.}
+\sepv
+Predict the evidence each desk can return. Both readers can do arithmetic on paper. Which desk can show a checked tool delivery?
+}{Lab page 1. Keep the two slips separate even if both readers circle 50.}
+
+\topic{Who can act}
+\slide{Read the photograph before the caption}{
+\pair{\photo{key.jpg}}{Someone on the platform passes a key to a train crew.\sepv
+Imagine a colleague filing this photograph under \emph{permission to enter the section}.\sepv
+List one thing the image shows directly and one local rule you would need to check.}
+}{Wongm, South Geelong, Victoria, 2005. CC BY-SA 4.0. Read the source description after your prediction.}
+
+\slide{The key opens sidings}{
+\rowx{South Geelong}{The photographer describes a master key for siding access. Train orders governed authority for the section.}
+\rowx{A different rule}{In a British electric token block example, RAIB describes the token itself as the driver's authority for that single line.}
+\rowx{Our desk}{A listed operation tells us what a server offers. Its meaning for this reviewer depends on the local grant and purpose.}
+}{Two different rail systems. See Wongm's file description and RAIB Report 13/2008, Appendix C.}
+
+\slide{Four places to look when a review goes wrong}{
+\rowx{Skill}{Written instructions tell the assistant when to request a check, what to preserve and when to stop.}
+\rowx{MCP server}{The Model Context Protocol gives the host a way to discover an operation, describe its inputs and ask for a result.}
+\rowx{Host}{The application runs a client. It selects operations, filters what the assistant sees and decides which call can leave the desk.}
+\rowx{Technician}{She owns the retrieval. She can read a sound recommendation and elect to save the credit.}
+}{For each technical component, give one mistake that a person reviewing the trace could catch.}
+
+\slide{A smaller job for the assistant}{
+\pair{\hl{A tempting instruction}\sepv
+\emph{Find the first bad frame and bring it back.}\sepv
+Here a single verb hides the cost of consuming a scarce resource.}
+{\hl{A commission the technician can inspect}\sepv
+\emph{Use the supplied export. Recommend the pair that best shows the approach. Tell me what remains uncertain. I'll decide whether to fetch it.}}
+\sepv
+Remove retrieval from the available operations. That choice survives a change of wording in the next request.
+}{The technician's decision and Mara's consent remain separate. Nobody at this desk can authorize another session for her.}
+
+\slide{Write a procedure another person could follow}{
+\rowx{Find it}{The folder \texttt{alignment-review} contains \texttt{SKILL.md}. Its name and description tell a host when it might be relevant.}
+\rowx{Run it by hand}{Read the steps. Supply a row and rule. Ask for one assessment, require an independent check and record any objection.}
+\rowx{Keep the slip}{The short template lives in \texttt{references/slip.md}. A new attempt gets a fresh slip even if the row is identical.}
+}{Agent Skills specification. The included client exercises the host decisions. It does not interpret prose or run a model.}
+
+\slide{A permission can disappear in the middle}{
+Let $A$ be the operations advertised by the chosen server, $H(t)$ the host grant at time $t$, and $S$ the operations needed for this task.
+\eqn{E=A\cap H(t_{\rm list}),\qquad D=E\cap S\cap H(t_{\rm send})}
+Only members of $D$ are candidates for dispatch. The host also checks the arguments. A grant removed after listing shrinks $D$ even if the assistant still remembers $E$.
+\sepv
+A newly granted operation outside $E$ needs a fresh exposure in this design.
+}{A teaching policy for one local server. MCP leaves the host's grant policy to the application.}
+
+\slide{The last check belongs on the path to the action}{
+\pair{\photo{tower.jpg}}{This restored machine at Harris Switch Tower illustrates interlocking. The choice of one route can constrain which other choices remain possible.\sepv
+In our program every proposed call passes the same check. A second path around it would undo that guarantee.}
+}{Niagara, Harris Switch Tower interlocking, CC BY 3.0. The museum machine is connected to a simulator.}
+
+\slide{Run the policy on three histories}{
+\tab{lcccc}{Profile&Offered&Exposed&Granted at send&Calls\\\midrule
+observe&1&0&no&0\\
+review&1&1&yes&1\\
+revoked&1&1&no&0\\}
+Look for the row name in \emph{outgoing messages} only. Quay should appear once across the three histories. The host's own slips still contain the input in all three.
+}{Use \texttt{python client.py --compare} from Chapter26. Add \texttt{--trace} to see all three records.}
+
+\slide{A limit on the claim about permissions}{
+Suppose another assistant can run a shell, open the export and start the very same server directly.
+\sepv
+\hl{Still true}\quad The reviewed client sent no assessment request after the grant was withdrawn.
+\sepv
+\hot{Unsupported}\quad Nothing in the workspace could have sent that row.
+\sepv
+To defend the wider claim, inventory every route to the data and the device. A filter in one client cannot settle it.
+}{MIT 6.033, Lecture 20. Draw the components you must trust. Cross out any that can be removed from the path.}
+
+\topic{Inside one local exchange}
+\slide{A short trip through two processes}{
+\fig{
+\foreach \x/\n in {0/Reviewer,4.3/Host client,10.6/Local server}{
+\node[blue,font=\bfseries\small] at (\x,0) {\n};
+\draw[faint] (\x,-.35)--(\x,-4.05);}
+\draw[->,blue] (0,-.65)--(4.3,-.65) node[midway,above]{Quay and v2};
+\draw[->,blue] (4.3,-.85)--(10.6,-.85) node[midway,above]{D. server/discover};
+\draw[->,gray] (10.6,-1.35)--(4.3,-1.35) node[midway,above]{versions and capabilities};
+\draw[->,blue] (4.3,-1.95)--(10.6,-1.95) node[midway,above]{L. tools/list};
+\draw[->,gray] (10.6,-2.45)--(4.3,-2.45) node[midway,above]{one description};
+\node[red,anchor=east] at (4.23,-2.75){check grant again};
+\draw[->,blue] (4.3,-3.1)--(10.6,-3.1) node[midway,above]{C. tools/call with arguments};
+\draw[->,gray] (10.6,-3.65)--(4.3,-3.65) node[midway,above]{candidate evidence};
+\draw[->,blue] (4.3,-3.95)--(0,-3.95) node[midway,above]{checked slip};
+}
+}{One possible history. A held profile ends after L. D, L and C stand for distinct request identifiers.}
+
+\slide{Three versions have three owners}{
+\tab{lll}{Field&Example&What a change can affect\\\midrule
+Skill revision&1.0&Instructions for the reviewer\\
+MCP revision&2026-07-28&Exchange between programs\\
+Evidence rule&v2&Which frame earns credit\\}
+The technician amends her brief to allow any provable excess. Change the argument to v1. The server can keep speaking exactly the same protocol.
+\sepv
+Changing a transport version cannot make a late citation acceptable.
+}{This local pair supports one dated MCP revision. Older clients that require an initialization handshake need a different adapter.}
+
+\slide{Read the first line of the trace}{
+\rowx{Envelope}{JSON-RPC 2.0 identifies the message. Match each response to the request's id. Our first method is \texttt{server/discover}.}
+\rowx{Parameters}{Every request carries \texttt{\_meta}. Look for the protocol version and the client capabilities object. The client also identifies itself.}
+\rowx{Discovery}{Find the agreed revision in \texttt{supportedVersions} and a \texttt{tools} capability. Stop if either is missing. A server's name is self-reported.}
+}{Standard I/O carries one UTF-8 JSON message per line. Send diagnostic text to standard error.}
+
+\slide{The catalog names a contract}{
+\pair{\hl{Inputs}\sepv
+\texttt{row} is a list of strings. \texttt{version} is a string. Both fields are required.\sepv
+That lets the tool explain an unfamiliar rule in the same language it uses for other refusals.}
+{\hl{Outputs}\sepv
+An OVER finding carries a time and lower bound. An OPEN finding carries a lead. A refusal gives a reason.\sepv
+Each branch has its own legal fields.}
+\sepv
+This client expects one known name and the two agreed schemas. A change stops the review for inspection.
+}{A read-only annotation is a hint. Inspect the implementation and what it can reach.}
+
+\slide{Where the numbers travel}{
+\rowx{Request}{\texttt{params.name} selects \texttt{assess\_alignment}. Under \texttt{params.arguments}, find the exact Quay row and \texttt{v2}.}
+\rowx{Result}{A completed call returns \texttt{structuredContent}. Our tool also serializes the object into a text block. Compare both copies after parsing.}
+\rowx{Review}{Check the reply id and branch. Recompute the peak and the earliest witness from the saved input. Write the decision on a separate slip.}
+}{The two-copy rule is local to this exercise. It prevents a reader and a program from seeing different evidence.}
+
+\slide{A message can fail in several different places}{
+\tab{ll}{Observation&What the reviewer records\\\midrule
+Missing argument version&INVALID before any exchange\\
+Unsupported MCP revision&RPC error $-32022$\\
+Unknown tool name&RPC error $-32602$\\
+Direct call with missing argument&Tool error in this adapter\\
+String v3 through the host&Checked refusal, reason \texttt{version}\\
+Gap with no certain excess&OPEN if excess remains possible\\}
+The first and fourth rows start with the same mistake. They reach different checks because only one came through this host.
+}{Our schema includes REJECT as an ordinary assessment result. The host checks the stated reason.}
+
+\topic{Evidence after delivery}
+\slide{A perfect envelope can carry the wrong photograph}{
+\stripdata{Oak, drop ($\mu$m)&828&911&?&952&882}
+The server names the right case and gives $[942,1200]\um$, OVER, 75 ms and $942\um$. Both copies agree. All required fields are present.
+\sepv
+\hl{Cover the footer and grade the reply twice.} First use v1. Then use v2. Assume the version echoed in each reply matches the request.
+}{The 25 ms reading gives 901. Under v2, an earlier decisive frame defeats a stronger citation.}
+
+\slide{A small independent check has a useful proof}{
+For a recorded integer $x_i$ on this setup, the clipped lower endpoint exceeds 900 exactly when $x_i\geq 911$.
+\eqn{j=\min\{i:x_i\text{ is recorded and }x_i\geq911\}}
+If the set is empty, no OVER witness exists. Otherwise check that v2 cites time $25j$ ms and reports $x_j-10$. Index from zero.
+\sepv
+The reviewer can scan left to right. It need never call the producer to find $j$.
+}{Change the uncertainty to a different bound for each frame. The common threshold 911 then needs revision.}
+
+\slide{No answer is a fact about delivery}{
+\fig{
+\foreach \y/\lab in {2.4/Attempt A,.85/Attempt B}{
+\node[anchor=east] at (0,\y){\lab};
+\draw[->,gray] (0,\y)--(10.5,\y);}
+\draw[blue,very thick] (.5,2.4)--(4.4,2.4);
+\draw[blue,very thick] (5.25,.85)--(9.5,.85);
+\foreach \x/\y/\lab in {.5/2.4/send A,4.4/2.4/expire A,9.5/.85/close B}{
+\fill[blue] (\x,\y) circle (2pt);
+\node[above,blue] at (\x,\y+.06){\lab};}
+\fill[blue] (5.25,.85) circle (2pt);
+\node[blue,below] at (4.65,.76){send B};
+\draw[red,->,dashed] (.5,2.28)--(7.2,1);
+\node[red,below] at (7.2,.7){A arrives under A's id};
+}
+A expired without a reply. B is a new review. Keep the late delivery with A. This simple client ends B on a mismatched id.
+}{Replay on paper or in checks.py. The live exercise uses a fresh process per review. The horizontal axis is host time.}
+
+\slide{Three things a retry cannot tell you}{
+\rowx{About A}{No delivery tells you what reached the reviewer. It leaves open whether the server ran.}
+\rowx{About B}{A matching id helps pair records. A sender that relabels an old reply can fool this check if the contents still fit.}
+\rowx{About cost}{Repeating pure arithmetic on the same row can be harmless. Repeating a retrieval could spend the last credit. A call id supplies no protection against that cost.}
+}{This client never retries automatically. A fresh attempt requires a new choice by the reviewer.}
+
+\topic{Changing the assignment}
+\slide{One line in the review slip}{
+\hl{Review Q7, attempt Q7-C, Quay under v2}\sepv
+The host permitted one assessment. Both copies agree. At 25 ms the lower bound is 900. At 50 ms it is 904. I recommend the 25--50 ms pair to inspect the approach. The strip leaves the onset unresolved.
+\sepv
+\hl{Technician's entry}\sepv
+Hold the credit until we know whether that camera angle shows the shelf edge. The review used no retrieval.
+}{Shortened ids for paper. Retain the exact input, full trace and grant alongside this note.}
+
+\slide{The technician asks for a different view}{
+She now wants the best view of the largest confirmed displacement. The camera angle and the export stay fixed.
+\sepv
+On Quay, a rule that maximizes the lower bound picks 75 ms. A v1 tool may still return 50. Its finding is valid under v1.
+\sepv
+\hot{Revise the brief before grading the tool.} Decide how to break ties and what to do if the missing frame might hide a larger drop.
+}{Lab page 4. The string v3 is reserved here for testing a refusal. The supplied tool implements only v1 and v2.}
+
+\slide{A tempting shortcut fails on a tie}{
+\stripdata{Birch, drop ($\mu$m)&890&935&940&940&?}
+Both 50 and 75 ms yield a lower bound of 930. A first-maximum rule preserves the approach from 25. A last-maximum rule shows the two adjacent high readings.
+\sepv
+Pick a rule and say what the technician loses. Specify whether your claim covers all five frames or just the recorded ones.
+}{The final gap could contain a larger drop. It cannot supply a stronger guaranteed lower bound.}
+
+\slide{Commission an alternative}{
+\rowx{Fixed desk}{One owner, one machine and an unchanged calculation. A direct function plus the independent check may be easier to inspect.}
+\rowx{Shared desk}{Two host programs need to ask the same question. A published description and a common message format may repay the extra maintenance.}
+\rowx{Test the claim}{Change one field in the server's outgoing schema. Count the places that need editing and the places that detect the change.}
+}{Use Brief.md. Keep the private trial and the expected result on your side of the desk.}
+
+\slide{Count the cost of reuse}{
+Suppose each custom integration takes 3 hours. A shared adapter takes 5 hours plus 1 hour per host. Let $n$ count hosts.
+\eqn{5+n<3n \quad\Longleftrightarrow\quad n>2.5}
+At three hosts the shared route saves one hour. If a protocol update costs four extra hours on that route, the break-even point moves to five hosts for a strict saving.
+\sepv
+Name a maintenance cost that your own estimate leaves out.
+}{Illustrative planning numbers. The two routes must satisfy the same evidence and permission tests.}
+
+\slide{Reserve a case the builder has never seen}{
+Create a strip with one reading on a boundary. Write the rule and the exact result you would accept. Keep the strip to yourself.
+\sepv
+Now alter one thing outside the arithmetic. Withdraw a grant, delay a reply or change a copy of the text. Predict which stage will catch it.
+\sepv
+\hl{Sign your prediction before opening Trial.pdf.} Grade your own case separately from the published cases.
+}{The public tests are useful examples. A reserved case probes what the builder did with the brief.}
+
+\topic{Review and transfer}
+\slide{A disagreement worth keeping}{
+One reviewer wants the 25--50 ms pair. A second wants to save the credit for a view that includes the shelf edge.
+\sepv
+Both accept the same checked evidence. The first values a close look at the approach. The second values a visible reference for interpreting it.
+\sepv
+Write down one observation that would make you switch sides. If neither answer could change your choice, explain why the retrieval matters.
+}{Compare your own slip with Review.md only after scoring the trial.}
+
+\slide{A small handoff for a larger project}{
+\rowx{Keep}{One sentence stating the purpose, one frozen input, one trace and one claim a second person can check.}
+\rowx{Change}{Replace the cup threshold with a quantity that matters to your prototype. Reopen the uncertainty model and the definition of a useful failure.}
+\rowx{Withhold}{Keep one unfamiliar trial and one consequential decision outside the builder's reach. Explain who may authorize the next step.}
+}{Chapter 27 will ask you to defend a prototype. A passing software review leaves the physical test ahead of you.}
+\end{document}

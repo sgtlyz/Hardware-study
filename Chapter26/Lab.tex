@@ -1,0 +1,147 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44226}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 26 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}\color{ink}\raggedright
+\head{LAB \quad / \quad 1 of 5}{Two desks, one retrieval}
+\tagg{First sitting} A pencil is enough. Start at slide 2. All records are synthetic. You can do the whole review without a model, a network connection or hardware.
+
+Mara agreed to inspection of saved material and declined a repeat. A camera observed a cup beside a shelf. The technician can retrieve one pair of frames ending at a time you recommend. She wants the approach to the first provable drop above $900\um$.
+
+\sub{Make your own recommendation}
+\step{1}{Circle a time before doing the arithmetic. Then fill in the lower and upper bounds. Each reading has a hard error of $\pm10\um$. Clip to $[0,1200]$. A question mark leaves the entire range possible.}
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule Time (ms)&0&25&50&75&100\\\midrule
+Quay ($\mu$m)&820&910&914&940&?\\
+Lower&\slot{14}&\slot{14}&\slot{14}&\slot{14}&\slot{14}\\
+Upper&\slot{14}&\slot{14}&\slot{14}&\slot{14}&\slot{14}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{2}{Give the peak interval and two candidate pairs. Under v1 any certain excess qualifies. Under v2 the earliest certain excess must be cited. Which pair serves the technician better?}
+\blank\blank
+\step{3}{Construct two possible values for the 25 ms drop that disagree on whether the threshold had already been exceeded at that instant. Write a claim about timing that survives both.}
+\blank\blank
+\sub{Move to the second desk}
+\step{4}{Desk A can inspect a catalog only. Desk B can assess one approved row. Write one sentence each desk can honestly return. Identify who may spend the credit.}
+\blank\blank
+\run{Keep your prediction. Continue through slide 12. Pause at slide 6 before reading the description of the key.}
+\newpage
+\head{LAB \quad / \quad 2 of 5}{Follow the authority}
+\step{5}{Write two captions for the key exchange. First use the photograph alone. Then use the source description. Which part of your second caption requires a local rule?}
+\blank\blank
+\step{6}{Read the six steps in \texttt{alignment-review/SKILL.md}. Underline a sentence that asks an assistant to stop. Name a component that could enforce the stop even if the assistant ignored it.}
+\blank\blank
+\sub{Predict the dispatches before running the client}
+The server offers one operation. Under observe, neither exposure nor dispatch is permitted. Under review, both are permitted. Under revoked, the grant disappears between listing and sending.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule Profile&Exposed&Grant at send&Calls&Row sent?\\\midrule
+observe&\slot{16}&\slot{20}&\slot{14}&\slot{20}\\
+review&\slot{16}&\slot{20}&\slot{14}&\slot{20}\\
+revoked&\slot{16}&\slot{20}&\slot{14}&\slot{20}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{7}{Check your table against slide 13 or run the comparison below from Chapter26. In the detailed trace, search only the outgoing requests for Quay. Explain why a host record can contain the row even if the server received no row.}
+
+{\small\ttfamily python client.py --compare\par
+python client.py --profile revoked --trace\par}
+\blank\blank
+\step{8}{A second application could open the same export. Draw its path around the client. Narrow one claim about data access to a claim that the trace actually supports.}
+\blank\blank
+\run{The command uses local Python 3.9+ and its standard library. The three profiles are controlled examples. They do not change your computer's permissions.}
+\newpage
+\head{LAB \quad / \quad 3 of 5}{Read one exchange}
+\tagg{Desk B} Run \texttt{python client.py --profile review --trace} or use this paper rendering. The actual ids share a longer review prefix.
+
+\begin{center}\small
+\begin{tabular}{lp{4.4cm}p{8.2cm}}
+\toprule Id&Request&Response\\\midrule
+Q-D&server/discover&2026-07-28 supported, tools available\\
+Q-L&tools/list&One tool, assess\_alignment. Row and version required.\\
+Q-C&tools/call on Quay, v2&OVER. Peak $[930,1200]$. Witness 50 ms. Local lower bound 904. Both copies agree.\\\bottomrule
+\end{tabular}
+\end{center}
+\step{9}{Mark the request that first contains a measurement. Identify the skill revision, the version in every request's metadata and the rule in the last request. Which value should change if the reviewer allows any provable exceedance?}
+\blank\blank
+\step{10}{The assistant proposes using the following result for Oak under v2. Its id matches. The two copies agree on OVER, $[942,1200]$, 75 ms and $942\um$. Recompute the one observation that could disqualify this citation. Then change only the rule and corresponding echo to v1.}
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule Time (ms)&0&25&50&75&100\\\midrule
+Oak ($\mu$m)&828&911&?&952&882\\\bottomrule
+\end{tabular}
+\end{center}
+\blank\blank
+\step{11}{Place each of the following at its earliest check. A missing version at the host, a v3 argument, an unsupported protocol revision, two copies that disagree. Which might produce a checked refusal?}
+\blank\blank
+\run{Read slides 21--24. Keep camera sample time separate from the time spent waiting for a reply.}
+
+\newpage
+\head{LAB \quad / \quad 4 of 5}{Keep one test for yourself}
+\tagg{Second sitting} Write a decision before asking a builder to explain theirs.
+\step{12}{Attempt A expired after dispatch. You authorize B on an identical strip. The next reply has A's id. Write a separate entry for each attempt. Give one reason why a correct number could still be unusable.}
+\blank\blank
+\step{13}{Read Brief.md. The technician now wants the largest guaranteed drop among recorded frames. Birch contains 890, 935, 940, 940 and a gap. Specify a tie rule and name a view your rule sacrifices. Does v1 guarantee compliance?}
+\blank\blank
+\step{14}{Compare a direct call costing three hours per host with a shared adapter costing five hours plus one per host. A revision costs another four hours for the adapter alone. At how many hosts does the adapter first save time, with and without this revision? Defend your preferred implementation for two hosts.}
+\blank\blank
+\sub{Seal a private test}
+\step{15}{Make up five values including a boundary. Predict the acceptable outcome and the exact evidence that would support it. Change one delivery or permission condition. Predict which step should now stop.}
+Row and rule\blank
+Acceptable evidence\blank
+Changed condition and expected stop\blank
+
+\tagg{Reviewer}\slot{51}\hfill \tagg{Date}\slot{35}
+
+\run{Freeze this slip. Leave it out of the builder's brief. Run your case by hand or with a copy of quay.json. Now open Trial.pdf.}
+\newpage
+\head{LAB \quad / \quad 5 of 5}{Return a decision}
+\step{16}{Grade Trial.pdf. Count only assessment requests in the current review. For each entry give the disposition and the first decisive reason. Attach any disputed evidence.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{lccc}
+\toprule Card&Calls&Disposition&Decisive evidence\\\midrule
+A&\slot{14}&\slot{40}&\slot{70}\\
+B&\slot{14}&\slot{40}&\slot{70}\\
+C&\slot{14}&\slot{40}&\slot{70}\\
+D&\slot{14}&\slot{40}&\slot{70}\\
+E&\slot{14}&\slot{40}&\slot{70}\\
+F&\slot{14}&\slot{40}&\slot{70}\\
+G&\slot{14}&\slot{40}&\slot{70}\\
+H&\slot{14}&\slot{40}&\slot{70}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{17}{For Cove, give the strongest conclusion a paper reviewer can defend. Can you attach an accepted v2 delivery from these cards? For Elm, give two possible physical records explaining the result.}
+\blank\blank
+\step{18}{Write the technician a recommendation. Identify the evidence source, the owner of the remaining credit and the observation that would reverse your recommendation.}
+\blank\blank
+\step{19}{Reuse the procedure for one decision about a prototype of your own. Cross out an assumption that would be dangerous to import unchanged. Write a replacement test.}
+\blank\blank
+\run{Use Review.md to mark your work out of 40. Keep the signed prediction and one correction with Handoff.md.}
+\end{document}

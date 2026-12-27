@@ -2462,6 +2462,12 @@ def check_engineering_tools():
 
     runpy.run_path(str(ROOT / "Chapter25" / "checks.py"))["check"]()
 
+def check_workflows():
+    import runpy
+
+    runpy.run_path(str(ROOT / "Chapter26" / "checks.py"))["check"]()
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -2492,3 +2498,4 @@ if __name__ == "__main__":
     check_responsibility()
     check_intent()
     check_engineering_tools()
+    check_workflows()
