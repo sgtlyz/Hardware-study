@@ -1,0 +1,5 @@
+{
+  "A": {"run_min_mm":119,"length_max_mm":131,"edge_min_mm":27,"anchor_max_mm":1,"width_max_mm":3,"required_mm":5},
+  "B": {"run_min_mm":59,"length_max_mm":66,"edge_min_mm":27,"anchor_max_mm":1,"width_max_mm":3,"required_mm":5},
+  "C": {"run_min_mm":119,"length_max_mm":131,"edge_min_mm":36,"anchor_max_mm":1,"width_max_mm":3,"required_mm":5}
+}

@@ -2468,6 +2468,12 @@ def check_workflows():
     runpy.run_path(str(ROOT / "Chapter26" / "checks.py"))["check"]()
 
 
+def check_capstone():
+    import runpy
+
+    runpy.run_path(str(ROOT / "Chapter27" / "checks.py"))["check"]()
+
+
 if __name__ == "__main__":
     check_files()
     check_measurement()
@@ -2499,3 +2505,4 @@ if __name__ == "__main__":
     check_intent()
     check_engineering_tools()
     check_workflows()
+    check_capstone()

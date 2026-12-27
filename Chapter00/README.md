@@ -10,7 +10,7 @@ The [introduction](Introduction.pdf) follows a shop decision into the design of 
 | 15–16 | Underline a decision you would keep for yourself in the sample brief. |
 | 17–18 | Write down what another person should be able to reproduce. |
 
-Keep the prediction from slide 2 for [Chapter 01](../Chapter01/README.md). The [reading guide](../Readings.md) pairs the chapters with particular sections of courses, textbooks and standards. The [course index](../README.md) distinguishes released work from plans.
+Keep the prediction from slide 2 for [Chapter 01](../Chapter01/README.md). The [reading guide](../Readings.md) pairs the chapters with particular sections of courses, textbooks and standards. The [course index](../README.md) links all six studio reviews. Keep your original prediction for [the final defense](../Chapter27/StudioReview.md).
 
 ## Photographs
 

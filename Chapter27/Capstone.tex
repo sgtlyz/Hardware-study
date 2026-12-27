@@ -1,0 +1,351 @@
+% Compile twice with a current LaTeX installation and Beamer.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{lmodern,amsmath,amssymb,tikz,booktabs}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1A5975}
+\definecolor{red}{HTML}{AE452A}
+\definecolor{gray}{HTML}{466172}
+\definecolor{faint}{HTML}{CCD9E1}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{cyan}{HTML}{8DDFDF}
+\setbeamercolor{normal text}{fg=ink,bg=paper}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\hypersetup{pdftitle={Hardware Systems | 27 | Independent Capstone Project}}
+\newcommand{\hl}[1]{\textcolor{blue}{\textbf{#1}}}
+\newcommand{\hot}[1]{\textcolor{red}{\textbf{#1}}}
+\newcommand{\sepv}{\par\vspace{2.6mm}}
+\newcommand{\eqn}[1]{\par\vspace{2.4mm}{\centering\color{blue}$\displaystyle #1$\par}\vspace{2.4mm}}
+\newcommand{\topic}[1]{\section{#1}\def\where{#1}}
+\newcommand{\slide}[3]{\begin{frame}[plain,c]\begin{minipage}[c][79mm][t]{\linewidth}
+{\fontsize{9}{10}\selectfont\color{gray}27\enspace /\enspace \where\hfill\insertframenumber\par}
+\vspace{2.6mm}{\fontsize{17}{19}\selectfont\bfseries #1\par}
+\vfill{\raggedright\fontsize{11}{14}\selectfont #2\par}\vfill
+\if\relax\detokenize{#3}\relax\null\else{\color{faint}\hrule height .45pt}\vspace{1.9mm}
+{\fontsize{9}{11}\selectfont\color{gray}#3\par}\fi
+\end{minipage}\end{frame}}
+\newcommand{\pair}[2]{\begin{minipage}[c]{.477\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.486\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\fig}[1]{\par\vspace{1.6mm}{\centering\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=1pt,line join=round,line cap=round,every node/.style={font=\small}]#1\end{tikzpicture}\par}}
+\newcommand{\rowx}[2]{\par\begin{minipage}[t]{.22\linewidth}\raggedright\hl{#1}\end{minipage}\begin{minipage}[t]{.77\linewidth}\raggedright #2\end{minipage}\par\vspace{3.0mm}}
+
+\newcommand{\refx}[2]{\href{#1}{\textcolor{blue}{#2}}}
+
+\newcommand{\dg}{^{\circ}}
+\newcommand{\ms}{\,\mathrm{ms}}
+\newcommand{\widepair}[2]{\begin{minipage}[c]{.55\linewidth}\raggedright #1\end{minipage}\hfill\begin{minipage}[c]{.415\linewidth}\raggedright #2\end{minipage}}
+\newcommand{\tq}{\,\mathrm{mN\,m}}
+\newcommand{\mj}{\,\mathrm{mJ}}
+\newcommand{\kp}{\,\mathrm{kPa}}
+\newcommand{\photo}[1]{\centering\includegraphics[width=\linewidth,height=5.0cm,keepaspectratio]{#1}\par}
+
+
+\newcommand{\tab}[2]{\begin{center}\renewcommand{\arraystretch}{1.24}\begin{tabular}{@{}#1@{}}\toprule #2\bottomrule\end{tabular}\end{center}}
+
+\newcommand{\mr}{\,\mathrm{mrad}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}
+\topic{The last handoff}
+\slide{Independent Capstone Project}{
+\pair{\photo{printer.jpg}}{The technician has to replace a sensor lead before the next shift. She can spare a minute to check the routing. She cannot spend the afternoon watching a carriage move back and forth.\sepv
+Leave her something she can check without you.}
+}{John Abella, Prusa i3 Printer -- Wiring Mess, CC BY 2.0. The commission is fictional.}
+
+\slide{The last minute of the demonstration}{
+Your colleague lifts the lead, sets it down again and runs the carriage back. A loop catches the corner. Until then, every pass had looked fine.
+\sepv
+\hl{Mark the moment your confidence changed.} Did the part fail, did the installation change, or did your claim silently include every way someone might put the lead back?
+\sepv
+Keep that disputed pass. You will need it at the defense.
+}{A design can survive a failed demonstration if the failure changes the decision you hand over.}
+
+\slide{Choose a project you can finish}{
+\rowx{Loose lead}{Build the card carriage in Build.pdf. Keep a stationary cord out of its path. Leave a way to replace the cord.}
+\rowx{Your old rig}{Return to the Chapter 8 tabletop arm. Add a removable reference for the starting pose. Measure how much a remount changes that pose.}
+\rowx{Your own}{Choose a small unpowered bench mechanism. Name the user, the decision, a measurable loss and a new condition a reviewer can impose.}
+}{All three routes use Project.md. The worked calculations apply to the loose lead only. No body-worn trials.}
+
+\slide{A disagreement to settle before building}{
+\pair{\hl{The assembler}\sepv
+\emph{Give me a fixture that keeps the lead exactly where I left it.}\sepv
+She would add a fixed point in the middle.}
+{\hl{The technician}\sepv
+\emph{I need to change a lead without disturbing the other connections.}\sepv
+She would move the two ends farther from the track.}
+\sepv
+Record one task each person must perform. Choose which inconvenience you are willing to impose and what would make you reconsider.
+}{Lab page 1. Another plausible answer is to change the location of the carriage. Check whether the destination can move.}
+
+\slide{The first brief leaves too much room}{
+\hl{Draft}\quad Keep the lead clear.
+\sepv
+A builder can satisfy this on a photograph by holding the lead up with one finger. The technician needs that finger to position the card.
+\sepv
+\hl{Revision}\quad With both hands free of the cord, move a 20 mm wide card through a 144 mm stroke in both directions. Keep a projected vertical gap of at least 5 mm. Repeat after an independent remount.
+}{The numbers are design choices for a classroom fixture. Record the reason for each choice in your own project.}
+
+\slide{What the clearance requirement leaves out}{
+The lead could be glued along its entire length. That might give excellent clearance. A technician replacing it could tear up the reference grid.
+\sepv
+Add a second check. Remove and replace the cord while leaving specified datums in place. Report time, disturbed marks and occasions when a hand must restrain the cord.
+\sepv
+\hot{Decide in advance} which failures stop the handoff and which merely cost time.
+}{An example service target is one minute, no torn datum and no hand support during travel. Change it only on a new brief.}
+
+\topic{Three ways to route a lead}
+\slide{A guide can change the problem}{
+\pair{\photo{carrier.png}}{This metal carrier confines a bundle along a prescribed path. A housing adds bulk, attachment points and another item to service.\sepv
+Our lead stays on the base. The carriage moves beside it. Try changing the location of the slack before designing a moving carrier.}
+}{ekd gelenkrohr GmbH, Cable drag chain-metal, CC BY-SA 3.0. The photograph illustrates a different mechanism.}
+
+\slide{Draw the space the card can occupy}{
+\fig{
+\fill[blue!8] (-5.74,-1.96) rectangle (5.74,-3.64);
+\draw[gray] (-5.74,-1.96) rectangle (5.74,-3.64);
+\draw[red,dashed] (-5.74,-1.61)--(5.74,-1.61);
+\draw[blue,line width=1.6pt] (-4.2,0)--(0,-1.75)--(4.2,0);
+\foreach \x in {-4.2,4.2}{\fill[ink] (\x,0) circle(2.5pt);}
+\draw[<->,gray] (-4.2,.4)--(4.2,.4) node[midway,fill=white]{120 mm between anchors};
+\foreach \x in {-5.04,0,5.04}{\draw[blue,thick] (\x-.7,-1.96) rectangle (\x+.7,-3.64);}
+\draw[<->,ink] (-5.04,-2.88)--(5.04,-2.88) node[midway,fill=blue!8]{144 mm centre travel};
+\node[red,above] at (3.62,-1.61){5 mm reserve};
+\node[blue] at (0,-.65){130 mm of cord};
+}
+}{Plan view. Down the page is positive $y$. The three outlines show the same card at different times.}
+
+\slide{A photograph at either end misses the middle}{
+At each end the card centre sits 72 mm from the middle. Its inner edge is 62 mm from the middle. The drawn V ends at 60 mm.
+\sepv
+At both endpoints the card is outside this cord's horizontal span. Halfway through the stroke, their horizontal positions overlap.
+\sepv
+\hl{Predict before sliding.} The cord has 10 mm of spare length. How far toward the track can its middle reach?
+}{Try an estimate before slide 12. Use the layout in Build.pdf or the reset position in Bench.html.}
+
+\slide{Change one physical constraint at a time}{
+\tab{llll}{Route&Horizontal run&Free length&What must stay put\\\midrule
+A&120 mm&130 mm&Two end anchors\\
+B&60 mm twice&65 mm each&Ends and centre mark\\
+C&120 mm&130 mm&Both ends, raised 9 mm\\}
+A is the starting point. B adds a restraint. C spends space above the datum. The card follows the same line in all three.
+\sepv
+Before accepting C, mark what already occupies those 9 mm.
+}{Lengths are nominal. Raising the anchors increases their vertical distance to the track.}
+
+\topic{A bound from a piece of string}
+\slide{Every point on the cord has a length budget}{
+\pair{\fig{
+\draw[gray,dashed] (0,0) ellipse (3 and 1.8);
+\fill[blue] (-2.4,0) circle(2pt) (2.4,0) circle(2pt);
+\draw[blue,thick] (-2.4,0)--(.7,-1.2)--(2.4,0);
+\draw[red,dashed] (-2.4,0)--(0,-1.8)--(2.4,0);
+\node[above] at (-2.4,0){$A$};
+\node[above] at (2.4,0){$B$};
+\node[above] at (.7,-1.2){$P$};
+}}{Follow the cord from $A$ to a point $P$ and on to $B$. A straight shortcut on either side can only save length.\eqn{|AP|+|PB|\le L}
+The ellipse is the boundary of the possible region. The material may take up spare length in a bend.}
+}{The inequality is necessary. Stiffness or a guide can rule out shapes that fit the length budget.}
+
+\slide{Ten millimetres of slack can reach twenty-five}{
+For equal-height anchors separated by $d$, put the whole free length $L$ into a symmetric V. Its two straight legs have length $L/2$.
+\eqn{b^2+(d/2)^2=(L/2)^2}
+\eqn{b=\tfrac12\sqrt{130^2-120^2}=25\ \mathrm{mm}}
+With the track 28 mm below the anchors and a 2 mm wide cord, that leaves $28-25-1=\hot{2}$ mm at the tip.
+}{This constructs a possible violation. We still owe a proof that another shape cannot reach farther.}
+
+\slide{Why a deeper point cannot fit}{
+Reflect $B$ across the horizontal through $P$. Label its reflection $B'$.\sepv
+\pair{\fig{
+\draw[faint] (-2.6,0)--(2.6,0) (-2.6,-1.15)--(2.6,-1.15);
+\draw[blue] (-2.2,0)--(.85,-1.15)--(2.2,0);
+\draw[red] (.85,-1.15)--(2.2,-2.3);
+\draw[gray,dashed] (-2.2,0)--(2.2,-2.3) (2.2,0)--(2.2,-2.3);
+\node[above] at (-2.2,0){$A$};
+\node[above] at (2.2,0){$B$};
+\node[left] at (2.2,-2.4){$B'$};
+\node[above] at (.85,-1.15){$P$};
+}}{$|PB|=|PB'|$. The broken path through $P$ is at least as long as $AB'$.\eqn{L\ge\sqrt{d^2+4y^2}}
+Equality puts $P$ directly under the midpoint.}
+}{For a cord leaving the plane, projection shortens distances. The same upper bound applies to the projection.}
+
+\slide{The middle restraint earns its keep}{
+The two spans of B each have half the original run and half the length. Scaling both dimensions by one half scales $b$ by one half.
+\eqn{b_B=\tfrac12\sqrt{65^2-60^2}=12.5\ \mathrm{mm}}
+Nominal clearance becomes $28-1-12.5=14.5$ mm. Moving the anchors up instead gives C a nominal $37-1-25=11$ mm.
+\sepv
+\hot{Circle the assumption} that makes the first calculation possible.
+}{The centre mark must stay fixed to the base and on the same material point of the cord.}
+
+\slide{A small change near a taut span}{
+Write the spare length as $s=L-d$. Then
+\eqn{b=\tfrac12\sqrt{s(2d+s)}\ \approx\sqrt{ds/2}\qquad (0<s\ll d).}
+At $d=120$ mm and $s=1$ mm the exact reach is about 7.76 mm. A spare millimetre can matter on a long run.
+\sepv
+Avoid promising a perfectly taut installation. It may load the connectors. Our length calculation says nothing about force.
+}{The approximation drops $s^2$ against $2ds$. Use the exact expression to assess a requirement.}
+
+\topic{Installation and measurement}
+\slide{Replace the drawing with promises you can check}{
+\rowx{Along the track}{$d$ is a lower bound on horizontal anchor separation. $L$ is an upper bound on actual free length throughout a pass.}
+\rowx{Toward the card}{$a$ is the greatest permitted anchor depth. The closest card edge must stay at depth $H$ or greater. Both use the same datum.}
+\rowx{At the edge}{$w$ bounds the projected cord width. Assume its edge extends at most $w/2$ beyond the model centreline. Include any bulky sleeve.}
+}{All dimensions in mm. For C, measure depths from the new anchor row. The card stays on its original track.}
+
+\slide{Allow the anchors to sit at unequal heights}{
+For a point below depth $a$, each straight leg would be shorter or unchanged if we moved its anchor vertically down to $a$. The common-height problem therefore gives an upper bound on depth.
+\eqn{y_{\max}\le a+\tfrac12\sqrt{L^2-d^2}}
+Subtract half the width and this possible depth from the nearest card edge.
+\eqn{g_{\rm low}=H-a-\tfrac12 w-\tfrac12\sqrt{L^2-d^2}}
+}{This sufficient bound covers the whole stroke if its input limits hold throughout. It can be conservative when extremes cannot coincide.}
+
+\slide{Three tolerance budgets}{
+Use $a=1$, $w=3$ and a required gap of 5 mm. Treat each limit as a proposed installation condition.
+\tab{lrrrrl}{Route&$d$&$L$&$H$&$g_{\rm low}$ (mm)&Geometry\\\midrule
+A&119&131&27&$-2.89$&Open\\
+B, each side&59&66&27&9.70&Covered\\
+C&119&131&36&6.11&Covered\\}
+A negative lower bound leaves contact possible. It does not measure penetration. For B, check each side before reporting a result for the whole lead.
+}{The displayed lower bounds round down to hundredths. Extra digits keep the direction of rounding visible.}
+
+\slide{The tool's conclusion has a short proof}{
+Let $R$ be the required gap. Rearrange the bound to get
+\eqn{U=2(H-a-R)-w,\qquad U\ge0,\quad U^2\ge L^2-d^2.}
+Both conditions must hold. A negative $U$ can become a large positive number when squared.
+\sepv
+For B, $U=39$, so $1521\ge875$. For A, the same 1521 falls short of 3000. The comparisons use whole numbers.
+}{Open clearance.py. Find the line that would mistakenly pass an impossible budget if someone removed the sign test.}
+
+\slide{A gauge can rearrange the thing it measures}{
+\pair{\photo{gauge.png}}{A leaf gauge works by occupying a gap. Our lead is easy to push away. If the leaf makes room for itself, the reading describes the new arrangement.\sepv
+Set a ruler beside the cord. Read down to the card edge without touching either part. Record the direction you looked from.}
+}{Mauro Cateb, Metric feeler gauge, CC BY-SA 4.0. Compare this intervention with connecting a recorder in Chapter 1.}
+
+\slide{Three readings, three different decisions}{
+Suppose the true local gap lies in $[m-u,m+u]$. For this exercise take a defensible reading allowance of $u=1$ mm.
+\tab{rll}{Reading&Possible gap&What follows here\\\midrule
+3 mm&$[2,4]$&Below the target\\
+5 mm&$[4,6]$&Unresolved\\
+6 mm&$[5,7]$&Meets the inclusive target\\}
+If the cord is outside the card's width, record that fact. If a hand hides it, the reading is unknown.
+}{A local observation can refute a full-stroke claim. Passing observations at a few positions cannot establish it.}
+
+\slide{A passing measurement can still be bad news}{
+The builder says both spans meet B's limits. The calculation puts the gap at or above 9.70 mm. A reviewer measures $8\pm1$ mm beside the left span.
+\sepv
+The entire interval clears 5. Its upper end is 9, below the model's lower bound. These accounts cannot all describe the same installation.
+\sepv
+\hl{Pause the handoff.} Check the datum, the width, the free lengths and the claimed reading error. Preserve the disagreement.
+}{A threshold-only reviewer would miss the contradiction. Give the next person a way to reproduce it.}
+
+\slide{A fixed guide can let material through}{
+\pair{\hl{Clamp}\sepv
+The centre point fixes a location on the board and a mark on the cord. Each side retains its own length budget.}
+{\hl{Loose guide}\sepv
+The guide stays put. A different part of the cord may occupy the guide after the technician pulls on a tail.}
+\sepv
+The two installations may look identical before the first pass. Mark the cord at both sides of the tape. Choose a moment to read the marks again.
+}{The marked material is part of the evidence. A photograph of the tape alone cannot tell you which arrangement you built.}
+
+\slide{Use what survives the change}{
+Suppose only the total length remains bounded by 131 mm. Each half has a horizontal run of at least 59 mm. The other half consumes at least 59, leaving at most 72 on this side.
+\eqn{g_{\rm low}=27-1-1.5-\tfrac12\sqrt{72^2-59^2}\approx3.87\ \mathrm{mm}}
+That is too little to guarantee five. There is also a possible failure. Use two 59 mm runs, allocate 72 and 59, and put the long side in a V toward the card.
+}{Bench.html, B, adverse dimensions, 6.5 extra mm on the left. Its nearest-value display rounds 3.866\ldots to 3.87.}
+
+\topic{Commission and review}
+\slide{Give the builder a small, testable job}{
+\hl{A brief you can send}\sepv
+\emph{The technician must replace the lead without holding it during travel. Compare two routes. Give me a sketch, the most fragile installation assumption and a calculation I can run on one span. Preserve unresolved cases. I will choose a remount and decide whether to hand this over.}
+\sepv
+Name the materials and cost limit. Keep the private trial, expected result and acceptance decision with the reviewer.
+}{Brief.md is a builder copy. A classmate or the bundled example can take the builder's role without a paid service.}
+
+\slide{Reuse the permission boundary from Chapter 26}{
+\rowx{Procedure}{The new span-review skill asks for a drawing, units and one set of bounds. It ends with an objection and a proposed next test.}
+\rowx{Operation}{The local MCP server offers \texttt{bound\_span}. It has no motor command, archive retrieval or approval operation.}
+\rowx{Host}{A default run stops at the catalog. Add \texttt{--allow} for a single assessment of the selected inputs.}
+\rowx{Reviewer}{Recompute the inequality, inspect the actual installation and decide which claim to sign.}
+}{The executable host runs deterministic steps. You or an assistant follow the written procedure.}
+
+\slide{Read the receipt as a reviewer}{
+\hl{From Chapter27}\sepv
+{\ttfamily\small python adapter.py --case B --allow --trace}
+\sepv
+Find the arguments sent in the last request. Match the response id. Check that \texttt{radicand\_mm2} is $66^2-59^2=875$. The field \texttt{gap\_floor\_hundredths\_mm} should read 970.
+\sepv
+Replace 66 by 72 in a new input. Predict both the finding and the first premise you need to inspect at the bench.
+}{A matched delivery earns a calculation to review. The technician still needs a usable fixture.}
+
+\slide{A quick challenge for an impressive answer}{
+An assistant writes that route B has a 14.5 mm clearance and is therefore ready for the next shift.
+\sepv
+\rowx{Keep}{14.5 mm is the nominal limiting gap for a particular set of dimensions.}
+\rowx{Correct}{The proposed installation limits support 9.70 mm only if both spans retain their length budgets.}
+\rowx{Request}{Show a replacement by a second person. Include elapsed time, displaced marks and the smallest observed local interval.}
+}{Save the first reply beside your correction. This is useful evidence about how to commission the next design.}
+
+\topic{An unfamiliar installation}
+\slide{Reserve something the builder cannot practise}{
+Choose a condition that could change your decision. Change one installation detail and keep the purpose fixed. Seal the condition, predicted result and reason for stopping.
+\sepv
+A solo student can write the prediction, put the rig away and reconstruct it the next day using only the handoff. Record where memory had to fill a gap.
+\sepv
+\hl{Sign lab page 4 before opening Trial.pdf.}
+}{The printed challenge is a rehearsal. Your private case should go beyond the published examples.}
+
+\slide{Let the next person work in silence}{
+Set the prototype down with its drawing, raw record and instructions. Keep your hands off the rig while the reviewer sets it up.
+\sepv
+Write down the first request for help. A question about which side of a mark to line up may expose an assumption that never made it into the drawing.
+\sepv
+After the attempt, ask which result the reviewer would trust enough to act on.
+}{If you worked alone, identify the delayed self-test as such. An independent reproduction remains open.}
+
+\slide{Spend your next hour on a discriminating test}{
+The gap changed after a reversal. Two explanations fit. The cord slid through its guide, or the card rotated toward the cord.
+\sepv
+\rowx{Cord}{Compare material marks against both sides of the guide during the reversal.}
+\rowx{Card}{Track both corners of the leading edge against the same datum at the same moment.}
+\rowx{Other cases}{If neither observation moves, revisit the cord's shape and how the gap was read. If both move, do not force a single cause.}
+}{A good test can leave more than one explanation alive. State exactly which one lost support.}
+
+\slide{A decision for one shift}{
+\hl{Example using constructed evidence}\sepv
+\emph{I would hold the current installation. The reading clears the five-millimetre target but contradicts our bound. Before another demonstration, I want the assembler to mark the lead and the reviewer to watch both card corners. Keep the original pass in the log.}
+\sepv
+A second reviewer could authorize a narrower task, such as checking service access with the card removed. Record the allowed change and its owner.
+}{The last line should say what evidence would cause you to revise today's decision.}
+
+\slide{The design changes when the service task changes}{
+A workshop with fixed connectors cannot simply move both ends. It may accept a second fastening step to retain the centre mark.
+\sepv
+A teaching bench rebuilt each week has spare space above the track. Raising the anchors can remove a fragile step from every remount.
+\sepv
+Same geometry. Different people inherit the extra work. Say who pays for the improvement in your brief.
+}{Bring one rejected design to the defense. Name the change of circumstances that would make you choose it.}
+
+\topic{Studio VI defense}
+\slide{Five minutes with the reviewer}{
+\rowx{0--1 min}{Describe one task in the technician's words. Demonstrate the competing designs or show the rejected sketch.}
+\rowx{1--2 min}{Build the strongest conditional claim from the drawing. Point to its most fragile premise on the rig.}
+\rowx{2--4 min}{Have the reviewer change one condition. Show the prediction, the raw observation and the first disagreement.}
+\rowx{4--5 min}{Give a decision, a named owner and a condition for reopening it. Hand over the test.}
+}{Keep setup time outside the five minutes. A clear decision to withhold approval can earn full credit.}
+
+\slide{Six studios in one defense}{
+\tab{ll}{Studio&Show the reviewer\\\midrule
+I\quad Evidence&The observation changed by a measuring tool\\
+II\quad Purpose&An alternative that helps a different person\\
+III\quad Models&The assumption behind the bound\\
+IV\quad Authority&A request that your host can decline\\
+V\quad Responsibility&The failed trial and who can resume work\\
+VI\quad Creation&A second setup made from your instructions\\}
+}{Use these prompts to audit your own project. Your mechanism can be entirely different.}
+
+\slide{Back at the hinge}{
+In the first chapter, the hinge stayed at $90^\circ$ when a recorder made the reading fall to $72^\circ$. The instrument had entered the circuit.
+\sepv
+On the last bench, a gauge can push the lead aside. A line of tape can turn a free span into two. A tool can return the right number for a fixture that no longer exists.
+\sepv
+\hl{End the report with the change that made you redraw the system.}
+}{Leave the drawing, the evidence and the decision on the bench. The next shift starts there.}
+\end{document}

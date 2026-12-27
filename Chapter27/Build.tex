@@ -1,0 +1,112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44227}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 27 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}\color{ink}\raggedright
+\head{BUILD \quad / \quad 1 of 3}{A sliding card and a loose lead}
+\tagg{Bench copy} Model a stationary sensor lead beside a sliding carriage. Keep the pieces flat on the table, unpowered and off the body.
+
+\sub{Find these on your desk}
+One sheet of paper, scrap card, about 18 cm of soft nonelastic thread or thin cord, removable tape, a ruler and a pencil. Use pre-cut or torn scrap. No special fasteners. Added spending is zero if these items are on hand. Record purchases and time separately.
+
+\sub{Set up a fair comparison}
+\step{1}{Print page 2 at actual size or draw it from the dimensions. Check both scale bars. Put the page on the bench with the top away from you. Positive $y$ points toward you. The origin is the middle cross on the solid datum.}
+\step{2}{Make a $20\times24$ mm card. Mark the middle of its top edge. Slide the card along the track by hand, keeping that edge on the 28 mm line. Trace a second line at 27 mm. If any part of the edge crosses that line toward the cord, the example bound needs revision.}
+\step{3}{With the cord straight and relaxed, add three fine marks 65 mm apart. Keep tails beyond the outer marks. Tape the outer marks at $x=-60,+60$ on the solid datum, leaving 130 mm between them. Route tails away from the track. Keep tape clear of the inspection band.}
+\step{4}{For A, arrange the slack toward the track. Aim the middle mark toward $x=0,y=25$ without pulling the ends loose. Put down the pencil before measuring. Try the card at both ends, then work slowly through the middle. Stop and mark the first contact or lost reference.}
+\step{5}{For B, secure the middle mark at the centre cross. Mark both edges of the tape on the cord so a shift is visible. Arrange both loops toward the track. Repeat the same stroke. For C, remove the middle restraint and move both ends to the dashed row 9 mm farther away. Keep the same free length.}
+\step{6}{Pick a design. Remove the cord and let a reviewer remount it. A solo reviewer can seal a change on paper first and remount later. Keep the new result separate.}
+
+\run{A and B share the same outer anchors. C requires two relocatable anchors. Where connectors cannot move, put that constraint on the decision sheet.}
+\newpage
+\head{BUILD \quad / \quad 2 of 3}{Bench pattern \hfill \normalsize All dimensions in mm}
+\tagg{Scale check} Print at 100\%. If either 50 mm bar is off by more than 0.5 mm, draw the pattern with a ruler. Measure the finished rig either way.
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\sffamily\small]
+\draw[blue,very thick] (-80,0)--(-30,0) (-80,-1.6)--(-80,1.6) (-30,-1.6)--(-30,1.6);
+\node[blue,above] at (-55,-1){50 horizontal};
+\draw[blue,very thick] (81,0)--(81,50) (79.4,0)--(82.6,0) (79.4,50)--(82.6,50);
+\node[blue,rotate=90] at (76,25){50 vertical};
+\begin{scope}[shift={(0,34)}]
+\draw[faint,step=5mm] (-65,-10) grid (65,25);
+\draw[blue,dashed] (-67,-9)--(67,-9);
+\draw[ink] (-67,0)--(67,0);
+\foreach \x in {-60,60}{\foreach \y in {-9,0}{\draw[ink,thick] (\x,\y) circle (1.6);
+\draw[ink] (\x-3,\y)--(\x+3,\y) (\x,\y-3)--(\x,\y+3);}}
+\draw[blue,thick] (-3,0)--(3,0) (0,-3)--(0,3);
+\node[anchor=east,blue] at (-68,-9){C};
+\node[anchor=east] at (-68,0){A, B};
+\foreach \x in {-60,0,60}{\node[above] at (\x,-13){$\x$};}
+\foreach \x in {-72,-30,0,30,72}{\draw[blue] (\x,28)--(\x,32);
+\node[blue,below] at (\x,32){$\x$};}
+\draw[red,dashed] (-82,23)--(82,23);
+\draw[ink] (-82,28)--(82,28) (-82,52)--(82,52);
+\draw[blue,dashed] (-82,28) rectangle (-62,52) (62,28) rectangle (82,52);
+\node at (0,46){Carriage track};
+\node[below,red] at (0,55){Red dashes mark the nominal 5 mm clearance limit.};
+\end{scope}
+\draw[blue,thick] (-74,108) rectangle (-54,132);
+\draw[blue] (-64,108)--(-64,113);
+\node[blue] at (-64,121){Card};
+\node[anchor=west,align=left] at (-46,120){Transfer this $20\times24$ rectangle to scrap.\\Match the tick to the centre of the top edge.};
+\draw[ink] (-65,149)--(65,149);
+\foreach \x in {-65,0,65}{\draw[ink] (\x,146)--(\x,152);}
+\node[above] at (-32.5,147){65};
+\node[above] at (32.5,147){65};
+\node[below] at (0,153){Transfer the three ticks to the relaxed cord.};
+\end{tikzpicture}
+\end{center}
+\sub{Draw it without a printer}
+Set the main anchors 120 apart. Put C's line 9 above them. Draw a $164\times24$ track with its top 28 below the main anchors, centred on the same vertical axis. The red line sits 5 above the track. The centre of the card travels from $-72$ to $+72$.
+
+\run{The printed line is a nominal reference. Read both edges directly. Check the printed scale before transferring the pattern.}
+\newpage
+\head{BUILD \quad / \quad 3 of 3}{Read the gap without moving the cord}
+\step{1}{Choose a vertical line through both the card and the cord. Read the gap from the lowest visible cord edge to the top of the card on that line. Check the full card width for a smaller gap. Keep the ruler alongside. A strip pushed into the gap can change it.}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[faint,step=.5] (0,0) grid (12,3);
+\draw[blue,line width=2.4pt] (0,2.9)--(6,1.35)--(12,2.9);
+\draw[fill=blue!8,ink] (5,0) rectangle (7,.65);
+\node at (6,.32){card};
+\draw[red,thick,<->,>=stealth] (6,.67)--(6,1.29);
+\draw[red] (6.1,1)--(8.4,1) node[right]{vertical gap};
+\node[blue] at (6,2.45){cord};
+\end{tikzpicture}
+\end{center}
+\step{2}{No overlap in $x$? Enter \emph{outside} for that pose. A hidden edge gets \emph{unknown}. Record contact explicitly. Never substitute a large number for a missing measurement. Include direction and the position where you stopped.}
+\step{3}{Estimate a reading allowance $u$. Include line width, ruler resolution and parallax. State the basis. If you cannot defend a hard bound, label the resulting interval exploratory.}
+\step{4}{For a reading $m$, a local violation is established when $m+u<5$ mm. A lower end $m-u\ge5$ supports just that local check. An interval straddling 5 remains unresolved. A visible touch violates the target even without a ruler.}
+\step{5}{Before and after the stroke, check anchor heights, horizontal runs, free lengths, cord width and tape marks. Include the whole card edge in your estimate of closest approach. A slip during the stroke may escape these checks.}
+\step{6}{Try the opposite stroke without resetting the cord. Vary the slack arrangement on a separate installation. Record the first unwanted effect, including extra work needed to replace the lead. Keep an unsuccessful build for the reviewer.}
+
+\sub{Optional CAD comparison}
+In a SOLIDWORKS sketch, fix the anchor points. Draw two segments meeting at a free vertex. Dimension each to 65 for A. Choose the solution on the track side. Measure its offset. Repeat with a 60 mm run and two 32.5 mm segments for one B span. A centred V represents one limiting pose.
+
+\run{A cardboard model tests routing and access. It supplies no electrical, fatigue, connector-load or human-use evidence.}
+\end{document}

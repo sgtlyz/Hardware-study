@@ -12,7 +12,7 @@ This is the first of a series of decisions about a wearable robot. You will foll
 
 ## Course map
 
-The six studios contain 27 chapters. **Chapters 01–26 and the first five studio reviews are available.** Chapter 27 is planned. Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+**All 27 chapters and six studio reviews are available.** Budget roughly 150–220 hours for the full course as a planning estimate. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 
@@ -80,6 +80,8 @@ Keep the four-coin arm for [the timing experiment](Chapter10/Lab.pdf). If you ar
 
 Hand over an AI-assisted prototype, a reusable procedure, a test someone else can run and a record of your decisions.
 
+[Studio VI review](Chapter27/Project.md) · Choose your own mechanism, revisit the tabletop arm or [build the loose-lead fixture](Chapter27/Build.pdf) from scrap. Keep an unfamiliar installation for the [final defense](Chapter27/StudioReview.md).
+
 Start with [the archive commission](Chapter24/Intent.pdf). Give two builders the same incomplete record. Decide which differences in their replies matter before asking either builder to change the program.
 
 | Chapter | Design task |
@@ -87,7 +89,7 @@ Start with [the archive commission](Chapter24/Intent.pdf). Give two builders the
 | [24 · Expressing Engineering Intent](Chapter24/README.md) | Write a brief that leaves design freedom and names its limits. |
 | [25 · Designing AI Engineering Tools](Chapter25/README.md) | Build a read-only tool and catch a reply that cites the wrong evidence. |
 | [26 · Skills, MCP and Reusable Engineering Workflows](Chapter26/README.md) | Run one review under three grants and decide how much to delegate. |
-| 27 · Independent Capstone Project | Defend a prototype against a new case chosen by a reviewer. |
+| [27 · Independent Capstone Project](Chapter27/README.md) | Defend a prototype against a new case chosen by a reviewer. |
 
 ## How to use the material
 

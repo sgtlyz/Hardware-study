@@ -1,0 +1,50 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44227}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad 27 \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\newcommand{\um}{\,\mu\mathrm{m}}
+\begin{document}\color{ink}\raggedright
+\head{TRIAL \quad / \quad 1 of 1}{The thicker replacement}
+\tagg{Open after signing page 4} This is a constructed rehearsal. Keep the private test you designed for your own prototype separate.
+
+The replacement lead has a sleeve. A technician wants to put the fixture back into service before a class. The carriage has to move both ways with at least 5 mm of projected clearance. Replacement must take at most 60 seconds, leave the reference marks intact and require no hand support during travel.
+
+\sub{The builder's slip}
+All dimensions are in mm. Both free spans run at least 56 horizontally. The closest card edge stays at depth 26 or greater. Each anchor stays at depth 2 or less. The sleeve is at most 4 wide and centred on the cord. The builder used a maximum length of 64 for each span. The tool returned COVERED on both calls.
+
+\sub{Remount R}
+The cord passes through a loose guide. Only the total free length, at most 124, has been verified. The left and right runs can both be 56. The technician replaced the cord in 42 seconds without disturbing the reference marks. A pencil mark moved through the guide. The left gap read $7\pm0.5$ on the outward stroke. On return the left gap read $4\pm0.5$. No hand touched the cord during travel.
+
+\sub{Remount S}
+A revised clamp limits each span to at most 64. A reviewer checked both material marks throughout the stroke. The other dimensional limits still hold. The smallest observed gap was $8\pm0.5$. To fit the clamp the technician took 83 seconds and tore the reference grid on removal.
+
+\sub{Write the decision before reading the review}
+\step{1}{Reconstruct the original calculation. For R derive a new maximum length for either side from the remaining information. State the revised bound. Is the return reading compatible with the old and new accounts?}
+\step{2}{Give the greatest whole-mm span limit that would suffice with all other limits unchanged. Keep the sign condition when squaring.}
+\step{3}{Grade geometry, observed clearance and replacement separately for R and S. Name one narrower task you would permit and one task you would withhold.}
+\step{4}{Write a change request. Specify what the next installer must vary, what must remain fixed and the outcome that would overturn your recommendation.}
+\run{Use lab page 5. Keep both installations in the record. A passing observation from one cannot repair the other.}
+\end{document}

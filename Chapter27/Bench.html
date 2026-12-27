@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27 · The loose lead</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#142c3d;font:17px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:28px}header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;border-top:4px solid #185874}
+h1{font-size:2.15rem;margin:12px 0 0;letter-spacing:-.04em}small,header span{color:#466172;font-size:.85rem}
+p{margin:10px 0 20px}section{display:grid;grid-template-columns: 1fr 280px;gap:24px}figure{margin:0;min-width:0;background:white;border:1px solid #ccd9e1;padding:12px 16px}
+svg{width:100%;display:block}figcaption{font-size:.91rem;color:#466172;border-top:1px solid #ccd9e1;padding:14px 0 4px}
+label,output,b{font-weight:650}label{display:block;margin-bottom:17px}select,input{display:block;width:100%;margin-top:6px;font:inherit;accent-color:#1a5975}
+select,button{color:#142c3d;background:white;border:1px solid #6e8896;border-radius:4px;padding:9px;font:inherit}
+button{cursor:pointer;margin:0 4px 6px 0;font-size:.94rem}button:first-of-type{background:#185874;color:white}
+output{display:block;margin-top:10px;color:#185874;font-size:1.16rem}#detail{font-variant-numeric:tabular-nums;color:#435c68}
+h2{font-size:1.24rem;margin:16px 0 4px}footer{margin-top:26px;border-top:1px solid #9cb6c4}
+@media(max-width:820px){main{padding:16px}section{grid-template-columns:1fr}h1{font-size:1.75rem}figure{padding:6px}}
+</style>
+<main>
+<header><h1>The loose lead</h1><span>HARDWARE SYSTEMS &nbsp; / &nbsp; 27</span></header>
+<p>Move the card from one end to the other. Each blue V shows one possible taut arrangement of the cord. All distances are in millimetres.</p>
+<section>
+<figure>
+<svg viewBox="0 0 720 366" role="img" aria-labelledby="title desc">
+<title id="title">Top view of card and cord</title><desc id="desc">A loose stationary cord sits beside a horizontal card track.</desc>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#e0eaee"/></pattern></defs>
+<rect width="720" height="316" fill="url(#grid)"/>
+<g id="geometry"></g>
+<g font-size="15" fill="#466172"><text x="32" y="346">−72</text><text x="356" y="346">0</text><text x="631" y="346">+72</text></g>
+</svg>
+<output id="out" aria-live="polite"></output>
+<p id="detail"></p>
+<figcaption>Blue shows the cord with its model width. The dashed line sits 5 mm above the track. A local gap compares the cord's lower edge to the card over the card's width. The stroke minimum covers this drawn arrangement.</figcaption>
+</figure>
+<div>
+<label>Route<select id="route"><option value="A">A · End anchors</option><option value="B">B · Centre guide</option><option value="C">C · Raise both ends</option></select></label>
+<label>Geometry<select id="setup"><option value="nominal">Nominal</option><option value="limit">Adverse dimensions</option></select></label>
+<label>Card centre &nbsp;<span id="xv"></span><input id="x" type="range" min="-72" max="72" step="0.5" value="-72"></label>
+<label id="feed">Extra length on left &nbsp;<span id="tv"></span><input id="t" type="range" min="-5" max="5" step="0.5" value="0"></label>
+<button id="worst">Go to smallest gap</button><button id="reset">Reset</button>
+<p><small id="hint"></small></p>
+</div>
+</section>
+<footer><h2>Try a remount</h2>
+<p>Choose B and adverse dimensions. First keep both spans equal. Then let the cord slip through the centre guide. Predict the effect on the minimum gap before moving the slider. Record which length assumption you lost.</p>
+<small>Offline geometry exercise. No sensor data, contact mechanics, friction model or claim of hardware approval. The V chooses where to put the slack. A real cord can take many shapes.</small></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const X=x=>360+4*x, Y=y=>73+4*y;
+const mm=x=>x.toFixed(2);
+function make(route,adverse,t){
+ const d=adverse?59:60, L=adverse?131:130, h=adverse?27:28, r=adverse?1.5:1;
+ const a=(adverse?1:0)-(route==='C'?9:0);
+ const pins=route==='B'?[-d,0,d]:[-d,d], lengths=route==='B'?[L/2+t,L/2-t]:[L];
+ const points=[[pins[0],a]];
+ let peak=[0,-Infinity];
+ lengths.forEach((l,i)=>{
+  const x0=pins[i], x1=pins[i+1], y=a+Math.sqrt(l*l-(x1-x0)**2)/2;
+  const p=[(x0+x1)/2,y]; points.push(p,[x1,a]); if(y>peak[1])peak=p;
+ });
+ return {d,L,h,r,a,pins,lengths,points,peak,min:h-r-peak[1]};
+}
+function local(m,x){
+ let low=-Infinity;
+ for(let i=1;i<m.points.length;i++){
+  const [s,u]=m.points[i-1], [e,v]=m.points[i], l=Math.max(x-10,s), b=Math.min(x+10,e);
+  if(l<=b)for(const z of [l,b])low=Math.max(low,u+(v-u)*(z-s)/(e-s));
+ }
+ return low===-Infinity?null:m.h-m.r-low;
+}
+function draw(){
+ const route=el('route').value, adverse=el('setup').value==='limit', x=Number(el('x').value);
+ const max=adverse?6.5:5;
+ el('t').min=-max;el('t').max=max;el('feed').hidden=route!=='B';el('feed').style.display=route==='B'?'block':'none';
+ const t=Number(el('t').value), m=make(route,adverse,t), g=local(m,x);
+ el('xv').textContent=x;el('tv').textContent=t;
+ let svg='<rect x="32" y="'+Y(m.h)+'" width="656" height="96" fill="#ebeff0" stroke="#8aa2ae"/>';
+ svg+='<path d="M32 '+Y(m.h-5)+'h656" stroke="#ae452a" stroke-dasharray="6 4" stroke-width="2"/>';
+ svg+='<rect x="'+X(x-10)+'" y="'+Y(m.h)+'" width="80" height="96" fill="#aacfd9" stroke="#142c3d" stroke-width="2"/>';
+ svg+='<text x="'+X(x)+'" y="'+(Y(m.h)+56)+'" font-size="17" fill="#142c3d" text-anchor="middle">Card</text>';
+ const band=[...m.points.map(([j,y])=>[j,y-m.r]),...m.points.slice().reverse().map(([j,y])=>[j,y+m.r])];
+ svg+='<polygon points="'+band.map(([j,y])=>X(j)+','+Y(y)).join(' ')+'" fill="#1a5975"/>';
+ for(const p of m.pins)svg+='<circle cx="'+X(p)+'" cy="'+Y(m.a)+'" r="7" fill="#142c3d"/>';
+ svg+='<text x="360" y="21" text-anchor="middle" fill="#1a5975" font-size="16">Free lengths &nbsp; '+m.lengths.join(' + ')+' mm</text>';
+ el('geometry').innerHTML=svg;
+ el('out').textContent='Here '+(g===null?'· outside cord span':mm(g)+' mm')+'   /   Stroke minimum '+mm(m.min)+' mm';
+ el('out').style.color=m.min<5?'#ae452a':'#185874';
+ el('detail').textContent='Run '+(2*m.d)+' · Cord width '+(2*m.r)+' · Anchor y '+m.a+' · Card edge y '+m.h;
+ el('desc').textContent=el('out').textContent+'. '+el('detail').textContent;
+ el('hint').textContent=route==='B'?'The guide keeps the cord at the centre. Sliding can transfer slack between the two sides.':'The deepest point lies midway between the anchors in this example.';
+ return m;
+}
+for(const id of ['route','setup','x','t'])el(id).addEventListener('input',draw);
+el('worst').onclick=()=>{el('x').value=draw().peak[0];draw()};
+el('reset').onclick=()=>{el('route').value='A';el('setup').value='nominal';el('x').value=-72;el('t').value=0;draw()};
+draw();
+</script>
+</html>
