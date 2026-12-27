@@ -193,10 +193,15 @@ Follow one decision through three records. The builder can supply a better instr
 - **Slides 19–23.** Read the terminal descent assessment on PDF page 37 of the JPL review board's [Report on the Loss of the Mars Polar Lander and Deep Space 2 Missions](https://assets.science.nasa.gov/content/dam/science/psd/solar/internal_resources/details/original/3338_mpl_report_1.pdf#page=37). Separate the deployment tests from the scenario the board judged most probable. Our late-reply exercise borrows the timing question. Its software and records are fictional.
 - **Slides 24–34.** Compare the [caller](Chapter25/review.py) with [the next handoff](Chapter25/Handoff.md) after completing the independent trial. List the checks performed on a delivery and the claims that would still need an execution record.
 
-## Further reading for the remaining chapters
+## 26 · Skills, MCP and Reusable Engineering Workflows
 
-These are starting points for Chapters 26–27.
+- **Slides 6–7.** First write a caption for [Wongm's photograph](https://commons.wikimedia.org/wiki/File:Staff-exchange-victoria-australia.jpg) without looking at the description. Compare the stated function of that key with the example in the UK Rail Accident Investigation Branch's [Report 13/2008, Appendix C](https://assets.publishing.service.gov.uk/media/547c9027ed915d4c0d00018f/R132008_080611_Aylesbury.pdf#page=28). Explain why the local operating rule matters. These are different systems.
+- **Slides 8–14.** Read the part on guards and least privilege in [MIT 6.033, Lecture 20](https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-11/lecture-20-outline/). Sketch a second path to the export. Compare the [Agent Skills specification](https://agentskills.io/specification) with [our procedure](Chapter26/alignment-review/SKILL.md). Find a sentence whose enforcement depends on the host. The optional allowed-tools field is experimental.
+- **Slides 15–20.** Follow a single trace using the dated MCP specification. Start with [messages and metadata](https://modelcontextprotocol.io/specification/2026-07-28/basic), [versioning](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning) and [discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover). Find the fields required on every request. Then use [stdio](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio) and [tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) to separate wire requirements from our local policy of checking two copies. The paper case uses shortened ids.
+- **Slides 21–32.** Compare [the host](Chapter26/client.py) and [the independent check](Chapter25/review.py). Mark where each would reject an impeccable-looking late citation. Amend the purpose of the retrieval and decide how much of the [builder brief](Chapter26/Brief.md) you would retain.
 
-- **VI · Independent creation.** Use the [MCP tools specification](https://modelcontextprotocol.io/specification/latest/server/tools) and the [Agent Skills specification](https://agentskills.io/specification) to separate a repeatable review procedure from the permissions a tool actually receives. Check current versions when implementing.
+## Looking ahead to Chapter 27
+
+Revisit your [Chapter 26 handoff](Chapter26/Handoff.md) and the studies behind [Chapter 22](Chapter22/README.md). Select one test that could force a change of purpose or design in your capstone.
 
 [Course index](README.md)
