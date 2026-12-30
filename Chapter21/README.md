@@ -1,14 +1,23 @@
 # 21 · Robustness and Reliability
 
-**[SO-101](../SO101/README.md) · Find a failed grasp**
+[Week 11](../SO101/Study.md#week-11) · [Review 5](../SO101/Reviews.md#review-5) · [Station log](../SO101/Handoff.md)
+
+Take the locator out and put it back. Compare the new cluster with the five measurements you saved in week 4.
+
+**Semester reading** · [14](Reliability.pdf#page=14) · [36–39](Reliability.pdf#page=36)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**After the tray is remounted · [Slides 36–41](Reliability.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)** · Pause at 39
 
 Commission a repeatability test. Remount the tray locator. Keep every approach, missed pick and refusal. Report spread separately from systematic placement error.
 
-Keep 21-repeat with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
+[Review procedure](../SO101/pick-review/SKILL.md)
 
-**After the tray is remounted · [Slides 36–41](Reliability.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Separate a tight cluster from the wrong center. Treat the installation as a unit of replication. Pause on slide 39 and try the last lab page before reading the solution.
+## Optional full chapter
 
 The repair holds. Mara presses pause and no new command reaches the drive. Her mug is still a few centimetres from the shelf.
 

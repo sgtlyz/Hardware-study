@@ -1,5 +1,7 @@
 # From the breakout to a custom motor board
 
+**Optional extension.** The [semester route](../SO101/Study.md#week-10) finishes the motor experiment with V1. Return here if the repair problem is worth another design cycle.
+
 A new lab partner changes a motor cable. Is the wiring obvious enough to get the shaft moving again without a second person correcting it? Time the work, count the mistakes and save the original rig. You now have a reason to design a board and a fair way to decide whether it helped.
 
 [Eight accounts from the workshop](Practice.md) · [Three printable worksheets](Lab.pdf) · [KiCad project](Driver/Driver.kicad_pro) · [Circuit drawing](Driver/Circuit.pdf) · [Budget](../SO101/Parts.md)

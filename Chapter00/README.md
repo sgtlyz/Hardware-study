@@ -1,26 +1,14 @@
 # 00 · The Nature of Engineering
 
-**[SO-101](../SO101/README.md) · Separate a reading from an observation**
+[Week 01](../SO101/Study.md#week-01) · [Introduction](Introduction.pdf) · [The first review](../SO101/Reviews.md#review-1)
 
-A locked hinge reads 72° at a 90° stop. Send the [first brief](../Workshop/README.md#the-first-fifteen-minutes) after slide 2. Reserve a second angle. Later, apply the same test to the gap between a commanded pose and the place where a cube actually lands.
+A locked hinge reads 72° at a 90° stop. Give the [brief](../Workshop/README.md#the-first-fifteen-minutes) to an assistant after slide 2. Reserve the second angle. Save its prediction and yours in [the same notebook](../SO101/Handoff.md).
 
-Keep 00-brief with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
+For the first sitting read **slides 2–4 and 17–20**. Run the [offline pick](../SO101/Setup.md#follow-one-cube-before-buying-parts). The arm can report a completed move with the cube still on the rim. Write down what you would need to see. You will return to that sentence in [the last five minutes](../Chapter27/StudioReview.md).
 
-The [introduction](Introduction.pdf) follows a shop decision into the design of a wearable robot. It is the guide to the six studios and 27 chapters. Allow about 30 minutes including the first exchange. You can read it without any prior hardware experience.
+The full [introduction](Introduction.pdf) takes about half an hour. Slides 5–8 introduce the wider cases, 9–14 map the six reviews, 15–16 show a sample design brief and 21 introduces the optional [board studio](../MotorBoard/README.md).
 
-From Chapter 06, each lecture returns to the workbench after the design case. The [robotics guide](../SO101/Study.md) gives the page numbers and three short experiments you can run before buying parts. Stop at the listed pause slide and try the matching worksheet before the next two slides.
-
-| Slides | Work to do while reading |
-|---|---|
-| 1–4 | Pick the second angle you would test before a colleague removes the fixture. |
-| 5–8 | Identify one measurement assumption and one choice about whose needs matter. |
-| 9–14 | Follow your own project through each of the six design reviews. |
-| 15–16 | Underline a decision you would keep for yourself in the sample brief. |
-| 17–18 | Follow one SO-101 pick and distinguish it from the separate motor experiment. |
-| 19–20 | Write down what another person should be able to reproduce. |
-| 21 | Plan a [second motor board](../MotorBoard/README.md). Identify a test that could make you keep the breakout. |
-
-Keep the prediction from slide 2 for [Chapter 01](../Chapter01/README.md). The [reading guide](../Readings.md) pairs the chapters with particular sections of courses, textbooks and standards. The [course index](../README.md) links all six studio reviews. Keep your original prediction for [the final defense](../Chapter27/StudioReview.md).
+[Working with an assistant](../Workshop/motion-review/SKILL.md) · [Chapter 01](../Chapter01/README.md) · [Readings](../Readings.md)
 
 ## Photographs
 

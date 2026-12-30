@@ -12,11 +12,11 @@ Open [Introduction](../Chapter00/Introduction.pdf) at slide 2. Set up two notes,
 
 Before reading the reply, write a second angle, your prediction and a result that would change your mind. Keep the first reply. Ask for a numerical prediction at the new angle only after both models are fixed. Compare with [Chapter 01](../Chapter01/README.md). A constant display offset and a shunted potentiometer can agree at a single stop. Draw both curves through it. If working offline, use those two candidate mechanisms as the supplied proposal and mark the exercise “rehearsal”.
 
-Repeat the [brief and review procedure](motion-review/SKILL.md) at the start of every chapter. Save one [record](Record.md) per change. A different model seeing your answer key cannot supply an independent measurement.
+Return to [week 1](../SO101/Study.md#week-01) with this prediction. For the station, the [review procedure](motion-review/SKILL.md) is available when you need it. Use the same log throughout.
 
-## Plan the build
+## Optional full motion bench
 
-Read the [lecture](Studio.pdf), [illustrated bench sheets](Guide.pdf), [equipment and budget](Parts.md) and [review criteria](Reviews.md). Keep the original projects for the theory and their worked examples. Use the motion bench for the cumulative physical submission. Times below are additional planning allowances. Schedule supervised access separately.
+Read the [lecture](Studio.pdf), [illustrated bench sheets](Guide.pdf), [equipment and budget](Parts.md) and [review criteria](Reviews.md). Keep the original projects for the theory and their worked examples. Choose this alternate build only if you want the tilt and harness project. For the sorting station use the divider and [motor review](Reviews.md#review-4) only. Times below are additional planning allowances. Schedule supervised access separately.
 
 | Chapters | Added hours | Bench work | Keep |
 |---|---:|---|---|

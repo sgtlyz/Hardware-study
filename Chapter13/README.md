@@ -1,14 +1,23 @@
 # 13 · Simulation and Reality
 
-**[SO-101](../SO101/README.md) · Predict where the gripper will land**
+[Week 07](../SO101/Study.md#week-07) · [Review 3](../SO101/Reviews.md#review-3) · [Station log](../SO101/Handoff.md)
+
+Compare the reserved miss with your tray shift. Decide how much of it the model could have predicted from the inputs it saw.
+
+**Semester reading** · [16](Simulation.pdf#page=16) · [42–45](Simulation.pdf#page=42) · [49–51](Simulation.pdf#page=49)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**From a model to the table · [Slides 34–51](Simulation.pdf#page=34) · [Lab page 6](Lab.pdf#page=6)** · Pause at 49
 
 Request a MuJoCo comparison at the same five angles. Check the model zero convention, hold out one station and report model-to-bench error with units.
 
-Keep 13-transfer with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**From a model to the table · [Slides 34–51](Simulation.pdf#page=34) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Separate disagreement between two descriptions of the arm from disagreement with the bench. The first experiment runs without meshes or a physics engine. Pause on slide 49 and try the last lab page before reading the solution.
+## Optional full chapter
 
 The pencil reversed direction in two milliseconds. On the screen it looked quite ordinary. Then someone suggested changing the pin.
 

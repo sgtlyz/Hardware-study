@@ -1,14 +1,23 @@
 # 23 · Safety, Ethics and Responsibility
 
-**[SO-101](../SO101/README.md) · Find a failed grasp**
+[Week 12](../SO101/Study.md#week-12) · [Review 5](../SO101/Reviews.md#review-5) · [Station log](../SO101/Handoff.md)
+
+Record who can stop the attempt and what must be checked again after the fixture moves.
+
+**Semester reading** · [36–39](Responsibility.pdf#page=36)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**After a stop · [Slides 36–41](Responsibility.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)** · Pause at 39
 
 Ask for stop and restart rules. With energy isolated, rehearse loss of support and a shifted clamp. Name who inspects the arm and who can permit a fresh cycle.
 
-Keep 23-stop with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
+[Review procedure](../SO101/pick-review/SKILL.md)
 
-**After a stop · [Slides 36–41](Responsibility.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Rehearse the handoff on an isolated, supported rig. Assign responsibility for restoring the fixture and authorizing a fresh trial. Pause on slide 39 and try the last lab page before reading the solution.
+## Optional full chapter
 
 At 3:20 Mara puts the mug down. She is willing to let the team inspect the saved trace. She is done for the day. The technician has a fix and the chair has a booking until four.
 

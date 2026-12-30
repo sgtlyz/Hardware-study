@@ -55,7 +55,7 @@ A technician locks a hinge at a right angle. A sensor gives a steady 1.65 volts.
 \sepv
 Someone suggests adding eighteen degrees to every reading. At the test position, this works beautifully.
 \sepv
-Start an AI notebook now. Ask for two mechanisms and one test to separate them. Keep your second angle out of the chat. Sign your prediction before turning the page.
+Start the station log. Ask an assistant for two explanations and a test that could separate them. Predict a second angle privately. The same trap returns when the robot reports a successful move.
 }{Chapter 1 develops the circuit from the sliding contact inside the sensor. Keep your first prediction for comparison.}
 
 \slide{Two kinds of work at the bench}{
@@ -93,9 +93,9 @@ A sensor may move relative to its mounting. A change of direction can be a delib
 {\credit{https://www.sparkfun.com/sparkfun-6dof-imu-breakout-ism330dhcx-qwiic.html}{inertial sensor breakout} The board is an illustration. No purchase is required.}
 
 \slide{What a prototype can establish}{
-\pair{\photo{motor.png}}{The wearable support is our design case. You will build an SO-101 arm for tabletop sorting and investigate speed feedback on a separate motor.
+\pair{\photo{motor.png}}{Build one SO-101 sorting station. Design its removable tray locator and test how well it goes back. A separate motor makes the hidden feedback loop visible.
 \sepv
-A simulated grasp predicts a motion. Film the real pick to check where the cube lands. Keep that result separate from any claim about helping a wearer.}}
+Film the pick. The jaw can reach its target while the cube stays behind. In the wearable case, consider who gets to decide whether help arrived.}}
 {\credit{https://www.sparkfun.com/metal-gearmotor-with-encoder-12v-9-7-1.html}{gearmotor with encoder} No powered trials on people are part of the coursework.}
 
 \topic{The course map}
@@ -105,7 +105,7 @@ A simulated grasp predicts a motion. Film the real pick to check where the cube 
 \courseitem{02}{Calibration and Uncertainty}{Find how much of a reported gain could come from remounting.}
 \courseitem{03}{Signals, Noise and Information}{Decide which reversals a smoother may hide.}
 \courseitem{04}{Sampling and Reconstruction}{Separate two motions that agree at every recorded instant.}}
-}{\hl{Studio review}\quad Deliver an angle record with a defensible claim about motion, one observation that could overturn it and an independent test.}
+}{\hl{Studio review}\quad Set a rule for trusting a motion record. Carry one counterexample into the camera test.}
 
 \slide{II\quad The Purpose of a Device}{
 {\small
@@ -113,7 +113,7 @@ A simulated grasp predicts a motion. Film the real pick to check where the cube 
 \courseitem{06}{Form, Function and Structure}{Compare a guided joint with a compliant support.}
 \courseitem{07}{Materials and Physical Constraints}{Trace the load through a strap, a bracket and their contact.}
 \courseitem{08}{Trade-offs and Design Decisions}{Defend a choice when mass, fit and assistance compete.}}
-}{\hl{Studio review}\quad Propose two ways to help the same person. Include a simpler alternative and say whose work becomes harder in each design.}
+}{\hl{Studio review}\quad Fit the follower. Compare two ways to locate the tray. Refit your own design five times.}
 
 \slide{III\quad What a Model Leaves Out}{
 {\small
@@ -122,7 +122,7 @@ A simulated grasp predicts a motion. Film the real pick to check where the cube 
 \courseitem{11}{Identification and Observability}{Design a motion that separates two plausible parameter sets.}
 \courseitem{12}{Estimation and Prediction}{Compare a state estimate with a forecast on a fresh run.}
 \courseitem{13}{Simulation and Reality}{Find a simulation success that depends on an idealization.}}
-}{\hl{Studio review}\quad Build a physical model and a learned predictor. Reserve a new installation for a test that could discredit either model.}
+}{\hl{Studio review}\quad Predict a jaw mark at a third pose. Check the prediction against an independent reference.}
 
 \slide{IV\quad Authority and Interfaces}{
 {\small
@@ -132,7 +132,7 @@ A simulated grasp predicts a motion. Film the real pick to check where the cube 
 \courseitem{17}{Feedback and Control}{Find a delay or disturbance that spoils a controller's performance.}
 \courseitem{18}{Actuation and Physical Interaction}{Compare motor and pneumatic drives under a changing load.}
 \courseitem{19}{Human--Machine Agency}{Preserve an interruption even when it hurts the tracking score.}}
-}{\hl{Studio review}\quad Simulate a complete sensing and control loop. Demonstrate what happens when the wearer interrupts a motion.}
+}{\hl{Studio review}\quad Compare fixed duty, P and PI on the separate motor. Keep every start and the first stop.}
 
 \slide{V\quad Failure and Responsibility}{
 {\small
@@ -140,7 +140,7 @@ A simulated grasp predicts a motion. Film the real pick to check where the cube 
 \courseitem{21}{Robustness and Reliability}{Map the conditions under which performance degrades.}
 \courseitem{22}{Verification and Validation}{Test the specification and the original need separately.}
 \courseitem{23}{Safety, Ethics and Responsibility}{Assign authority to halt, investigate and resume a trial.}}
-}{\hl{Studio review}\quad Inject faults into the simulated prototype. Give a second reviewer a recovery procedure and the evidence for stopping a trial.}
+}{\hl{Studio review}\quad Use a changed installation to find a false pick. Show when the operator should withhold motion.}
 
 \slide{VI\quad Independent Creation}{
 {\small
@@ -148,7 +148,7 @@ A simulated grasp predicts a motion. Film the real pick to check where the cube 
 \courseitem{25}{Designing AI Engineering Tools}{Build one callable tool and challenge its evidence.}
 \courseitem{26}{Skills, MCP and Reusable Engineering Workflows}{Repeat a review under three different grants.}
 \courseitem{27}{Independent Capstone Project}{Defend a prototype against a new case chosen by a reviewer.}}
-}{\hl{Studio review}\quad Hand over an AI-assisted prototype, a reusable procedure, a test someone else can run and a record of your decisions.}
+}{\hl{Studio review}\quad Hand over one station and a reusable review tool. Let the next operator challenge one claim.}
 
 \topic{Working with an assistant}
 \slide{A brief a designer could actually send}{
@@ -188,20 +188,20 @@ Keep the reply, the first prediction and the film. Revise the brief to specify a
 }{The final review includes an unfamiliar condition. You can defend a decision to withhold approval if you demonstrate the failure and propose a way to investigate it.}
 
 \slide{The first afternoon}{
-\pair{\vtitle{Start with Chapter 1}
-Sketch the current path. Make one prediction before opening the test data. Put a paragraph you would sign next to the calculation.
+\pair{\vtitle{Start with one observation}
+Keep the prediction from slide 2. For a first look at the whole station, run the offline rehearsal in the SO101 folder.
 \sepv
-From Chapter 6, carry the idea to the arm in the same lecture. Use the pause marks in the study guide.}
-{\vtitle{Plan your time}
-Allow 4--5 hours for Chapter 1. Allow 220--325 hours for the core, arm and motor lab together. Add 12--22 for the board studio.
+Two runs end with the arm at rest. Let the film notes tell you which cube landed inside the tray.}
+{\vtitle{Plan the semester}
+Use the weekly selections in SO101/Study.md. Allow 5--8 hours a week for 14 weeks. Start with one notebook. Add one decision each week.
 \sepv
-Start with algebra. Keep the optional Python notebooks beside their data. Later work uses calculus, probability, complex numbers and linear algebra.}}
-{All 27 chapters and six studio reviews are available. In Chapter 27, hand your prototype to a reviewer for a fresh test.}
-% Fabrication studio
-\topic{A second pass at the motor bench}
-\slide{From a loose cable to your own circuit board}{
-\rowx{07}{An assistant draws an enclosure. Look under the board before accepting it. Save two SOLIDWORKS configurations and measure the plug.}
-\rowx{18}{Keep the breakout rig for comparison. Revise a KiCad driver board for the same motor. Trace one release and one current pulse.}
-\rowx{26}{Review the factory files and find a reversed component. Defend a decision to build, revise or keep the original rig.}}
-{Open MotorBoard after the arm exercise in each chapter. The design review is possible at no cost. The physical comparison needs a separate build and bench review.}
+The six reviews use those same entries. A stopped trial belongs in the record.}}
+{The 88-hour plan assumes shared equipment. Book supervised sessions early. Allow additional time for fabrication, access and repeat trials.}
+
+\topic{Optional workshop}
+\slide{When a cable repair justifies a new board}{
+\rowx{07}{Measure the connector and its housing. Check the fit from below before printing.}
+\rowx{18}{Compare the breakout with an editable KiCad design. Keep the original motor as a reference and the arm electrically separate.}
+\rowx{26}{Check the assembly files against the drawing. Count the work saved over the number of repairs you expect. Decide whether to build.}}
+{The board extension is optional. The semester project can finish with the standard breakout. The unbuilt design needs a separate hardware review.}
 \end{document}

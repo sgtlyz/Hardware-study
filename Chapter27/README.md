@@ -1,14 +1,23 @@
 # 27 · Independent Capstone Project
 
-**[SO-101](../SO101/README.md) · Defend a camera-guided pick**
+[Week 14](../SO101/Study.md#week-14) · [Review 6](../SO101/Reviews.md#review-6) · [Station log](../SO101/Handoff.md)
+
+Hand over the original sketch, the revised locator and the trial record. Let someone else use your rule on a new installation.
+
+**Semester reading** · [33](Capstone.pdf#page=33) · [37–43](Capstone.pdf#page=37)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**The next operator · [Slides 37–45](Capstone.pdf#page=37) · [Lab page 7](Lab.pdf#page=7)** · Pause at 43
 
 Commission the handoff for one SO-101 follower. Give the reviewer two unseen cube placements and ambiguous scenes. Reproduce the entire cycle, defend the failures and deliver a revised fixture or brief.
 
-Keep 27-pick with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
+[Review procedure](../SO101/pick-review/SKILL.md)
 
-**The next operator · [Slides 37–45](Capstone.pdf#page=37) · [Lab page 7](Lab.pdf#page=7)**
+</details>
 
-Score a shuffled ten-trial series. Keep physical performance, quality of evidence and independent reproduction as separate conclusions. Pause on slide 43 and try the last lab page before reading the solution.
+## Optional full chapter
 
 The arm reports that it reached the tray. The film shows a cube perched on the rim. Keep both records for the reviewer.
 

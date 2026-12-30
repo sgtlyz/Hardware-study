@@ -1,14 +1,23 @@
 # 11 · Identification and Observability
 
-**[SO-101](../SO101/README.md) · Predict where the gripper will land**
+[Week 06](../SO101/Study.md#week-06) · [Review 3](../SO101/Reviews.md#review-3) · [Station log](../SO101/Handoff.md)
+
+When an error changes sign with the approach, a single correction to zero deserves a second look.
+
+**Semester reading** · [17](Identification.pdf#page=17) · [44–47](Identification.pdf#page=44)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**What the data can identify · [Slides 33–49](Identification.pdf#page=33) · [Lab page 6](Lab.pdf#page=6)** · Pause at 47
 
 Request a method to separate base shift, joint offset and backlash. Measure a reference from opposite approaches. Keep a third pose out of the fit.
 
-Keep 11-backlash with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**What the data can identify · [Slides 33–49](Identification.pdf#page=33) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Separate geometry, hysteresis and torque terms. Keep one pose untouched so a successful fit has to make a prediction. Pause on slide 47 and try the last lab page before reading the solution.
+## Optional full chapter
 
 The pencil support seems to have reversed direction. The mark on the arm has barely moved. Earlier that afternoon somebody changed the order in which the recorder reads two channels.
 

@@ -2,6 +2,7 @@
 import csv
 import json
 import math
+import re
 import runpy
 import subprocess
 import sys
@@ -81,6 +82,22 @@ def check():
         reject(station["select"],cases[key][0],["a","b"])
     reject(station["select"],cases["left"][0],["same","same"])
 
+    trial = load("rehearsal.py")["trial"]
+    for source,pad,n in (("left","A",128),("right","B",124)):
+        selected,result,trace = trial(cases[source][0],pad)
+        assert (selected,result)==(pad,"CHECK VIDEO")
+        assert sum("sent" in row for row in trace)==n and trace[-1]["phase"]=="verify"
+    assert trial(dict(cases["right"][0],nw="unknown"),"B")[2]==[]
+    for choice in (None,"B"):
+        _,reason,trace = trial(view,choice)
+        assert reason=="HOLD. operator release" and len(trace)==1 and "requested" not in trace[0]
+    _,reason,trace = trial(view,"A",bad_start=True)
+    assert reason=="HOLD. feedback out of bounds" and len(trace)==1
+    failed = trace[0]
+    assert failed["observation"]["shoulder_pan.pos"]==failed["measured"][0]==6.
+    assert failed["stop_reason"]==reason and failed["stop_seconds"]==failed["seconds"]==0.
+    assert "requested" not in failed and "sent" not in failed
+
     record = arm["synthetic"]()
     fields = arm["FIELDS"]
     def run(mode):
@@ -91,6 +108,8 @@ def check():
             def get_observation(self):
                 if mode == "late":
                     self.elapsed += .11
+                if mode == "missing":
+                    del self.q[fields[0]]
                 if mode == "drift":
                     self.q[fields[0]] = 4
                 return self.q.copy()
@@ -106,11 +125,19 @@ def check():
 
         sim = Fake()
         log = []
-        status = arm["run_once"](sim,record,"A","toy",
-                    lambda: mode!="release" or sim.elapsed<.15,log,lambda:sim.elapsed,sim.wait)
+        try:
+            status = arm["run_once"](sim,record,"A","toy",
+                        lambda: mode!="release" or sim.elapsed<.15,log,lambda:sim.elapsed,sim.wait)
+        except ValueError as exc:
+            assert log[-1]["stop_reason"]==str(exc) and log[-1]["stop_seconds"]==sim.elapsed
+            if mode=="missing":
+                assert fields[0] not in log[0]["observation"] and "requested" not in log[0]
+            if mode=="late":
+                assert log[0]["stop_seconds"]==.11 and "sent" not in log[0]
+            raise
         assert len(log)==129 and status=="CHECK VIDEO" and log[-1]["phase"]=="verify"
     run("normal")
-    for mode in ["clip","late","release","drift"]:
+    for mode in ["clip","late","release","drift","missing"]:
         reject(run,mode)
     reject(arm["plan"],record,"B","toy")
     reject(arm["plan"],record,"A","stale")
@@ -139,15 +166,47 @@ def check():
     reviews = (HERE/"Reviews.md").read_text(encoding="utf8")
     for i in range(1,7):
         assert reviews.count(f"## Review {i}\n")==1
+    study = (HERE / "Study.md").read_text(encoding="utf8")
+    log = (HERE / "Handoff.md").read_text(encoding="utf8")
+    weeks = re.findall(r"^\| \[(\d\d)\]\(#week-(\d\d)\) \| ([0-9–]+) \| ([^|]+) \| (\d+) \|$", study, re.M)
+    assert len(weeks) == 14 and sum(int(row[-1]) for row in weeks) == 88
+    assert re.findall(r"^\| (\d\d) \|", log.split("## Final trial")[0], re.M) == [w[0] for w in weeks]
+    cards = re.split(r"^## Week ", study.split("## Three experiments")[0], flags=re.M)[1:]
+    assert len(cards) == len(weeks)
+    chapter_week = {}
+    selected = set()
+    for w, (number, target, span, title, hours) in enumerate(weeks, 1):
+        assert number == target == f"{w:02}" and 5 <= int(hours) <= 8
+        card = cards[w-1]
+        assert card.startswith(f"{number}\n\n**{title}** · {hours} h · ") and card.count("**Keep**") == 1
+        a, *b = map(int, span.split("–"))
+        chapters = set(range(a, (b or [a])[0] + 1))
+        assert not chapters.intersection(chapter_week)
+        chapter_week.update(dict.fromkeys(chapters, number))
+        links = re.findall(r"\[(\d\d) · (\d+)(?:–(\d+))?\]\(\.\./Chapter(\d\d)/[^)#]+\.pdf#page=(\d+)\)", card)
+        assert {int(c) for c, *_ in links} == chapters
+        for c, start, end, folder, page in links:
+            assert c == folder and page == start and int(end or start) >= int(start)
+            selected.update((c, p) for p in range(int(start), int(end or start)+1))
+        if w < 14:
+            assert f"[Next week](#week-{w+1:02})" in card
+    assert len(selected) == 142 and set(chapter_week) == set(range(28))
+    for n, w in enumerate((2, 4, 7, 10, 12, 14), 1):
+        assert f"[Review {n}](Reviews.md#review-{n})" in cards[w-1]
     for i in range(28):
         readme=(HERE.parent/f"Chapter{i:02}"/"README.md").read_text(encoding="utf8")
         n=next(n for n,c in enumerate((4,8,13,19,23,27),1) if i<=c)
+        assert f"../SO101/Study.md#week-{chapter_week[i]}" in readme
+        if i:
+            rows = re.findall(rf"\[{i:02} · ([0-9–]+)\]\(\.\./Chapter{i:02}/([^)]+)\)", study)
+            first = "**Semester reading** · " + " · ".join(f"[{t}]({url})" for t, url in rows)
+            assert first in readme.split("<details>")[0]
         assert f"../SO101/Reviews.md#review-{n}" in readme
     for stem,tag,n in [("Arm","slide",14),("Lab","head",6)]:
         assert (HERE/(stem+".tex")).read_text(encoding="utf8").count(chr(92)+tag+"{")==n
         pdf = (HERE/(stem+".pdf")).read_bytes()
         assert pdf.startswith(b"%PDF-") and b"%%EOF" in pdf[-1024:]
-    print("SO-101 offline checks passed. 28 handoffs, budgets, FK/IK, nine scenes, grants, mocked cycle and refusals.")
+    print("SO-101 offline checks passed. 14 weeks, 28 chapters, budgets, FK/IK, nine scenes, grants, mocked cycle and refusals.")
 
 
 if __name__ == "__main__":

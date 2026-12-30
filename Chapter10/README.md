@@ -1,14 +1,23 @@
 # 10 · Dynamics and Energy
 
-**[SO-101](../SO101/README.md) · Predict where the gripper will land**
+[Week 05](../SO101/Study.md#week-05) · [Review 3](../SO101/Reviews.md#review-3) · [Station log](../SO101/Handoff.md)
+
+Move the farther pad on the drawing. See how the same cube changes the load on the shoulder.
+
+**Semester reading** · [16](Energy.pdf#page=16) · [44–46](Energy.pdf#page=44)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**What the shoulder feels · [Slides 32–48](Energy.pdf#page=32) · [Lab page 5](Lab.pdf#page=5)** · Pause at 46
 
 Request a gravity-moment estimate for a raised arm and a small foam cube. Derive the change when you double the horizontal reach. Record assumptions about link masses and acceleration.
 
-Keep 10-moment with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**What the shoulder feels · [Slides 32–48](Energy.pdf#page=32) · [Lab page 5](Lab.pdf#page=5)**
+</details>
 
-Derive the effort for a single link, then let the elbow move. Use the gripper Jacobian to check the sign of a payload moment. Pause on slide 46 and try the last lab page before reading the solution.
+## Optional full chapter
 
 Mara overshoots the corner of a window in her drawing. Getting the pencil back takes a quick reversal. The support had felt beautifully balanced while she paused. That test told her very little about the correction.
 

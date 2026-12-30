@@ -59,32 +59,43 @@ def run_once(robot, record, station, revision, permit, log, clock=monotonic, wai
     permit() is a fresh local interlock reading. log is an initially empty list.
     No code in this module creates or arms hardware.
     """
-    lo,hi,previous,samples = plan(record,station,revision)
     need(not log, "start a fresh trial log")
     start = clock()
     last = None
-    for name,target in samples + [("verify",previous)]:
-        stamp = clock()
-        need(permit() is True, "operator release")
-        observed = vector(robot.get_observation())
-        need(all(l <= x <= h for x,l,h in zip(observed,lo,hi)), "feedback out of bounds")
-        need(near(observed,previous,1.0 if last is None or name=="verify" else 3.0),
-             "initial, tracking or final discrepancy")
-        log.append(dict(seconds=stamp-start, phase=name, measured=observed))
-        now = clock()
-        need(permit() is True and now-stamp <= PERIOD and
-             (last is None or 0 <= now-last <= .10), "lost enable or late sample")
-        if name == "verify":
-            break
-        log[-1]["requested"] = target
-        sent = vector(robot.send_action(dict(zip(FIELDS,target))))
-        log[-1]["sent"] = sent
-        need(near(sent,target,1e-5), "command clipped")
-        previous = target
-        last = now
-        elapsed = clock()-stamp
-        need(0 <= elapsed <= PERIOD and permit() is True, "overrun or release")
-        wait(PERIOD-elapsed)
+    try:
+        lo,hi,previous,samples = plan(record,station,revision)
+        for name,target in samples + [("verify",previous)]:
+            stamp = clock()
+            row = dict(seconds=stamp-start, phase=name)
+            log.append(row)
+            need(permit() is True, "operator release")
+            raw = robot.get_observation()
+            # Save a snapshot even if the sample has the wrong fields or fails a limit.
+            row["observation"] = raw.copy() if type(raw) is dict else raw
+            observed = vector(raw)
+            row["measured"] = observed
+            need(all(l <= x <= h for x,l,h in zip(observed,lo,hi)), "feedback out of bounds")
+            need(near(observed,previous,1.0 if last is None or name=="verify" else 3.0),
+                 "initial, tracking or final discrepancy")
+            now = clock()
+            need(permit() is True and now-stamp <= PERIOD and
+                 (last is None or 0 <= now-last <= .10), "lost enable or late sample")
+            if name == "verify":
+                break
+            row["requested"] = target
+            sent = vector(robot.send_action(dict(zip(FIELDS,target))))
+            row["sent"] = sent
+            need(near(sent,target,1e-5), "command clipped")
+            previous = target
+            last = now
+            elapsed = clock()-stamp
+            need(0 <= elapsed <= PERIOD and permit() is True, "overrun or release")
+            wait(PERIOD-elapsed)
+    except Exception as exc:
+        if not log:
+            log.append(dict(seconds=0., phase="preflight"))
+        log[-1].update(stop_seconds=clock()-start, stop_reason=str(exc) or type(exc).__name__)
+        raise
     return "CHECK VIDEO"
 
 

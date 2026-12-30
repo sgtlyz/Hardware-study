@@ -1,22 +1,36 @@
 # 07 · Materials and Physical Constraints
 
-**[SO-101](../SO101/README.md) · Build and calibrate one follower**
+[Week 04](../SO101/Study.md#week-04) · [Review 2](../SO101/Reviews.md#review-2) · [Station log](../SO101/Handoff.md)
+
+Design the part that puts the tray back. Its largest shift after five reseatings will matter again in weeks 7 and 11.
+
+**Semester reading** · [22](Materials.pdf#page=22) · [36–39](Materials.pdf#page=36)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**A fit you can measure · [Slides 32–41](Materials.pdf#page=32) · [Lab page 5](Lab.pdf#page=5)** · Pause at 39
 
 Request a removable tray locator and a camera keep-out. Model the locator in SOLIDWORKS. Fit a full-size coupon beside the printed follower base. Measure drift after reclamping.
 
-Keep 07-locator with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**A fit you can measure · [Slides 32–41](Materials.pdf#page=32) · [Lab page 5](Lab.pdf#page=5)**
+</details>
 
-Model a removable locator in SOLIDWORKS and test its fit before committing to a full print. Pause on slide 39 and try the last lab page before reading the solution.
+<details>
+<summary>Optional motor board studio</summary>
 
 **The plug and the housing · [Slides 42–44](Materials.pdf#page=42) · [Board worksheet 1](../MotorBoard/Lab.pdf#page=1)**
 
 After the tray study, stop on slide 43. Try the [two configuration exercise](../MotorBoard/Fit/fit.md) in SOLIDWORKS or OpenSCAD. Ask an assistant for a design using the top view alone. Save the correction after revealing the underside. The dummy board is a fit lesson. Take fresh measurements for the driver.
 
+</details>
+
+## Optional full chapter
+
 The arm clears the post at both ends of its travel. In the middle, it jams. Your first assembly for **Project 01 · Passive Arm Support** starts with that mistake. Keep the failed version long enough to explain why a quick review would have missed it.
 
-Open [the 41-slide lecture](Materials.pdf) and [the illustrated SOLIDWORKS workshop](SolidWorks.pdf) side by side. Set aside about five to seven hours over two or three sittings if this is your first assembly. You will finish with an editable link, a three-part fit study, a drawing and a decision about what to try next.
+Open [the 44-slide lecture](Materials.pdf) and [the illustrated SOLIDWORKS workshop](SolidWorks.pdf) side by side. Set aside about five to seven hours over two or three sittings if this is your first assembly. You will finish with an editable link, a three-part fit study, a drawing and a decision about what to try next.
 
 ## In the studio
 

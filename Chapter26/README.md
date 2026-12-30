@@ -1,18 +1,32 @@
 # 26 · Skills, MCP and Reusable Engineering Workflows
 
-**[SO-101](../SO101/README.md) · Defend a camera-guided pick**
+[Week 13](../SO101/Study.md#week-13) · [Review 6](../SO101/Reviews.md#review-6) · [Station log](../SO101/Handoff.md)
+
+Turn that observation into a small edit to the review tool. Test what it says when the witness is missing.
+
+**Semester reading** · [33–39](Workflow.pdf#page=33)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**Permission for one record · [Slides 33–41](Workflow.pdf#page=33) · [Lab page 6](Lab.pdf#page=6)** · Pause at 39
 
 Give the assistant a pair of released observations from the [scene exercise](../SO101/cases.json). Compare a withheld and a granted inline review. Challenge a request for a port or a movement command.
 
-Keep 26-grant with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
+[Review procedure](../SO101/pick-review/SKILL.md)
 
-**Permission for one record · [Slides 33–41](Workflow.pdf#page=33) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Run the local teaching adapter twice. Read the trace and locate exactly where the two exchanges diverge. Pause on slide 39 and try the last lab page before reading the solution.
+<details>
+<summary>Optional motor board studio</summary>
 
 **A fabrication handoff · [Slides 42–45](Workflow.pdf#page=42) · [Board worksheet 3](../MotorBoard/Lab.pdf#page=3)**
 
 Pause at 43. Run the [placement review](../MotorBoard/Release/README.md) on a fictitious assembly. Transfer the method to the [motor driver](../MotorBoard/README.md). Give the assistant a frozen set of files and keep the manufacturer's orientation drawing private for the independent check. Reconcile the part, preview and fitted board as three different records.
+
+</details>
+
+## Optional full chapter
 
 The morning shift left a five-frame record of a cup beside a shelf. The technician has moved to another desk. Her assistant can still read the instructions. The button that used to fetch a clip is gone.
 

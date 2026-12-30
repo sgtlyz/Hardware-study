@@ -64,7 +64,8 @@ def speed(path):
 def intervals(rows):
     require(2 <= len(rows) <= 51, "length")
     last = ticks = target = None
-    errors, end, clip = [], [], 0
+    errors, end = [], []
+    low = high = 0
     quiet = 0
     for i, (s,n,d,r,state) in enumerate(rows):
         us, count, duty, ref = map(int, (s,n,d,r))
@@ -86,13 +87,15 @@ def intervals(rows):
             require(state == "DONE" and duty == 0 and us >= 2000000, "incomplete trial")
         else:
             require(state == "RUN", "interrupted trial")
-            clip += duty == 140
+            # Each RUN command applies until the next row. DONE has no interval.
+            low += duty == 0
+            high += duty == 140
         last, ticks = us, count
     require(end, "no final window")
     return dict(target_rpm=target, duration_us=last, turns=round(ticks/CPR,4),
                 peak_abs_rpm=round(max(map(abs,errors)),3),
                 final_bias_rpm=round(mean(end),3), final_mae_rpm=round(mean(map(abs,end)),3),
-                at_limit_intervals=clip)
+                at_limit_intervals=low+high, at_zero_intervals=low, at_max_intervals=high)
 
 
 def main():

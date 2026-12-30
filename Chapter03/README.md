@@ -1,10 +1,21 @@
 # 03 · Signals, Noise and Information
 
-**[SO-101](../SO101/README.md) · Separate a reading from an observation**
+[Week 02](../SO101/Study.md#week-02) · [Review 1](../SO101/Reviews.md#review-1) · [Station log](../SO101/Handoff.md)
+
+Keep the brief reversal in the original film. A smoother trace can erase the event the operator needed.
+
+**Semester reading** · [3–7](Signals.pdf#page=3)
+
+<details>
+<summary>Optional practice with an assistant</summary>
 
 Request a causal smoother for a filmed hand sweep of the pointer. Hide one short reversal and time how late it appears. Preserve the raw frames for comparison with a wrist trace.
 
-Keep 03-turn with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
+
+</details>
+
+## Optional full chapter
 
 A motion log records four positive speeds and then one negative speed. The person preparing a demonstration would like to smooth the trace. The colleague investigating a possible snag wants the exact moment the sign changed.
 

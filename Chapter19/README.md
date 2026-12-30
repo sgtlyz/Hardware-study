@@ -1,14 +1,23 @@
 # 19 · Human–Machine Agency
 
-**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
+[Week 10](../SO101/Study.md#week-10) · [Review 4](../SO101/Reviews.md#review-4) · [Station log](../SO101/Handoff.md)
+
+Keep the aborted trial in the table. It changes which controller you can defend.
+
+**Semester reading** · [2](Agency.pdf#page=2) · [48–50](Agency.pdf#page=48)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**Who can stop the loop · [Slides 36–52](Agency.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)** · Pause at 50
 
 Request a comparison of fixed, P and PI at the second speed. Freeze settings before testing. Measure release separately. Explain what the SO-101 position interface hides from this test.
 
-Keep 19-loop with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**Who can stop the loop · [Slides 36–52](Agency.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Design an eighteen-run comparison and audit a release that arrives between two scheduled updates. Keep the motion decision separate from the performance score. Pause on slide 50 and try the last lab page before reading the solution.
+## Optional full chapter
 
 Mara presses pause while lowering a mug. The word *Paused* appears. Twenty milliseconds later the support starts lifting harder. The builder points to a graph. The mug stayed closer to its mark than in any of the other trials.
 
