@@ -1,0 +1,5 @@
+revision,ref,footprint,side,x_mm,y_mm,deg
+PAPER-A,D2,LED-A,Bottom,21,6,90
+PAPER-A,D1,LED-A,Top,10,6,0
+PAPER-A,R1,RES-A,Top,10,9,180
+PAPER-A,R2,RES-A,Bottom,21,9,-90

@@ -55,7 +55,7 @@ def check_files():
                 if cell["cell_type"] == "code":
                     compile("".join(cell["source"]), str(file), "exec")
     print(f"{len(illustrations)} distinct lecture image files.")
-    for lab in ("Workshop","SO101"):
+    for lab in ("Workshop","SO101","MotorBoard"):
         docs.extend((ROOT / lab).rglob("*.md"))
     for doc in docs:
         for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
@@ -2511,3 +2511,4 @@ if __name__ == "__main__":
     import runpy
     runpy.run_path(str(ROOT / "Workshop" / "checks.py"))["check"]()
     runpy.run_path(str(ROOT / "SO101" / "checks.py"))["check"]()
+    runpy.run_path(str(ROOT / "MotorBoard" / "check.py"))["check"]()

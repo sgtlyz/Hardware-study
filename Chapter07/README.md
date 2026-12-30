@@ -10,6 +10,10 @@ Keep 07-locator with the assistant's [brief and reply](../Workshop/motion-review
 
 Model a removable locator in SOLIDWORKS and test its fit before committing to a full print. Pause on slide 39 and try the last lab page before reading the solution.
 
+**The plug and the housing · [Slides 42–44](Materials.pdf#page=42) · [Board worksheet 1](../MotorBoard/Lab.pdf#page=1)**
+
+After the tray study, stop on slide 43. Try the [two configuration exercise](../MotorBoard/Fit/fit.md) in SOLIDWORKS or OpenSCAD. Ask an assistant for a design using the top view alone. Save the correction after revealing the underside. The dummy board is a fit lesson. Take fresh measurements for the driver.
+
 The arm clears the post at both ends of its travel. In the middle, it jams. Your first assembly for **Project 01 · Passive Arm Support** starts with that mistake. Keep the failed version long enough to explain why a quick review would have missed it.
 
 Open [the 41-slide lecture](Materials.pdf) and [the illustrated SOLIDWORKS workshop](SolidWorks.pdf) side by side. Set aside about five to seven hours over two or three sittings if this is your first assembly. You will finish with an editable link, a three-part fit study, a drawing and a decision about what to try next.

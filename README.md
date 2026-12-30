@@ -8,7 +8,7 @@ That hinge opens a course about engineering decisions. The wearable support rema
 
 **Start with [00 · The Nature of Engineering](Chapter00/README.md).** On slide 2 send the [first brief](Workshop/README.md#the-first-fifteen-minutes) to an assistant. Keep the next angle private. Each chapter opens with one commission and a check you own. You need no equipment for that exchange.
 
-## One arm and one independent motor experiment
+## One arm, one motor and two driver designs
 
 The [robotics reading guide](SO101/Study.md) takes you straight to the new material in each lecture and lab. Start with the original design case, then try the same idea on the table. In Chapter 13 two models of a grasp agree to within half a millimetre at the origin. A mark just 20 mm away lands almost 25 mm apart.
 
@@ -19,15 +19,17 @@ The [robotics reading guide](SO101/Study.md) takes you straight to the new mater
 | 01–04 | Divider, pointer and timestamped observations | Which evidence can contradict the display? |
 | 05–08 | Printed SO-101 follower, camera fixture and SOLIDWORKS tray locator | Can the next person replace the tray reliably? |
 | 09–13 | Forward and inverse kinematics, a simulated pose and a measured reference | Does the model place the jaw where the cube sits? |
-| 14–19 | [Separate ESP32, encoder and guarded motor](Workshop/Guide.pdf), fixed duty, P and PI | Which errors can a better controller correct? |
+| 14–19 | [Separate motor](Workshop/Guide.pdf), fixed duty, P and PI, then a [custom driver](MotorBoard/Driver/README.md) | Which errors can a better controller correct? |
 | 20–23 | Two source positions, vision checks, fault rehearsal and a replacement fixture | When should the operator withhold motion? |
 | 24–27 | Supervised single-arm sorting, skill and read-only evidence review | Did the registered cube reach the tray on unfamiliar trials? |
 
-Allow **$232–323** before tax and shipping with a borrowed camera, shared instruments and low-cost printing. Buy in stages. A camera purchase adds an estimated $20–40. The [original tilt and motor bench](Workshop/README.md) and the paper route remain available separately. A replay supports analysis. Physical completion requires physical observations. No leader arm, human attachment or live AI motor access.
+**[From the breakout to a custom PCB](MotorBoard/README.md)** · In 07, test a plug against a housing. In 18, ask an assistant to revise a two-layer KiCad motor board. In 26, catch a reversed component before submitting a fabrication package to JLCPCB (嘉立创). Compare your decisions with [eight records from builders, manufacturers and a robotics lab](MotorBoard/Practice.md). Review the design even if you decide to keep the breakout. The standalone driver never connects to the follower.
+
+Allow **$232–323** for the arm and first rig before tax and shipping with a borrowed camera, shared instruments and low-cost printing. The board review adds no purchase. Set aside another **$30–85** if you choose to fabricate V2, pending a real quote. Buy in stages. A camera purchase adds an estimated $20–40. The [original tilt and motor bench](Workshop/README.md) and the paper route remain available separately. A replay supports analysis. Physical completion requires physical observations. No leader arm, human attachment or live AI motor access.
 
 ## Course map
 
-**All 27 chapters and six studio reviews are available.** Allow roughly 150–220 hours for the original cases, 20–30 for the robotics lectures and exercises, and 50–75 for the arm and independent motor lab. That is 220–325 hours in all, excluding sourcing, printing and facility waits. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
+**All 27 chapters and six studio reviews are available.** Allow roughly 150–220 hours for the original cases, 20–30 for the robotics lectures and exercises, and 50–75 for the arm and independent motor lab. Add 12–22 hours for the board studio, bringing the plan to 232–347 hours excluding sourcing, factory, printing and facility waits. You can start with algebra. Some later derivations use calculus, complex numbers, probability and linear algebra.
 
 ### I · Evidence for a Decision
 

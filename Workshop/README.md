@@ -67,3 +67,7 @@ For the pose and full drive exports described in [Guide.pdf](Guide.pdf), copy on
 **Build status.** Firmware sources for [Tilt](Tilt/Tilt.ino) and [Drive](Drive/Drive.ino) are supplied for local verification. The host tests exercise the algorithm, synthetic data and review path. Board compilation, actual clock jitter, starting duty, stop behavior, thermal behavior, fabrication fit and accuracy remain open until measured. If facilities are unavailable, submit the work you can verify and name the blocked gate.
 
 [Course index](../README.md) · [Reading guide](../Readings.md)
+
+## A second driver for the independent motor
+
+The [board studio](../MotorBoard/README.md) carries the V1 breakout experiment into a separate V2 driver design. Keep the page 6 four-wire service exercise as an optional signal-only harness. The two boards have different jobs and connector maps. Recheck the pin numbers even when the plugs appear to fit.

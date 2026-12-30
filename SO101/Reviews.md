@@ -18,6 +18,8 @@ Run the two seeds on [lab page 3](Lab.pdf). Compute the same point with one tran
 
 Complete **all of [the original motor review](../Workshop/Reviews.md#review-4)**. The [driver firmware](../Workshop/Drive/Drive.ino), [control loop](../Workshop/Drive/Control.h), [C++ replay](../Workshop/replay.cpp) and [analysis](../Workshop/review.py) stay on the independent motor rig. Demonstrate the release path before motion. Submit the 18-attempt table or a documented stop at a failed commissioning gate. Explain why PWM limits, gains and current assumptions cannot be copied to a bus servo. A follower trajectory cannot substitute for this review.
 
+Bring the [second board dossier](../MotorBoard/README.md) through its Chapter 18 design review. Require a marked schematic, connector map, fit evidence, one layout revision and an independent reason to keep or replace V1. Record whether V2 is only drawn, fabricated or also tested. A fabrication hold is a valid design outcome. It cannot waive the V1 experiment or count as a physical V2 result.
+
 ## Review 5
 
 Choose a fixed crop, ruler reference and two routes. Submit a marked-up frame of all nine windows and retain images from a fresh installation. Compare at least one successful detection with an empty scene, two red objects, an exposed tray marker and one obscured green patch. Inject bus delays, dropped permits and clipped commands only in software. Rehearse power loss and restart roles on the isolated rig. Keep shoulder support, pinch points and the cable sweep in the inspection. Identify a hazard beyond the view of the classifier.
@@ -32,5 +34,7 @@ Use [the trial ledger](Handoff.md) and the [Chapter 27 defense](../Chapter27/Stu
 - Give the next person the BOM, locator CAD, arm and calibration IDs, scene registration, route revision, withheld decision, logs and the [AI procedure](pick-review/SKILL.md). Only an independent repeat earns the transfer check. A solo repeat after a break still counts as bench work.
 
 **Worked review.** A first series gives A 3/3, B 2/3 and 4/4 holds. In B's second attempt the jaw positions were correct and a red patch appeared in the tray, but the film shows the cube resting on the rim. Keep the miss. With no other disqualifier the series meets the teaching threshold. A technician who needs six certain deliveries can still reject it. Change one locator dimension and repeat the whole series before claiming an improvement.
+
+Include the [fabrication decision](../MotorBoard/README.md) from Chapter 26 with Review 6. Reproduce a withheld placement error and report the actual spending or the reason for a hold. Score arm delivery, V1 control, board review and a physical V2 comparison separately.
 
 [Return to the build](README.md)

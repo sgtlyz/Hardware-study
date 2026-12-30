@@ -475,4 +475,75 @@ A saved record contains 602 transitions over 0.90 s. A continuous view shows a h
 \slide{The same angle with a shifted clock}{
 At 33.32 rpm, a 20 ms mismatch moves the inferred endpoint by about $4^\circ$. A single count corresponds to about $0.30^\circ$.\sepv Improving timestamp alignment may help much more than counting more edges. Record when the witness first sees the mark and when the encoder window actually opens.
 }{A witness can disagree through timing even when both scale factors are correct.}
+% Fabrication studio
+
+\topic{The second motor board}
+% 55
+\slide{A service call on the motor bench}{
+\pair{\photo{../MotorBoard/Driver/Top.png}}{A lab partner needs to replace a motor lead without disturbing the encoder. Time the repair on the breakout rig, V1. Count crossed wires and checks after reconnection.\sepv V2 puts the bridge and keyed connectors on one PCB. Keep the USB controller separate.}}
+{KiCad rendering of the course R0 bare board. No board has been built. This experiment has no connection to the six arm servos.}
+% 56
+\slide{Keep a control specimen}{
+\rowx{Keep}{One guarded shaft, motor, encoder, reference, duty limit, firmware revision and independent film clock. Keep V1 intact.}
+\rowx{Change}{Replace the breakout with the R0 candidate. Log changes in cable length, sense resistance, driver package and return path.}
+\rowx{Predict}{The cable swap could get faster with unchanged speed error. Predeclare a service test and a speed test. What result would justify the extra cost?}}
+{Repeat the service task on isolated, discharged equipment. Define when the clock starts and when independent continuity checks end.}
+% 57
+\slide{One symbol can hide a different part}{
+\pair{The breakout held the drive chip and its local components. On V2 you choose the package and the copper underneath it.\sepv The R0 drawing specifies DRV8833PWR. PW is the 16-pin TSSOP with no exposed pad.}{\hl{A proposed substitute}\sepv DRV8833PWPR has the same logic function. Its exposed pad changes the land pattern, thermal path and assembly operation.\sepv Reject a substitution based only on logic and pin count.}}
+{See the \refx{https://www.ti.com/lit/ds/symlink/drv8833.pdf}{TI package drawings}. Verify pin one and temperature rise for the selected package before claiming a drive rating.}
+% 58
+\slide{Follow the return current}{
+\fig{
+\foreach \x/\s in {0/VM,2.15/high switch,4.65/motor,7.1/low switch,9.45/shunt,11.5/GND}{
+\node[draw=blue,rounded corners=2pt,minimum height=.8cm,inner sep=4pt] at (\x,0){\s};}
+\foreach \a/\b in {.52/.98,3.23/3.84,5.39/6,8.19/8.76,10.14/10.85}{\draw[->,red] (\a,0)--(\b,0);}
+}
+\sepv With AIN1 high and AIN2 low, draw the drive path from C1 through M1, the winding, M2 and R4 back to C1. Mark the copper shared with the encoder reference.
+\sepv A 20 nH path carrying a change of 0.1 A in 100 ns would develop $L\,di/dt=20$ mV.}
+{Illustrative parasitic values. Find the bypass loop on the actual copper and propose a shorter one. Both wires of the motor are driven.}
+% 59
+\slide{One capacitor goes to a moving rail}{
+\rowx{VM}{C1 supplies local pulses. Select it using capacitance at bias. C4 provides additional storage near the cable. Check supply transients separately.}
+\rowx{VCP}{C2 is the 10 nF charge-pump capacitor from VCP to VM. A habitual connection to ground changes the circuit even if the board perfectly matches the drawing.}
+\rowx{VINT}{C3 bypasses the internal rail to ground. Keep external loads off that pin.}}
+{Open MotorBoard/Driver/Circuit.pdf. Hide the layout and reconstruct the three pairs of nodes from the TI application diagram first.}
+% 60
+\slide{The sense resistor sees part of a cycle}{
+\pair{\fig{
+\draw[->,gray] (0,0)--(5.4,0) node[below]{time};
+\draw[->,gray] (0,0)--(0,2.65);
+\fill[blue!10] (.4,0) rectangle (2.7,2.4);
+\draw[blue,very thick] (.1,.05)--(.4,.05)--(.4,2.14)--(2.7,2.14)--(2.7,.05)--(5,.05);
+\draw[red,very thick] (.4,.6)--(2.7,1.48)--(2.7,.16);
+\node[blue] at (1.55,2.56){drive};
+\node[gray] at (3.9,2.15){coast};
+\node[red] at (1.7,.49){shunt};
+}}{During drive, a differential reading of 18 mV at a $0.20\,\Omega$ shunt suggests 90 mA. In coast the winding can carry current through a different path.\sepv The red trace ends where the inference ends. A supply display averages yet another quantity.}}
+{Conceptual waveforms. Preserve the PWM phase, probe offset and pad locations. TP1 and TP2 include copper error.}
+% 61
+\slide{A threshold is a poor operating target}{
+The nominal trip relation is $I_{\rm trip}=V_{\rm trip}/R_{\rm sense}$. With 0.20 V and $0.20\,\Omega$ the nominal result is 1 A. At that current the resistor alone dissipates $I^2R=0.20$ W while conducting.
+\sepv Compare the threshold with the motor rating, pulse duration, package temperature and the separate, lower bench limit. A resistor selected for a brief pulse may fail under sustained current.}
+{Calculation only. Never test by stalling the shaft. The actual thresholds have tolerances. A supervisor must set the V2 supply limits independently.}
+% 62
+\slide{The hand leaves the switch}{
+\rowx{Pole one}{HOLD opens the physical path from GPIO32 to nSLEEP. R1 pulls the driver side low even if firmware keeps requesting motion. The shaft can coast.}
+\rowx{Pole two}{A different contact releases GPIO19. The controller should log the event and require a fresh start. A short release may be missed. There is no restart latch.}
+\rowx{Isolation}{An external DC disconnect interrupts the supply. A recovering fault or a closed contact can defeat assumptions about restart.}}
+{On paper trace an open sense wire and a stuck drive contact separately. Inspect the real release with the output disconnected before any motion.}
+% 63
+\slide{The better speed trace}{
+{\centering\renewcommand{\arraystretch}{1.4}\begin{tabular}{@{}lrrr@{}}\toprule
+Rig & Final mean absolute error & Counts & Film turns\\\midrule
+V1 & 2.6 rpm & 1300 & 1.08\\
+V2 & 1.4 rpm & 1325 & 1.02\\\bottomrule\end{tabular}\par}
+\sepv The encoder scale is 1204.44 counts per output turn. Before the trial you allowed 0.02 turn of disagreement. A longer cable went in with V2. Choose a verdict and a check that could change it.}
+{Hypothetical records. Stop here for MotorBoard/Lab, page 2. Use the same end time for film and counts.}
+% 64
+\slide{The mark on the shaft gets a vote}{
+V1 gives $1300/1204.44=1.079$ turns. V2 gives 1.100 turns, about 0.080 beyond its film record. The disagreement is four times the allowance.
+\sepv Preserve the trace. First check the time of the last visible mark against the encoder cutoff. If the difference survives alignment, inspect the edge record and harness. 
+\sepv Report the service time separately. You could still keep a board that makes repairs easier.}
+{The speed claim stays open. Use MotorBoard/Bench for matched trials and the supervisor's stop conditions.}
 \end{document}

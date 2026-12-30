@@ -8,7 +8,7 @@ Keep 00-brief with the assistant's [brief and reply](../Workshop/motion-review/S
 
 The [introduction](Introduction.pdf) follows a shop decision into the design of a wearable robot. It is the guide to the six studios and 27 chapters. Allow about 30 minutes including the first exchange. You can read it without any prior hardware experience.
 
-From Chapter 06, each lecture returns to the workbench after the design case. The [robotics guide](../SO101/Study.md) gives the page numbers and three short experiments you can run before buying parts. Leave the last two slides closed until you have tried the final lab page.
+From Chapter 06, each lecture returns to the workbench after the design case. The [robotics guide](../SO101/Study.md) gives the page numbers and three short experiments you can run before buying parts. Stop at the listed pause slide and try the matching worksheet before the next two slides.
 
 | Slides | Work to do while reading |
 |---|---|
@@ -18,6 +18,7 @@ From Chapter 06, each lecture returns to the workbench after the design case. Th
 | 15–16 | Underline a decision you would keep for yourself in the sample brief. |
 | 17–18 | Follow one SO-101 pick and distinguish it from the separate motor experiment. |
 | 19–20 | Write down what another person should be able to reproduce. |
+| 21 | Plan a [second motor board](../MotorBoard/README.md). Identify a test that could make you keep the breakout. |
 
 Keep the prediction from slide 2 for [Chapter 01](../Chapter01/README.md). The [reading guide](../Readings.md) pairs the chapters with particular sections of courses, textbooks and standards. The [course index](../README.md) links all six studio reviews. Keep your original prediction for [the final defense](../Chapter27/StudioReview.md).
 

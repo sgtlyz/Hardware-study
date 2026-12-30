@@ -1,0 +1,21 @@
+ref,qty,process,design_part,package,procurement_status,check
+U1,1,SMT,DRV8833PWR,PW TSSOP-16 4.4x5 mm 0.65 mm,Confirm stock,TI PW without exposed pad
+C1,1,SMT,22 uF 16 V,1206,Select MPN,Verify effective local capacitance at operating bias temperature and tolerance
+C2,1,SMT,10 nF 25 V,0603,Select MPN,Charge pump VCP to VM
+C3,1,SMT,2.2 uF 10 V,0805,Select MPN,VINT bypass
+C4,1,SMT,47 uF 16 V,1210,Select MPN,Review bulk requirement and supply transients
+R1,1,SMT,10 kOhm,0805,Select MPN,SLEEP_N pull-down
+R2,1,SMT,10 kOhm,0805,Select MPN,FAULT_N pull-up
+R3,1,SMT,10 kOhm,0805,Select MPN,PWM pull-down
+R4,1,SMT,0.20 Ohm 1 percent,1206,Select MPN,Verify pulse rating and thermal margin
+R5,1,SMT,0.20 Ohm 1 percent,1206,Select MPN,Unused bridge sense return
+J1,1,HAND,JST B2B-XH-A,XH 2.50 mm vertical,Confirm suffix and mate,External switched supply
+J2,1,HAND,JST B2B-PH-K,PH 2.00 mm vertical,Confirm suffix and mate,Two driven motor outputs
+J3,1,HAND,JST B9B-XH-A,XH 2.50 mm vertical,Confirm suffix and mate,External Feather
+J4,1,HAND,JST B5B-XH-A,XH 2.50 mm vertical,Confirm suffix and mate,HOLD plus START
+J5,1,HAND,JST B4B-XH-A,XH 2.50 mm vertical,Confirm suffix and mate,Encoder only
+TP1,0,COPPER,SHUNT,1.5 mm pad,No purchase,Probe at R4
+TP2,0,COPPER,GND,1.5 mm pad,No purchase,Reference near R4
+TP3,0,COPPER,SLEEP_N,1.5 mm pad,No purchase,Driver side of HOLD
+TP4,0,COPPER,PWM,1.5 mm pad,No purchase,AIN1 input net
+TP5,0,COPPER,FAULT_N,1.5 mm pad,No purchase,Open drain with R2
