@@ -1,10 +1,21 @@
 # 01 · Measurement and Reality
 
-**[SO-101](../SO101/README.md) · Separate a reading from an observation**
+[Week 01](../SO101/Study.md#week-01) · [Review 1](../SO101/Reviews.md#review-1) · [Station log](../SO101/Handoff.md)
 
-Ask the assistant to draw the meter branch in the [divider experiment](Lab.pdf). Reserve a third load. Keep a separate column for each predicted value, measured value and displayed value. Use that convention for servo telemetry.
+Connecting the recorder changes the voltage. Carry that possibility into the camera test before blaming the sensor.
 
-Keep 01-divider with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
+**Semester reading** · [5–11](Measurement.pdf#page=5)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+Ask the assistant to draw the meter branch in the [divider experiment](Lab.pdf#page=2). Reserve a third load. Keep a separate column for each predicted value, measured value and displayed value. Use that convention for servo telemetry.
+
+[Review procedure](../Workshop/motion-review/SKILL.md)
+
+</details>
+
+## Optional full chapter
 
 The recorder says 72°. An independent fixture holds the joint at 90°. If we can reproduce the voltage right down to the millivolt, there is still a question about what we have measured.
 

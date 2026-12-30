@@ -1,14 +1,23 @@
 # 20 · Failure as a Source of Knowledge
 
-**[SO-101](../SO101/README.md) · Find a failed grasp**
+[Week 11](../SO101/Study.md#week-11) · [Review 5](../SO101/Reviews.md#review-5) · [Station log](../SO101/Handoff.md)
+
+Return to the tray. Find the first instant the evidence allows you to distinguish an empty grasp from a later drop.
+
+**Semester reading** · [36–39](Failure.pdf#page=36)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**An empty grasp · [Slides 36–41](Failure.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)** · Pause at 39
 
 Ask for a fault tree for an empty grasp. Remove a camera frame in replay, compare three plausible causes and locate one that joint angles alone cannot distinguish.
 
-Keep 20-fault with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
+[Review procedure](../SO101/pick-review/SKILL.md)
 
-**An empty grasp · [Slides 36–41](Failure.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Use the arm log to locate the last point of agreement. Design an observation that distinguishes an early miss from a drop. Pause on slide 39 and try the last lab page before reading the solution.
+## Optional full chapter
 
 A repair ticket comes in with a familiar complaint. Mara pressed pause. The support eased off and then began to help again. The shop has seen this once already. The first technician found that the control process forgot the pause when it restarted.
 

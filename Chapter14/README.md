@@ -1,14 +1,23 @@
 # 14 · Abstraction and Decomposition
 
-**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
+[Week 08](../SO101/Study.md#week-08) · [Review 4](../SO101/Reviews.md#review-4) · [Station log](../SO101/Handoff.md)
+
+Trace the two power paths separately. The exposed motor loop gives you a way to inspect a command inside one sampling interval.
+
+**Semester reading** · [16](Interfaces.pdf#page=16) · [45–48](Interfaces.pdf#page=45)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**Two meanings of drive · [Slides 34–50](Interfaces.pdf#page=34) · [Lab page 6](Lab.pdf#page=6)** · Pause at 48
 
 Commission two separate pin and power maps. Trace the ESP32 and bridge wiring against the [motor guide](../Workshop/Guide.pdf) and the follower bus against the arm manual. Check both with power absent.
 
-Keep 14-interfaces with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**Two meanings of drive · [Slides 34–50](Interfaces.pdf#page=34) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Trace the independent PWM bench and the follower bus on separate drawings. Label every conversion from software units to a physical observation. Pause on slide 48 and try the last lab page before reading the solution.
+## Optional full chapter
 
 There is a pale ring in the cardboard where the old washer sat. Mara has already put the pin back. On the laptop, a calculation started before the change has just finished.
 

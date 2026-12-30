@@ -1,14 +1,23 @@
 # 22 · Verification and Validation
 
-**[SO-101](../SO101/README.md) · Find a failed grasp**
+[Week 12](../SO101/Study.md#week-12) · [Review 5](../SO101/Reviews.md#review-5) · [Station log](../SO101/Handoff.md)
+
+Specify where the entire cube must lie and how long it must stay there. A single red patch cannot answer both questions.
+
+**Semester reading** · [21](Verification.pdf#page=21) · [36–39](Verification.pdf#page=36)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**A witness for delivery · [Slides 36–41](Verification.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)** · Pause at 39
 
 Request an acceptance test for the sentence “put the red cube in the blue tray.” Challenge a trial with correct joint positions and a cube outside the tray.
 
-Keep 22-outcome with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 5](../SO101/Reviews.md#review-5) gives the physical evidence to bring.
+[Review procedure](../SO101/pick-review/SKILL.md)
 
-**A witness for delivery · [Slides 36–41](Verification.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Translate the tray claim into observable predicates. Resolve a disagreement between the window classifier and the continuous witness. Pause on slide 39 and try the last lab page before reading the solution.
+## Optional full chapter
 
 Mara brings the mug back to the shop. The technician has a recording of the last pause, with two green lights beside it. Mara brings a drawing of the shelf.
 

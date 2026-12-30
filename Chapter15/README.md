@@ -1,14 +1,23 @@
 # 15 · Computation in the Physical World
 
-**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
+[Week 08](../SO101/Study.md#week-08) · [Review 4](../SO101/Reviews.md#review-4) · [Station log](../SO101/Handoff.md)
+
+Mark the start and end of that interval. The program can calculate the right number too late to use it.
+
+**Semester reading** · [46–49](Computation.pdf#page=46)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**Forty milliseconds of work · [Slides 35–51](Computation.pdf#page=35) · [Lab page 6](Lab.pdf#page=6)** · Pause at 49
 
 Ask for a timing budget for encoder interrupts and PWM. Compile the disabled motor sketch. Test a late sample on the host and reserve a scope trace for commissioning.
 
-Keep 15-timing with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**Forty milliseconds of work · [Slides 35–51](Computation.pdf#page=35) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Audit the enabled path on paper while leaving the delivered sketch disabled. Reconstruct elapsed times and one rejected sample on the host. Pause on slide 49 and try the last lab page before reading the solution.
+## Optional full chapter
 
 The laptop goes quiet eight milliseconds into Mara’s rehearsal. A green number stays on the screen. Beside the arm, she presses Pause. The number stays green.
 

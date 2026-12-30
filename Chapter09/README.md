@@ -1,14 +1,23 @@
 # 09 · Modeling Physical Systems
 
-**[SO-101](../SO101/README.md) · Predict where the gripper will land**
+[Week 05](../SO101/Study.md#week-05) · [Review 3](../SO101/Reviews.md#review-3) · [Station log](../SO101/Handoff.md)
+
+Mark the actual point that touches the cube. Two wrist orientations can share an origin and miss that point by different amounts.
+
+**Semester reading** · [31–35](Models.pdf#page=31) · [44–46](Models.pdf#page=44)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**Where the jaws land · [Slides 31–48](Models.pdf#page=31) · [Lab page 5](Lab.pdf#page=5)** · Pause at 46
 
 Ask for a frame diagram from the supplied URDF. Hand-check one transform. Compare the predicted gripper frame against a physical pointer at two poses before claiming a fingertip position.
 
-Keep 09-frames with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**Where the jaws land · [Slides 31–48](Models.pdf#page=31) · [Lab page 5](Lab.pdf#page=5)**
+</details>
 
-Build a planar model by hand and follow a point through the supplied SO-101 chain. Keep a sketch showing which point each answer describes. Pause on slide 46 and try the last lab page before reading the solution.
+## Optional full chapter
 
 Mara can rest a pencil on the page. Halfway through a line she wants to bring it back. A counterweight that helped her hold still now has to change direction with her.
 

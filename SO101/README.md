@@ -8,26 +8,19 @@ TheRobotStudio, SO-101 follower. [Source and license](Sources.md). One follower 
 
 ## Where to start
 
-Use the [chapter and exercise guide](Study.md) to follow the mechanics, robot model, separate speed loop and handoff through the main lectures. The offline examples need only Python. The arm manual below covers assembly and physical reviews.
+[The semester guide](Study.md) is the schedule. Use one copy of [Handoff.md](Handoff.md) from the first reading to the last trial. Each [review](Reviews.md) checks the work already there.
 
-Open [the introduction](../Chapter00/Introduction.pdf) at slide 2. Give an assistant the [hinge brief](../Workshop/README.md#the-first-fifteen-minutes). Keep the next observation private. Repeat this pattern from the first page of each chapter. For chapters 00–19 use the [general procedure](../Workshop/motion-review/SKILL.md), retaining its restrictions on device access. From 20 onward use the [pick review skill](pick-review/SKILL.md). The student, camera and physical witness remain separate sources of evidence.
+Open [the introduction](../Chapter00/Introduction.pdf#page=2) and try the [first brief](../Workshop/README.md#the-first-fifteen-minutes). For a preview, run `python -B SO101/rehearsal.py` from the course root. The [walkthrough](Setup.md#follow-one-cube-before-buying-parts) follows a pick through a simulated arm and a separate witness.
 
-Read [Arm.pdf](Arm.pdf) with [Lab.pdf](Lab.pdf). Check [Parts.md](Parts.md) and the [quantity sheet](Parts.csv) before ordering. Then follow [Setup.md](Setup.md) and the [reviews](Reviews.md). The chapter lectures still use a wearable support to discuss goals and responsibility. Bring the engineering argument into the tabletop experiment. Never attach the powered rig to a person.
+## At the bench
 
-| Chapters | Work | Additional hours | Hand in |
-|---|---|---:|---|
-| 01–04 | Loaded divider, pointer, independent witness and timing | 6–8 | [Review 1](Reviews.md#review-1) |
-| 05–08 | Follower, camera support and SOLIDWORKS tray locator | 10–15 | [Review 2](Reviews.md#review-2) |
-| 09–13 | FK, IK, load estimate and model comparison | 7–10 | [Review 3](Reviews.md#review-3) |
-| 14–19 | **Required separate motor lab**, including fixed duty, P and PI | 12–18 | [Review 4](Reviews.md#review-4) |
-| 20–23 | Two approved paths, scene recognition and failure tests | 6–9 | [Review 5](Reviews.md#review-5) |
-| 24–27 | One supervised pick at a time, repeated test and transfer | 9–15 | [Review 6](Reviews.md#review-6) |
+Use [Arm.pdf](Arm.pdf) as a short technical reference and [Lab.pdf](Lab.pdf) for the six review sheets. Keep sheet entries or photos as part of your log. Check [the budget](Parts.md), [quantity sheet](Parts.csv) and [setup](Setup.md) before spending. A separate breakout and encoder motor expose the speed loop. They never power or command the follower.
 
-The 50–75 added hours cover hands-on work on the original two rigs. The [motor board studio](../MotorBoard/README.md) adds 12–22 hours across 07, 18 and 26. Include its design review in the handoff even if fabrication stays on hold. Allow separate time for printing, access and sourcing. The [original IMU bench](../Workshop/README.md) remains an alternative project. Only its opening exchange, divider and motor work are required here. The printed arm never uses the motor bench as a power or control interface.
+The [custom board studio](../MotorBoard/README.md) and the [tilt project](../Workshop/README.md) are optional extensions. The recurring wearable is a design case. Never attach the powered rig to a person.
 
-## First computer session
+## Reference commands
 
-In this folder with Python 3.9 or later, run the following without connecting hardware.
+In this folder with Python 3.10 or later, run these offline exercises as needed.
 
     python -B checks.py
     python -B model.py --xyz-mm 280 50 120

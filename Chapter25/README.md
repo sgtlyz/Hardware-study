@@ -1,14 +1,23 @@
 # 25 · Designing AI Engineering Tools
 
-**[SO-101](../SO101/README.md) · Defend a camera-guided pick**
+[Week 13](../SO101/Study.md#week-13) · [Review 6](../SO101/Reviews.md#review-6) · [Station log](../SO101/Handoff.md)
+
+Trace one decision back to a specific region of the image. Change just enough pixels to reverse the vote.
+
+**Semester reading** · [4](Tools.pdf#page=4) · [38–41](Tools.pdf#page=38)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**Nine windows in a photograph · [Slides 35–43](Tools.pdf#page=35) · [Lab page 6](Lab.pdf#page=6)** · Pause at 41
 
 Request a read-only comparison of the before and after frames. Manually check one region. Change the light or camera registration and retain the first disagreement.
 
-Keep 25-vision with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
+[Review procedure](../SO101/pick-review/SKILL.md)
 
-**Nine windows in a photograph · [Slides 35–43](Tools.pdf#page=35) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Reproduce the color decision with pencil and paper. Construct a false positive that survives all nine tests. Pause on slide 41 and try the last lab page before reading the solution.
+## Optional full chapter
 
 The assistant has found a frame where the cup was certainly too low. The arithmetic checks out. If the technician spends her only retrieval on that frame, she loses the view she asked for.
 

@@ -1,10 +1,21 @@
 # 05 · Needs and Specifications
 
-**[SO-101](../SO101/README.md) · Build and calibrate one follower**
+[Week 03](../SO101/Study.md#week-03) · [Review 2](../SO101/Reviews.md#review-2) · [Station log](../SO101/Handoff.md)
+
+Before buying a robot, give a chute a fair chance at the same two pickup locations.
+
+**Semester reading** · [2–6](Needs.pdf#page=2)
+
+<details>
+<summary>Optional practice with an assistant</summary>
 
 Commission two ways to get a red foam cube into a blue tray. Include a passive chute. Define a false move and a failed release from the operator's point of view.
 
-Keep 05-need with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
+
+</details>
+
+## Optional full chapter
 
 Mara reaches for a mug. She lets go of the switch halfway there. The prototype finishes the reach and the team counts a success.
 

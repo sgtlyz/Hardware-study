@@ -3,6 +3,7 @@
 #include <cassert>
 #include <cmath>
 #include <iostream>
+#include <string>
 using namespace bench;
 const Settings plan = {TRACK, 35, 90, 1.0f, 4.0f};
 void checkStops() {
@@ -34,12 +35,21 @@ void checkStops() {
   assert(!low.duty && !low.integral);
 }
 
-int main() {
+int main(int argc, char** argv) {
   checkStops();
-  Control c(plan);
+  Settings trial = plan;
+  if (argc > 1) {
+    const std::string target(argv[1]);
+    if (argc != 2 || (target != "20" && target != "35")) {
+      std::cerr << "Usage: replay [20|35]\n";
+      return 2;
+    }
+    trial.rpm = target == "20" ? 20 : 35;
+  }
+  Control c(trial);
   double v=0, x=0;
   int t=0;
-  std::cout << "us,ticks,pwm,target,state\n0,0," << c.duty << ",35,RUN\n";
+  std::cout << "us,ticks,pwm,target,state\n0,0," << c.duty << "," << trial.rpm << ",RUN\n";
   for (unsigned i=1; i<=50; i++) {
     // Synthetic loss of plant gain after 0.8 s.
     v += 0.30*((i<=20 ? 0.39 : 0.32)*c.duty-v);
@@ -48,7 +58,7 @@ int main() {
     c.tick(i*PERIOD, next-t, true, false, false);
     t=next;
     assert(c.duty >= 0 && c.duty <= LIMIT);
-    std::cout << i*PERIOD << "," << t << "," << c.duty << ",35," << label(c.state) << "\n";
+    std::cout << i*PERIOD << "," << t << "," << c.duty << "," << trial.rpm << "," << label(c.state) << "\n";
   }
   assert(c.state==DONE && !c.duty);
 }

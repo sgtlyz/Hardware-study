@@ -2,9 +2,19 @@
 
 Read [Lab.pdf](Lab.pdf) first. [Sources.md](Sources.md) pins the mechanical and software revisions. Work in a copy of the course. Use a local notebook for photos, trial logs and your own calibration. The [parts sheet](Parts.md) includes a fixed camera and the separate speed experiment.
 
+## Follow one cube before buying parts
+
+From the course root run `python -B SO101/rehearsal.py`. Add `--ask` to make the two paper permit decisions yourself. Use the same tabletop task throughout the course. Keep the before image, chosen pad, operator decision, first unexpected reading and independent outcome together.
+
+The [offline rehearsal](rehearsal.py) passes nine synthetic color labels through station selection and the actual scheduler. A toy follower echoes the requested positions on a virtual clock. Both routes can return to rest with a red tray window. Predict the result before reading the separate, fictional film notes. Explain how the cube could still be on the rim.
+
+Next, one reference patch is covered in a copy of the B scene. Compare the three scripted holds. Identify which occurred before a route was chosen, which lacked permission and which retained an out-of-range shoulder reading. The last log row records the stop time and reason. Keep the original observation even if its fields are invalid.
+
+The rehearsal needs no hardware, image files or installed robot package. Its scripted permits, poses and film notes belong only to this exercise. The physical build still needs measured routes, geometric checks, a local operator interface and a supervised stop procedure.
+
 ## One-time computer setup
 
-No install is needed for the introductory paper exercises. The offline course checks use Python 3.9 or newer. The pinned LeRobot source requires Python 3.12 or newer. Use a separate environment for the physical arm. For example, in Windows PowerShell with Git and Python 3.12 available, run the following from the SO101 directory. Verify compatibility and disk space before downloading LeRobot and the simulation assets.
+No install is needed for the introductory paper exercises. The offline course checks use Python 3.10 or newer. The pinned LeRobot source requires Python 3.12 or newer. Use a separate environment for the physical arm. For example, in Windows PowerShell with Git and Python 3.12 available, run the following from the SO101 directory. Verify compatibility and disk space before downloading LeRobot and the simulation assets.
 
     py -3.12 -m venv .venv
     .\.venv\Scripts\Activate.ps1

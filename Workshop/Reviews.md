@@ -20,7 +20,13 @@ Calibrate once at zero. Reserve an unseen mounting for an independent test witho
 
 Follow [guide pages 3–5](Guide.pdf) in order. Retain a pin audit, PWM scope trace, independent enable-release trace, shaft film, startup pulse and a fixed-duty baseline. Establish a feasible bias at both speeds before feedback. Tune gains at 20 rpm only. Freeze them before testing 35 rpm. Compare fixed duty, P and PI using the same bias at each target. Randomize three repeats of each condition per target. Count every start, including aborts. Cool and inspect between runs.
 
-For each full run calculate mean absolute error over intervals starting at or after 1.5 s, peak absolute error, saturation count and turns. Target final error at most 3 rpm with no early trip. Require the independent film and integrated count to agree within the declared frame and marking uncertainty. If they disagree, withhold the speed claim. Pick the simplest controller justified by the complete table. One improvement at a single target cannot settle the choice.
+For each full run calculate mean absolute error over intervals starting at or after 1.5 s, peak absolute error, intervals at each duty limit and turns. Target final error at most 3 rpm with no early trip. Require the independent film and integrated count to agree within the declared frame and marking uncertainty. If they disagree, withhold the speed claim. Pick the simplest controller justified by the complete table. One improvement at a single target cannot settle the choice.
+
+**Read a duty row.** Each RUN command covers the interval from its timestamp to the next one. Count each interval once, including the first. The final DONE zero has no interval. The [scorer](review.py) reports zero and 140 separately and sums them in `at_limit_intervals`. Rounding alone can put a command on a limit. To establish clipping, reconstruct the request before rounding.
+
+**Align the film.** Use a shared timing cue visible on film with a known offset to the first PWM edge. The serial table arrives after the stop. In a constant-rate 60 fps example, a start at frame 120 and a logged cutoff at 2.000 s put the last observation at frame 240. Exclude later coast. If each endpoint is uncertain by half a frame and speed near both stays below 36 rpm, timing alone can account for 36 / (60 × 60) = 0.010 turn. Include cue offset uncertainty and mark-reading error too. Without a reliable cue, leave agreement open.
+
+The [host replay](replay.cpp) accepts an optional target of `20` or `35` rpm. This changes the reference only. The toy bias stays fixed. Use `python -B checks.py --cpp` in this folder to verify both scores if g++ is available.
 
 ## Review 5
 

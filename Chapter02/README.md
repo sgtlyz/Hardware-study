@@ -1,10 +1,21 @@
 # 02 · Calibration and Uncertainty
 
-**[SO-101](../SO101/README.md) · Separate a reading from an observation**
+[Week 01](../SO101/Study.md#week-01) · [Review 1](../SO101/Reviews.md#review-1) · [Station log](../SO101/Handoff.md)
+
+Two stops give you a line. Reserve a third position to check what the line misses.
+
+**Semester reading** · [14–16](CalibrationSlides.pdf#page=14)
+
+<details>
+<summary>Optional practice with an assistant</summary>
 
 Ask for a joint-zero error budget. Use a paper pointer and protractor until the arm is built. Measure the same stop after remounting and reserve one reading to challenge the proposed offset.
 
-Keep 02-zero with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
+
+</details>
+
+## Optional full chapter
 
 The shop fitted a new stop. The arm now opens four degrees farther, according to a pair of sensors that the technician took off and put back on overnight. By Friday someone will have to decide what to write in the report.
 

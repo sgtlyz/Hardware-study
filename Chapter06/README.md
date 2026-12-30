@@ -1,18 +1,27 @@
 # 06 · Form, Function and Structure
 
-**[SO-101](../SO101/README.md) · Build and calibrate one follower**
+[Week 03](../SO101/Study.md#week-03) · [Review 2](../SO101/Reviews.md#review-2) · [Station log](../SO101/Handoff.md)
+
+Follow the load back to the desk. Use that sketch to decide where a removable tray can sit.
+
+**Semester reading** · [19](Structure.pdf#page=19) · [34–37](Structure.pdf#page=34)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**The fixture and the arm · [Slides 34–43](Structure.pdf#page=34) · [Lab page 5](Lab.pdf#page=5)** · Pause at 41
 
 Have the assistant trace weight and cable loads through the five axes and gripper. Check each interface against the follower assembly and photograph the first printed fit coupon.
 
-Keep 06-axis with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**The fixture and the arm · [Slides 34–43](Structure.pdf#page=34) · [Lab page 5](Lab.pdf#page=5)**
+</details>
 
-Follow the load from the jaw to the table. Work out why a narrower bearing pair can see a much larger force than the cube weighs. Pause on slide 41 and try the last lab page before reading the solution.
+## Optional full chapter
 
 Leave a spring lamp unplugged overnight. In the morning the shade is still where you left it. That is a lovely feature in a lamp. Mara has just let go of a switch to change the direction of a reach, and we need to decide how much of that persistence she would want in an arm support.
 
-Open the **[43-slide lecture](Structure.pdf)** and the [four-page lab](Lab.pdf). Allow about four hours in two sittings. You can do the whole chapter with paper, a ruler and a calculator. The fixture and the records are fictional. Keep the exercise off the body.
+Open the **[43-slide lecture](Structure.pdf)** and the [five-page lab](Lab.pdf). Allow about four hours in two sittings. You can do the whole chapter with paper, a ruler and a calculator. The fixture and the records are fictional. Keep the exercise off the body.
 
 ## First sitting · Sketch the reach
 

@@ -1,14 +1,23 @@
 # 12 · Estimation and Prediction
 
-**[SO-101](../SO101/README.md) · Predict where the gripper will land**
+[Week 06](../SO101/Study.md#week-06) · [Review 3](../SO101/Reviews.md#review-3) · [Station log](../SO101/Handoff.md)
+
+Write the exposure time beside the jaw position. Reserve one pose and predict its interval before opening the record.
+
+**Semester reading** · [45–48](Estimation.pdf#page=45)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**The age of a pose · [Slides 34–50](Estimation.pdf#page=34) · [Lab page 6](Lab.pdf#page=6)** · Pause at 48
 
 Ask for an inverse solution to a measured point. Try two seeds in the offline solver. Keep a case where position agrees but jaw orientation makes a grasp impossible.
 
-Keep 12-ik with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 3](../SO101/Reviews.md#review-3) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**The age of a pose · [Slides 34–50](Estimation.pdf#page=34) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Fuse a delayed position with a rate estimate. Carry the uncertainty into a choice between two inverse solutions. Pause on slide 48 and try the last lab page before reading the solution.
+## Optional full chapter
 
 Mara is finishing a window in a line drawing. At 25 ms the sensor has her pencil just short of the corner. The preview puts it on the far side. On the display, both numbers are labeled *position*.
 

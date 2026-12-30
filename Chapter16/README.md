@@ -1,14 +1,23 @@
 # 16 · Communication and Timing
 
-**[Single motor](../Workshop/README.md) · Close the loop on a separate motor**
+[Week 09](../SO101/Study.md#week-09) · [Review 4](../SO101/Reviews.md#review-4) · [Station log](../SO101/Handoff.md)
+
+Drop a report in replay. Keep the age of the last measurement beside its value.
+
+**Semester reading** · [47–50](Communication.pdf#page=47)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**A joint report in transit · [Slides 36–52](Communication.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)** · Pause at 50
 
 Request a decoder for an observation carrying five angles and a jaw value. Delete a key and change a timestamp in copies. Check refusal and preserve one full original record.
 
-Keep 16-bus with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 4](../SO101/Reviews.md#review-4) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**A joint report in transit · [Slides 36–52](Communication.pdf#page=36) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Budget a shared bus, then corrupt one saved observation. Separate the properties checked by the course adapter from those a hardware integration must still supply. Pause on slide 50 and try the last lab page before reading the solution.
+## Optional full chapter
 
 Mara finds a curious line in the rehearsal log. The controller sent one more byte than it did on the last run. The laptop finished four milliseconds later. Sending the byte took a tenth of a millisecond.
 

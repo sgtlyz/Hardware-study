@@ -2,13 +2,13 @@
 
 Use [Parts.csv](Parts.csv) for the itemized list, quantities, unit ranges and timing. Prices are US planning figures checked against the [upstream one-follower list](https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/README.md#parts-for-one-follower-arm) and our [bench list](../Workshop/Parts.md). Add local quotations before purchase. No order has been placed.
 
-| Purchase gate | Additional USD | Running USD |
+| Purchase gate by teaching week | Additional USD | Running USD |
 |---|---:|---:|
-| 01–04 · after the no-cost introduction, shared electronics and divider materials | 28.95–38.95 | 28.95–38.95 |
-| 05–08 · after print, camera, workstation and supply checks, one complete arm station | 149.94–194.94 | 178.89–233.89 |
-| 14–19 · after securing supervised instrument access, independent motor experiment | 52.95–88.95 | **231.84–322.84** |
-| 20–27 · reuse both stations, fixed camera borrowed, review the V2 design | 0 | **231.84–322.84** |
-| Only after review · optional V2 fabrication and assembly lot | 30–85 | **261.84–407.84** |
+| Weeks 1–2 · after the no-cost introduction, shared electronics and divider materials | 28.95–38.95 | 28.95–38.95 |
+| Weeks 3–4 · after print, camera, workstation and supply checks, one complete arm station | 149.94–194.94 | 178.89–233.89 |
+| Weeks 8–10 · after securing supervised instrument access, independent motor experiment | 52.95–88.95 | **231.84–322.84** |
+| Weeks 11–14 · reuse both stations, fixed camera borrowed, optional V2 review | 0 | **231.84–322.84** |
+| Optional extension after review · V2 fabrication and assembly lot | 30–85 | **261.84–407.84** |
 
 For the arm and V1 budget **$232–323** with a suitable borrowed camera or **$252–363** with a purchased webcam. Figures exclude tax, shipping, paid machining, new software licenses, instrument purchases and printing above the allowance. Quotes may differ considerably by region. A camera is required for the final visual demonstration. The borrowing assumption changes its cost only.
 

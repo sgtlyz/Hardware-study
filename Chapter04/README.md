@@ -1,10 +1,21 @@
 # 04 · Sampling and Reconstruction
 
-**[SO-101](../SO101/README.md) · Separate a reading from an observation**
+[Week 02](../SO101/Study.md#week-02) · [Review 1](../SO101/Reviews.md#review-1) · [Station log](../SO101/Handoff.md)
+
+Read alternate frames of that same movement. Write down when the evidence leaves two motions possible.
+
+**Semester reading** · [4–6](Sampling.pdf#page=4) · [12](Sampling.pdf#page=12)
+
+<details>
+<summary>Optional practice with an assistant</summary>
 
 Ask for two ways to timestamp camera and joint observations. Remove a sample in a copy. Show how a plausible position can be paired with the wrong image.
 
-Keep 04-clock with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 1](../SO101/Reviews.md#review-1) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
+
+</details>
+
+## Optional full chapter
 
 A strobe flashed 25 times a second as a ball bounced. The photograph records positions. Any curve through them is partly our own work.
 

@@ -1,14 +1,23 @@
 # 24 · Expressing Engineering Intent
 
-**[SO-101](../SO101/README.md) · Defend a camera-guided pick**
+[Week 13](../SO101/Study.md#week-13) · [Review 6](../SO101/Reviews.md#review-6) · [Station log](../SO101/Handoff.md)
+
+Give the assistant your own delivery rule from week 12. Keep one scene private so you can test the interpretation.
+
+**Semester reading** · [35–39](Intent.pdf#page=35)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**A brief for one pick · [Slides 35–43](Intent.pdf#page=35) · [Lab page 6](Lab.pdf#page=6)** · Pause at 41
 
 Commission a bounded sorting brief with two stations and one tray. Keep a distractor and a no-move case private. State what changes would invalidate the recorded routes.
 
-Keep 24-intent with the assistant's [pick review](../SO101/pick-review/SKILL.md), your independent check and the decision. [Studio 6](../SO101/Reviews.md#review-6) gives the physical evidence to bring.
+[Review procedure](../SO101/pick-review/SKILL.md)
 
-**A brief for one pick · [Slides 35–43](Intent.pdf#page=35) · [Lab page 6](Lab.pdf#page=6)**
+</details>
 
-Write a job that an assistant can challenge. Give the reviewer a near miss that the text has to resolve without opening the route editor. Pause on slide 41 and try the last lab page before reading the solution.
+## Optional full chapter
 
 The technician has one retrieval left. Jo has a list of runs with high readings. Sam has a longer list of clips worth keeping. They were given exactly the same sentence.
 

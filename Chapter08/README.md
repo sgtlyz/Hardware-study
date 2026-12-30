@@ -1,14 +1,23 @@
 # 08 · Trade-offs and Design Decisions
 
-**[SO-101](../SO101/README.md) · Build and calibrate one follower**
+[Week 04](../SO101/Study.md#week-04) · [Review 2](../SO101/Reviews.md#review-2) · [Station log](../SO101/Handoff.md)
+
+Use the assembly order to check access to the connectors and the fasteners your locator might hide.
+
+**Semester reading** · [36–38](Choices.pdf#page=36)
+
+<details>
+<summary>Optional practice with an assistant</summary>
+
+**Choosing a transmission · [Slides 31–40](Choices.pdf#page=31) · [Lab page 5](Lab.pdf#page=5)** · Pause at 38
 
 Ask for an assembly order using a single follower. Check the six IDs against their physical locations, finish assembly and calibration under supervision and retain one fit correction. Use the passive arm case for the trade-off argument.
 
-Keep 08-assembly with the assistant's [brief and reply](../Workshop/motion-review/SKILL.md), your independent check and the decision. [Studio 2](../SO101/Reviews.md#review-2) gives the physical evidence to bring.
+[Review procedure](../Workshop/motion-review/SKILL.md)
 
-**Choosing a transmission · [Slides 31–40](Choices.pdf#page=31) · [Lab page 5](Lab.pdf#page=5)**
+</details>
 
-Compare two reductions on paper, then plan a low-cost build that keeps both the arm and the independent motor experiment intact. Pause on slide 38 and try the last lab page before reading the solution.
+## Optional full chapter
 
 A coin at the end of a cardboard strip drops when you let go. Three coins on the short end can lift it again. Build the arm, then see whether you can predict how far the stack must move when the load changes position.
 

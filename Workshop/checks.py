@@ -1,4 +1,5 @@
 """Offline regression for the motion bench. No hardware access."""
+import argparse
 import json
 import math
 from pathlib import Path
@@ -10,7 +11,26 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 
 
-def check():
+def check_replay(review, sample):
+    """Optional developer check. Build only in a temporary folder."""
+    with tempfile.TemporaryDirectory() as wd:
+        exe = Path(wd) / ("replay.exe" if sys.platform == "win32" else "replay")
+        subprocess.run(["g++", "-std=c++11", "-Wall", "-Wextra", str(HERE / "replay.cpp"),
+                        "-o", str(exe)], cwd=wd, check=True, timeout=60)
+
+        def run(*args):
+            return subprocess.check_output([str(exe), *args], cwd=wd, timeout=10)
+
+        assert run().decode("ascii").splitlines() == sample.splitlines()
+        for target, mae in [(20, 0.623), (35, 1.582)]:
+            rows = review["parse"](run(str(target)), "us,ticks,pwm,target,state")
+            assert all(int(row[3]) == target for row in rows)
+            score = review["intervals"](rows)
+            assert score["target_rpm"] == target and score["final_mae_rpm"] == mae
+        print("Host C++ replay matches the supplied trace and both 20 and 35 rpm scores.")
+
+
+def check(with_cpp=False):
     review = runpy.run_path(str(HERE / "review.py"))
     api = runpy.run_path(str(HERE / "adapter.py"))
     sample = (HERE / "synthetic.csv").read_text(encoding="ascii")
@@ -19,7 +39,27 @@ def check():
     result = review["speed"](HERE / "synthetic.csv")
     assert result == dict(target_rpm=35, duration_us=2000000, turns=1.1059,
                           peak_abs_rpm=25.037, final_bias_rpm=-1.582,
-                          final_mae_rpm=1.582, at_limit_intervals=0)
+                          final_mae_rpm=1.582, at_limit_intervals=0,
+                          at_zero_intervals=0, at_max_intervals=0)
+    if with_cpp:
+        check_replay(review, sample)
+
+    # A 20 rpm P example. The tenth interval measures 28 ticks in 40 ms,
+    # pushing the next command below zero before clamping. Exclude DONE.
+    test_rows = [[0, 0, 20, 20, "RUN"]]
+    for i in range(1, 51):
+        ticks = 28 if i == 10 else 16
+        requested = 20 + 2*(20 - 60*ticks/(1204.44*.04))
+        duty = max(0, min(140, round(requested)))
+        test_rows.append([40000*i, test_rows[-1][1]+ticks, duty if i < 50 else 0,
+                          20, "RUN" if i < 50 else "DONE"])
+    score = review["intervals"](test_rows)
+    assert score["at_zero_intervals"] == score["at_limit_intervals"] == 1
+    assert score["at_max_intervals"] == 0
+    test_rows[0][2] = 140  # The initial RUN also supplies one active interval.
+    score = review["intervals"](test_rows)
+    assert score["at_zero_intervals"] == score["at_max_intervals"] == 1
+    assert score["at_limit_intervals"] == 2
     assert api["assess"](dict(origin="synthetic", csv=sample))["turns"] == result["turns"]
 
     def reject(fn, *args):
@@ -73,10 +113,12 @@ def check():
         assert pdf.startswith(b"%PDF-") and b"%%EOF" in pdf[-1024:]
     for i in range(28):
         s = (HERE.parent / f"Chapter{i:02}" / "README.md").read_text(encoding="utf-8")
-        assert s.count("../Workshop/motion-review/SKILL.md" if i < 20 else "../SO101/pick-review/SKILL.md") == 1 and f"Keep {i:02}-" in s
+        assert s.count("../Workshop/motion-review/SKILL.md" if i < 20 else "../SO101/pick-review/SKILL.md") == 1 and s.count("../SO101/Handoff.md") == 1
     assert "constexpr bool ENABLE_BENCH = false;" in (HERE / "Drive/Drive.ino").read_text()
-    print("Workshop verified. 28 handoffs, pose selection, speed metrics, 12 rejected logs, withheld and granted stdio. Hardware untested.")
+    print("Workshop verified. 28 chapter links, pose selection, speed metrics, 12 rejected logs, withheld and granted stdio. Hardware untested.")
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cpp", action="store_true", help="also compile and run both synthetic targets with g++")
+    check(parser.parse_args().cpp)
