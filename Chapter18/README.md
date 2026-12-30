@@ -10,6 +10,10 @@ Keep 18-shaft with the assistant's [brief and reply](../Workshop/motion-review/S
 
 Recover an operating point from two motor equations. Test the encoder convention against film before trusting any plotted rpm. Pause on slide 52 and try the last lab page before reading the solution.
 
+**The second motor board · [Slides 55–64](Actuation.pdf#page=55) · [Board worksheet 2](../MotorBoard/Lab.pdf#page=2)**
+
+Keep V1. Trace the [KiCad circuit](../MotorBoard/Driver/Circuit.pdf) and propose one change to the [layout](../MotorBoard/Driver/README.md). The [bare board view](../MotorBoard/Driver/Top.png) on slide 55 is a KiCad render of the course R0 artwork. Stop on slide 63 and commit to a verdict before the [comparison](../MotorBoard/Bench.md). Record an unbuilt V2 as a design review only.
+
 A drive passes the first demonstration. Then someone unplugs it and the arm makes exactly the same movement. The test fixture has been doing whatever work the drive left undone.
 
 Mara is lowering the weight of a mug onto a shelf. She wants the assistance to fade as the shelf takes the load. On this week's virtual bench we can measure how much help the drive actually supplies and how hard the fixture has to push back. A geared motor and a pneumatic cylinder each get a turn.

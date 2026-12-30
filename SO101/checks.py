@@ -128,10 +128,14 @@ def check():
         assert totals(rows)==tuple(map(Decimal,prices))
     amount([r for r in data if r["basis"]=="upstream"],"121.94","121.94")
     amount([r for r in data if r["group"]=="arm"],"149.94","194.94")
-    main = [r for r in data if r["group"]!="option"]
+    main = [r for r in data if r["group"] not in {"option","board"}]
+    board = [r for r in data if r["group"]=="board"]
+    amount(board,"30.00","85.00")
+    amount(main+board,"261.84","407.84")
+    amount(main+board+[r for r in data if r["group"]=="option" and r["id"]=="camera"],"281.84","447.84")
     amount(main,"231.84","322.84")
     amount(main+[r for r in data if r["group"]=="option" and r["id"]=="camera"],"251.84","362.84")
-    amount([r for r in data if r["group"]!="option" or r["id"]!="camera"],"250.04","354.04")
+    amount([r for r in data if r["group"]!="board" and (r["group"]!="option" or r["id"]!="camera")],"250.04","354.04")
     reviews = (HERE/"Reviews.md").read_text(encoding="utf8")
     for i in range(1,7):
         assert reviews.count(f"## Review {i}\n")==1

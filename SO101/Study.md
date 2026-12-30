@@ -8,9 +8,19 @@ A gripper can reach the right point, close at the expected time and come back em
 2. **A controller that almost passes** · Read [Chapter 17, slides 51–55](../Chapter17/Feedback.pdf#page=51). Cover the answer, calculate the fourth duty on [lab page 6](../Chapter17/Lab.pdf#page=6) and change the plant gain while leaving the controller alone.
 3. **A misleading success** · Score [Chapter 27, lab page 7](../Chapter27/Lab.pdf#page=7). Compare with [slides 44–45](../Chapter27/Capstone.pdf#page=44). Explain to a future operator why five deliveries can still leave the build unapproved.
 
+## A second board for the same motor
+
+Follow these pages after the usual pause and solution in each lecture. All three use the [board worksheets](../MotorBoard/Lab.pdf). The [field notes](../MotorBoard/Practice.md) show which problems came from real builds.
+
+| Lecture | Stop | Record |
+|---|---:|---|
+| [07 · 42–44](../Chapter07/Materials.pdf#page=42) | 43 | Two configurations and the plug width that consumes the gap |
+| [18 · 55–64](../Chapter18/Actuation.pdf#page=55) | 63 | A KiCad revision, independent evidence and a speed verdict |
+| [26 · 42–45](../Chapter26/Workflow.pdf#page=42) | 43 | A placement discrepancy and a release decision |
+
 ## Reading order
 
-Open each chapter's brief first. Record an assistant's prediction, reserve a case it has not seen and work through the original lecture. Continue into the robotics pages in that same deck. At the pause slide, open the final lab page. Write your own calculation or decision. The final two slides work through the case and one variation. Bring the result to the posted studio review alongside the physical evidence.
+Open each chapter's brief first. Record an assistant's prediction, reserve a case it has not seen and work through the original lecture. Continue into the robotics pages in that same deck. At the pause slide, open the final lab page. Write your own calculation or decision. The two slides immediately following each pause work through the case and one variation. Bring the result to the posted studio review alongside the physical evidence.
 
 The page numbers below count from the first page of each PDF. If a viewer ignores page links, type the number into its page box.
 
@@ -85,6 +95,6 @@ At 135 votes the candidate is withheld. At 136 the same synthetic window suggest
 
 ## Edition check
 
-The original 934 lecture slides keep their page positions, including the introductory and workshop decks. Chapters 06–27 add 280 teaching slides and 22 lab pages. The full set has 1,214 lecture slides across 30 decks. Lab manuals and build guides are counted separately. Chapters 01–05 keep their original material. The revised Introduction explains the additional reading time. Budget about 20–30 extra hours for the new lectures and paper exercises, in addition to the existing bench schedule.
+The original 934 lecture slides keep their page positions, including the introductory and workshop decks. Chapters 06–27 add 280 teaching slides and 22 lab pages. The motor board studio adds 18 more slides in 00, 07, 18 and 26, plus three worksheet pages. The full set has 1,232 lecture slides across 30 decks. Lab manuals and build guides are counted separately. Chapters 01–05 keep their original material. The revised Introduction explains the additional reading time. Budget 20–30 hours for the robotics lectures and exercises and 12–22 for the board studio, in addition to the original bench schedule.
 
 [Course map](../README.md) · [Reading comparisons](../Readings.md#reading-alongside-the-robotics-exercises) · [Single-arm build](README.md)

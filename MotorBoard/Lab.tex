@@ -1,0 +1,148 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage{tikz}
+\usepackage[implicit=false]{hyperref}
+\definecolor{ink}{HTML}{142C3D}
+\definecolor{blue}{HTML}{1555BB}
+\definecolor{red}{HTML}{B44223}
+\definecolor{faint}{HTML}{BCD0D9}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{{\sffamily\small\bfseries\color{blue}HARDWARE SYSTEMS \quad / \quad MOTOR BOARD \hfill #1\par}
+\vspace{2mm}{\sffamily\bfseries\LARGE #2\par}{\color{faint}\hrule height .8pt}\vspace{2mm}}
+\newcommand{\sub}[1]{\par\vspace{2mm}{\sffamily\bfseries\large\color{blue}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textbf{\sffamily\color{red}#1}\quad}
+\newcommand{\blank}{\par\vspace{7mm}{\color{faint}\hrule}\par}
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\step}[2]{\par\vspace{1.7mm}\textbf{\sffamily\color{blue}#1}\quad #2\par}
+\newcommand{\cmd}[1]{\textbf{\sffamily #1}}
+\newcommand{\db}[3]{\draw[<->,>=stealth,blue] #1--#2 node[midway,fill=white,inner sep=1.4pt,font=\small\sffamily]{#3};}
+\newcommand{\bore}[3]{\draw[ink,thick] (#1,#2) circle(#3);\draw[blue,thin] (#1-#3*1.6,#2)--(#1+#3*1.6,#2) (#1,#2-#3*1.6)--(#1,#2+#3*1.6);}
+\newcommand{\run}[1]{\vfill{\color{faint}\hrule}\vspace{2mm}{\small\sffamily\color{blue}#1\par}}
+\pagestyle{empty}
+\newcommand{\slot}[1]{\rule{#1mm}{.35pt}}
+\newcommand{\linespace}{\par\vfill{\color{faint}\hrule}\par}
+\newcommand{\dg}{^{\circ}}
+\hypersetup{pdftitle={Hardware Systems | Motor Board | Three review sheets}}
+\begin{document}\color{ink}\raggedright
+\head{07 \quad / \quad 1 of 3}{The cable arrives last}
+\tagg{Fit study}A bare board rests on a rail. Its cable end catches the front wall, and two pins underneath lift the board. Work on the passive model in \texttt{Fit/fit.md}. All dimensions are teaching values in millimetres. Leave unmeasured results blank.
+
+\sub{1 \quad Mark both obstructions}
+The dummy board measures $60\times40\times1.6$. Its underside sits at $z=5$ above a floor whose top is at $z=2$. The solder envelope hangs 2.4 below the board and extends from $x=18$ to $22$. The centered plug is 12 wide and 6 high. Its bottom sits at $z=5.1$.
+\begin{center}
+\begin{tikzpicture}[x=2.6mm,y=2.6mm,every node/.style={font=\small\sffamily}]
+\draw[ink,fill=faint!28](-12,0)--(-12,13)--(-5,13)--(-5,6.1)--(5,6.1)--(5,13)--(12,13)--(12,0)--cycle;
+\draw[blue,densely dashed] (0,-.5)--(0,14);
+\draw[red,very thick](-6,5.1)rectangle(6,11.1);
+\draw[blue,thick](-12,2)--(12,2);
+\node[fill=white,inner sep=1pt] at (0,8.8) {plug};
+\node[anchor=north] at (0,-.55) {Front wall, R1};
+\begin{scope}[xshift=40mm]
+\draw[fill=faint!28] (0,0)rectangle(26,2);
+\draw[fill=faint!28] (3,2)rectangle(26,5);
+\draw[blue,thick] (0,5) rectangle(26,6.6);
+\draw[red,very thick] (18,2.6) rectangle(22,5);
+\draw[blue,densely dashed] (17,2)--(17,5) (23,2)--(23,5);
+\draw[ink,->,>=stealth] (9,10.6)node[left]{tails}--(20,4.1);
+\draw[blue,->,>=stealth] (24,11.8)node[left]{board}--(22,6.3);
+\node at (9,3.45) {rail};
+\node[anchor=north] at (13,-.55) {Center section, R1};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Hatch each overlap. The drawings show different views at enlarged scale. R1 has a continuous rail. In R2 remove the rail from $x=17$ to $23$ down to the top of the floor.
+
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule
+Opening width / sill height & Gap per side & Sill gap & Tails clear rail? & Gap to floor\\\midrule
+R1 \quad 10 / 6.1 &\slot{17}&\slot{17}&\slot{22}&\slot{18}\\
+R2 \quad 14 / 4.1 &\slot{17}&\slot{17}&\slot{22}&\slot{18}\\\bottomrule
+\end{tabular}\end{center}
+\sub{2 \quad Test a different cable}
+In the R2 assembly change the plug width to 14. Give the overlap volume and the least side clearance. Explain whether a perfect CAD fit promises insertion on a printed sample.
+\blank\blank
+Optional $29\times24\times13$ coupon. Measured slot \slot{15}. Plug \slot{15}. First contact \slot{29}.
+
+\sub{3 \quad Change drawings before reusing the result}
+The V2 driver's R0 outline is $64\times48$. The dummy plug belongs to this exercise alone. Mark a datum on the R0 drawing. Name a missing underside feature and one tool or cable motion to model before ordering a carrier.
+\blank\blank
+\run{07 \quad Materials and Physical Constraints \hfill Compare against Fit/fit.md after marking the drawings.}
+
+\newpage
+\begingroup
+\setlength{\parskip}{3pt}
+\head{18 \quad / \quad 2 of 3}{A smoother trace on the new board}
+\tagg{Paper trial}V1 uses the Adafruit 3297 breakout. V2 replaces it with the R0 driver design. The Feather and encoder motor stay on the bench. The encoder cable gets longer. The arm stays separate. Use the hypothetical records below. V2 remains on HOLD.
+
+\sub{1 \quad Predict before revealing the records}
+Circle one claim a lower final speed error would support. Cross out one that would still require another witness. Specify the measurement that would change your mind.
+\begin{center}\small\sffamily
+Smaller logged error \qquad Better shaft tracking \qquad Lower winding temperature
+\end{center}
+\blank
+On the R0 drawing trace J4 through TP3 to the driver's sleep input. Identify the pull-down, the second HOLD contact and one observation a software log cannot supply.
+\blank\blank
+
+\sub{2 \quad Put a time on a current reading}
+On a saved trace, TP1 relative to TP2 reads $18$ mV while current traverses a $0.20\,\Omega$ shunt. The nominal comparator threshold is $0.20$ V. Use $I=V/R$ for each value.
+\begin{center}\small
+Instantaneous path current \slot{20} mA \qquad Nominal threshold \slot{20} A
+\end{center}
+The motor's extrapolated stall current at 6 V is 0.36 A. Explain why the threshold cannot establish protection. Give one interval when the shunt could miss winding current.
+\blank\blank
+
+\sub{3 \quad Check the two witnesses}
+Both P runs target 35 rpm. Each completed without a trip. The final mean absolute error (MAE) limit is 3 rpm. Divide ticks by 1204.44 for turns. Compare with film through the same cutoff, excluding coast. The allowed absolute difference is 0.02 turn.
+\begin{center}\small\begin{tabular}{@{}lrrrrcc@{}}\toprule
+Rig & MAE (rpm) & Ticks & Film turns & Encoder turns & Difference & Claim supported?\\\midrule
+V1 & 2.6 & 1300 & 1.08 &\slot{22}&\slot{17}&\slot{23}\\
+V2 & 1.4 & 1325 & 1.02 &\slot{22}&\slot{17}&\slot{23}\\\bottomrule
+\end{tabular}\end{center}
+Give two causes for the larger difference. Predict what correcting the cutoff would do. Name one result that would lead you to the harness. Keep both starts on the ledger.
+\blank\blank
+\run{18 \quad Actuation and Physical Interaction \hfill Check Bench.md. Keep physical commissioning open.}
+
+\newpage
+\endgroup
+\head{26 \quad / \quad 3 of 3}{The mark on the underside}
+\tagg{Private review}Use PAPER-A, a six-part practice record unrelated to the R0 driver. Cover the page below the dashed line. Let an assistant see only the table and your brief. Keep the original response before examining the supplier sketch.
+
+\sub{1 \quad Set the limits of the review}
+One reviewer has already normalized the face, angle sign, package zero and origin in both tables. All positions match. D1 and D2 are LEDs. R1 and R2 are resistors. J1 is fitted by hand. R3 is omitted. Compare angles modulo $360\dg$.
+\begin{center}\small\begin{tabular}{@{}llrrc@{}}\toprule
+Part & Side & Approved angle & Candidate angle & Same rotation?\\\midrule
+D1 & Top & $0\dg$ & $0\dg$ &\slot{28}\\
+R1 & Top & $180\dg$ & $180\dg$ &\slot{28}\\
+D2 & Bottom & $90\dg$ & $90\dg$ &\slot{28}\\
+R2 & Bottom & $270\dg$ & $-90\dg$ &\slot{28}\\\bottomrule
+\end{tabular}\end{center}
+Write a two-sentence brief. Ask for a reproducible calculation and one remaining uncertainty. Reserve edits, uploading files, ordering and enabling hardware to the human reviewer.
+\blank\blank
+Machine placements \slot{11}. Assistant's finding and scope \slot{68}.
+\par\vspace{4mm}
+\begin{center}\begin{tikzpicture}
+\draw[faint,thick,dashed](0,0)--(16,0);
+\node[fill=white,font=\small\sffamily\bfseries,text=blue]at(8,0){REVEAL AFTER THE TABLE REVIEW};
+\end{tikzpicture}\end{center}
+\sub{2 \quad Compare a separate assembly preview}
+Both drawings use the same bottom view, with the same board edge at the top. The heavy bar marks the cathode, K. This fictional preview was drawn separately from the tables.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small\sffamily}]
+\foreach \x/\y/\t in {0/1.2/Approved drawing,7.4/.33/Reviewer's preview}{
+\begin{scope}[xshift=\x cm]
+\draw[thick] (0,1.88)--(6.3,1.88) node[pos=.17,below]{edge};
+\draw[blue,thick,fill=faint!18](2.7,.08)rectangle(3.6,1.45);
+\draw[ink,line width=2pt](2.77,\y)--(3.53,\y);
+\node at (3.15,.76){D2};
+\node[below]at(3.15,.05){\t};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Circle the discrepancy. Record your decision and the two original artifacts needed to locate the error. Explain how four matching placement rows could survive this mistake.
+\blank\blank
+Name the person who can reopen the review and the evidence they must see first.
+\blank
+\run{26 \quad Skills and Engineering Workflows \hfill Release/README.md \quad / \quad Preserve both views.}
+\end{document}

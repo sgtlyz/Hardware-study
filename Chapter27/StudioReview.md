@@ -37,3 +37,7 @@ Full credit is possible with a failed prototype and an honest hold if the eviden
 ## One last comparison
 
 Find the hinge prediction from [the introduction](../Chapter00/Introduction.pdf). Name one instrument, instruction or intervention that altered the thing you meant to observe in your own project. Put the old and new system boundaries side by side. Leave the next reviewer enough information to disagree with you.
+
+## One decision about fabrication
+
+Bring the [board review](../MotorBoard/README.md). Let a reviewer change one supplier part or connector dimension on paper. Show which checks become stale and which evidence survives. Report V1, unbuilt V2 and any physical second-board work separately from the arm score.

@@ -7,9 +7,10 @@ Use [Parts.csv](Parts.csv) for the itemized list, quantities, unit ranges and ti
 | 01–04 · after the no-cost introduction, shared electronics and divider materials | 28.95–38.95 | 28.95–38.95 |
 | 05–08 · after print, camera, workstation and supply checks, one complete arm station | 149.94–194.94 | 178.89–233.89 |
 | 14–19 · after securing supervised instrument access, independent motor experiment | 52.95–88.95 | **231.84–322.84** |
-| 20–27 · reuse both stations, fixed camera borrowed | 0 | **231.84–322.84** |
+| 20–27 · reuse both stations, fixed camera borrowed, review the V2 design | 0 | **231.84–322.84** |
+| Only after review · optional V2 fabrication and assembly lot | 30–85 | **261.84–407.84** |
 
-Budget **$232–323** with a suitable borrowed camera or **$252–363** with a purchased webcam. Figures exclude tax, shipping, paid machining, new software licenses, instrument purchases and printing above the allowance. Quotes may differ considerably by region. A camera is required for the final visual demonstration. The borrowing assumption changes its cost only.
+For the arm and V1 budget **$232–323** with a suitable borrowed camera or **$252–363** with a purchased webcam. Figures exclude tax, shipping, paid machining, new software licenses, instrument purchases and printing above the allowance. Quotes may differ considerably by region. A camera is required for the final visual demonstration. The borrowing assumption changes its cost only.
 
 ## A complete follower station
 
@@ -33,7 +34,21 @@ Before checkout, inventory the servo packs against the [assembly instructions](h
 
 Use [bench stage A](../Workshop/Parts.md) without the $11.95 IMU and $1.25 QT lead. Keep the $20.95 Feather and $8–18 allowance, including three 10 kΩ divider resistors, three 10 kΩ pulls and one 4.7 kΩ load. Reuse that Feather in [stage B](../Workshop/Parts.md). Its $52.95–88.95 includes the encoder cable, bracket, driver, hardware stop, contacts, terminals and guard. The arm has its own isolation. The smart servos cannot replace this experiment.
 
-The earlier tilt card and perfboard harness are optional additions of $13.20 and $5–18. Keeping both brings the course to **$250.04–354.04** with a loan camera. If you already own the whole motion bench, add only the arm station and any missing camera. No PCB order, GPU, leader, second follower or cloud subscription is required.
+The earlier tilt card and perfboard harness are optional additions of $13.20 and $5–18. Keeping both without a fabricated V2 brings the course to **$250.04–354.04** with a loan camera. If you already own the whole motion bench, add only the arm station and any missing camera. No PCB order, GPU, leader, second follower or cloud subscription is required.
+
+## V2 spending decision
+
+Use [the R0 parts ledger](../MotorBoard/Driver/Parts.csv) for quantities on one board. These four rows are **student spending allowances**, in USD per small trial lot, not live prices, minimums or a supplier quote. The CSV group is `board`. Start with one desired working assembly. Price the actual minimum lot and any unused bare boards together.
+
+| Lot item | USD | Check in the itemized quote |
+|---|---:|---|
+| Two-layer bare boards | 5–15 | Actual panel count, thickness, finish and drills |
+| SMD components and assembly | 15–45 | Setup, extended parts, minimum reels or attrition, assembly quantity |
+| Five through-hole headers and mating harness materials | 8–20 | Housings, contacts, leads, insulation and strain relief |
+| Insulated mounting and fit stock | 2–5 | Standoffs, screws, coupon |
+| **Additional allowance** | **30–85** | Reuse the Feather, motor, approved bench, disconnect and guard |
+
+With a fabricated V2 and a purchased camera the planning range is **$281.84–447.84**. Do not include the older tilt or service-harness options in this subtotal. Get a delivered quote with destination, currency, freight, tax, any local soldering fee, rework and wait time separately. A coupon can expire. If the cost exceeds the allocation, keep the checked design and V1. Do not delete V1 from the comparison to make the total fit.
 
 ## Facilities gate
 

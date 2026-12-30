@@ -20,3 +20,7 @@ option,camera,"USB webcam if no suitable loan",1,20.00,40.00,allowance,05-27
 option,4438,"LSM6DSOX for original tilt card",1,11.95,11.95,catalog,extension
 option,4401,"QT cable for original tilt card",1,1.25,1.25,catalog,extension
 option,harness,"Service harness, perfboard and pigtails for legacy extension",1,5.00,18.00,allowance,extension
+board,pcb,"V2 bare two-layer boards, trial lot",1,5.00,15.00,allowance,26
+board,smt,"V2 machine parts and SMT assembly, trial lot",1,15.00,45.00,allowance,26
+board,leads,"V2 through-hole headers and mating leads, one set",1,8.00,20.00,allowance,26
+board,mount,"V2 insulated mounting and fit stock",1,2.00,5.00,allowance,26

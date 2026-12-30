@@ -32,3 +32,7 @@ A __ / 3 · B __ / 3 · holds __ / 4 · unplanned movements __ · missing record
 Attach the requested, sent and measured traces with timestamps. Preserve refusals and aborts without substitution. State one alternative diagnosis, the narrowest supported claim, the first intervention by the next operator and one change for the next revision.
 
 [Decision rule](Reviews.md#review-6) · [Final defense](../Chapter27/StudioReview.md)
+
+## Independent motor board
+
+Keep the [driver review](../MotorBoard/README.md) in a separate folder. Include the first failed check, the chosen revision, a costed build or hold, and the identity of each physical witness. The arm operator needs no motor-board access.

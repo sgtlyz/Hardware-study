@@ -351,4 +351,38 @@ The local client performs discovery and catalog checks for each session. Only th
 \slide{A grant cannot widen a schema}{
 In a disposable copy add a top-level port field to the inline argument. Validation rejects that input even with permission. Remove it and change only the declared origin. A permitted origin label can still be false.\sepv Keep the provenance witness in the review packet. Compare the independently recorded trial identifier with the operator's claim.
 }{Preserve the original pair. A synthetic exercise remains synthetic even if a field says bench.}
+% Fabrication studio
+
+\topic{A fabrication handoff}
+% 42
+\slide{The LED that passed the layout check}{
+Andreas Belitz generated a layout in code and checked it with KiCad. In the assembler's preview an LED faced 90 degrees away from its intended orientation.
+\sepv The copper had stayed in place. The assembly system was interpreting a rotation relative to its own model of the part.
+\sepv Save both views before editing a number. Mark the physical cathode and the pad that should receive it.}
+{See \refx{https://blog.belitz.se/posts/pcb-design-then-and-now}{the builder's account}. The next exercise uses a different, invented bottom-side part.}
+% 43
+\slide{Six references become four placements}{
+\rowx{Drawing}{Two LEDs, three resistors and one connector. Keep all six in the design record.}
+\rowx{Assembly}{One resistor is omitted on this variant. A person will fit the connector. The machine receives two resistors and two LEDs.}
+\rowx{Review}{D2 belongs at $(21,6)$ mm on the back. The reference says $90\dg$. A candidate file says $270\dg$. Both files still give four placements.}}
+{Use MotorBoard/Lab, page 3. The tables have already been converted to one viewing convention. Preserve the raw supplier files separately.}
+% 44
+\slide{One coordinate, two possible cathodes}{
+\pair{\fig{
+\foreach \x/\a/\b/\c in {1.2/2/1/blue,4.1/1/2/red}{
+\draw[\c,thick] (\x-.52,.4) rectangle (\x+.52,2.6);
+\fill[\c] (\x-.44,\a-.12) rectangle (\x+.44,\a+.12);
+\draw[gray] (\x-.77,1.5)--(\x+.77,1.5);
+\draw[gray] (\x,1.26)--(\x,1.74);
+\node[\c] at (\x,\b){A};}
+\node[blue] at (1.2,0){expected};
+\node[red] at (4.1,0){candidate};
+}}{The line marks the cathode. A half turn about the center swaps the pads. The center and face survive the error.\sepv Try the mirror example. Then swap the part's pad assignment instead. Which source must you repair each time?}}
+{Schematic teaching view with a common reference direction. The numeric angle alone cannot identify a real supplier's pin one.}
+% 45
+\slide{What the assistant may sign}{
+\rowx{Assistant}{Read a frozen copy. List conflicting references, missing evidence and any claim that depends on a drawing the assistant cannot see. Return file names and rows.}
+\rowx{Reviewer}{Compare each polarized footprint with a manufacturer drawing and the rendered assembly. If both tables inherited one error they may agree perfectly.}
+\rowx{Owner}{Approve the exact revision, cost and disclosure separately. Keep upload, payment and bench access outside this review tool.}}
+{In MotorBoard/Release plant one shared error in both copies. Keep the external witness private until after the reply.}
 \end{document}

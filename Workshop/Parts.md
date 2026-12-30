@@ -21,7 +21,7 @@ Prices in US dollars are planning figures for one rig. Board figures are catalog
 | B · after a successful fit and facility check | 52.95–88.95 | 95.10–141.10 |
 | C · after count and release checks | 5–18 | 100.10–159.10 |
 
-Set aside about **$100–160 in materials**, before tax and shipping. Instrument purchases, a new CAD license, paid machining, reorders and a fabricated PCB are excluded. If consumables or a proper guard exceed the allowance, reprice the project. Reuse hardware across sessions. Stage A needs no encoder or separate absolute angle sensor. The protractor provides an independent reference. The motor encoder measures another shaft.
+Set aside about **$100–160 in materials**, before tax and shipping. Instrument purchases, a new CAD license, paid machining, reorders and a fabricated PCB are excluded from this legacy estimate. The separate [V2 allowance](../SO101/Parts.md) covers the motor board exercise. If consumables or a proper guard exceed the allowance, reprice the project. Reuse hardware across sessions. Stage A needs no encoder or separate absolute angle sensor. The protractor provides an independent reference. The motor encoder measures another shaft.
 
 ## Check the room before buying stage B
 
@@ -40,3 +40,5 @@ At Michigan, [Fabrication Underground](https://www.dc.umich.edu/about-the-dc/dmc
 [Build guide](Guide.pdf) · [Workshop](README.md)
 
 Use the [KiCad 9 getting started guide](https://docs.kicad.org/9.0/en/getting_started_in_kicad/getting_started_in_kicad.html) for schematic capture, footprint assignment, ERC and board checks.
+
+The [custom driver](../MotorBoard/Driver/README.md) uses KiCad 10. Keep a separate project for the earlier four-wire exercise.

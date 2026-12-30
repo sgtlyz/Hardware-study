@@ -10,6 +10,10 @@ Keep 26-grant with the assistant's [pick review](../SO101/pick-review/SKILL.md),
 
 Run the local teaching adapter twice. Read the trace and locate exactly where the two exchanges diverge. Pause on slide 39 and try the last lab page before reading the solution.
 
+**A fabrication handoff · [Slides 42–45](Workflow.pdf#page=42) · [Board worksheet 3](../MotorBoard/Lab.pdf#page=3)**
+
+Pause at 43. Run the [placement review](../MotorBoard/Release/README.md) on a fictitious assembly. Transfer the method to the [motor driver](../MotorBoard/README.md). Give the assistant a frozen set of files and keep the manufacturer's orientation drawing private for the independent check. Reconcile the part, preview and fitted board as three different records.
+
 The morning shift left a five-frame record of a cup beside a shelf. The technician has moved to another desk. Her assistant can still read the instructions. The button that used to fetch a clip is gone.
 
 You will repeat the review in three settings, trace one real local tool call and decide what the technician should do with her last retrieval. By the end, you should be able to move a procedure to another workspace and say precisely which guarantees made the trip.

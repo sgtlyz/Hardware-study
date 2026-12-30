@@ -23,7 +23,7 @@ Read [Arm.pdf](Arm.pdf) with [Lab.pdf](Lab.pdf). Check [Parts.md](Parts.md) and 
 | 20–23 | Two approved paths, scene recognition and failure tests | 6–9 | [Review 5](Reviews.md#review-5) |
 | 24–27 | One supervised pick at a time, repeated test and transfer | 9–15 | [Review 6](Reviews.md#review-6) |
 
-The 50–75 added hours cover hands-on work. Allow separate time for printing, access and sourcing. The [original IMU bench](../Workshop/README.md) remains an alternative project. Only its opening exchange, divider and motor work are required here. The printed arm never uses the motor bench as a power or control interface.
+The 50–75 added hours cover hands-on work on the original two rigs. The [motor board studio](../MotorBoard/README.md) adds 12–22 hours across 07, 18 and 26. Include its design review in the handoff even if fabrication stays on hold. Allow separate time for printing, access and sourcing. The [original IMU bench](../Workshop/README.md) remains an alternative project. Only its opening exchange, divider and motor work are required here. The printed arm never uses the motor bench as a power or control interface.
 
 ## First computer session
 
